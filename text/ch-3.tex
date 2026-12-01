@@ -1154,8 +1154,13 @@ In the expression above, we used $\mathsf{X} = T^{-1}(0) \partial T(0)$. These d
 \end{equation}
 then we obtain
 \begin{equation}
-    [\mathcal{R}_{13}^x, \mathcal{R}_{12}^x] +[\mathcal{R}_{23}^x, \mathcal{R}_{13}^x]+[\mathcal{R}_{23}^x, \mathcal{R}_{12}^x] = 0.
+    \begin{split}
+        0 ={}& [\mathcal{R}_{13}^x, \mathcal{R}_{12}^x] +[\mathcal{R}_{23}^x, \mathcal{R}_{13}^x]+[\mathcal{R}_{23}^x, \mathcal{R}_{12}^x] \\
+        ={}& [r_{x}(z_1,z_3)_{13}, r_{x}(z_1,z_2)_{12}] + [r_{x}(z_2,z_3)_{23}, r_{x}(z_1,z_3)_{13}] + [r_{x}(z_2,z_3)_{23}, r_{x}(z_1,z_2)_{12}] \\
+        &+ \Bigl(\frac{\partial}{\partial z_1} + \frac{\partial}{\partial z_3}\Bigr) r_{x}(z_1,z_3)_{13} - \Bigl(\frac{\partial}{\partial z_1} + \frac{\partial}{\partial z_2}\Bigr) r_{x}(z_1,z_2)_{12} - \Bigl(\frac{\partial}{\partial z_2} + \frac{\partial}{\partial z_3}\Bigr) r_{x}(z_2,z_3)_{23} \,,
+    \end{split}
 \end{equation}
+where in the last line the derivatives act only on the $r$-matrices.
 As far as we know, this is a new Poisson bracket. Evaluating the unreduced bracket~\eqref{eq:brackets_TT_final} on the gauge slice $T(z) = 1$ reproduces the result of~\cite{arutyunov_elliptic_1997-1}.
 
 \todo{stopped here}
