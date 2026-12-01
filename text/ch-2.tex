@@ -63,7 +63,7 @@ Quiver gauge theories with 5d $\mathcal{N}=1$, 4d $\mathcal{N}=2$, or 3d $\mathc
 
 \begin{definition}
 	\begin{enumerate}[label=(\roman*)]
-		\item An \emph{(unframed) quiver} $Q = (Q_0,Q_1)$ is a set of nodes $Q_0$ and a set of arrows $Q_1$ together with \emph{source} and \emph{target maps} $s,t\colon Q_1 \to Q_0$. Diagrammatically, we draw nodes $\alpha \in Q_0$ as circles and arrows $a \in Q_1$ with $s(a) = \alpha$ and $t(a) = \beta$ as arrows from node $\alpha$ to node $\beta$, and write $\alpha \to \beta$.
+		\item An \emph{(unframed) quiver} $Q = (Q_0,Q_1)$ is a set of nodes $Q_0$ and a set of arrows $Q_1$ together with \emph{source} and \emph{target maps} $s,t\colon Q_1 \to Q_0$. Diagrammatically, we draw nodes $\alpha \in Q_0$ as circles and arrows $a \in Q_1$ with $s(a) = \alpha$ and $t(a) = \beta$ as arrows from node $\alpha$ to node $\beta$, and write $\alpha \to \beta$ or $\beta \leftarrow \alpha$.
 		\item A \emph{dimension vector} for a quiver $Q$ is a tuple of positive integers $N_\bullet = (N_\alpha)_{\alpha \in Q_0}$.
 		\item The \emph{compact} and \emph{complexified gauge group} associated to a quiver $Q$ with dimension vector $N_\bullet$ are
 		\begin{equation}
@@ -122,7 +122,7 @@ Suppose we are handed a Poisson manifold $(M,\{ -,- \}_M)$, which we interpret a
 			\sigma &\colon G \times G \to G, \qquad (g_+,g_-) \mapsto g_+ g_-^{-1}.
 		\end{align}
 		The Lie bialgebra $\mathfrak{g}$ is \emph{factorizable} if $s^\sharp = \bar \sigma \circ \bar \iota$ is an isomorphism, making $\sigma \circ \iota$ a local isomorphism (giving the factorization $g = g_+ g_-^{-1}$). In the connected, simply connected case, this exhibits $G$ as a model for the dual Poisson--Lie group $G^*$ with the modified multiplication law
-		\begin{equation}
+		\begin{equation}\label{eq:starMult}
 			g \star h \coloneq g_+ h g_-^{-1}.
 		\end{equation}
 		In this model of $G^*$, the Poisson bracket $\{ -,- \}_{G^*}$ is given by
@@ -651,7 +651,11 @@ We now restrict our attention to quiver gauge theories whose quiver is an ADE qu
 \begin{definition}
 	\begin{enumerate}[label=(\roman*)]
 		\item We say that a quiver $Q$ is \emph{of finite or affine type ADE} if its diagram is a simply laced Dynkin diagram or its affinization.
-		\item Let $Q$ be a quiver and $N_\bullet$ a dimension vector. Let $G$ be the associated complexified gauge group and $V$ the associated matter representation. We denote the corresponding Coulomb branch by $\mathfrak{M}_Q$.
+		\item Let $Q$ be a quiver and $N_\bullet$ a dimension vector. Let $G$ be the associated complexified gauge group and $V$ the associated matter representation. Further, let $m^{\alpha\to\beta}$ be the equivariant parameters for the flavor symmetry
+        \begin{equation}
+            F_Q \coloneq \C_{m^{\alpha\to\beta}}^\times,
+        \end{equation}
+        where $\C_{m^{\alpha\to\beta}}^\times$ acts by rescaling $V_\alpha \otimes V_\beta^\vee$, and we write $m^{\beta \leftarrow \alpha} \coloneq -m^{\alpha\to\beta}$. We denote the Coulomb branch associated to these data by $\mathfrak{M}_Q$.
 		\item If the quiver $Q$ is of finite or affine type ADE, then we associate to it the complex adjoint simple group $G_Q$ of the same type.
 	\end{enumerate}
 \end{definition}
@@ -686,24 +690,34 @@ We now restrict our attention to quiver gauge theories whose quiver is an ADE qu
 		\{ \varphi_i^\alpha,u_j^\beta \} = \delta_{ij} \delta^{\alpha\beta} u_j^\beta, \qquad
 		\{ u_i^\alpha,u_j^\beta \} = G_\textup{rat}^{\alpha\beta}(\varphi_i^\alpha - \varphi_j^\beta) u_i^\alpha u_j^\beta,
 	\end{align}
-	where the rational structure function $G_\textup{rat}^{\alpha\beta}(z)$ decomposes according to the adjacency of the nodes $\alpha$ and $\beta$ as
-	\begin{equation}
-		G_\textup{rat}^{\alpha\beta}(z) = G_\textup{rat}^{\alpha \to \beta}(z) + G_\textup{rat}^{\alpha = \beta}(z) + G_\textup{rat}^{\alpha \leftarrow \beta}(z),
-	\end{equation}
-	with
+	where the rational structure function $G_\textup{rat}^{\alpha\beta}(z)$ decomposes according to the adjacency of the nodes $\alpha$ and $\beta$ as $G_\textup{rat}^{\alpha\beta}(z) = G_\textup{rat}^{\alpha \to \beta}(z) + G_\textup{rat}^{\alpha = \beta}(z) + G_\textup{rat}^{\alpha \leftarrow \beta}(z)$, with
 	\begin{align}
-		G_\textup{rat}^{\alpha \to \beta}(z) = \frac{-1}{z-m^{\alpha\to\beta}}, \qquad
-		G_\textup{rat}^{\alpha = \beta}(z) = \frac{2}{z}, \qquad
-		G_\textup{rat}^{\alpha \leftarrow \beta}(z) = \frac{-1}{z+m^{\beta\to\alpha}},
+		G_\textup{rat}^{\alpha \to \beta}(z)
+        &=
+        \begin{cases}
+            \frac{-1}{z-m^{\alpha\to\beta}}, & \alpha\to\beta, \\
+            0, & \textup{otherwise},
+        \end{cases} \\
+		G_\textup{rat}^{\alpha = \beta}(z)
+        &=
+        \begin{cases}
+            \frac{2}{z}, \qquad & \alpha=\beta, \\
+            0, & \textup{otherwise},
+        \end{cases} \\
+		G_\textup{rat}^{\alpha \leftarrow \beta}(z)
+        &= \begin{cases}
+            \frac{-1}{z-m^{\alpha\leftarrow\beta}}, & \alpha\leftarrow\beta, \\
+            0, & \textup{otherwise},
+        \end{cases}
 	\end{align}
-	non-zero only in the cases $\alpha \to \beta$, $\alpha = \beta$, or $\alpha \leftarrow \beta$, respectively, and we define $\frac{1}{z}$ at $z=0$ by its regular part, which is zero.
+	and we define $\frac{1}{z}$ at $z=0$ by its regular part, which is zero.
 \end{prop}
 
 \begin{remark}
 	These Poisson brackets are exactly the generalization of the Poisson brackets obtained in \cite{bullimore_coulomb_2015} for Coulomb branches of linear quivers using the abelianization method. We will therefore refer to the Poisson algebra of the étale rational coordinates as the \emph{abelianized Coulomb branch algebra}. They furthermore compute the deformation quantization of these Poisson brackets coming from the $\Omega$-background parameter $\hbar$, which is the equivariant parameter for loop rotation group $\C_\hbar^\times$ above. Their natural generalization to the necklace quiver gives the following
 \end{remark}
 
-\begin{prop}
+\begin{prop}[\cite{bullimore_coulomb_2015}]
     The $\hbar$-deformation quantization of the Poisson algebra of the étale rational coordinates is given by
     \begin{equation}\label{eq:QuantCBRel}
     \begin{aligned}
@@ -712,17 +726,26 @@ We now restrict our attention to quiver gauge theories whose quiver is an ADE qu
     u_i^{\alpha} u_j^{\beta} = g_\textup{rat}^{\alpha\beta}(\varphi_i^\alpha-\varphi_j^\beta) u_j^{\beta} u_i^{\alpha},
     \end{aligned}
     \end{equation}
-    where in the last relation $(i,\alpha) \neq (j,\beta)$ and the rational quantum structure function $g_\textup{rat}^{\alpha\beta}(z)$ decomposes according to the adjacency of the nodes $\alpha$ and $\beta$ as
-	\begin{equation}
-		g_\textup{rat}^{\alpha\beta}(z) = g_\textup{rat}^{\alpha \to \beta}(z) g_\textup{rat}^{\alpha = \beta}(z) g_\textup{rat}^{\alpha \leftarrow \beta}(z),
-	\end{equation}
-	with
-	\begin{align}
-		g_\textup{rat}^{\alpha \to \beta}(z) = \frac{z-m^{\alpha\to\beta}-\hbar}{z-m^{\alpha\to\beta}}, \qquad
-		g_\textup{rat}^{\alpha = \beta}(z) = \frac{z+\hbar}{z-\hbar}, \qquad
-		g_\textup{rat}^{\alpha \leftarrow \beta}(z) = \frac{z+m^{\beta\to\alpha}}{z+m^{\beta\to\alpha}+\hbar}
+    where rational quantum structure function $g_\textup{rat}^{\alpha\beta}(z)$ decomposes according to the adjacency of the nodes $\alpha$ and $\beta$ as $g_\textup{rat}^{\alpha\beta}(z) = g_\textup{rat}^{\alpha \to \beta}(z) g_\textup{rat}^{\alpha = \beta}(z) g_\textup{rat}^{\alpha \leftarrow \beta}(z)$, with
+    \begin{align}
+		g_\textup{rat}^{\alpha \to \beta}(z)
+        &=
+        \begin{cases}
+            \frac{z-m^{\alpha\to\beta}-\hbar}{z-m^{\alpha\to\beta}}, & \alpha\to\beta, \\
+            1, & \textup{otherwise},
+        \end{cases} \\
+		g_\textup{rat}^{\alpha = \beta}(z)
+        &=
+        \begin{cases}
+            \frac{z+\hbar}{z-\hbar}, \qquad & \alpha=\beta, z \neq 0, \\
+            1, & \textup{otherwise},
+        \end{cases} \\
+		g_\textup{rat}^{\alpha \leftarrow \beta}(z)
+        &= \begin{cases}
+            \frac{z-m^{\alpha\leftarrow\beta}}{z-m^{\alpha\leftarrow\beta}+\hbar}, & \alpha\leftarrow\beta, \\
+            1, & \textup{otherwise}.
+        \end{cases}
 	\end{align}
-    non-unity only in the cases $\alpha \to \beta$, $\alpha = \beta$, or $\alpha \leftarrow \beta$, respectively.
 \end{prop}
 
 \subsection{$K$-theoretic and elliptic Coulomb branches}
@@ -740,19 +763,46 @@ Physically speaking, the trigonometric and elliptic deformations describe the Co
 	\end{equation}		
 	where $K_{G_\mathcal{O}}(-)$ and $E_{G_\mathcal{O}}(-)$ denote equivariant $K$-theory and elliptic Borel--Moore homology, $\operatorname{\underline{Spec}}$ denotes the relative spectrum, and $\mathring Z_Q^\textup{tri}$ and $\mathring Z_Q^\textup{ell}$ are the trigonometric open zastava and the elliptic (Coulomb) open zastava.
 	\item $\mathring Z_Q^\textup{tri}$ and $\mathring Z_Q^\textup{ell}$ have étale rational coordinates $\varphi_i^\alpha,u_i^\alpha$ with $\alpha \in Q_0$ and $i=1,\dots,N_\alpha$ with Poisson brackets exactly as in equation \eqref{eq:etaleCoordsPB}, except that the rational structure functions $G_\textup{rat}^{\alpha \to \beta}(z)$, $G_\textup{rat}^{\alpha = \beta}(z)$, and $G_\textup{rat}^{\alpha \leftarrow \beta}(z)$ are replaced by their trigonometric and elliptic analogs
-	\begin{align}
-		G_\textup{tri}^{\alpha \to \beta}(z) = -\cot(z-m^{\alpha\to\beta}), \;
-		G_\textup{tri}^{\alpha = \beta}(z) = 2\cot(z), \;
-		G_\textup{tri}^{\alpha \leftarrow \beta}(z) = -\cot(z+m^{\beta\to\alpha}),
+    \begin{align}
+		G_\textup{tri}^{\alpha \to \beta}(z)
+        &=
+        \begin{cases}
+            -\cot(z-m^{\alpha\to\beta}), & \alpha\to\beta, \\
+            0, & \textup{otherwise},
+        \end{cases} \\
+		G_\textup{tri}^{\alpha = \beta}(z)
+        &=
+        \begin{cases}
+            2\cot(z), \qquad \quad ~\ & \alpha=\beta, \\
+            0, & \textup{otherwise},
+        \end{cases} \\
+		G_\textup{tri}^{\alpha \leftarrow \beta}(z)
+        &= \begin{cases}
+            -\cot(z-m^{\alpha\leftarrow\beta}), & \alpha\leftarrow\beta, \\
+            0, & \textup{otherwise},
+        \end{cases}
 	\end{align}
 	and
-	\begin{align}
-		G_\textup{ell}^{\alpha \to \beta}(z) = -E_1(z-m^{\alpha\to\beta}), \;
-		G_\textup{ell}^{\alpha = \beta}(z) =
-		2 E_1(z), \;
-		G_\textup{ell}^{\alpha \leftarrow \beta}(z) = -E_1(z+m^{\beta\to\alpha}),
+    \begin{align}
+		G_\textup{ell}^{\alpha \to \beta}(z)
+        &=
+        \begin{cases}
+            -E_1(z-m^{\alpha\to\beta}), & \alpha\to\beta, \\
+            0, & \textup{otherwise},
+        \end{cases} \\
+		G_\textup{ell}^{\alpha = \beta}(z)
+        &=
+        \begin{cases}
+            2E_1(z), \qquad \quad ~\ & \alpha=\beta, \\
+            0, & \textup{otherwise},
+        \end{cases} \\
+		G_\textup{ell}^{\alpha \leftarrow \beta}(z)
+        &= \begin{cases}
+            -E_1(z-m^{\alpha\leftarrow\beta}), & \alpha\leftarrow\beta, \\
+            0, & \textup{otherwise},
+        \end{cases}
 	\end{align}
-	where we define $\cot(z)$ and $E_1(z)$ at $z=0$ by their regular parts, which are zero.
+	respectively, where we define $\cot(z)$ and $E_1(z)$ at $z=0$ by their regular parts, which are zero.
 	\end{enumerate}
 \end{prop}
 
@@ -761,36 +811,94 @@ Physically speaking, the trigonometric and elliptic deformations describe the Co
 \end{remark}
 
 \begin{definition}
-    The \emph{quantized $K$-theoretic/elliptic Coulomb branch algebras of the necklace quiver} are generated by $u_i^\alpha$ and holomorphic functions in $\varphi_i^\alpha$ for $i=1,\dots,N$ and $\alpha \in \Z_\ell$ subject to the relations \eqref{eq:QuantCBRel} except that the rational quantum structure functions $g_\textup{rat}^{\alpha \to \beta}(z)$, $g_\textup{rat}^{\alpha = \beta}(z)$, and $g_\textup{rat}^{\alpha \leftarrow \beta}(z)$ are replaced by their trigonometric/elliptic analogs
-	\begin{align}
-		g_\textup{tri}^{\alpha \to \beta}(z) = \frac{\sin(z-m^{\alpha\to\beta}-\hbar)}{\sin(z-m^{\alpha\to\beta})}, \;
-		g_\textup{tri}^{\alpha = \beta}(z) = \frac{\sin(z+\hbar)}{\sin(z-\hbar)}, \;
-		g_\textup{tri}^{\alpha \leftarrow \beta}(z) = \frac{\sin(z+m^{\beta\to\alpha})}{\sin(z+m^{\beta\to\alpha}+\hbar)},
+    The \emph{quantized $K$-theoretic/elliptic Coulomb branch algebras of the necklace quiver} are generated by $u_i^\alpha$ and holomorphic functions in $\varphi_i^\alpha$ for $i=1,\dots,N$ and $\alpha \in \Z_\ell$ subject to the relations \eqref{eq:QuantCBRel} except that the rational quantum structure functions $g_\textup{rat}^{\alpha \to \beta}(z)$, $g_\textup{rat}^{\alpha = \beta}(z)$, and $g_\textup{rat}^{\alpha \leftarrow \beta}(z)$ are replaced by their trigonometric and elliptic analogs
+    \begin{align}
+		g_\textup{tri}^{\alpha \to \beta}(z)
+        &=
+        \begin{cases}
+            \frac{\sin(z-m^{\alpha\to\beta}-\hbar)}{\sin(z-m^{\alpha\to\beta})}, & \alpha\to\beta, \\
+            1, & \textup{otherwise},
+        \end{cases} \\
+		g_\textup{tri}^{\alpha = \beta}(z)
+        &=
+        \begin{cases}
+            \frac{\sin(z+\hbar)}{\sin(z-\hbar)}, \qquad & \alpha=\beta, z \neq 0, \\
+            1, & \textup{otherwise},
+        \end{cases} \\
+		g_\textup{tri}^{\alpha \leftarrow \beta}(z)
+        &= \begin{cases}
+            \frac{\sin(z-m^{\alpha \leftarrow \beta})}{\sin(z-m^{\alpha \leftarrow \beta}+\hbar)}, & \alpha\leftarrow\beta, \\
+            1, & \textup{otherwise},
+        \end{cases}
 	\end{align}
     and
     \begin{align}
-		g_\textup{ell}^{\alpha \to \beta}(z) = \frac{\theta(z-m^{\alpha\to\beta}-\hbar)}{\theta(z-m^{\alpha\to\beta})}, \;
-		g_\textup{ell}^{\alpha = \beta}(z) = \frac{\theta(z+\hbar)}{\theta(z-\hbar)}, \;
-		g_\textup{ell}^{\alpha \leftarrow \beta}(z) = \frac{\theta(z+m^{\beta\to\alpha})}{\theta(z+m^{\beta\to\alpha}+\hbar)},
+		g_\textup{ell}^{\alpha \to \beta}(z)
+        &=
+        \begin{cases}
+            \frac{\theta(z-m^{\alpha\to\beta}-\hbar)}{\theta(z-m^{\alpha\to\beta})}, & \alpha\to\beta, \\
+            1, & \textup{otherwise},
+        \end{cases} \\
+		g_\textup{ell}^{\alpha = \beta}(z)
+        &=
+        \begin{cases}
+            \frac{\theta(z+\hbar)}{\theta(z-\hbar)}, \qquad & \alpha=\beta, z \neq 0, \\
+            1, & \textup{otherwise},
+        \end{cases} \\
+		g_\textup{ell}^{\alpha \leftarrow \beta}(z)
+        &= \begin{cases}
+            \frac{\theta(z-m^{\alpha \leftarrow \beta})}{\theta(z-m^{\alpha \leftarrow \beta}+\hbar)}, & \alpha\leftarrow\beta, \\
+            1, & \textup{otherwise},
+        \end{cases}
 	\end{align}
     respectively.
 \end{definition}
 
 \begin{remark}
-    In the $K$-theoretic case, we write $Q_i^\alpha \coloneq \exp(2 \I \varphi_i^\alpha)$, $q \coloneq \exp(2\I \hbar)$, and $\mu^{\alpha\to\beta} \coloneq \exp(-2\I m^{\alpha\to\beta})$. In this parametrization with $Q \coloneq \exp(2\I z)$, the quantum structure functions become
+    In the $K$-theoretic case, we write $Q_i^\alpha \coloneq \exp(2 \I \varphi_i^\alpha)$, $q \coloneq \exp(2\I \hbar)$, as well as $\mu^{\alpha\to\beta} \coloneq \exp(-2\I m^{\alpha\to\beta})$ and $\mu^{\beta\leftarrow\alpha} \coloneq \exp(-2\I m^{\beta\leftarrow\alpha}) = (\mu^{\alpha\to\beta})^{-1}$. In this parametrization with $Q \coloneq \exp(2\I z)$, the quantum structure functions become
     \begin{align}
-		g_\textup{tri}^{\alpha \to \beta}(z) = \frac{q^{-1/2} \mu^{\alpha\to\beta} Q-q^{1/2}}{\mu^{\alpha\to\beta} Q-1}, \;
-		g_\textup{tri}^{\alpha = \beta}(z) = \frac{q Q-1}{Q-q}, \;
-		g_\textup{tri}^{\alpha \leftarrow \beta}(z) = \frac{Q-\mu^{\beta\to\alpha}}{q^{1/2} Q-q^{-1/2} \mu^{\beta\to\alpha}},
+		g_\textup{tri}^{\alpha \to \beta}(z)
+        &=
+        \begin{cases}
+            \frac{q^{-1/2} \mu^{\alpha\to\beta} Q-q^{1/2}}{\mu^{\alpha\to\beta} Q-1}, & \alpha\to\beta, \\
+            1, & \textup{otherwise},
+        \end{cases} \\
+		g_\textup{tri}^{\alpha = \beta}(z)
+        &=
+        \begin{cases}
+            \frac{q Q-1}{Q-q}, \qquad \quad \ & \alpha=\beta, z \neq 0, \\
+            1, & \textup{otherwise},
+        \end{cases} \\
+		g_\textup{tri}^{\alpha \leftarrow \beta}(z)
+        &= \begin{cases}
+            \frac{\mu^{\alpha\leftarrow\beta} Q-1}{q^{1/2} \mu^{\alpha\leftarrow\beta} Q-q^{-1/2}}, & \alpha\leftarrow\beta, \\
+            1, & \textup{otherwise},
+        \end{cases}
 	\end{align}
     and the classical structure functions become
     \begin{align}
-		G_\textup{tri}^{\alpha \to \beta}(z) = -\I \frac{\mu^{\alpha\to\beta} Q+1}{\mu^{\alpha\to\beta} Q-1}, \;
-		G_\textup{tri}^{\alpha = \beta}(z) = 2\I \frac{Q+1}{Q-1}, \;
-		G_\textup{tri}^{\alpha \leftarrow \beta}(z) = -\I \frac{Q+\mu^{\beta\to\alpha}}{Q-\mu^{\beta\to\alpha}}.
+		G_\textup{tri}^{\alpha \to \beta}(z)
+        &=
+        \begin{cases}
+            -\I \frac{\mu^{\alpha\to\beta} Q+1}{\mu^{\alpha\to\beta} Q-1}, & \alpha\to\beta, \\
+            0, & \textup{otherwise},
+        \end{cases} \\
+		G_\textup{tri}^{\alpha = \beta}(z)
+        &=
+        \begin{cases}
+            2\I \frac{Q+1}{Q-1}, \quad \ \ & \alpha=\beta, \\
+            0, & \textup{otherwise},
+        \end{cases} \\
+		G_\textup{tri}^{\alpha \leftarrow \beta}(z)
+        &= \begin{cases}
+            -\I \frac{\mu^{\alpha\leftarrow\beta} Q+1}{\mu^{\alpha\leftarrow\beta} Q-1}, & \alpha\leftarrow\beta, \\
+            0, & \textup{otherwise}.
+        \end{cases}
 	\end{align}
 \end{remark}
 
 \subsection{GKLO difference operator representation}
+
+The quantized elliptic Coulomb branch algebra of the necklace quiver has a difference operator representation on functions in the coordinates $\varphi_i^\alpha$. This representation generalizes GKLO representations \cite{gerasimov_class_2005,gerasimov_class_2005-1}.
 
 \todo{tba}
