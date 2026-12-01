@@ -1116,64 +1116,49 @@ In this section, we aim to find the Poisson bracket
 \end{equation}
 To obtain this Poisson bracket, we need to evaluate the variation $\delta T/\delta A$. Let us take the variation of the first equation in~\eqref{eq:D_mathcalL_parameterization}. Defining 
 \begin{equation}
-    X(z)= T^{-1}(z) \delta T(z), \qquad Y(z) = T^{-1}(z-\tfrac{\tau}{2}) \delta A(z)  T(z+\tfrac{\tau}{2}),
+    X(z) = T^{-1}(z) \delta T(z), \qquad Y(z) = T^{-1}(z-\tfrac{\tau}{2}) \delta A(z) T(z+\tfrac{\tau}{2}),
 \end{equation}
 we obtain
-\begin{equation}
-\label{eq:variation_dTD_dA_new}
-Y_{ij}(z) = X_{ij}(z-\tfrac{\tau}{2}) Q_j - Q_i X_{ij}(z+\tfrac{\tau}{2}) +\delta_{ij} \, \delta Q_{i} \,.
+\begin{equation}\label{eq:variation_dTD_dA_new}
+    Y_{ij}(z) = X_{ij}(z-\tfrac{\tau}{2}) Q_j - Q_i X_{ij}(z+\tfrac{\tau}{2}) +\delta_{ij} \delta Q_{i}.
 \end{equation}
-We assumed $\delta Q_{ij}$ to be diagonal, since it is the variation of a diagonal matrix.
-Integrating both sides of this equation on the circle, we obtain
+Integrating both sides of this equation over the circle, we obtain
 \begin{equation}
-\delta Q_i = \int^{+1/2}_{-1/2} dz\,  Y_{ii}(z) \,.
+    \delta Q_i = \int^{+1/2}_{-1/2} dz Y_{ii}(z).
 \end{equation}
-Using the quasi-periodicity of $\Phi$ (appendix~\ref{app:ellipticFuncs}) one can show that a solution to~\eqref{eq:variation_dTD_dA_new} is provided by
+Using the quasi-periodicity of the Kronecker elliptic function (see appendix~\ref{app:ellipticFuncs}) one can show that a solution to~\eqref{eq:variation_dTD_dA_new} is given by
 \begin{equation}
-X_{ij}(z) = \alpha_{i} \delta_{ij} - \int^{+1/2}_{-1/2}\frac{dw}{2 \pi \I } \, \frac{1}{Q_i} \Phi(z-w-\tfrac{\tau}{2}, x_{ij}) \, Y_{ij}(w) \,.
+    X_{ij}(z) = \alpha_{i} \delta_{ij} - \int^{+1/2}_{-1/2}\frac{dw}{2\pi\I} \frac{1}{Q_i} \Phi(z-w-\tfrac{\tau}{2}, x_{ij}) Y_{ij}(w).
 \end{equation}
 The constant coefficients $\{\alpha_i\}^N_{i=1}$ are fixed by demanding~\eqref{eq:app_mirabolic_condition_T}, from which we obtain
-\begin{equation}
-\sum^N_{k=1} \, X_{ik}(0) =0 \implies \alpha_i = \sum^N_{k=1} \int^{+1/2}_{-1/2} \frac{dw}{2 \pi \I } \, \frac{1}{Q_i} \Phi(-w-\tfrac{\tau}{2}, x_{ik}) Y_{ik}(w) \,.
-\end{equation}
-Then the required solution is given by
 \begin{equation}
 X_{ij}(z) = \frac{1}{2 \pi \I } \int^{+1/2}_{-1/2} \frac{dw}{Q_i} \left(\delta_{ij} \sum^N_{k=1} \, \Phi(-w-\tfrac{\tau}{2}, x_{ik}) Y_{ik}(w) - \Phi(z-w-\tfrac{\tau}{2}, x_{ij}) Y_{ij}(w) \right) \,.
 \end{equation}
 From this solution, we can read off the variation of $T$ with respect to $A$:
-\begin{equation}
-\label{eq:TovA_variation}
-\begin{split}
-\frac{\delta T_{ij}(z)}{\delta A_{mn}(w)} = - \frac{1}{2 \pi \I } \sum^N_{k=1} &\biggl(e^{-2\pi\I x_k} \Phi(z-w-\tfrac{\tau}{2}, x_{kj}) T_{ik}(z) T^{-1}_{km}(w-\tfrac{\tau}{2}) T_{nj}(w+\tfrac{\tau}{2})\\
-&-e^{-2\pi\I x_j} \Phi(-w-\tfrac{\tau}{2}, x_{jk}) T_{ij}(z) T^{-1}_{jm}(w-\tfrac{\tau}{2}) T_{nk}(w+\tfrac{\tau}{2}) \biggr)
-\end{split}
-\end{equation}
-We can now plug this variation in~\eqref{eq:TT_br_expr1} and compute the integral. Interestingly, using the analyticity properties of the function $\Phi$, together with the assumption that $T(z)$ has neither poles nor cuts on the analyticity strip $|\Im z|< \tfrac{1}{2}\Im \tau$, the integral can be computed exactly in a closed form by the Cauchy residue theorem.  After a quite long computation, which we detail in Appendix~\todo{[TODO: missing appendix \texttt{app:derivation\_TT\_bracket} of the paper]}, we arrive at the following Poisson bracket between $T$'s
-\begin{equation}
-\label{eq:brackets_TT_final}
+\begin{equation}\label{eq:TovA_variation}
     \begin{split}
-     \{T_1(z), T_2(w) \}&= T_1(z) T_2(w) r_{x}(z,w) - T_1(z) T_2(w) \mathfrak{r}_{\pi}(z,w)\\
-     &- T_1(z) T_2(w) \sum_{ijk} \left(\mathsf{X}_{jk}-\mathsf{X}_{ik} \right) e_{ii} \otimes e_{jj} \,.
+        \frac{\delta T_{ij}(z)}{\delta A_{mn}(w)} = - \frac{1}{2 \pi \I } \sum^N_{k=1} &\biggl(e^{-2\pi\I x_k} \Phi(z-w-\tfrac{\tau}{2}, x_{kj}) T_{ik}(z) T^{-1}_{km}(w-\tfrac{\tau}{2}) T_{nj}(w+\tfrac{\tau}{2}) \\
+        &-e^{-2\pi\I x_j} \Phi(-w-\tfrac{\tau}{2}, x_{jk}) T_{ij}(z) T^{-1}_{jm}(w-\tfrac{\tau}{2}) T_{nk}(w+\tfrac{\tau}{2}) \biggr)
     \end{split}
 \end{equation}
-In the expression above, we defined
-\begin{equation}
-\label{eq:defXY}
-\mathsf{X}= T^{-1}(0) \partial T(0) \,.
+We can now plug this variation into equation~\eqref{eq:TT_br_expr1} and evaluate the integral. Using the analyticity properties of the function $\Phi$, together with the assumption that $T(z)$ has neither poles nor cuts on the analyticity strip $|\Im z|< \tfrac{1}{2}\Im \tau$, the integral can be computed exactly in a closed form by the Cauchy residue theorem, yielding
+\begin{equation}\label{eq:brackets_TT_final}
+    \begin{split}
+        \{ T_1(z), T_2(w) \} ={}& T_1(z) T_2(w) r_{x}(z,w) - T_1(z) T_2(w) \mathfrak{r}_{\pi}(z,w)\\
+        &- T_1(z) T_2(w) \sum_{ijk} \left(\mathsf{X}_{jk}-\mathsf{X}_{ik} \right) e_{ii} \otimes e_{jj}.
+    \end{split}
 \end{equation}
-These derivative terms arise from double poles contained in the contour adopted to perform the integration with Cauchy theorem.
-The different $r$-matrices are listed in Appendix~\todo{[TODO: missing appendix \texttt{app:list\_of\_r\_mat} of the paper; r-matrices must be rewritten with periods 1, $\tau$ and $\Phi$, $E_1$; include the overall factor $\varkappa=2\pi\I$]}.
-We checked that this bracket is both skew-symmetric and satisfies the Jacobi identity, providing in this way a consistent Poisson structure. The verification of the Jacobi identity relies on the shifted classical Yang--Baxter equation satisfied by $r_{x}(z,w)$. Namely, if we define
+In the expression above, we used $\mathsf{X} = T^{-1}(0) \partial T(0)$. These derivative terms arise from double poles contained in the contour adopted to perform the integration with Cauchy theorem. The different $r$-matrices are listed in Appendix~\todo{[TODO: missing appendix \texttt{app:list\_of\_r\_mat} of the paper; r-matrices must be rewritten with periods 1, $\tau$ and $\Phi$, $E_1$; include the overall factor $\varkappa=2\pi\I$]}. We checked that this bracket is both skew-symmetric and satisfies the Jacobi identity, providing in this way a consistent Poisson structure. The verification of the Jacobi identity relies on the shifted classical Yang--Baxter equation satisfied by $r_{x}(z,w)$. Namely, if we define
 \begin{equation}
-\mathcal{R}_{ab}^x=r_{x}(z_a,z_b)_{ab} -  \frac{\partial}{\partial z_a}+ \frac{\partial}{\partial z_b}
+    \mathcal{R}_{ab}^x=r_{x}(z_a,z_b)_{ab} -  \frac{\partial}{\partial z_a}+ \frac{\partial}{\partial z_b}
 \end{equation}
 then we obtain
 \begin{equation}
-[\mathcal{R}_{13}^x, \mathcal{R}_{12}^x] +[\mathcal{R}_{23}^x, \mathcal{R}_{13}^x]+[\mathcal{R}_{23}^x, \mathcal{R}_{12}^x]
-= 0 \,.
+    [\mathcal{R}_{13}^x, \mathcal{R}_{12}^x] +[\mathcal{R}_{23}^x, \mathcal{R}_{13}^x]+[\mathcal{R}_{23}^x, \mathcal{R}_{12}^x] = 0.
 \end{equation}
-As far as we know, this is a new Poisson bracket. Evaluating the unreduced bracket~\eqref{eq:brackets_TT_final} on the gauge slice $T(z)=1$ reproduces the result of~\cite{arutyunov_elliptic_1997-1}.
+As far as we know, this is a new Poisson bracket. Evaluating the unreduced bracket~\eqref{eq:brackets_TT_final} on the gauge slice $T(z) = 1$ reproduces the result of~\cite{arutyunov_elliptic_1997-1}.
 
+\todo{stopped here}
 
 \subsubsection{$\mathbf{L}(z)$--$\mathbf{L}(w)$ bracket}
 
