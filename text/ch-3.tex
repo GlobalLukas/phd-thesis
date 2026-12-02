@@ -860,14 +860,32 @@ E^{\alpha\beta} \psi \bar{\mathbf{A}}^\mu(w) |0\rangle
 \end{equation}
 However, the action of the full $\mathfrak{gl}_\ell$ contains extra terms involving Yangian generators that cannot be simplified without imposing further relations on this representation, which is beyond the scope of this thesis. This and a detailed description of the spectrum for higher $k$ will be subject of future work.
 
-\section{A new presentation of the loop Yangian?}
-
 \section{Elliptic spin Ruijsenaars--Schneider models from Poisson reduction}
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+This section covers the content of the paper \cite{arutyunov_elliptic_2026-1}, where we derived the Poisson algebra of observables of the elliptic spin Ruijsenaars--Schneider model as a Poisson reduction similar to what the paper \cite{arutyunov_hyperbolic_2019} did in the hyperbolic case. The main result of this section is that the resulting Poisson algebra coincides with the one coming from the Coulomb branch of the 5d $\mathcal{N}=1$ necklace quiver gauge theory described in section~\ref{sec:ellipticCB}, which is based on the chronologically earlier paper \cite{arutyunov_elliptic_2026}. Note that \cite{arutyunov_elliptic_2026-1} contains large appendices of detailed supporting calculations. Since many of these calculations were carried out by my collaborator Davide Polvara, I will not include them in this thesis in order not to overclaim credit. The reader interested in a detailed account of the calculations is referred to the appendices of \cite{arutyunov_elliptic_2026-1}.
+
 \subsection{Affine Heisenberg double and oscillator manifolds}\label{sec:AffineHD_osc}
 
-In this subsection, we introduce the affine Heisenberg double and the oscillator manifold, which comprise the initial phase space for the reduction procedure leading to the elliptic spin Ruijsenaars--Schneider model.
+In this subsection, we introduce the Poisson manifolds on which we perform our Poisson reduction. These are the affine Heisenberg double $\widehat{D}$ and the oscillator manifold $\widehat{\Sigma}$, which carry a Poisson action by the loop group $LG$ for $G = \mathrm{GL}_N$. The Poisson reduction leading to the elliptic spin Ruijsenaars--Schneider model is then of the form
+\begin{equation}
+    (\widehat{D} \times \widehat{\Sigma}) \hred LG
+\end{equation}
+in conjunction with a particular representation reducing the number of degrees of freedom to be $2N\ell$, which is discussed in detail in section~\ref{sec:finite_dim}.
+
+The agreement of the Poisson brackets between the resulting reduced Poisson manifold and that of the elliptic Coulomb branch in \cite{arutyunov_elliptic_2026} also admits a gauge-theoretic interpretation. It relates two moduli spaces associated with two theories: five-dimensional $\mathscr N=1$ necklace quiver gauge theory on $\mathbb R^3\times T^2$, with $\ell$ nodes of rank $N$, and four-dimensional $GL_N$-Chern--Simons theory on $\mathbb R \times S^1\times E$, with $\ell$ line defects extended along $\mathbb R$. Here $E$ is the elliptic curve with periods $2\pi$ and $2\Delta$.
+
+To explain this relation, we reinterpret the affine Heisenberg double with generating matrices $A(x)$ and $B(x)$ as well as the oscillator manifold as building blocks for the moduli space of certain multiplicative $GL_N$-Higgs bundles, following \cite{elliott_multiplicative_2019}. Let $\mathscr L_w$ denote the line bundle on $E$ with quasi-periodicity multiplier $e^{iw}$. A degree-zero $\eta$-twisted multiplicative $GL_N$-Higgs bundle on $E$ with minimal punctures $\{ \Delta^\alpha \}_{\alpha\in\Z_\ell}$ consists of a rank-$N$ holomorphic vector bundle $\mathscr V\to E$, described by a clutching function $A(x)$ defined on the annulus $[-\pi,\pi] \times (-\Delta,\Delta)$, together with a meromorphic invertible map
+\begin{equation}
+    B(x)\colon \mathscr V\longrightarrow\mathscr V\otimes \mathscr L_\eta.    
+\end{equation}
+The map $B(x)$ is the $\eta$-twisted multiplicative Higgs field and is allowed to have simple poles at $\Delta^\alpha$ with rank-one residue. Note that $\eta$-twisted multiplicative $GL_N$-Higgs bundles are special cases of (untwisted) $PGL_N$-Higgs bundles. On the generic locus considered here, diagonalizing
+the clutching data gives
+\begin{equation}
+    \mathscr V \cong \bigoplus_{i=1}^{N} \mathscr L_{-\mathfrak q_i}.
+\end{equation}
+In this decomposition, the multiplicative Higgs field is represented by the Lax matrix $\mathbb L(x)$. The moment map equation in our Poisson reduction shows that the entries $\mathbb L_{ij}(x)$ are meromorphic sections of $\mathscr L_{\eta - \mathfrak q_{ij}}$ and that the oscillator variables parametrize the rank-one residues. Taking the quotient by changes of trivialization yields the Poisson reduction studied in this paper.
+
+The moduli space of multiplicative Higgs bundles was identified in \cite{elliott_multiplicative_2019} with the phase space of four-dimensional Chern--Simons theory with line defects. Our comparison with the elliptic Coulomb branch therefore realizes, at the level of Poisson structures, a particular instance of a duality between four-dimensional Chern--Simons theory with line defects and five-dimensional necklace quiver gauge theory. A string-theoretic explanation of this duality, based on a brane construction, was given in \cite{maruyoshi_wilson-t_2021} and recounted in section~\ref{sec:branes}.
 
 \subsubsection{Affine Heisenberg double}
 
@@ -1148,20 +1166,13 @@ We can now plug this variation into equation~\eqref{eq:TT_br_expr1} and evaluate
         &- T_1(z) T_2(w) \sum_{ijk} \left(\mathsf{X}_{jk}-\mathsf{X}_{ik} \right) e_{ii} \otimes e_{jj}.
     \end{split}
 \end{equation}
-In the expression above, we used $\mathsf{X} = T^{-1}(0) \partial T(0)$. These derivative terms arise from double poles contained in the contour adopted to perform the integration with Cauchy theorem. The different $r$-matrices are listed in Appendix~\todo{[TODO: missing appendix \texttt{app:list\_of\_r\_mat} of the paper; r-matrices must be rewritten with periods 1, $\tau$ and $\Phi$, $E_1$; include the overall factor $\varkappa=2\pi\I$]}. We checked that this bracket is both skew-symmetric and satisfies the Jacobi identity, providing in this way a consistent Poisson structure. The verification of the Jacobi identity relies on the shifted classical Yang--Baxter equation satisfied by $r_{x}(z,w)$. Namely, if we define
-\begin{equation}
-    \mathcal{R}_{ab}^x=r_{x}(z_a,z_b)_{ab} -  \frac{\partial}{\partial z_a}+ \frac{\partial}{\partial z_b}
-\end{equation}
-then we obtain
+In the expression above, we used $\mathsf{X} = T^{-1}(0) \partial T(0)$. These derivative terms arise from double poles contained in the contour adopted to perform the integration with Cauchy theorem. The different $r$-matrices are listed in Appendix~\todo{[TODO: missing appendix \texttt{app:list\_of\_r\_mat} of the paper; r-matrices must be rewritten with periods 1, $\tau$ and $\Phi$, $E_1$; include the overall factor $\varkappa=2\pi\I$]}. It may be checked that this bracket is both skew-symmetric and satisfies the Jacobi identity, providing in this way a consistent Poisson structure. The verification of the Jacobi identity relies on the shifted classical Yang--Baxter equation satisfied by $r_{x}(z,w)$, meaning
 \begin{equation}
     \begin{split}
-        0 ={}& [\mathcal{R}_{13}^x, \mathcal{R}_{12}^x] +[\mathcal{R}_{23}^x, \mathcal{R}_{13}^x]+[\mathcal{R}_{23}^x, \mathcal{R}_{12}^x] \\
-        ={}& [r_{x}(z_1,z_3)_{13}, r_{x}(z_1,z_2)_{12}] + [r_{x}(z_2,z_3)_{23}, r_{x}(z_1,z_3)_{13}] + [r_{x}(z_2,z_3)_{23}, r_{x}(z_1,z_2)_{12}] \\
-        &+ \Bigl(\frac{\partial}{\partial z_1} + \frac{\partial}{\partial z_3}\Bigr) r_{x}(z_1,z_3)_{13} - \Bigl(\frac{\partial}{\partial z_1} + \frac{\partial}{\partial z_2}\Bigr) r_{x}(z_1,z_2)_{12} - \Bigl(\frac{\partial}{\partial z_2} + \frac{\partial}{\partial z_3}\Bigr) r_{x}(z_2,z_3)_{23} \,,
+        [r_{x}&(z_1,z_3)_{13}, r_{x}(z_1,z_2)_{12}] + [r_{x}(z_2,z_3)_{23}, r_{x}(z_1,z_3)_{13}] + [r_{x}(z_2,z_3)_{23}, r_{x}(z_1,z_2)_{12}] \\
+        &= -\Bigl(\frac{\partial}{\partial z_1} + \frac{\partial}{\partial z_3}\Bigr) r_{x}(z_1,z_3)_{13} + \Bigl(\frac{\partial}{\partial z_1} + \frac{\partial}{\partial z_2}\Bigr) r_{x}(z_1,z_2)_{12} + \Bigl(\frac{\partial}{\partial z_2} + \frac{\partial}{\partial z_3}\Bigr) r_{x}(z_2,z_3)_{23}.
     \end{split}
 \end{equation}
-where in the last line the derivatives act only on the $r$-matrices.
-As far as we know, this is a new Poisson bracket. Evaluating the unreduced bracket~\eqref{eq:brackets_TT_final} on the gauge slice $T(z) = 1$ reproduces the result of~\cite{arutyunov_elliptic_1997-1}.
 
 \todo{stopped here}
 

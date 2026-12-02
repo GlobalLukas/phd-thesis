@@ -946,7 +946,92 @@ where we make use of the $q$-numbers $[n]_q = \sum_{k=0}^{n-1} q^k$. This sugges
 \begin{equation}\label{eq:spectralCurve}
     : {\det(q^{\mp\ell/2} L^{\text{tot}\pm}+z)} : \, = \sum_{n=0}^N z^{N-n} S^\pm[n],
 \end{equation}
-where $::$ means that the $P_i^\alpha$ are normal ordered to the right of the $Q_i^\alpha$. Note that introducing a spectral parameter dependence in $L^{\text{tot}\pm}$ would turn equation \eqref{eq:spectralCurve} into the quantum spectral curve of the trigonometric spin RS model.
+where $::$ means that the $P_i^\alpha$ are normal ordered to the right of the $Q_i^\alpha$. Note that introducing a spectral parameter dependence in $L^{\text{tot}\pm}$ would turn equation \eqref{eq:spectralCurve} into the quantum spectral curve of the trigonometric spin RS model. Figure~\ref{fig:paths} illustrates the sum-over-paths interpretation of the Hamiltonians $S^\pm[n]$.
+
+\begin{figure}[h]
+    \centering
+    \begin{tikzpicture}[
+        x=1.1cm, y=1.25cm,
+        site/.style={circle, draw=black!45, fill=white, inner sep=0pt, minimum size=4pt},
+        occ/.style={circle, draw=black, fill=black, inner sep=0pt, minimum size=6.5pt},
+        strand/.style={line width=1.4pt, line cap=round},
+        every node/.style={font=\small}
+      ]
+      % ---------------------------------------------------------------
+      % Example data: N = 7 particles, n = 3, rows rho = 0,1,2,...,l-1,l
+      % I_0 = I_l = {2,4,5}, I_1 = {1,3,6}, I_2 = {2,5,7}, I_{l-1} = {1,4,6}
+      % Strand k joins the k-th smallest element of I_{rho-1} to the
+      % k-th smallest element of I_rho (order preserving => non-crossing).
+      % ---------------------------------------------------------------
+      \def\N{7}
+      % vertical positions of the drawn levels
+      \def\yA{0}   % rho = 0
+      \def\yB{1}   % rho = 1
+      \def\yC{2}   % rho = 2
+      \def\yG{3}   % gap (vdots)
+      \def\yD{4}   % rho = l-1
+      \def\yE{5}   % rho = l
+    
+      % periodic identification lines rho = 0 ~ rho = l
+      \draw[black!35, dashed, thick] (0.4,\yA) -- (\N+0.6,\yA);
+      \draw[black!35, dashed, thick] (0.4,\yE) -- (\N+0.6,\yE);
+      % thin guide lines for the other levels
+      \foreach \y in {\yB,\yC,\yD}
+        \draw[black!12] (0.4,\y) -- (\N+0.6,\y);
+    
+      % strands (drawn before the sites so that dots sit on top)
+      \foreach \col/\a/\b/\c/\d/\e in {
+          red!75!black/2/1/2/1/2,
+          blue!70!black/4/3/5/4/4,
+          green!50!black/5/6/7/6/5}{
+        \draw[strand, \col] (\a,\yA) to[out=90,in=-90] (\b,\yB)
+                                    to[out=90,in=-90] (\c,\yC);
+        \draw[strand, \col, dash pattern=on 3pt off 3pt]
+                                    (\c,\yC) to[out=90,in=-90] (\d,\yD);
+        \draw[strand, \col] (\d,\yD) to[out=90,in=-90] (\e,\yE);
+      }
+    
+      % lattice sites and occupied sites
+      \foreach \y/\set in {\yA/{2,4,5}, \yB/{1,3,6}, \yC/{2,5,7},
+                           \yD/{1,4,6}, \yE/{2,4,5}}{
+        \foreach \i in {1,...,\N} \node[site] at (\i,\y) {};
+        \foreach \i in \set      \node[occ]  at (\i,\y) {};
+      }
+    
+      % vdots in the gap
+      \node at (0.05,\yG) {$\vdots$};
+      \node at (\N+0.95,\yG) {$\vdots$};
+    
+      % left labels: rho
+      \foreach \y/\lab in {\yA/0, \yB/1, \yC/2, \yD/\ell-1, \yE/\ell}
+        \node[anchor=east] at (0.3,\y) {$\rho=\lab$};
+    
+      % right labels: the sets
+      \foreach \y/\lab in {\yB/I_1, \yC/I_2, \yD/I_{\ell-1}}
+        \node[anchor=west] at (\N+0.7,\y) {$\lab$};
+      \node[anchor=west] at (\N+0.7,\yA) {$I_0\equiv I_\ell$};
+      \node[anchor=west] at (\N+0.7,\yE) {$I_\ell \equiv I_0$};
+    
+      % periodicity arrow
+      %\draw[-{Stealth[length=2.2mm]}, black!60, thick]
+      %  (\N+1.85,\yE) to[out=-20,in=20]
+      %    node[midway, right, align=left, black] {$\rho\sim\rho+\ell$}
+      %  (\N+1.85,\yA);
+    
+      % horizontal axis
+      \draw[-{Stealth[length=2mm]}, thick] (0.4,-0.65) -- (\N+0.7,-0.65)
+        node[right] {$i$};
+      \foreach \i in {1,...,6}
+        \draw (\i,-0.58) -- (\i,-0.72) node[below] {$\i$};
+      \draw (\N,-0.58) -- (\N,-0.72) node[below] {$N$};
+    
+      % vertical axis
+      \draw[-{Stealth[length=2mm]}, thick] (-1.25,-0.2) -- (-1.25,\yE+0.5)
+        node[above] {$\rho\in\mathbb{Z}_\ell$};
+    \end{tikzpicture}
+    \caption[The hyperbolic Hamiltonians as sums-over-paths]{The Hamiltonians $S^\pm[n]$ are defined by a sum over sequences $I_0,\dots,I_{\ell-1}$ of subsets of $\{ 1,\dots,N \}$ with cardinality $n$. Such a sequence of subsets may be visualized as a collection of $n$ excitations traveling along non-intersecting paths as depicted above in the case $N=7$ and $n=3$. Such a path carries a $Q$-dependent amplitude and effects a $q$-shift in all of the variables $Q_i^\alpha$ where an excitation lives.}
+    \label{fig:paths}
+\end{figure}
 
 To finish the discussion of the Hamiltonians, let us note that we can build generators of the 1+1d Poincaré Lie algebra from the lowest Hamiltonians $H^\pm[1]$ as follows:
 \begin{equation}
@@ -1100,23 +1185,30 @@ We now finish the discussion of the quantization of the physical spin variables 
 \end{align}
 where on the way we have used the identity $\underline R_{ba}^{\beta\alpha}(q)^{-1} e_b = q^{\delta^{\alpha\beta}/2} \bar R_{ab}^{\alpha\beta}(q)^{-1} e_b$. Writing these identities in components, the Heisenberg equations become
 \begin{align}
-    \dot{Q}_i^0=   [H^-[1],Q_i^0] &= (q^{-1}-1) Q_i^0 L_{ii}^{\text{tot}-}, \label{eq:eoms1} \\[8pt]
+    \dot{Q}_i^0 = [H^-[1],Q_i^0] &= (q^{-1}-1) Q_i^0 L_{ii}^{\text{tot}-}, \label{eq:eoms1} \\[8pt]
     \dot{a}_i^\alpha=  [H^-[1],a_i^\alpha] &= (q^{-1}-1) \sum_{j(\neq i)} L_{ij}^{\text{tot}-} (a_j^\alpha-a_i^\alpha) \frac{1}{1-Q_j^0/Q_i^0}, \\[-2pt]
-    \dot{c}_i^\alpha=  [H^-[1],c_i^\alpha] &= (q^{-1}-1) \sum_{j(\neq i)} \bigg( \frac{1}{1-Q_j^0/Q_i^0} c_i^\alpha L_{ij}^{\text{tot}-} - \frac{1}{1-Q_i^0/Q_j^0} c_j^\alpha L_{ji}^{\text{tot}-} \bigg), \label{eq:eoms2}
+    \dot{c}_i^\alpha = [H^-[1],c_i^\alpha] &= (q^{-1}-1) \sum_{j(\neq i)} \bigg( \frac{1}{1-Q_j^0/Q_i^0} c_i^\alpha L_{ij}^{\text{tot}-} - \frac{1}{1-Q_i^0/Q_j^0} c_j^\alpha L_{ji}^{\text{tot}-} \bigg), \label{eq:eoms2}
 \end{align}
 which give the natural operator ordering for the operator form of the classical equations of motion by Krichever and Zabrodin \cite{krichever_spin_1995}.
-
 
 \subsection{Schur quantization of the trigonometric spin Ruijsenaars--Schneider model}
 
 \subsection{Comparison with the Lamers--Pasquier--Serban model}
 
-\section{Elliptic spin Ruijsenaars--Schneider model from 5d $\mathcal{N}=1$ gauge theory}
-
-\cite{murinov_classical_2025}
+\section{Elliptic spin Ruijsenaars--Schneider model from 5d $\mathcal{N}=1$ gauge theory}\label{sec:ellipticCB}
 
 \section{Class $\mathcal{S}_k$ and the elliptic spin Ruijsenaars--Schneider model}
 
-\section{Brane construction}
+\section{Brane construction}\label{sec:branes}
 
-\cite{maruyoshi_wilson-t_2021}
+We recall that brane construction described in \cite[\S 5]{maruyoshi_wilson-t_2021}. We start out with $M$-theory on the eleven-dimensional spacetime
+\begin{equation*}
+\R_0 \times \R_{12}^2 \times_\epsilon S_3^1 \times_{-\epsilon} \R_{45}^2 \times S_6^1 \times \R_{789}^3 \times S_{10}^1,
+\end{equation*}
+where the subscript $\epsilon$ on the cartesian products indicates and $\epsilon$-twisted cartesian product. We put $N$ M5 branes in dimensions 0,1,2,3,6,10. Their world volume theory is the 6d $\mathcal{N}=(2,0)$ superconformal field theory of type $A_{N-1}$ on $\R_0 \times \R_{12}^2 \times_\epsilon S_3^1 \times E_{6,10}$, where $E_{6,10} = S_6^1 \times S_{10}^1$ is the Alday--Gaiotto--Tachikawa compactification torus.
+
+We then place $\ell$ M5 branes in dimensions 0,1,2,3,8,9 at positions $z^\alpha$ in $E_{6,10}$, which create codimension two defects in the 6d theory corresponding to the punctures of the compactification torus. Wilson--'t Hooft lines are M2 branes at specific $t \in \R_0$ and $\theta \in S_{10}^1$ with extent $S_3^1 \times S_6^1 \times \R_8^{\geq 0}$.
+
+We can compactify $\R_9$ to a circle $S_9^1$ and T-dualize to get $N$ D5 branes and $\ell$ NS5 branes. The M2 branes turn into D3 branes. The intersection of the D5 and NS5 branes is described by 5d $\mathcal{N}=1$ necklace quiver theory.
+
+If we first reduce on $S_3^1$ and then T-dualize $S_9^1$, then we get 6d $\mathcal{N}=(1,1)$ super-Yang--Mills theory which reduces to four-dimensional Chern--Simons theory.
