@@ -1207,7 +1207,69 @@ We recall that brane construction described in \cite[\S 5]{maruyoshi_wilson-t_20
 \end{equation*}
 where the subscript $\epsilon$ on the cartesian products indicates and $\epsilon$-twisted cartesian product. We put $N$ M5 branes in dimensions 0,1,2,3,6,10. Their world volume theory is the 6d $\mathcal{N}=(2,0)$ superconformal field theory of type $A_{N-1}$ on $\R_0 \times \R_{12}^2 \times_\epsilon S_3^1 \times E_{6,10}$, where $E_{6,10} = S_6^1 \times S_{10}^1$ is the Alday--Gaiotto--Tachikawa compactification torus.
 
-We then place $\ell$ M5 branes in dimensions 0,1,2,3,8,9 at positions $z^\alpha$ in $E_{6,10}$, which create codimension two defects in the 6d theory corresponding to the punctures of the compactification torus. Wilson--'t Hooft lines are M2 branes at specific $t \in \R_0$ and $\theta \in S_{10}^1$ with extent $S_3^1 \times S_6^1 \times \R_8^{\geq 0}$.
+We then place $\ell$ M5 branes in dimensions 0,1,2,3,8,9 at positions $z^\alpha$ in $E_{6,10}$, which create codimension two defects in the 6d theory corresponding to the punctures of the compactification torus. Wilson--'t Hooft lines are M2 branes at specific $t \in \R_0$ and $\theta \in S_{10}^1$ with extent $S_3^1 \times S_6^1 \times \R_8^{\geq 0}$. The configuration is depicted in figure~\ref{fig:branes}.
+
+\begin{figure}[ht]
+    \centering
+    \begin{tikzpicture}[
+        x={(1cm,0cm)}, y={(0.6cm,0.45cm)}, z={(0cm,1cm)},
+        >=Stealth, every node/.style={font=\small},
+        idA/.style={postaction={decorate},decoration={markings,mark=at position 0.55 with {\arrow{Stealth}}}},
+        idB/.style={postaction={decorate},decoration={markings,mark=at position 0.5 with {\arrow{Stealth}},mark=at position 0.6 with {\arrow{Stealth}}}},
+    ]
+        % parameters: S^1_6 has length 6, S^1_10 has length 3.5, M2 brane at x^10 = \theta
+        \def\Ls{6} \def\Lt{3.5} \def\th{1.9} \def\top{2.6} \def\bot{-1.6}
+        % punctures z^alpha = (x^6, x^10)
+        \def\punctures{1.2/0.9/{z^0},2.9/2.8/{z^1},4.9/1.1/{z^{\ell-1}}}
+        % lower halves of the l M5 branes
+        \foreach \a/\b/\n in \punctures
+            \draw[very thick,red!75!black] (\a,\b,\bot) -- (\a,\b,0);
+        % N M5 branes on the torus E_{6,10}
+        \fill[blue!12,opacity=0.9] (0,0,0) -- (\Ls,0,0) -- (\Ls,\Lt,0) -- (0,\Lt,0) -- cycle;
+        \draw[blue!60!black,thick,idA] (0,0,0) -- (\Ls,0,0);
+        \draw[blue!60!black,thick,idA] (0,\Lt,0) -- (\Ls,\Lt,0);
+        \draw[blue!60!black,thick,idB] (0,0,0) -- (0,\Lt,0);
+        \draw[blue!60!black,thick,idB] (\Ls,0,0) -- (\Ls,\Lt,0);
+        \node[blue!60!black,anchor=north] at (0.5*\Ls,0,0) {$N$ M5 on $E_{6,10}=S^1_6\times S^1_{10}$};
+        % punctures
+        \foreach \a/\b/\n in \punctures {
+            \fill[red!75!black] (\a,\b,0) circle (1.6pt);
+        }
+        \node[red!75!black,anchor=north west,inner sep=1pt] at (1.2,0.9,0) {$z^0$};
+        \node[red!75!black,anchor=north west,inner sep=1pt] at (2.9,2.8,0) {$z^1$};
+        \node[red!75!black,anchor=north west,inner sep=1pt] at (4.9,1.1,0) {$z^{\ell-1}$};
+        \node[red!75!black] at (4.3,2.5,0) {$\cdots$};
+        % upper halves behind the M2 brane (x^10 > theta)
+        \draw[very thick,red!75!black] (2.9,2.8,0) -- (2.9,2.8,\top);
+        % M2 brane: S^1_6 x R_8^{>=0} at x^10 = theta
+        \fill[green!50!black,opacity=0.22] (0,\th,0) -- (\Ls,\th,0) -- (\Ls,\th,\top-0.3) -- (0,\th,\top-0.3) -- cycle;
+        \draw[green!40!black,thick] (0,\th,0) -- (\Ls,\th,0);
+        \draw[green!40!black,dashed] (0,\th,0) -- (0,\th,\top-0.3) (\Ls,\th,0) -- (\Ls,\th,\top-0.3);
+        \node[green!30!black,anchor=east,align=right] at (-0.15,\th,\top-0.8) {M2 at $x^{10}=\theta$,\\ along $S^1_3\times S^1_6\times\R_8^{\geq0}$};
+        % upper halves in front of the M2 brane (x^10 < theta)
+        \draw[very thick,red!75!black] (1.2,0.9,0) -- (1.2,0.9,\top);
+        \draw[very thick,red!75!black] (4.9,1.1,0) -- (4.9,1.1,\top);
+        \node[red!75!black,anchor=west,align=left] at (\Ls+1.6,0,2.4) {$\ell$ M5 at $z^\alpha\in E_{6,10}$,\\ along $\R^2_{89}$};
+        \draw[red!75!black,->,thin] (\Ls+1.55,0,2.4) to[bend right=12] (4.97,1.1,2.1);
+        % axes
+        \begin{scope}[shift={(-2.6,0,-1.2)},->,thick]
+            \draw (0,0,0) -- (0.9,0,0) node[right] {$x^6$};
+            \draw (0,0,0) -- (0,1.2,0) node[above right=-2pt] {$x^{10}$};
+            \draw (0,0,0) -- (0,0,0.9) node[above] {$x^8$};
+        \end{scope}
+    \end{tikzpicture}
+
+    \vspace{8pt}
+    \begin{tabular}{l|ccccccccccc}
+        & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\ \hline
+        $N$ M5 & $\times$ & $\times$ & $\times$ & $\times$ & & & $\times$ & & & & $\times$ \\
+        $\ell$ M5 & $\times$ & $\times$ & $\times$ & $\times$ & & & & & $\times$ & $\times$ & \\
+        M2 & & & & $\times$ & & & $\times$ & & $\times$ & &
+    \end{tabular}
+    \caption[Brane construction]{Brane configuration of \cite[\S 5]{maruyoshi_wilson-t_2021}, drawn in the directions $x^6$, $x^{10}$ and $x^8$; the common directions $0,1,2,3$ are suppressed. The $N$ M5 branes wrap the torus $E_{6,10}$ (opposite edges of the fundamental domain are identified as indicated by the arrows), the $\ell$ M5 branes intersect it at the punctures $z^\alpha$, and the M2 brane wraps $S^1_6$ at $x^{10}=\theta$ and ends on the $N$ M5 branes. The table lists the directions spanned by each brane.}
+    \label{fig:branes}
+\end{figure}
+
 
 We can compactify $\R_9$ to a circle $S_9^1$ and T-dualize to get $N$ D5 branes and $\ell$ NS5 branes. The M2 branes turn into D3 branes. The intersection of the D5 and NS5 branes is described by 5d $\mathcal{N}=1$ necklace quiver theory.
 
