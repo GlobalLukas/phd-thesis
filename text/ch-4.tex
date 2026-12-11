@@ -383,7 +383,7 @@ The rescaling $\hat a_i^\alpha \coloneq a_i^\alpha/\sum_\rho a_i^\rho, \hat c_i^
 
 \subsection{GKLO representation of the $K$-theoretic Coulomb branch}
 
-For the hyperbolic case, we proceed in essentially the same way, starting with a $t$-deformation of the GKLO presentation of the $K$-theoretic Coulomb branch written down in \cite{finkelberg_shifted_2019,tsymbaliuk_difference_2023}. We will use essentially the same notation as in the rational case for this section, as no confusion should arise.
+For the trigonometric case, we proceed in essentially the same way, starting with a $t$-deformation of the GKLO presentation of the $K$-theoretic Coulomb branch written down in \cite{finkelberg_shifted_2019,tsymbaliuk_difference_2023}. We will use essentially the same notation as in the rational case for this section, as no confusion should arise.
 
 \begin{definition}\label{def:hypDiffOps}
     Let $\mathfrak{A}_{N,\ell}^K$ be the commutative $\C\llbracket t-1 \rrbracket$-algebra
@@ -581,7 +581,7 @@ where we have used the matrices from \cite{arutyunov_quantum_2019}, except that 
     where we have used $(\underline r^\alpha + \bar r^\alpha) e_2 = -\tfrac{1}{2} e_2$.
 \end{proof}
 
-In analogy with the rational case, this suggests that the central Hamiltonians $H[n]$ together with the rest of the Bethe subalgebra of the classical limit of the quantum affine algebra define a superintegrable system with the $K$-theoretic Coulomb branch as its phase space. In the next section, we identify this superintegrable model with the hyperbolic spin RS model.
+In analogy with the rational case, this suggests that the central Hamiltonians $H[n]$ together with the rest of the Bethe subalgebra of the classical limit of the quantum affine algebra define a superintegrable system with the $K$-theoretic Coulomb branch as its phase space. In the next section, we identify this superintegrable model with the trigonometric spin RS model.
 
 \subsection{Equations of motion}\label{sec:hypEoms}
 
@@ -613,7 +613,7 @@ for $\alpha=0,\dots,\ell-1$. Notice again that $a_i^0 = 1$ for $i=1,\dots,N$.
 \end{proof}
 
 \begin{theorem}
-The time evolution under the Hamiltonian $H \coloneq (1-t) H[1]$ reproduces the equations of motion \eqref{eq:eoms} with the identification $x_i = \log Q_i^0, \eta = \log t$ and the hyperbolic potential $V(z) = \tfrac{1}{2} \coth \tfrac{z}{2}-\tfrac{1}{2} \coth \tfrac{z-\eta}{2}$.
+The time evolution under the Hamiltonian $H \coloneq (1-t) H[1]$ reproduces the equations of motion \eqref{eq:eoms} with the identification $x_i = \log Q_i^0, \eta = \log t$ and the trigonometric potential $V(z) = \tfrac{1}{2} \coth \tfrac{z}{2}-\tfrac{1}{2} \coth \tfrac{z-\eta}{2}$.
 \end{theorem}
 
 \begin{proof}
@@ -687,7 +687,7 @@ The time evolution under the Hamiltonian $H \coloneq (1-t) H[1]$ reproduces the 
 \end{proof}
 
 \begin{remark}
-    We again have the constraint $a_i^0 = 1$, which restricts the ``physical'' spin degrees of freedom of the hyperbolic spin RS model to $a^\alpha,c^\alpha$ for $\alpha > 0$ and notice that they form a quadratic Poisson algebra.
+    We again have the constraint $a_i^0 = 1$, which restricts the ``physical'' spin degrees of freedom of the trigonometric spin RS model to $a^\alpha,c^\alpha$ for $\alpha > 0$ and notice that they form a quadratic Poisson algebra.
 \end{remark}
 
 \begin{corollary}
@@ -725,13 +725,13 @@ The variables $S_i^{\alpha\beta}$ were dubbed \emph{quantum current} in \cite{ar
 \begin{eqnarray}
     \{ Q_i^0,S_j^{\alpha\beta} \} = \delta_{ij} Q_i^0 S_j^{\alpha\beta}, \qquad \{ Q_i^0,f_{jk} \} = \delta_{ik} Q_i^0 f_{jk}.
 \end{eqnarray}
-We now present the Poisson brackets of the quantum current and collective spin variables of the hyperbolic spin RS model.
+We now present the Poisson brackets of the quantum current and collective spin variables of the trigonometric spin Ruijsenaars--Schneider model.
 
 \begin{prop}
     \def\a{\alpha}
     \def\b{\beta}
     \def\sgn{\rm sgn}
-    The hyperbolic quantum current satisfies the Poisson bracket
+    The trigonometric quantum current satisfies the Poisson bracket
     \begin{equation}
         \begin{aligned}
             \{&S_i^{\a\b},S_j^{\mu\nu}\}=(1-\delta_{ij})\frac{1}{2}\frac{Q^0_i+Q^0_j}{Q^0_i-Q^0_j}(S_i^{\mu\beta}S_j^{\a\nu}+S_i^{\a\nu}S_j^{\mu\beta})
@@ -762,7 +762,7 @@ We now present the Poisson brackets of the quantum current and collective spin v
     It can be checked that the rational degeneration of these Poisson brackets yields the Poisson bracket found in \cite{arutyunov_hamiltonian_1998} and that the form of the Poisson brackets of the collective spin variables matches the conjecture put forth in \emph{loc.\ cit.}
 \end{remark}
 
-\section{Quantization of the trigonometric spin Ruijsenaars--Schneider model}
+\section{Quantization of the trigonometric  spin Ruijsenaars--Schneider model}
 
 \subsection{The $K$-theoretic Coulomb branch algebra}\label{sec:CBAlg}
 
@@ -1029,7 +1029,7 @@ where $::$ means that the $P_i^\alpha$ are normal ordered to the right of the $Q
       \draw[-{Stealth[length=2mm]}, thick] (-1.25,-0.2) -- (-1.25,\yE+0.5)
         node[above] {$\rho\in\mathbb{Z}_\ell$};
     \end{tikzpicture}
-    \caption[The hyperbolic Hamiltonians as sums-over-paths]{The Hamiltonians $S^\pm[n]$ are defined by a sum over sequences $I_0,\dots,I_{\ell-1}$ of subsets of $\{ 1,\dots,N \}$ with cardinality $n$. Such a sequence of subsets may be visualized as a collection of $n$ excitations traveling along non-intersecting paths as depicted above in the case $N=7$ and $n=3$. Such a path carries a $Q$-dependent amplitude and effects a $q$-shift in all of the variables $Q_i^\alpha$ where an excitation lives.}
+    \caption[The trigonometric Hamiltonians as sums-over-paths]{The Hamiltonians $S^\pm[n]$ are defined by a sum over sequences $I_0,\dots,I_{\ell-1}$ of subsets of $\{ 1,\dots,N \}$ with cardinality $n$. Such a sequence of subsets may be visualized as a collection of $n$ excitations traveling along non-intersecting paths as depicted above in the case $N=7$ and $n=3$. Such a path carries a $Q$-dependent amplitude and effects a $q$-shift in all of the variables $Q_i^\alpha$ where an excitation lives.}
     \label{fig:paths}
 \end{figure}
 
@@ -1193,7 +1193,7 @@ which give the natural operator ordering for the operator form of the classical 
 
 %\subsection{Schur quantization of the trigonometric spin Ruijsenaars--Schneider model}
 
-\subsection{The reduced hyperbolic spin Ruijsenaars--Schneider model}
+\subsection{The reduced trigonometric spin Ruijsenaars--Schneider model}
 
 The quantum trigonometric spin Ruijsenaars--Schneider model discussed so far describes particles carrying spin degrees of freedom which are \emph{non-compact}\footnote{The term \emph{non-compact} is physics terminology which is used to describe the standard polynomial representation $\C[x]$ of $\mathfrak{sl}_2$ as opposed to the vector representation $\C^2$ of $\mathfrak{sl}_2$, which is called \emph{compact}.}. Specifically, the space on which the commuting Hamiltonians $S^\pm[n]$ of equation \eqref{eq:macdonald} naturally act is the following localization of the ring of Laurent polynomials
 \begin{equation}
@@ -1206,7 +1206,7 @@ Importantly, however, the Hamiltonians $S^\pm[n]$ have the following property:
 \end{lemma}
 
 \begin{proof}
-    The action of $W$ simply permutes the summands of the sum over sequences of subsets $I_1,\dots,I_\ell$, \emph{cf.}~\eqref{eq:macdonald}.
+    The action of $W$ simply permutes the summands of the sum over sequences of subsets $I_0,\dots,I_{\ell-1}$, \emph{cf.}~\eqref{eq:macdonald}.
 \end{proof}
 
 \begin{corollary}
@@ -1219,7 +1219,7 @@ Importantly, however, the Hamiltonians $S^\pm[n]$ have the following property:
         S^\pm[n] f = \frac{g}{\Delta}, \qquad \Delta = \prod_{\alpha \in \Z_\ell} \prod_{i < j} (Q_i^\alpha-Q_j^\alpha),
     \end{equation}
     for some Laurent polynomial $g$. We then find
-    \begin{equation}\label{g_over_Delta}
+    \begin{equation}
         w \cdot \frac{g}{\Delta} = w \cdot S^\pm[n] f = S^\pm[n](w \cdot f) = S^\pm[n] f = \frac{g}{\Delta}
     \end{equation}
     for all $w \in W$. Since $\Delta$ is antisymmetric, \emph{i.e.}~$w \cdot \Delta = \operatorname{sgn}(w) \Delta$, it follows that $g$ is also antisymmetric. But antisymmetric Laurent polynomials are divisible by $\Delta$, and so $\frac{g}{\Delta}$ is a Laurent polynomial.
@@ -1251,10 +1251,10 @@ where the relative tensor product is taken with respect to certain left and righ
 
 \begin{proof}
 Write
-\begin{equation}\label{cP}
-    S^\pm[n] = \sum_{\substack{I_1,\dots,I_\ell \subseteq \{ 1,\dots,N \} \\ |I_\alpha|=n}} c_{I_1,\dots,I_\ell}^\pm[n] \prod_{\alpha \in \Z_\ell} (P_{I_\alpha}^\alpha)^{\pm 1}.
+\begin{equation}\label{eq:cP}
+    S^\pm[n] = \sum_{\substack{I_0,\dots,I_{\ell-1} \subseteq \{ 1,\dots,N \} \\ |I_\alpha|=n}} c_{I_0,\dots,I_{\ell-1}}^\pm[n] \prod_{\alpha \in \Z_\ell} (P_{I_\alpha}^\alpha)^{\pm 1}.
 \end{equation}
-We show that each summand in \eqref{cP} maps $\mathcal{J}$ into $\mathcal J_{\boldsymbol\beta}$ for any given $\boldsymbol{\beta}$. Fix $\boldsymbol\beta\in\mathbb Z_\ell^N$ and a sequence $I_1,\ldots,I_\ell$ corresponding to one of the summands. Under the inverse of the shift operator, a generator of $\mathcal J_{\boldsymbol\beta}$ is mapped according to
+We show that each summand in \eqref{eq:cP} maps $\mathcal{J}$ into $\mathcal J_{\boldsymbol\beta}$ for any given $\boldsymbol{\beta}$. Fix $\boldsymbol\beta\in\mathbb Z_\ell^N$ and a sequence $I_0,\dots,I_{\ell-1}$ corresponding to one of the summands. Under the inverse of the shift operator, a generator of $\mathcal J_{\boldsymbol\beta}$ is mapped according to
 \begin{equation}
     \prod_{\alpha \in \Z_\ell} (P_{I_\alpha}^\alpha)^{\mp 1} \colon Q_i^\alpha - q^{\delta(\beta_i=\alpha)} \mu^{\alpha-1 \to \alpha} Q_i^{\alpha-1}
     \mapsto q^{\mp\delta(i\in I_\alpha)}(Q_i^\alpha - q^{\epsilon_i^\alpha} \mu^{\alpha-1 \to \alpha} Q_i^{\alpha-1}),
@@ -1263,7 +1263,7 @@ with
 \begin{equation}
     \epsilon_i^\alpha \coloneq \delta(\beta_i=\alpha) \pm \delta(i\in I_\alpha) \mp \delta(i\in I_{\alpha-1}).
 \end{equation}
-Notice that summing $\epsilon_i^\alpha$ over $\alpha$ is a telescoping sum, giving $\sum_{\alpha\in\mathbb Z_\ell}\epsilon_i^\alpha=1$. Now there are two cases.
+Notice that summing $\epsilon_i^\alpha$ over $\alpha$ is a telescoping sum, giving $\sum_{\alpha \in \Z_\ell} \epsilon_i^\alpha=1$. Now there are two cases.
 
 \begin{enumerate}[label=(\roman*)]
 \item Suppose $\epsilon_i^\alpha \in \{ 0, 1 \}$ for every $i$ and $\alpha$. Due to $\sum_{\alpha \in \Z_\ell} \epsilon_i^\alpha = 1$, there is a unique spin state $\boldsymbol{\alpha} = (\alpha_1,\dots,\alpha_N)$ such that $\epsilon_i^\alpha = \delta(\alpha_i=\alpha)$ and therefore
@@ -1272,13 +1272,13 @@ Notice that summing $\epsilon_i^\alpha$ over $\alpha$ is a telescoping sum, givi
 \end{equation}
 Since $\mathcal J \subseteq \mathcal J_{\boldsymbol\alpha}$, it follows that the summand maps $\mathcal{J}$ to $\mathcal J_{\boldsymbol\beta}$.
 
-\item Suppose some \(\epsilon_i^\alpha\) is not $0$ or $1$, \emph{i.e.}~it is $-1$ or $2$. If it is $2$, then the value $-1$ must also occur, due to $\sum_{\alpha \in \Z_\ell} \epsilon_i^\alpha = 1$. We may therefore choose $i$ and $\alpha$ such that $\epsilon_i^\alpha = -1$. For $S^+[n]$, this means $\beta_i \neq \alpha$, $i \in I_{\alpha-1}$, and $i \notin I_\alpha$. In this case, the factor of the numerator of $c_{I_1,\dots,I_\ell}^+[n]$ corresponding to the index $\alpha$ contains the factor
+\item Suppose some \(\epsilon_i^\alpha\) is not $0$ or $1$, \emph{i.e.}~it is $-1$ or $2$. If it is $2$, then the value $-1$ must also occur, due to $\sum_{\alpha \in \Z_\ell} \epsilon_i^\alpha = 1$. We may therefore choose $i$ and $\alpha$ such that $\epsilon_i^\alpha = -1$. For $S^+[n]$, this means $\beta_i \neq \alpha$, $i \in I_{\alpha-1}$, and $i \notin I_\alpha$. In this case, the factor of the numerator of $c_{I_0,\dots,I_{\ell-1}}^+[n]$ corresponding to the index $\alpha$ contains the factor
 \begin{equation}
     Q_i^{\alpha-1} - (\mu^{\alpha-1 \to \alpha})^{-1} Q_i^\alpha,
 \end{equation}
-which is a generator of $\mathcal J_{\boldsymbol\beta}$ due to $\beta_i \neq \alpha$ and therefore $c_{I_1,\dots,I_\ell}^+[n] \in \mathcal J_{\boldsymbol\beta}$. The analogous statement holds for $S^-[n]$.
+which is a generator of $\mathcal J_{\boldsymbol\beta}$ due to $\beta_i \neq \alpha$ and therefore $c_{I_0,\dots,I_{\ell-1}}^+[n] \in \mathcal J_{\boldsymbol\beta}$. The analogous statement holds for $S^-[n]$.
 \end{enumerate}
-Thus every summand of $S^\pm[n]$ maps $\mathcal J$ into $\mathcal J_{\boldsymbol\beta}$ for all $\boldsymbol\beta\in\mathbb Z_\ell^N$, and $S^\pm[n]$ preserves $\mathcal{J}$.
+Thus every summand of $S^\pm[n]$ maps $\mathcal J$ into $\mathcal J_{\boldsymbol\beta}$ for all $\boldsymbol\beta \in \Z_\ell^N$, and $S^\pm[n]$ preserves $\mathcal{J}$.
 \end{proof}
 
 \begin{corollary}
@@ -1298,14 +1298,11 @@ We now describe the reduced state space $\C[Q^{\pm 1}]_\textup{loc}/\mathcal{J}$
 \end{equation}
 and observe that the ideal $\mathcal{J}_{\boldsymbol{\alpha}}$ is the kernel of the surjection
 \begin{equation}
-    \begin{aligned}
-        \sigma_{\boldsymbol{\alpha}} \colon \C[Q^{\pm 1}]_\textup{loc} &\to \C[X^{\pm 1}]_\textup{loc} \\
-        Q_i^\alpha &\mapsto q^{-\delta(\alpha_i > [\alpha])} (\mu^{[\alpha]})^{-1} \cdots (\mu^{\ell-1})^{-1} X_i,
-    \end{aligned}
+    \sigma_{\boldsymbol{\alpha}} \colon \C[Q^{\pm 1}]_\textup{loc} \to \C[X^{\pm 1}]_\textup{loc}, \qquad Q_i^\alpha \mapsto q^{\delta(0 < \alpha_i \leq \alpha)} \mu^{0 \to \alpha} X_i,
 \end{equation}
-where $[\alpha]$ denotes the unique representative of $\alpha \in \Z_\ell$ in the range $1 \leq [\alpha] \leq \ell$. In particular $Q_i^\ell \mapsto X_i$ and $Q_i^0 \mapsto q^{-1} t^{-1} X_i = X_i$ due to $t = q^{-1}$. Furthermore, letting
+with $\mu^{0 \to \alpha} \coloneq \mu^{0 \to 1} \cdots \mu^{\alpha-1\to\alpha}$. In particular $Q_i^0 \mapsto X_i$. Furthermore, letting
 \begin{equation}
-    \varphi_{\boldsymbol{\alpha}}(Q) \coloneq \prod_{i=1}^N \frac{Q_i^{\alpha}-\mu^{\alpha-1} Q_i^{\alpha-1}}{(q-1) \mu^{\alpha-1} Q_i^{\alpha-1}},
+    \varphi_{\boldsymbol{\alpha}}(Q) \coloneq \prod_{i=1}^N \frac{Q_i^{\alpha_i}-\mu^{\alpha_i-1 \to \alpha_i} Q_i^{\alpha_i-1}}{(q-1) \mu^{\alpha_i-1 \to \alpha_i} Q_i^{\alpha_i-1}},
 \end{equation}
 we find $\sigma_{\boldsymbol{\beta}}(\varphi_{\boldsymbol{\alpha}}(Q)) = \delta_{\boldsymbol{\alpha\beta}}$. We therefore obtain
 
@@ -1320,7 +1317,7 @@ we find $\sigma_{\boldsymbol{\beta}}(\varphi_{\boldsymbol{\alpha}}(Q)) = \delta_
     with $|\boldsymbol{\alpha}\rangle \coloneq e_{\alpha_1} \otimes \cdots \otimes e_{\alpha_N}$, where $e_\alpha$ for $\alpha \in \Z_\ell$ is the $\alpha$th standard basis vector of $\C^\ell$, and
     \begin{equation}
         \begin{aligned}
-            \sigma^{-1}\colon \mathcal{H}_\textup{red} &\to \mathcal{H}/\mathcal{J}, \\
+            \sigma^{-1}\colon \C[X^{\pm 1}]_\textup{loc} \otimes (\C^\ell)^{\otimes N} &\to \C[Q^{\pm 1}]_\textup{loc}/\mathcal{J}, \\
             f(X) |\boldsymbol{\alpha}\rangle &\mapsto f(Q^0) \varphi_{\boldsymbol{\alpha}}(Q) + \mathcal{J}.
         \end{aligned}
     \end{equation}
@@ -1328,7 +1325,7 @@ we find $\sigma_{\boldsymbol{\beta}}(\varphi_{\boldsymbol{\alpha}}(Q)) = \delta_
 \end{prop}
 
 \begin{definition}
-    The \emph{reduced quantum hyperbolic spin Ruijsenaars--Schneider model} is defined on the reduced state space
+    The \emph{reduced quantum trigonometric spin Ruijsenaars--Schneider model} is defined on the reduced state space
     \begin{equation}
         \mathcal{H}_\textup{red} \coloneq \C[X^{\pm 1}]_\textup{loc} \otimes (\C^\ell)^{\otimes N}
     \end{equation}
@@ -1342,7 +1339,7 @@ we find $\sigma_{\boldsymbol{\beta}}(\varphi_{\boldsymbol{\alpha}}(Q)) = \delta_
     \begin{equation}
         \sigma S_{ij} \sigma^{-1} = s_{ij} P_{ij},
     \end{equation}
-    where $s_{ij}$ exchanges the particle positions $X_i$ and $X_j$, while $P_{ij}$ exchanges the $i$th and $j$th tensor factors of $(\C^\ell)^{\otimes N}$. Since $S^\pm[n]$ commutes with the action of $W$, it follows in particular that the reduced Hamiltonians $S_\textup{red}^\pm[n]$ commutes with $s_{ij} P_{ij}$. We may therefore restrict to the subspace which is invariant under the particle exchange operators $s_{ij} P_{ij}$. We call this subspace the \emph{physical state space} of the model.
+    where $s_{ij}$ exchanges the particle positions $X_i$ and $X_j$, while $P_{ij}$ exchanges the $i$th and $j$th tensor factors of $(\C^\ell)^{\otimes N}$. Since $S^\pm[n]$ commutes with the action of $W$, it follows in particular that the reduced Hamiltonians $S_\textup{red}^\pm[n]$ commute with $s_{ij} P_{ij}$. We may therefore restrict to the subspace which is invariant under the particle exchange operators $s_{ij} P_{ij}$. We call this subspace the \emph{physical state space} of the model.
 
     The tensor product over the Hecke algebra $H_N$ in \eqref{eq:phys_state_space} may equivalently be read as the subspace of $\C[X_1^{\pm 1},\dots,X_N^{\pm 1}] \otimes (\C^\ell)^{\otimes N}$ which is invariant under the particle exchange operators $s_{ij} \check R_{ij}(X_j/X_i)$, where $\check R(z)$ is the standard $R$-matrix of two vector representations of the quantum loop algebra $U_t(\dot{\mathfrak{gl}}_\ell)$, see \cite[\S 3.1.1]{lamers_spin-ruijsenaars_2022}. Following \cite{maillet_drinfeld_1996} in the case $\ell = 2$, there is a Drinfeld twist $F(z)$ such that
     \begin{equation}
