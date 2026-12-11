@@ -1128,7 +1128,7 @@ and
 \begin{align}
     T^+[1]^{\alpha\beta} &= q^{-(1-\delta^{\alpha\beta})/2} (t^\alpha)^{-1} E^{\alpha,\beta+\ell-1}, \qquad & T^-[1]^{\alpha\beta} &= q^{(1-\delta^{\alpha\beta})/2} F^{\beta,\alpha+\ell-1} t^\beta.
 \end{align}
-One may check that the RTT relations \eqref{eq:RTT} of the quantum loop algebra are indeed satisfied to first order in $u$ and $v$. \todo{[TODO: The notebook verifies the RTT relations with $T^+(u) = T^+[0] + u^{-1} \cdot (\text{the expression given here for } T^-[1])$ and $T^-(u) = T^-[0] + u \cdot (\text{the expression for } T^+[1])$, i.e.\ with $T^\pm[1]$ swapped, while its quantum determinant check uses the assignment as written here. Either swap $T^\pm[1]$ and recompute $\operatorname{qdet}^\pm[1]$, or keep them and rerun the RTT check.]} Now, we can use the quantum Leibniz formula
+One may check that the RTT relations \eqref{eq:RTT} of the quantum loop algebra are indeed satisfied to first order in $u$ and $v$. Now, we can use the quantum Leibniz formula
 \begin{equation}
     \operatorname{qdet}^\pm(u) = \sum_{n=0}^\infty \operatorname{qdet}^\pm[n] u^{\mp n} = \sum_{\sigma \in S_\ell} (-q^{1/2})^{\ell(\sigma)} T^{1\sigma(1)\pm}(u) \cdots T^{\ell\sigma(\ell)\pm}(q^{\ell-1} u),
 \end{equation}
@@ -1191,9 +1191,165 @@ where on the way we have used the identity $\underline R_{ba}^{\beta\alpha}(q)^{
 \end{align}
 which give the natural operator ordering for the operator form of the classical equations of motion by Krichever and Zabrodin \cite{krichever_spin_1995}.
 
-\subsection{Schur quantization of the trigonometric spin Ruijsenaars--Schneider model}
+%\subsection{Schur quantization of the trigonometric spin Ruijsenaars--Schneider model}
 
-\subsection{Comparison with the Lamers--Pasquier--Serban model}
+\subsection{The reduced hyperbolic spin Ruijsenaars--Schneider model}
+
+The quantum trigonometric spin Ruijsenaars--Schneider model discussed so far describes particles carrying spin degrees of freedom which are \emph{non-compact}\footnote{The term \emph{non-compact} is physics terminology which is used to describe the standard polynomial representation $\C[x]$ of $\mathfrak{sl}_2$ as opposed to the vector representation $\C^2$ of $\mathfrak{sl}_2$, which is called \emph{compact}.}. Specifically, the space on which the commuting Hamiltonians $S^\pm[n]$ of equation \eqref{eq:macdonald} naturally act is the following localization of the ring of Laurent polynomials
+\begin{equation}
+    \C[Q^{\pm 1}]_\textup{loc} \coloneq \C[(Q_i^\alpha)^{\pm 1} \mid i \in \{ 1,\dots,N \}, \alpha \in \Z_\ell][(Q_i^\alpha-q^n Q_k^\alpha)^{-1} \mid i \neq k, n \in \Z].
+\end{equation}
+Importantly, however, the Hamiltonians $S^\pm[n]$ have the following property:
+
+\begin{lemma}
+    The Hamiltonians $S^\pm[n]$ commute with the action of $W \coloneq S_N^{\Z_\ell}$, where the $\alpha$th symmetric group factor $S_N$ permutes the variables $Q_i^\alpha$ for $i \in \{ 1,\dots, N \}$.
+\end{lemma}
+
+\begin{proof}
+    The action of $W$ simply permutes the summands of the sum over sequences of subsets $I_1,\dots,I_\ell$, \emph{cf.}~\eqref{eq:macdonald}.
+\end{proof}
+
+\begin{corollary}
+    The Hamiltonians $S^\pm[n]$ preserve the space of $W$-invariant Laurent polynomials.
+\end{corollary}
+
+\begin{proof}
+    Consider a $W$-invariant Laurent polynomial $f \in \C[(Q_i^\alpha)^{\pm 1} \mid i \in \{ 1,\dots,N \}, \alpha \in \Z_\ell]^W$. Due to the structure of the denominators of the coefficients in $S^\pm[n]$, \emph{cf.}~\eqref{eq:macdonald}, we can write
+    \begin{equation}
+        S^\pm[n] f = \frac{g}{\Delta}, \qquad \Delta = \prod_{\alpha \in \Z_\ell} \prod_{i < j} (Q_i^\alpha-Q_j^\alpha),
+    \end{equation}
+    for some Laurent polynomial $g$. We then find
+    \begin{equation}\label{g_over_Delta}
+        w \cdot \frac{g}{\Delta} = w \cdot S^\pm[n] f = S^\pm[n](w \cdot f) = S^\pm[n] f = \frac{g}{\Delta}
+    \end{equation}
+    for all $w \in W$. Since $\Delta$ is antisymmetric, \emph{i.e.}~$w \cdot \Delta = \operatorname{sgn}(w) \Delta$, it follows that $g$ is also antisymmetric. But antisymmetric Laurent polynomials are divisible by $\Delta$, and so $\frac{g}{\Delta}$ is a Laurent polynomial.
+\end{proof}
+
+In contrast, the paper \cite{lamers_spin-ruijsenaars_2022} defines an a priori distinct quantum trigonometric spin Ruijsenaars--Schneider model whose Hamiltonians are the spin Macdonald operators of Cherednik \cite{cherednik_induced_nodate, uglov_trigonometric_1995}. The spin Macdonald operators are matrix-valued difference operators acting on the physical state space
+\begin{equation}\label{eq:phys_state_space}
+    \C[X_1^{\pm 1},\dots,X_N^{\pm 1}] \otimes_{H_N} (\C^\ell)^{\otimes N},
+\end{equation}
+where the relative tensor product is taken with respect to certain left and right actions of the Hecke algebra $H_N$ of type $A_{N-1}$, see \cite[\S 3.1.1]{lamers_spin-ruijsenaars_2022} for details. The appearance of the per-particle state space $\C^\ell$ is interpreted as spin degrees of freedom which are \emph{compact}, \emph{i.e.}~valued in the vector representation $\C^\ell$. We now describe a reduction of our quantum trigonometric spin Ruijsenaars--Schneider model where each particle instead carries spin degrees of freedom valued in the vector representation $\C^\ell$.
+
+\begin{definition}
+    \begin{enumerate}[label=(\roman*)]
+        \item A \emph{spin state} is a tuple $\boldsymbol{\alpha} = (\alpha_1,\dots,\alpha_N) \in \Z_\ell^N$.
+        \item Any spin state $\boldsymbol{\alpha}$ defines an ideal $\mathcal{J}_{\boldsymbol{\alpha}}$ in the ring $\C[Q^{\pm 1}]_\textup{loc}$ generated by the $N\ell$ generators
+        \begin{equation}\label{eq:ideal_rel}
+            Q_i^\alpha-q^{\delta(\alpha_i = \alpha)} \mu^{\alpha-1 \to \alpha} Q_i^{\alpha-1}, \qquad i \in \{ 1,\dots,N \}, \ \alpha \in \Z_\ell.
+        \end{equation}
+    \end{enumerate}
+\end{definition}
+
+\begin{remark}
+    Repeated use of the relations \eqref{eq:ideal_rel} shows that $(1-qt) Q_i^0 \in \mathcal J_{\boldsymbol\alpha}$. Since $Q_i^0$ is invertible in $\C[Q^{\pm 1}]_\textup{loc}$, the ideal $\mathcal J_{\boldsymbol\alpha}$ is proper only if $t = q^{-1}$, which we henceforth assume for this subsection.
+\end{remark}
+
+\begin{prop}
+    The Hamiltonians $S^\pm[n]$ leave the ideal $\mathcal{J} \coloneq \bigcap_{\boldsymbol{\alpha} \in \Z_\ell^N} \mathcal{J}_{\boldsymbol{\alpha}}$ invariant.
+\end{prop}
+
+\begin{proof}
+Write
+\begin{equation}\label{cP}
+    S^\pm[n] = \sum_{\substack{I_1,\dots,I_\ell \subseteq \{ 1,\dots,N \} \\ |I_\alpha|=n}} c_{I_1,\dots,I_\ell}^\pm[n] \prod_{\alpha \in \Z_\ell} (P_{I_\alpha}^\alpha)^{\pm 1}.
+\end{equation}
+We show that each summand in \eqref{cP} maps $\mathcal{J}$ into $\mathcal J_{\boldsymbol\beta}$ for any given $\boldsymbol{\beta}$. Fix $\boldsymbol\beta\in\mathbb Z_\ell^N$ and a sequence $I_1,\ldots,I_\ell$ corresponding to one of the summands. Under the inverse of the shift operator, a generator of $\mathcal J_{\boldsymbol\beta}$ is mapped according to
+\begin{equation}
+    \prod_{\alpha \in \Z_\ell} (P_{I_\alpha}^\alpha)^{\mp 1} \colon Q_i^\alpha - q^{\delta(\beta_i=\alpha)} \mu^{\alpha-1 \to \alpha} Q_i^{\alpha-1}
+    \mapsto q^{\mp\delta(i\in I_\alpha)}(Q_i^\alpha - q^{\epsilon_i^\alpha} \mu^{\alpha-1 \to \alpha} Q_i^{\alpha-1}),
+\end{equation}      
+with
+\begin{equation}
+    \epsilon_i^\alpha \coloneq \delta(\beta_i=\alpha) \pm \delta(i\in I_\alpha) \mp \delta(i\in I_{\alpha-1}).
+\end{equation}
+Notice that summing $\epsilon_i^\alpha$ over $\alpha$ is a telescoping sum, giving $\sum_{\alpha\in\mathbb Z_\ell}\epsilon_i^\alpha=1$. Now there are two cases.
+
+\begin{enumerate}[label=(\roman*)]
+\item Suppose $\epsilon_i^\alpha \in \{ 0, 1 \}$ for every $i$ and $\alpha$. Due to $\sum_{\alpha \in \Z_\ell} \epsilon_i^\alpha = 1$, there is a unique spin state $\boldsymbol{\alpha} = (\alpha_1,\dots,\alpha_N)$ such that $\epsilon_i^\alpha = \delta(\alpha_i=\alpha)$ and therefore
+\begin{equation}
+    \prod_{\alpha \in \Z_\ell} (P_{I_\alpha}^\alpha)^{\pm 1} \mathcal J_{\boldsymbol\alpha} = \mathcal J_{\boldsymbol\beta}.
+\end{equation}
+Since $\mathcal J \subseteq \mathcal J_{\boldsymbol\alpha}$, it follows that the summand maps $\mathcal{J}$ to $\mathcal J_{\boldsymbol\beta}$.
+
+\item Suppose some \(\epsilon_i^\alpha\) is not $0$ or $1$, \emph{i.e.}~it is $-1$ or $2$. If it is $2$, then the value $-1$ must also occur, due to $\sum_{\alpha \in \Z_\ell} \epsilon_i^\alpha = 1$. We may therefore choose $i$ and $\alpha$ such that $\epsilon_i^\alpha = -1$. For $S^+[n]$, this means $\beta_i \neq \alpha$, $i \in I_{\alpha-1}$, and $i \notin I_\alpha$. In this case, the factor of the numerator of $c_{I_1,\dots,I_\ell}^+[n]$ corresponding to the index $\alpha$ contains the factor
+\begin{equation}
+    Q_i^{\alpha-1} - (\mu^{\alpha-1 \to \alpha})^{-1} Q_i^\alpha,
+\end{equation}
+which is a generator of $\mathcal J_{\boldsymbol\beta}$ due to $\beta_i \neq \alpha$ and therefore $c_{I_1,\dots,I_\ell}^+[n] \in \mathcal J_{\boldsymbol\beta}$. The analogous statement holds for $S^-[n]$.
+\end{enumerate}
+Thus every summand of $S^\pm[n]$ maps $\mathcal J$ into $\mathcal J_{\boldsymbol\beta}$ for all $\boldsymbol\beta\in\mathbb Z_\ell^N$, and $S^\pm[n]$ preserves $\mathcal{J}$.
+\end{proof}
+
+\begin{corollary}
+    The Hamiltonians $S^\pm[n]$ have a well-defined action on the reduced state space
+    \begin{equation}
+        \C[Q^{\pm 1}]_\textup{loc}/\mathcal{J} \cong \bigoplus_{\boldsymbol{\alpha} \in \Z_\ell^N} \C[Q^{\pm 1}]_\textup{loc}/\mathcal{J}_{\boldsymbol{\alpha}}.
+    \end{equation}
+\end{corollary}
+
+\begin{proof}
+    Well-definition follows from the preceding proposition and the isomorphism is the Chinese remainder theorem.
+\end{proof}
+
+We now describe the reduced state space $\C[Q^{\pm 1}]_\textup{loc}/\mathcal{J}$ in more physical terms. To this end, let
+\begin{equation}
+    \C[X^{\pm 1}]_\textup{loc} \coloneq \C[X_i^{\pm 1} \mid i \in \{ 1,\dots,N \}][(X_i-q^n X_k)^{-1} \mid i \neq k, n\in \Z]
+\end{equation}
+and observe that the ideal $\mathcal{J}_{\boldsymbol{\alpha}}$ is the kernel of the surjection
+\begin{equation}
+    \begin{aligned}
+        \sigma_{\boldsymbol{\alpha}} \colon \C[Q^{\pm 1}]_\textup{loc} &\to \C[X^{\pm 1}]_\textup{loc} \\
+        Q_i^\alpha &\mapsto q^{-\delta(\alpha_i > [\alpha])} (\mu^{[\alpha]})^{-1} \cdots (\mu^{\ell-1})^{-1} X_i,
+    \end{aligned}
+\end{equation}
+where $[\alpha]$ denotes the unique representative of $\alpha \in \Z_\ell$ in the range $1 \leq [\alpha] \leq \ell$. In particular $Q_i^\ell \mapsto X_i$ and $Q_i^0 \mapsto q^{-1} t^{-1} X_i = X_i$ due to $t = q^{-1}$. Furthermore, letting
+\begin{equation}
+    \varphi_{\boldsymbol{\alpha}}(Q) \coloneq \prod_{i=1}^N \frac{Q_i^{\alpha}-\mu^{\alpha-1} Q_i^{\alpha-1}}{(q-1) \mu^{\alpha-1} Q_i^{\alpha-1}},
+\end{equation}
+we find $\sigma_{\boldsymbol{\beta}}(\varphi_{\boldsymbol{\alpha}}(Q)) = \delta_{\boldsymbol{\alpha\beta}}$. We therefore obtain
+
+\begin{prop}
+    The maps
+    \begin{equation}
+        \begin{aligned}
+            \sigma\colon \C[Q^{\pm 1}]_\textup{loc}/\mathcal{J} &\to \C[X^{\pm 1}]_\textup{loc} \otimes (\C^\ell)^{\otimes N}, \\
+            f(Q) + \mathcal{J} &\mapsto \sum_{\boldsymbol{\alpha} \in \Z_\ell^N} \sigma_{\boldsymbol{\alpha}}(f(Q)) |\boldsymbol{\alpha}\rangle,
+        \end{aligned}
+    \end{equation}
+    with $|\boldsymbol{\alpha}\rangle \coloneq e_{\alpha_1} \otimes \cdots \otimes e_{\alpha_N}$, where $e_\alpha$ for $\alpha \in \Z_\ell$ is the $\alpha$th standard basis vector of $\C^\ell$, and
+    \begin{equation}
+        \begin{aligned}
+            \sigma^{-1}\colon \mathcal{H}_\textup{red} &\to \mathcal{H}/\mathcal{J}, \\
+            f(X) |\boldsymbol{\alpha}\rangle &\mapsto f(Q^0) \varphi_{\boldsymbol{\alpha}}(Q) + \mathcal{J}.
+        \end{aligned}
+    \end{equation}
+    are mutually inverse.
+\end{prop}
+
+\begin{definition}
+    The \emph{reduced quantum hyperbolic spin Ruijsenaars--Schneider model} is defined on the reduced state space
+    \begin{equation}
+        \mathcal{H}_\textup{red} \coloneq \C[X^{\pm 1}]_\textup{loc} \otimes (\C^\ell)^{\otimes N}
+    \end{equation}
+    with the Hamiltonians $S_\textup{red}^\pm[n] \coloneq \sigma S^\pm[n] \sigma^{-1}$.
+\end{definition}
+
+\begin{remark}
+    Of the action of $W = S_N^{\Z_\ell}$ on $\C[Q^{\pm 1}]_\textup{loc}$, only the diagonal subgroup $S_N$ preserves the ideal $\mathcal{J}$ and therefore descends to the reduced state space. We call this diagonal subgroup the \emph{particle exchange symmetry}.
+
+    Concretely, let $S_{ij}$ denote the element of the diagonal subgroup of $W$ which exchanges the lower indices $i$ and $j$. Physically, this operator exchanges the $i$th and $j$th particle. Under the isomorphism $\sigma$, we have
+    \begin{equation}
+        \sigma S_{ij} \sigma^{-1} = s_{ij} P_{ij},
+    \end{equation}
+    where $s_{ij}$ exchanges the particle positions $X_i$ and $X_j$, while $P_{ij}$ exchanges the $i$th and $j$th tensor factors of $(\C^\ell)^{\otimes N}$. Since $S^\pm[n]$ commutes with the action of $W$, it follows in particular that the reduced Hamiltonians $S_\textup{red}^\pm[n]$ commutes with $s_{ij} P_{ij}$. We may therefore restrict to the subspace which is invariant under the particle exchange operators $s_{ij} P_{ij}$. We call this subspace the \emph{physical state space} of the model.
+
+    The tensor product over the Hecke algebra $H_N$ in \eqref{eq:phys_state_space} may equivalently be read as the subspace of $\C[X_1^{\pm 1},\dots,X_N^{\pm 1}] \otimes (\C^\ell)^{\otimes N}$ which is invariant under the particle exchange operators $s_{ij} \check R_{ij}(X_j/X_i)$, where $\check R(z)$ is the standard $R$-matrix of two vector representations of the quantum loop algebra $U_t(\dot{\mathfrak{gl}}_\ell)$, see \cite[\S 3.1.1]{lamers_spin-ruijsenaars_2022}. Following \cite{maillet_drinfeld_1996} in the case $\ell = 2$, there is a Drinfeld twist $F(z)$ such that
+    \begin{equation}
+        \check R_{12}(z) = F(z^{-1})^{-1} P_{12} F(z).
+    \end{equation}
+    We conjecture that our Hamiltonians $S_\textup{red}^\pm[n]$ reproduce the spin Macdonald operators of \cite{cherednik_induced_nodate,uglov_trigonometric_1995,lamers_spin-ruijsenaars_2022} after this twist.
+\end{remark}
 
 \section{Elliptic spin Ruijsenaars--Schneider model from 5d $\mathcal{N}=1$ gauge theory}\label{sec:ellipticCB}
 
@@ -1205,7 +1361,7 @@ We recall that brane construction described in \cite[\S 5]{maruyoshi_wilson-t_20
 \begin{equation*}
 \R_0 \times \R_{12}^2 \times_\epsilon S_3^1 \times_{-\epsilon} \R_{45}^2 \times S_6^1 \times \R_{789}^3 \times S_{10}^1,
 \end{equation*}
-where the subscript $\epsilon$ on the cartesian products indicates and $\epsilon$-twisted cartesian product. We put $N$ M5 branes in dimensions 0,1,2,3,6,10. Their world volume theory is the 6d $\mathcal{N}=(2,0)$ superconformal field theory of type $A_{N-1}$ on $\R_0 \times \R_{12}^2 \times_\epsilon S_3^1 \times E_{6,10}$, where $E_{6,10} = S_6^1 \times S_{10}^1$ is the Alday--Gaiotto--Tachikawa compactification torus.
+where the subscript $\epsilon$ on the cartesian products indicates and $\epsilon$-twisted cartesian product. We put $N$ M5 branes in dimensions 0,1,2,3,6,10. Their world volume theory is the 6d $\mathcal{N}=(2,0)$ superconformal field theory of type $A_{N-1}$ on $\R_0 \times \R_{12}^2 \times_\epsilon S_3^1 \times E_{6,10}$, where $E_{6,10} = S_6^1 \times S_{10}^1$ is the class $\mathcal{S}$ compactification torus.
 
 We then place $\ell$ M5 branes in dimensions 0,1,2,3,8,9 at positions $z^\alpha$ in $E_{6,10}$, which create codimension two defects in the 6d theory corresponding to the punctures of the compactification torus. Wilson--'t Hooft lines are M2 branes at specific $t \in \R_0$ and $\theta \in S_{10}^1$ with extent $S_3^1 \times S_6^1 \times \R_8^{\geq 0}$. The configuration is depicted in figure~\ref{fig:branes}.
 
@@ -1225,12 +1381,12 @@ We then place $\ell$ M5 branes in dimensions 0,1,2,3,8,9 at positions $z^\alpha$
         \foreach \a/\b/\n in \punctures
             \draw[very thick,red!75!black] (\a,\b,\bot) -- (\a,\b,0);
         % N M5 branes on the torus E_{6,10}
-        \fill[blue!12,opacity=0.9] (0,0,0) -- (\Ls,0,0) -- (\Ls,\Lt,0) -- (0,\Lt,0) -- cycle;
+        \fill[blue!12,opacity=0.8] (0,0,0) -- (\Ls,0,0) -- (\Ls,\Lt,0) -- (0,\Lt,0) -- cycle;
         \draw[blue!60!black,thick,idA] (0,0,0) -- (\Ls,0,0);
         \draw[blue!60!black,thick,idA] (0,\Lt,0) -- (\Ls,\Lt,0);
         \draw[blue!60!black,thick,idB] (0,0,0) -- (0,\Lt,0);
         \draw[blue!60!black,thick,idB] (\Ls,0,0) -- (\Ls,\Lt,0);
-        \node[blue!60!black,anchor=north] at (0.5*\Ls,0,0) {$N$ M5 on $E_{6,10}=S^1_6\times S^1_{10}$};
+        \node[blue!60!black,anchor=north] at (0.5*\Ls,0,0) {$N$ M5 branes along $E_{6,10}$};
         % punctures
         \foreach \a/\b/\n in \punctures {
             \fill[red!75!black] (\a,\b,0) circle (1.6pt);
@@ -1238,18 +1394,18 @@ We then place $\ell$ M5 branes in dimensions 0,1,2,3,8,9 at positions $z^\alpha$
         \node[red!75!black,anchor=north west,inner sep=1pt] at (1.2,0.9,0) {$z^0$};
         \node[red!75!black,anchor=north west,inner sep=1pt] at (2.9,2.8,0) {$z^1$};
         \node[red!75!black,anchor=north west,inner sep=1pt] at (4.9,1.1,0) {$z^{\ell-1}$};
-        \node[red!75!black] at (4.3,2.5,0) {$\cdots$};
+        \node[red!75!black] at (4.5,2.5,0) {$\cdots$};
         % upper halves behind the M2 brane (x^10 > theta)
         \draw[very thick,red!75!black] (2.9,2.8,0) -- (2.9,2.8,\top);
         % M2 brane: S^1_6 x R_8^{>=0} at x^10 = theta
-        \fill[green!50!black,opacity=0.22] (0,\th,0) -- (\Ls,\th,0) -- (\Ls,\th,\top-0.3) -- (0,\th,\top-0.3) -- cycle;
+        \fill[green!50!black,opacity=0.15] (0,\th,0) -- (\Ls,\th,0) -- (\Ls,\th,\top-0.3) -- (0,\th,\top-0.3) -- cycle;
         \draw[green!40!black,thick] (0,\th,0) -- (\Ls,\th,0);
         \draw[green!40!black,dashed] (0,\th,0) -- (0,\th,\top-0.3) (\Ls,\th,0) -- (\Ls,\th,\top-0.3);
-        \node[green!30!black,anchor=east,align=right] at (-0.15,\th,\top-0.8) {M2 at $x^{10}=\theta$,\\ along $S^1_3\times S^1_6\times\R_8^{\geq0}$};
+        \node[green!30!black,anchor=east,align=right] at (-0.15,\th,\top-0.8) {M2 brane at $x^{10}=\theta$\\ along $S_6 \times \R_8^{\geq0}$};
         % upper halves in front of the M2 brane (x^10 < theta)
         \draw[very thick,red!75!black] (1.2,0.9,0) -- (1.2,0.9,\top);
         \draw[very thick,red!75!black] (4.9,1.1,0) -- (4.9,1.1,\top);
-        \node[red!75!black,anchor=west,align=left] at (\Ls+1.6,0,2.4) {$\ell$ M5 at $z^\alpha\in E_{6,10}$,\\ along $\R^2_{89}$};
+        \node[red!75!black,anchor=west,align=left] at (\Ls+1.6,0,2.4) {$\ell$ M5 branes at $z^\alpha\in E_{6,10}$ \\ along $\R_{8}$};
         \draw[red!75!black,->,thin] (\Ls+1.55,0,2.4) to[bend right=12] (4.97,1.1,2.1);
         % axes
         \begin{scope}[shift={(-2.6,0,-1.2)},->,thick]
