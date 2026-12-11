@@ -278,7 +278,7 @@ In this section, we show that the superintegrable model defined by the Poisson a
 \begin{equation}
     a^\alpha \coloneq L^{0+} \cdots L^{\alpha-1,+} e, \qquad c^\alpha \coloneq u^{\alpha+1,+} L^{\alpha+1,+} \cdots L^{\ell-1,+},
 \end{equation}
-for $\alpha=0,\dots,\ell-1$. Notice that $a^0 = e$, in other words, we have the constraints $a_i^0 = 1$ for $i=1,\dots,N$. This should be contrasted with \cite{arutyunov_hamiltonian_1998,chalykh_hamiltonian_2020, arutyunov_hyperbolic_2020 ,fairon_compatible_2026}, where the spin vectors satisfy the alternative constraint $\sum_\rho a_i^\rho = 1$. However, they differ only by an overall rescaling of the spin variables.
+for $\alpha=0,\dots,\ell-1$. Notice that $a^0 = e$, in other words, we have the constraints $a_i^0 = 1$ for $i=1,\dots,N$. This should be contrasted with \cite{arutyunov_hamiltonian_1998,chalykh_hamiltonian_2020,arutyunov_hyperbolic_2020,fairon_compatible_2026}, where the spin vectors satisfy the alternative constraint $\sum_\rho a_i^\rho = 1$. However, they differ only by an overall rescaling of the spin variables.
 
 \begin{lemma}\label{lemma:ratLOp}
     The total $L$-operator can be written as
@@ -694,7 +694,7 @@ The time evolution under the Hamiltonian $H \coloneq (1-t) H[1]$ reproduces the 
     \def\a{\alpha}
     \def\b{\beta}
     \def\sgn{\rm sgn}
-    The rescaling $\hat a_i^\alpha \coloneq a_i^\alpha/\sum_\rho a_i^\rho, \hat c_i^\alpha \coloneq c_i^\alpha \sum_\rho a_i^\rho, \hat{ \tilde{L}}_{ij} \coloneq \frac{\sum_\rho \hat a_i^\rho \hat c_j^\rho}{Q_i^0/Q_j^\ell-1}$ reproduces the Poisson brackets from \cite{ arutyunov_hyperbolic_2020 ,fairon_compatible_2026}:
+    The rescaling $\hat a_i^\alpha \coloneq a_i^\alpha/\sum_\rho a_i^\rho, \hat c_i^\alpha \coloneq c_i^\alpha \sum_\rho a_i^\rho, \hat{ \tilde{L}}_{ij} \coloneq \frac{\sum_\rho \hat a_i^\rho \hat c_j^\rho}{Q_i^0/Q_j^\ell-1}$ reproduces the Poisson brackets from \cite{arutyunov_hyperbolic_2020, fairon_compatible_2026}:
     \begin{align}
             \{ Q_i^0, \hat a_j^\alpha \} ={}& 0, \qquad \{ Q_i^0, \hat c_j^\alpha \} = \delta_{ij} Q_i^0 \hat c_j^\alpha, \nonumber \\[4pt]
             \{\hat{a}_i^{\a},\hat{a}_j^{\b} \}
@@ -712,7 +712,7 @@ The time evolution under the Hamiltonian $H \coloneq (1-t) H[1]$ reproduces the 
 \end{corollary}
 
 \begin{remark}
-    The fact that our Poisson brackets coincide with the ones in \cite{ arutyunov_hyperbolic_2020 ,fairon_compatible_2026} can be viewed as an instance of mirror symmetry. The principle of mirror symmetry posits a correspondence between the multiplicative quiver variety of the Jordan quiver considered in \cite{fairon_compatible_2026} and the $K$-theoretic Coulomb branch of the necklace quiver considered here.
+    The fact that our Poisson brackets coincide with the ones in \cite{arutyunov_hyperbolic_2020, fairon_compatible_2026} can be viewed as an instance of mirror symmetry. The principle of mirror symmetry posits a correspondence between the multiplicative quiver variety of the Jordan quiver considered in \cite{fairon_compatible_2026} and the $K$-theoretic Coulomb branch of the necklace quiver considered here.
 \end{remark}
 
 \subsection{Supplementary Poisson brackets}
@@ -928,7 +928,7 @@ where $P = \sum_{i,j=1}^N e_{ij} \otimes e_{ji}$ and the superscript $t_b$ denot
 The Hamiltonians \eqref{eq:traceFormula} can be rewritten in terms of the generalized Macdonald operators
 \begin{equation}\label{eq:macdonald}
     \begin{aligned}
-    S^+[n] &\coloneq t^{-n(n-1)/2} \!\!\!\!\!\!\!\!\!\! \sum_{\substack{I_0,\dots,I_{\ell-1} \subseteq \{ 1,\dots,N \} \\ |I_\alpha|=n}} \Bigg( \prod_{\alpha=0}^{\ell-1} \frac{\prod_{i \in I_{\alpha-1},k \notin I_\alpha} (Q_i^{\alpha-1}-(\mu^{\alpha-1\to\alpha})^{-1} Q_k^\alpha)}{\prod_{i \in I_{\alpha},k \notin I_\alpha} (Q_i^\alpha-Q_k^\alpha)} \Bigg) \prod_{\alpha=0}^{\ell-1} \prod_{i \in I_\alpha} P_i^\alpha, \\
+    S^+[n] &\coloneq t^{-n(n-1)/2} \!\!\!\!\!\!\!\!\!\! \sum_{\substack{I_0,\dots,I_{\ell-1} \subseteq \{ 1,\dots,N \} \\ |I_\alpha|=n}} \Bigg( \prod_{\alpha=0}^{\ell-1} \frac{\prod_{i \in I_{\alpha-1},k \notin I_\alpha} (Q_i^{\alpha-1}-\mu^{\alpha-1 \leftarrow \alpha} Q_k^\alpha)}{\prod_{i \in I_{\alpha},k \notin I_\alpha} (Q_i^\alpha-Q_k^\alpha)} \Bigg) \prod_{\alpha=0}^{\ell-1} \prod_{i \in I_\alpha} P_i^\alpha, \\
     S^-[n] &\coloneq t^{n(n-1)/2} \!\!\!\!\!\! \sum_{\substack{I_0,\dots,I_{\ell-1} \subseteq \{ 1,\dots,N \} \\ |I_\alpha|=n}} \Bigg( \prod_{\alpha=0}^{\ell-1} \frac{\prod_{i \in I_{\alpha+1},k \notin I_\alpha} (Q_i^{\alpha+1}-\mu^{\alpha\to\alpha+1} Q_k^\alpha)}{\prod_{i \in I_{\alpha},k \notin I_\alpha} (Q_i^\alpha-Q_k^\alpha)} \Bigg) \prod_{\alpha=0}^{\ell-1} \prod_{i \in I_\alpha} (P_i^\alpha)^{-1}.
     \end{aligned}
 \end{equation}
@@ -1236,8 +1236,9 @@ where the relative tensor product is taken with respect to certain left and righ
         \item A \emph{spin state} is a tuple $\boldsymbol{\alpha} = (\alpha_1,\dots,\alpha_N) \in \Z_\ell^N$.
         \item Any spin state $\boldsymbol{\alpha}$ defines an ideal $\mathcal{J}_{\boldsymbol{\alpha}}$ in the ring $\C[Q^{\pm 1}]_\textup{loc}$ generated by the $N\ell$ generators
         \begin{equation}\label{eq:ideal_rel}
-            Q_i^\alpha-q^{\delta(\alpha_i = \alpha)} \mu^{\alpha-1 \to \alpha} Q_i^{\alpha-1}, \qquad i \in \{ 1,\dots,N \}, \ \alpha \in \Z_\ell.
+            Q_i^\alpha-q^{\delta(\alpha_i = \alpha)} \mu^{\alpha-1 \to \alpha} Q_i^{\alpha-1}, \qquad i \in \{ 1,\dots,N \}, \ \alpha \in \Z_\ell,
         \end{equation}
+        where $\delta(P)$ is the indicator function for the proposition $P$, being 1 when $P$ is true and 0 when $P$ is false.
     \end{enumerate}
 \end{definition}
 
@@ -1274,7 +1275,7 @@ Since $\mathcal J \subseteq \mathcal J_{\boldsymbol\alpha}$, it follows that the
 
 \item Suppose some \(\epsilon_i^\alpha\) is not $0$ or $1$, \emph{i.e.}~it is $-1$ or $2$. If it is $2$, then the value $-1$ must also occur, due to $\sum_{\alpha \in \Z_\ell} \epsilon_i^\alpha = 1$. We may therefore choose $i$ and $\alpha$ such that $\epsilon_i^\alpha = -1$. For $S^+[n]$, this means $\beta_i \neq \alpha$, $i \in I_{\alpha-1}$, and $i \notin I_\alpha$. In this case, the factor of the numerator of $c_{I_0,\dots,I_{\ell-1}}^+[n]$ corresponding to the index $\alpha$ contains the factor
 \begin{equation}
-    Q_i^{\alpha-1} - (\mu^{\alpha-1 \to \alpha})^{-1} Q_i^\alpha,
+    Q_i^{\alpha-1} - \mu^{\alpha-1 \leftarrow \alpha} Q_i^\alpha,
 \end{equation}
 which is a generator of $\mathcal J_{\boldsymbol\beta}$ due to $\beta_i \neq \alpha$ and therefore $c_{I_0,\dots,I_{\ell-1}}^+[n] \in \mathcal J_{\boldsymbol\beta}$. The analogous statement holds for $S^-[n]$.
 \end{enumerate}
@@ -1345,7 +1346,7 @@ we find $\sigma_{\boldsymbol{\beta}}(\varphi_{\boldsymbol{\alpha}}(Q)) = \delta_
     \begin{equation}
         \check R_{12}(z) = F(z^{-1})^{-1} P_{12} F(z).
     \end{equation}
-    We conjecture that our Hamiltonians $S_\textup{red}^\pm[n]$ acting on the physical state space reproduce the spin Macdonald operators of \cite{cherednik_induced_nodate,uglov_trigonometric_1995,lamers_spin-ruijsenaars_2022} after this twist.
+    This Drinfeld twist therefore turns the particle exchange operators $s_{ij} P_{ij}$ into the particle exchange operators $s_{ij} \check R_{ij}(X_j/X_i)$. We conjecture that our Hamiltonians $S_\textup{red}^\pm[n]$ acting on the physical state space reproduce the spin Macdonald operators of \cite{cherednik_induced_nodate,uglov_trigonometric_1995,lamers_spin-ruijsenaars_2022} after this twist.
 \end{remark}
 
 \section{Elliptic spin Ruijsenaars--Schneider model from 5d $\mathcal{N}=1$ gauge theory}\label{sec:ellipticCB}
