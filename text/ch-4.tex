@@ -278,7 +278,7 @@ In this section, we show that the superintegrable model defined by the Poisson a
 \begin{equation}
     a^\alpha \coloneq L^{0+} \cdots L^{\alpha-1,+} e, \qquad c^\alpha \coloneq u^{\alpha+1,+} L^{\alpha+1,+} \cdots L^{\ell-1,+},
 \end{equation}
-for $\alpha=0,\dots,\ell-1$. Notice that $a^0 = e$, in other words, we have the constraints $a_i^0 = 1$ for $i=1,\dots,N$. This should be contrasted with \cite{arutyunov_hamiltonian_1998,chalykh_hamiltonian_2020,arutyunov_hyperbolic_2019,fairon_compatible_2026}, where the spin vectors satisfy the alternative constraint $\sum_\rho a_i^\rho = 1$. However, they differ only by an overall rescaling of the spin variables.
+for $\alpha=0,\dots,\ell-1$. Notice that $a^0 = e$, in other words, we have the constraints $a_i^0 = 1$ for $i=1,\dots,N$. This should be contrasted with \cite{arutyunov_hamiltonian_1998,chalykh_hamiltonian_2020, arutyunov_hyperbolic_2020 ,fairon_compatible_2026}, where the spin vectors satisfy the alternative constraint $\sum_\rho a_i^\rho = 1$. However, they differ only by an overall rescaling of the spin variables.
 
 \begin{lemma}\label{lemma:ratLOp}
     The total $L$-operator can be written as
@@ -613,7 +613,7 @@ for $\alpha=0,\dots,\ell-1$. Notice again that $a_i^0 = 1$ for $i=1,\dots,N$.
 \end{proof}
 
 \begin{theorem}
-The time evolution under the Hamiltonian $H \coloneq (1-t) H[1]$ reproduces the equations of motion \eqref{eq:eoms} with the identification $x_i = \log Q_i^0, \eta = \log t$ and the trigonometric potential $V(z) = \tfrac{1}{2} \coth \tfrac{z}{2}-\tfrac{1}{2} \coth \tfrac{z-\eta}{2}$.
+The time evolution under the Hamiltonian $H \coloneq (1-t) H[1]$ reproduces the equations of motion \eqref{eq:eoms} with the identification $x_i = \log Q_i^0, \eta = \log t$ and the trigonometric potential $V(z) = \tfrac{1}{2} \coth \tfrac{z}{2}-\tfrac{1}{2} \coth \tfrac{z-\eta}{2}$. \todo{TODO: replace hyperbolic functions}
 \end{theorem}
 
 \begin{proof}
@@ -694,7 +694,7 @@ The time evolution under the Hamiltonian $H \coloneq (1-t) H[1]$ reproduces the 
     \def\a{\alpha}
     \def\b{\beta}
     \def\sgn{\rm sgn}
-    The rescaling $\hat a_i^\alpha \coloneq a_i^\alpha/\sum_\rho a_i^\rho, \hat c_i^\alpha \coloneq c_i^\alpha \sum_\rho a_i^\rho, \hat{ \tilde{L}}_{ij} \coloneq \frac{\sum_\rho \hat a_i^\rho \hat c_j^\rho}{Q_i^0/Q_j^\ell-1}$ reproduces the Poisson brackets from \cite{arutyunov_hyperbolic_2019,fairon_compatible_2026}:
+    The rescaling $\hat a_i^\alpha \coloneq a_i^\alpha/\sum_\rho a_i^\rho, \hat c_i^\alpha \coloneq c_i^\alpha \sum_\rho a_i^\rho, \hat{ \tilde{L}}_{ij} \coloneq \frac{\sum_\rho \hat a_i^\rho \hat c_j^\rho}{Q_i^0/Q_j^\ell-1}$ reproduces the Poisson brackets from \cite{ arutyunov_hyperbolic_2020 ,fairon_compatible_2026}:
     \begin{align}
             \{ Q_i^0, \hat a_j^\alpha \} ={}& 0, \qquad \{ Q_i^0, \hat c_j^\alpha \} = \delta_{ij} Q_i^0 \hat c_j^\alpha, \nonumber \\[4pt]
             \{\hat{a}_i^{\a},\hat{a}_j^{\b} \}
@@ -712,7 +712,7 @@ The time evolution under the Hamiltonian $H \coloneq (1-t) H[1]$ reproduces the 
 \end{corollary}
 
 \begin{remark}
-    The fact that our Poisson brackets coincide with the ones in \cite{arutyunov_hyperbolic_2019,fairon_compatible_2026} can be viewed as an instance of mirror symmetry. The principle of mirror symmetry posits a correspondence between the multiplicative quiver variety of the Jordan quiver considered in \cite{fairon_compatible_2026} and the $K$-theoretic Coulomb branch of the necklace quiver considered here.
+    The fact that our Poisson brackets coincide with the ones in \cite{ arutyunov_hyperbolic_2020 ,fairon_compatible_2026} can be viewed as an instance of mirror symmetry. The principle of mirror symmetry posits a correspondence between the multiplicative quiver variety of the Jordan quiver considered in \cite{fairon_compatible_2026} and the $K$-theoretic Coulomb branch of the necklace quiver considered here.
 \end{remark}
 
 \subsection{Supplementary Poisson brackets}
@@ -762,7 +762,7 @@ We now present the Poisson brackets of the quantum current and collective spin v
     It can be checked that the rational degeneration of these Poisson brackets yields the Poisson bracket found in \cite{arutyunov_hamiltonian_1998} and that the form of the Poisson brackets of the collective spin variables matches the conjecture put forth in \emph{loc.\ cit.}
 \end{remark}
 
-\section{Quantization of the trigonometric  spin Ruijsenaars--Schneider model}
+\section{Quantization of the trigonometric spin Ruijsenaars--Schneider model}
 
 \subsection{The $K$-theoretic Coulomb branch algebra}\label{sec:CBAlg}
 
@@ -1341,7 +1341,7 @@ we find $\sigma_{\boldsymbol{\beta}}(\varphi_{\boldsymbol{\alpha}}(Q)) = \delta_
     \end{equation}
     where $s_{ij}$ exchanges the particle positions $X_i$ and $X_j$, while $P_{ij}$ exchanges the $i$th and $j$th tensor factors of $(\C^\ell)^{\otimes N}$. Since $S^\pm[n]$ commutes with the action of $W$, it follows in particular that the reduced Hamiltonians $S_\textup{red}^\pm[n]$ commute with $s_{ij} P_{ij}$. We may therefore restrict to the subspace which is invariant under the particle exchange operators $s_{ij} P_{ij}$. We call this subspace the \emph{physical state space} of the model.
 
-    The tensor product over the Hecke algebra $H_N$ in \eqref{eq:phys_state_space} may equivalently be read as the subspace of $\C[X_1^{\pm 1},\dots,X_N^{\pm 1}] \otimes (\C^\ell)^{\otimes N}$ which is invariant under the particle exchange operators $s_{ij} \check R_{ij}(X_j/X_i)$, where $\check R(z)$ is the standard $R$-matrix of two vector representations of the quantum loop algebra $U_t(\dot{\mathfrak{gl}}_\ell)$, see \cite[\S 3.1.1]{lamers_spin-ruijsenaars_2022}. Following \cite{maillet_drinfeld_1996} in the case $\ell = 2$, there is a Drinfeld twist $F(z)$ such that
+    The tensor product over the Hecke algebra $H_N$ in \eqref{eq:phys_state_space} may equivalently be read as the subspace of $\C[X_1^{\pm 1},\dots,X_N^{\pm 1}] \otimes (\C^\ell)^{\otimes N}$ which is invariant under the particle exchange operators $s_{ij} \check R_{ij}(X_j/X_i)$, where $\check R(z)$ is the standard $R$-matrix of two vector representations of the quantum loop algebra, see \cite[\S 3.1.1]{lamers_spin-ruijsenaars_2022}. Following \cite{maillet_drinfeld_1996} in the case $\ell = 2$, there is a Drinfeld twist $F(z)$ such that
     \begin{equation}
         \check R_{12}(z) = F(z^{-1})^{-1} P_{12} F(z).
     \end{equation}
@@ -1354,7 +1354,7 @@ we find $\sigma_{\boldsymbol{\beta}}(\varphi_{\boldsymbol{\alpha}}(Q)) = \delta_
 
 \section{Brane construction}\label{sec:branes}
 
-We recall that brane construction described in \cite[\S 5]{maruyoshi_wilson-t_2021}. We start out with $M$-theory on the eleven-dimensional spacetime
+We recall the brane construction described in \cite[\S 5]{maruyoshi_wilson-t_2021}. We start out with $M$-theory on the eleven-dimensional spacetime
 \begin{equation*}
 \R_0 \times \R_{12}^2 \times_\epsilon S_3^1 \times_{-\epsilon} \R_{45}^2 \times S_6^1 \times \R_{789}^3 \times S_{10}^1,
 \end{equation*}
