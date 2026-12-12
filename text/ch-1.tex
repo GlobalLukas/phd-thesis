@@ -173,8 +173,8 @@ To summarize, the correspondence between supersymmetric gauge theories with gaug
 		$G_c=\mathrm{SU}(N),V=0$ & complex structure $I$ & complex structure $J$ \\
 		\hline
 		$\mathcal{N}=4, \R^{1,2}$ & open Toda & open Toda \\
-		$\mathcal{N}=2, \R^{1,2} \times S^1$ & periodic Toda \cite{gorsky_integrability_1995,martinec_integrable_1996} & open relativistic Toda \cite{bezrukavnikov_equivariant_2026} \\
-		$\mathcal{N}=1, \R^{1,2} \times T^2$ & periodic relativistic Toda \cite{nekrasov_five_1998} & dual periodic Toda? \\ \hline
+		$\mathcal{N}=2, \R^{1,2} \times S^1$ & periodic Toda \cite{gorsky_integrability_1995,martinec_integrable_1996} & open rel. Toda \cite{bezrukavnikov_equivariant_2026} \\
+		$\mathcal{N}=1, \R^{1,2} \times T^2$ & periodic rel. Toda \cite{nekrasov_five_1998} & dual periodic Toda? \\ \hline
 	\end{tabular}
 	\caption[Coulomb branches without matter]{Integrable models living on the Coulomb branches of gauge theories with gauge group $G_c = \mathrm{SU}(N)$ without matter.\label{table:intSysPure}}
 \end{table}
@@ -211,15 +211,8 @@ The main results of this thesis can be understood as a natural continuation of t
             \pgfmathtruncatemacro{\next}{int(mod(\i,\l)+1)}
             \draw[->, shorten >=2pt, shorten <=2pt] (v\i) to[bend right=14] (v\next);
         }
-        
-        \node at ({(180+360*(0))/\l}:{1.2*\radius}) {\small $m^1$};
-        \node at ({(180+360*(1))/\l}:{1.2*\radius}) {\small $m^2$};
-        \node at ({(180+360*(2))/\l}:{1.2*\radius}) {\small $m^3$};
-        \node at ({(180+360*(3))/\l}:{1.2*\radius}) {\small $m^4$};
-        \node at ({(180+360*(4))/\l}:{1.2*\radius}) {\small $m^{\ell-1}$};
-        \node at ({(180+360*(5))/\l}:{1.2*\radius}) {\small $m^0$};
     \end{tikzpicture}
-    \caption[The necklace quiver]{The necklace quiver with $\ell$ nodes of rank $N$. The bifundamental hypermultiplets corresponding to the arrows carry masses $m^\alpha$.}
+    \caption[The necklace quiver]{The necklace quiver with $\ell$ nodes of rank $N$.}
     \label{fig:quiver}
 \end{figure}
 The results of this thesis show that the Coulomb branches of necklace quiver gauge theories with $\ell$ nodes of rank $N$ are the phase spaces of the spin Ruijsenaars--Schneider models of $N$ particles with $\ell$ spin states. However, care should be taken, as the Hamiltonians defining the spin Ruijsenaars--Schneider models are actually \emph{spectrally dual} to the Hamiltonians Seiberg--Witten theory would dictate. The precise meaning of this statement will be explained in the main text.
@@ -238,7 +231,7 @@ The results of this thesis show that the Coulomb branches of necklace quiver gau
 
 Table~\ref{table:intSysNecklace} exhibits the dictionary that the remainder of this thesis makes precise. Reading down the column, the compactification data of the spacetime fixes the degeneration type of the integrable system: for $\mathbb{R}^{1,2}$ the model is rational, for $\mathbb{R}^{1,2}\times S^1$ the model is trigonometric, and for $\mathbb{R}^{1,2} \times T^2$ the model is elliptic, meaning that the particles move on $\C$, $\C^\times$, or an elliptic curve, respectively. This is the same hierarchy that relates ordinary cohomology, $K$-theory and elliptic cohomology, which is precisely the input datum distinguishing the three versions of the Braverman--Finkelberg--Nakajima construction. Read off from the quiver of figure~\ref{fig:quiver}, the gauge-theoretic data fixes the kinematics of the spin Ruijsenaars--Schneider model: the rank $N$ of the gauge group at each node is the number of particles, and the number $\ell$ of nodes is the number of spin states each particle carries. The momenta, by contrast, are multiplicative in all three rows, since in the complex structure $J$ the fiber coordinates are the monopole operators $v$ of \eqref{eq:monoOp}. This is why every entry of table~\ref{table:intSysNecklace} is of Ruijsenaars--Schneider rather than Calogero--Moser type.
 
-What this identification buys is uniformity. Poisson structures for spin Ruijsenaars--Schneider models have so far been produced one degeneration at a time and by different means: by Hamiltonian reduction in the rational case~\cite{arutyunov_hamiltonian_1998}, by quasi-Hamiltonian reduction in the trigonometric case, and in the elliptic case only on the spectral data of the Lax matrix~\cite{krichever_elliptic_1998}, with no expression in the natural variables $x_i$, $a^\alpha_i$, $c^\alpha_i$ beyond $N=2$~\cite{soloviev_hamiltonian_2008}. The Coulomb branch construction is indifferent to this distinction: one and the same quiver, evaluated in the appropriate cohomology theory, yields the Poisson algebra together with a distinguished commuting family of Hamiltonians, and its quantization is obtained by replacing the Coulomb branch with its quantized counterpart.
+The advantage of this identification is uniformity. Poisson structures for spin Ruijsenaars--Schneider models have so far been produced one degeneration at a time and by different means: by Hamiltonian reduction in the rational case~\cite{arutyunov_hamiltonian_1998}, by quasi-Hamiltonian reduction in the trigonometric case, and in the elliptic case only on the spectral data of the Lax matrix~\cite{krichever_elliptic_1998}, with no expression in the natural variables $x_i$, $a^\alpha_i$, $c^\alpha_i$ beyond $N=2$~\cite{soloviev_hamiltonian_2008}. The Coulomb branch construction is indifferent to this distinction: the same quiver, evaluated in the appropriate cohomology theory, yields the Poisson algebra together with a commuting family of Hamiltonians, and its quantization is obtained by replacing the Coulomb branch with its quantization.
 
 \section{Progression of the doctorate}
 
