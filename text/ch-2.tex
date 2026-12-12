@@ -68,20 +68,60 @@ The general pattern that these super Lie algebras follow is explained in \cite{s
                 \hline
                 $A$ & even & vector & trivial \\
                 $\phi$ & even & trivial & trivial \\
-                $\lambda$ & odd & $(\mathbb H^2)_\C$ & vector \\
-                $D$ & even & trivial & adjoint \\
+                $\lambda$ & odd & spinor $\C^4$ & defining $\C^2$ \\
+                $D$ & even & trivial & adjoint $\C^3$ \\
                 \hline
             \end{tabular}
         \end{center}
-        Once calls $A$ the \emph{gauge field}, $\phi$ the \emph{scalar}, $\lambda$ the \emph{gaugino}, and $D$ the \emph{auxiliary field}.
-        \item The \emph{(complexified) hypermultiplet representation} of $\mathfrak{poin}_{d=5}^{\mathcal{N}=1}$ decomposes into a direct sum of tensor products of representations of $\mathfrak{spin}(1,4)_\C$ and $\mathfrak{r}$ as follows: tba
-        \item The \emph{(complexified) vector multiplet representation} of $\mathfrak{poin}_{d=4}^{\mathcal{N}=2}$ decomposes into a direct sum of tensor products of representations of $\mathfrak{spin}(1,3)_\C$ and $\mathfrak{r}$ as follows: tba
-        \item The \emph{(complexified) hypermultiplet representation} of $\mathfrak{poin}_{d=4}^{\mathcal{N}=2}$ decomposes into a direct sum of tensor products of representations of $\mathfrak{spin}(1,3)_\C$ and $\mathfrak{r}$ as follows: tba
+        One calls $A$ the \emph{gauge field}, $\phi$ the \emph{scalar}, $\lambda$ the \emph{gaugino}, and $D$ the \emph{auxiliary field}.
+        \item The \emph{(complexified) hypermultiplet representation} of $\mathfrak{poin}_{d=5}^{\mathcal{N}=1}$ decomposes into a direct sum of tensor products of representations of $\mathfrak{spin}(1,4)_\C$ and $\mathfrak{r}$ as follows:
+        \begin{center}
+            \begin{tabular}{|l|c|c|c|}
+                \hline
+                field & parity & $\mathfrak{spin}(1,4)_\C$-rep. & $\mathfrak{r} = \mathfrak{su}(2)_\C$-rep. \\
+                \hline
+                $q$ & even & trivial & defining $\C^2$ \\
+                $\psi$ & odd & spinor $\C^4$ & trivial \\
+                \hline
+            \end{tabular}
+        \end{center}
+        One calls $q$ the \emph{scalars} and $\psi$ the \emph{hyperino}.
+        \item The \emph{(complexified) vector multiplet representation} of $\mathfrak{poin}_{d=4}^{\mathcal{N}=2}$ decomposes into a direct sum of tensor products of representations of $\mathfrak{spin}(1,3)_\C$ and $\mathfrak{r}$ as follows:
+        \begin{center}
+            \begin{tabular}{|l|c|c|c|}
+                \hline
+                field & parity & $\mathfrak{spin}(1,3)_\C$-rep. & $\mathfrak{r} = \mathfrak{su}(2)_\C \oplus \mathfrak{u}(1)_\C$-rep. \\
+                \hline
+                $A$ & even & vector & trivial, charge $0$ \\
+                $\phi$ & even & trivial & trivial, charge $+2$ \\
+                $\bar\phi$ & even & trivial & trivial, charge $-2$ \\
+                $\lambda$ & odd & left-handed spinor $\C^2$ & defining $\C^2$, charge $+1$ \\
+                $\bar\lambda$ & odd & right-handed spinor $\C^2$ & defining $\C^2$, charge $-1$ \\
+                $D$ & even & trivial & adjoint $\C^3$, charge $0$ \\
+                \hline
+            \end{tabular}
+        \end{center}
+        Here the $\mathfrak{u}(1)_\C$-charges are normalized such that the supercharges in the left-handed spinor representation have charge $-1$. One calls $A$ the \emph{gauge field}, $\phi$ the \emph{complex scalar}, $\lambda$ the \emph{gaugino}, and $D$ the \emph{auxiliary field}.
+        \item The \emph{(complexified) hypermultiplet representation} of $\mathfrak{poin}_{d=4}^{\mathcal{N}=2}$ decomposes into a direct sum of tensor products of representations of $\mathfrak{spin}(1,3)_\C$ and $\mathfrak{r}$ as follows:
+        \begin{center}
+            \begin{tabular}{|l|c|c|c|}
+                \hline
+                field & parity & $\mathfrak{spin}(1,3)_\C$-rep. & $\mathfrak{r} = \mathfrak{su}(2)_\C \oplus \mathfrak{u}(1)_\C$-rep. \\
+                \hline
+                $q$ & even & trivial & defining $\C^2$, charge $0$ \\
+                $\psi$ & odd & left-handed spinor $\C^2$ & trivial, charge $-1$ \\
+                $\bar\psi$ & odd & right-handed spinor $\C^2$ & trivial, charge $+1$ \\
+                \hline
+            \end{tabular}
+        \end{center}
+        One calls $q$ the \emph{scalars} and $\psi$ the \emph{hyperino}.
     \end{enumerate}
 \end{definition}
 
 \begin{remark}
-    The description above describes the \emph{off-shell} degrees of freedom of the fields. Restricting to \emph{on-shell} degrees of freedom imposes additional relations, which for example eliminate the auxiliary field $D$.
+    For the vector multiplets, the description above describes the \emph{off-shell} degrees of freedom of the fields. Restricting to \emph{on-shell} degrees of freedom imposes additional relations, which for example eliminate the auxiliary field $D$. Hypermultiplets do not admit an off-shell formulation with finitely many auxiliary fields unless a central charge is present, so for them the tables list the on-shell field content.
+
+    In a gauge theory, all fields of the vector multiplet additionally take values in the complexified adjoint representation $\mathfrak{g}$ of the gauge group. The fields of the hypermultiplets additionally take values in a complex vector space $W$ of even dimension with a symplectic form, i.e.\ a quaternionic representation of the gauge and flavor symmetries, compatible with a reality condition. A single hypermultiplet corresponds to $W = \C^2 \cong \mathbb{H}$, and below we will take $W = T^*V$.
 \end{remark}
 
 {\color{red}
