@@ -60,92 +60,89 @@ The general pattern that these super Lie algebras follow is explained in \cite{s
 
 \begin{definition}
     \begin{enumerate}[label=(\roman*)]
-        \item The \emph{(complexified) vector multiplet representation} of $\mathfrak{poin}_{d=5}^{\mathcal{N}=1}$ decomposes into a direct sum of tensor products of representations of $\mathfrak{spin}(1,4)_\C$ and $\mathfrak{r}$ as follows:
+        \item The \emph{(complexified) massless vector multiplet representation} of $\mathfrak{poin}_{d=5}^{\mathcal{N}=1}$: at a fixed lightlike momentum, its on-shell states decompose under the little group $\mathfrak{spin}(3)_\C$ and $\mathfrak{r}$ as follows:
         \begin{center}
             \begin{tabular}{|l|c|c|c|}
                 \hline
-                field & parity & $\mathfrak{spin}(1,4)_\C$-rep. & $\mathfrak{r} = \mathfrak{su}(2)_\C$-rep. \\
+                field & parity & $\mathfrak{spin}(3)_\C$-rep. & $\mathfrak{r} = \mathfrak{su}(2)_\C$-rep. \\
                 \hline
-                $A$ & even & vector & trivial \\
+                $A$ & even & vector $\C^3$ & trivial \\
                 $\phi$ & even & trivial & trivial \\
-                $\lambda$ & odd & spinor $\C^4$ & defining $\C^2$ \\
-                $D$ & even & trivial & adjoint $\C^3$ \\
+                $\lambda$ & odd & spinor $\C^2$ & defining $\C^2$ \\
                 \hline
             \end{tabular}
         \end{center}
-        One calls $A$ the \emph{gauge field}, $\phi$ the \emph{scalar}, $\lambda$ the \emph{gaugino}, and $D$ the \emph{auxiliary field}.
-        \item The \emph{(complexified) hypermultiplet representation} of $\mathfrak{poin}_{d=5}^{\mathcal{N}=1}$ decomposes into a direct sum of tensor products of representations of $\mathfrak{spin}(1,4)_\C$ and $\mathfrak{r}$ as follows:
+        One calls $A$ the \emph{gauge field}, $\phi$ the \emph{scalar}, and $\lambda$ the \emph{gaugino}.
+        \item The \emph{(complexified) massive hypermultiplet representation} of $\mathfrak{poin}_{d=5}^{\mathcal{N}=1}$ with central charge $Z \neq 0$: in the rest frame, its on-shell states decompose under the little group $\mathfrak{spin}(4)_\C \cong \mathfrak{su}(2)_\C \oplus \mathfrak{su}(2)_\C$ and $\mathfrak{r}_Z = \mathfrak{r}$ as follows:
         \begin{center}
             \begin{tabular}{|l|c|c|c|}
                 \hline
-                field & parity & $\mathfrak{spin}(1,4)_\C$-rep. & $\mathfrak{r} = \mathfrak{su}(2)_\C$-rep. \\
+                field & parity & $\mathfrak{spin}(4)_\C$-rep. & $\mathfrak{r}_Z = \mathfrak{su}(2)_\C$-rep. \\
                 \hline
                 $q$ & even & trivial & defining $\C^2$ \\
-                $\psi$ & odd & spinor $\C^4$ & trivial \\
+                $\psi$ & odd & (spinor $\C^2$, trivial) & trivial \\
+                \hline
+            \end{tabular}
+        \end{center}
+        One calls $q$ the \emph{scalars} and $\psi$ the \emph{hyperino}. Which of the two factors of $\mathfrak{spin}(4)_\C$ acts on $\psi$ depends on the sign of $Z$.
+        \item The \emph{(complexified) massless vector multiplet representation} of $\mathfrak{poin}_{d=4}^{\mathcal{N}=2}$: at a fixed lightlike momentum, its on-shell states decompose under the little group $\mathfrak{so}(2)$, whose eigenvalues are the helicities, and $\mathfrak{r}$ as follows:
+        \begin{center}
+            \begin{tabular}{|l|c|c|c|}
+                \hline
+                field & parity & helicity & $\mathfrak{r} = \mathfrak{su}(2)_\C \oplus \mathfrak{u}(1)_\C$-rep. \\
+                \hline
+                $A$ & even & $\pm 1$ & trivial, charge $0$ \\
+                $\phi$ & even & $0$ & trivial, charge $+2$ \\
+                $\bar\phi$ & even & $0$ & trivial, charge $-2$ \\
+                $\lambda$ & odd & $-\tfrac12$ & defining $\C^2$, charge $+1$ \\
+                $\bar\lambda$ & odd & $+\tfrac12$ & defining $\C^2$, charge $-1$ \\
+                \hline
+            \end{tabular}
+        \end{center}
+        Here the $\mathfrak{u}(1)_\C$-charges are normalized such that the supercharges in the left-handed spinor representation have charge $-1$. One calls $A$ the \emph{gauge field}, $\phi$ the \emph{complex scalar}, and $\lambda$ the \emph{gaugino}.
+        \item The \emph{(complexified) massive hypermultiplet representation} of $\mathfrak{poin}_{d=4}^{\mathcal{N}=2}$ with central charge $Z \neq 0$: in the rest frame, its on-shell states decompose under the little group $\mathfrak{spin}(3)_\C$ and the subalgebra $\mathfrak{r}_Z = \mathfrak{su}(2)_\C$ of $\mathfrak{r}$ fixing $Z$ as follows:
+        \begin{center}
+            \begin{tabular}{|l|c|c|c|}
+                \hline
+                field & parity & $\mathfrak{spin}(3)_\C$-rep. & $\mathfrak{r}_Z = \mathfrak{su}(2)_\C$-rep. \\
+                \hline
+                $q$ & even & trivial & defining $\C^2$ \\
+                $\psi$ & odd & spinor $\C^2$ & trivial \\
                 \hline
             \end{tabular}
         \end{center}
         One calls $q$ the \emph{scalars} and $\psi$ the \emph{hyperino}.
-        \item The \emph{(complexified) vector multiplet representation} of $\mathfrak{poin}_{d=4}^{\mathcal{N}=2}$ decomposes into a direct sum of tensor products of representations of $\mathfrak{spin}(1,3)_\C$ and $\mathfrak{r}$ as follows:
+        \item The \emph{(complexified) massless vector multiplet representation} of $\mathfrak{poin}_{d=3}^{\mathcal{N}=4}$: at a fixed lightlike momentum, its on-shell states decompose under the (trivial) little group $\mathfrak{spin}(1)$ and $\mathfrak{r}$ as follows:
         \begin{center}
             \begin{tabular}{|l|c|c|c|}
                 \hline
-                field & parity & $\mathfrak{spin}(1,3)_\C$-rep. & $\mathfrak{r} = \mathfrak{su}(2)_\C \oplus \mathfrak{u}(1)_\C$-rep. \\
+                field & parity & $\mathfrak{spin}(1)$-rep. & $\mathfrak{r} = \mathfrak{su}(2)_H \oplus \mathfrak{su}(2)_C$-rep. \\
                 \hline
-                $A$ & even & vector & trivial, charge $0$ \\
-                $\phi$ & even & trivial & trivial, charge $+2$ \\
-                $\bar\phi$ & even & trivial & trivial, charge $-2$ \\
-                $\lambda$ & odd & left-handed spinor $\C^2$ & defining $\C^2$, charge $+1$ \\
-                $\bar\lambda$ & odd & right-handed spinor $\C^2$ & defining $\C^2$, charge $-1$ \\
-                $D$ & even & trivial & adjoint $\C^3$, charge $0$ \\
-                \hline
-            \end{tabular}
-        \end{center}
-        Here the $\mathfrak{u}(1)_\C$-charges are normalized such that the supercharges in the left-handed spinor representation have charge $-1$. One calls $A$ the \emph{gauge field}, $\phi$ the \emph{complex scalar}, $\lambda$ the \emph{gaugino}, and $D$ the \emph{auxiliary field}.
-        \item The \emph{(complexified) hypermultiplet representation} of $\mathfrak{poin}_{d=4}^{\mathcal{N}=2}$ decomposes into a direct sum of tensor products of representations of $\mathfrak{spin}(1,3)_\C$ and $\mathfrak{r}$ as follows:
-        \begin{center}
-            \begin{tabular}{|l|c|c|c|}
-                \hline
-                field & parity & $\mathfrak{spin}(1,3)_\C$-rep. & $\mathfrak{r} = \mathfrak{su}(2)_\C \oplus \mathfrak{u}(1)_\C$-rep. \\
-                \hline
-                $q$ & even & trivial & defining $\C^2$, charge $0$ \\
-                $\psi$ & odd & left-handed spinor $\C^2$ & trivial, charge $-1$ \\
-                $\bar\psi$ & odd & right-handed spinor $\C^2$ & trivial, charge $+1$ \\
-                \hline
-            \end{tabular}
-        \end{center}
-        One calls $q$ the \emph{scalars} and $\psi$ the \emph{hyperino}.
-        \item The \emph{(complexified) vector multiplet representation} of $\mathfrak{poin}_{d=3}^{\mathcal{N}=4}$ decomposes into a direct sum of tensor products of representations of $\mathfrak{spin}(1,2)_\C$ and $\mathfrak{r}$ as follows:
-        \begin{center}
-            \begin{tabular}{|l|c|c|c|}
-                \hline
-                field & parity & $\mathfrak{spin}(1,2)_\C$-rep. & $\mathfrak{r} = \mathfrak{su}(2)_H \oplus \mathfrak{su}(2)_C$-rep. \\
-                \hline
-                $A$ & even & vector $\C^3$ & (trivial, trivial) \\
+                $\sigma$ & even & trivial & (trivial, trivial) \\
                 $\phi$ & even & trivial & (trivial, adjoint $\C^3$) \\
-                $\lambda$ & odd & spinor $\C^2$ & (defining $\C^2$, defining $\C^2$) \\
-                $D$ & even & trivial & (adjoint $\C^3$, trivial) \\
+                $\lambda$ & odd & trivial & (defining $\C^2$, defining $\C^2$) \\
                 \hline
             \end{tabular}
         \end{center}
-        Here $\mathfrak{su}(2)_H$ and $\mathfrak{su}(2)_C$ denote the two (complexified) factors of $\mathfrak{r} \cong \mathfrak{so}(4)_\C$. One calls $A$ the \emph{gauge field}, $\phi$ the \emph{scalars}, $\lambda$ the \emph{gaugino}, and $D$ the \emph{auxiliary field}.
-        \item The \emph{(complexified) hypermultiplet representation} of $\mathfrak{poin}_{d=3}^{\mathcal{N}=4}$ decomposes into a direct sum of tensor products of representations of $\mathfrak{spin}(1,2)_\C$ and $\mathfrak{r}$ as follows:
+        Here $\mathfrak{su}(2)_H$ and $\mathfrak{su}(2)_C$ denote the two (complexified) factors of $\mathfrak{r} \cong \mathfrak{so}(4)_\C$. One calls $\sigma$ the \emph{dual photon}, $\phi$ the \emph{scalars}, and $\lambda$ the \emph{gaugino}.
+        \item The \emph{(complexified) massive hypermultiplet representation} of $\mathfrak{poin}_{d=3}^{\mathcal{N}=4}$ with central charge $Z \neq 0$: in the rest frame, its on-shell states decompose under the little group $\mathfrak{spin}(2) \cong \mathfrak{u}(1)$, whose eigenvalues are the spins, and the subalgebra $\mathfrak{r}_Z = \mathfrak{su}(2)_H \oplus \mathfrak{u}(1)_C$ of $\mathfrak{r}$ fixing $Z$ as follows:
         \begin{center}
             \begin{tabular}{|l|c|c|c|}
                 \hline
-                field & parity & $\mathfrak{spin}(1,2)_\C$-rep. & $\mathfrak{r} = \mathfrak{su}(2)_H \oplus \mathfrak{su}(2)_C$-rep. \\
+                field & parity & spin & $\mathfrak{r}_Z = \mathfrak{su}(2)_H \oplus \mathfrak{u}(1)_C$-rep. \\
                 \hline
-                $q$ & even & trivial & (defining $\C^2$, trivial) \\
-                $\psi$ & odd & spinor $\C^2$ & (trivial, defining $\C^2$) \\
+                $q$ & even & $0$ & (defining $\C^2$, charge $0$) \\
+                $\psi_+$ & odd & $+\tfrac12$ & (trivial, charge $+1$) \\
+                $\psi_-$ & odd & $-\tfrac12$ & (trivial, charge $-1$) \\
                 \hline
             \end{tabular}
         \end{center}
-        One calls $q$ the \emph{scalars} and $\psi$ the \emph{hyperino}.
+        One calls $q$ the \emph{scalars} and $\psi_\pm$ the \emph{hyperinos}. The signs of the spins are reversed if the sign of $Z$ is.
     \end{enumerate}
 \end{definition}
 
 \begin{remark}
-    For the vector multiplets, the description above describes the \emph{off-shell} degrees of freedom of the fields. Restricting to \emph{on-shell} degrees of freedom imposes additional relations, which for example eliminate the auxiliary field $D$. Hypermultiplets do not admit an off-shell formulation with finitely many auxiliary fields unless a central charge is present, so for them the tables list the on-shell field content.
+    The tables list on-shell states, i.e.\ the representations are realized on solutions of the equations of motion, and every multiplet has $4$ bosonic and $4$ fermionic real states. Of the $8$ supercharges, only $4$ act nontrivially on a massless multiplet, while on a massive hypermultiplet with central charge $Z$ the mass is fixed to $|Z|$ and the multiplet is short (BPS). Off-shell, the vector multiplets contain in addition an auxiliary field $D$ in the adjoint representation of $\mathfrak{su}(2)_\C$, $\mathfrak{su}(2)_\C$ and $\mathfrak{su}(2)_H$ in $d=5,4,3$, respectively, which is eliminated by its equation of motion; integrating it out produces the scalar potential whose vanishing locus is cut out by the hyperkähler moment map equations. In $d=3$, the gauge field $A$ carries a single on-shell degree of freedom, which is dualized to the periodic scalar $\sigma$; in $d=4$, the central charge $Z$ carries $\mathfrak{u}(1)_\C$-charge $\pm 2$, so that $\mathfrak{u}(1)_\C$ does not act on massive BPS states. Hypermultiplets do not admit an off-shell formulation with finitely many auxiliary fields unless a central charge is present.
 
     In a gauge theory, all fields of the vector multiplet additionally take values in the complexified adjoint representation $\mathfrak{g}$ of the gauge group. The fields of the hypermultiplets additionally take values in a complex vector space $W$ of even dimension with a symplectic form, i.e.\ a quaternionic representation of the gauge and flavor symmetries, compatible with a reality condition. A single hypermultiplet corresponds to $W = \C^2 \cong \mathbb{H}$, and below we will take $W = T^*V$.
 \end{remark}
