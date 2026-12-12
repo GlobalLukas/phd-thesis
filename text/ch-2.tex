@@ -36,7 +36,7 @@ This section is dedicated to explaining the physics terminology surrounding supe
         \begin{equation}
             \mathfrak{poin}_d^\mathcal{N} \coloneq (\mathfrak{spin}(1,d-1)_\C \oplus \mathfrak{r}) \ltimes \mathfrak{t}_d^\mathcal{N},
         \end{equation}
-        where $\mathfrak{r}$ is the stabilizer of $\Gamma_\C \otimes B$, also called the \emph{$R$-symmetry}.
+        where $\mathfrak{r}$ is the Lie algebra of $\mathfrak{spin}(1,d-1)_\C$-equivariant endomorphisms $X$ of $\Sigma$ that preserve the bracket, i.e.\ $(\Gamma_\C \otimes B)(Xs,t) + (\Gamma_\C \otimes B)(s,Xt) = 0$ for all $s,t \in \Sigma$. It is also called the \emph{$R$-symmetry}.
     \end{enumerate}
 \end{definition}
 
@@ -111,6 +111,32 @@ The general pattern that these super Lie algebras follow is explained in \cite{s
                 $q$ & even & trivial & defining $\C^2$, charge $0$ \\
                 $\psi$ & odd & left-handed spinor $\C^2$ & trivial, charge $-1$ \\
                 $\bar\psi$ & odd & right-handed spinor $\C^2$ & trivial, charge $+1$ \\
+                \hline
+            \end{tabular}
+        \end{center}
+        One calls $q$ the \emph{scalars} and $\psi$ the \emph{hyperino}.
+        \item The \emph{(complexified) vector multiplet representation} of $\mathfrak{poin}_{d=3}^{\mathcal{N}=4}$ decomposes into a direct sum of tensor products of representations of $\mathfrak{spin}(1,2)_\C$ and $\mathfrak{r}$ as follows:
+        \begin{center}
+            \begin{tabular}{|l|c|c|c|}
+                \hline
+                field & parity & $\mathfrak{spin}(1,2)_\C$-rep. & $\mathfrak{r} = \mathfrak{su}(2)_H \oplus \mathfrak{su}(2)_C$-rep. \\
+                \hline
+                $A$ & even & vector $\C^3$ & (trivial, trivial) \\
+                $\phi$ & even & trivial & (trivial, adjoint $\C^3$) \\
+                $\lambda$ & odd & spinor $\C^2$ & (defining $\C^2$, defining $\C^2$) \\
+                $D$ & even & trivial & (adjoint $\C^3$, trivial) \\
+                \hline
+            \end{tabular}
+        \end{center}
+        Here $\mathfrak{su}(2)_H$ and $\mathfrak{su}(2)_C$ denote the two (complexified) factors of $\mathfrak{r} \cong \mathfrak{so}(4)_\C$. One calls $A$ the \emph{gauge field}, $\phi$ the \emph{scalars}, $\lambda$ the \emph{gaugino}, and $D$ the \emph{auxiliary field}.
+        \item The \emph{(complexified) hypermultiplet representation} of $\mathfrak{poin}_{d=3}^{\mathcal{N}=4}$ decomposes into a direct sum of tensor products of representations of $\mathfrak{spin}(1,2)_\C$ and $\mathfrak{r}$ as follows:
+        \begin{center}
+            \begin{tabular}{|l|c|c|c|}
+                \hline
+                field & parity & $\mathfrak{spin}(1,2)_\C$-rep. & $\mathfrak{r} = \mathfrak{su}(2)_H \oplus \mathfrak{su}(2)_C$-rep. \\
+                \hline
+                $q$ & even & trivial & (defining $\C^2$, trivial) \\
+                $\psi$ & odd & spinor $\C^2$ & (trivial, defining $\C^2$) \\
                 \hline
             \end{tabular}
         \end{center}
