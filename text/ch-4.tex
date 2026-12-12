@@ -923,7 +923,7 @@ The commutation relations \eqref{eq:totalAlg} of the total $L$-operator coincide
 \begin{equation}\label{eq:traceFormula}
     H^\pm[n] \coloneq \Tr_{ab} P_{ab}^{t_b} L_a^{\text{tot}\pm} (\bar R_{ba}^{00}(q^{\mp})^{t_b} R_{ab}^{00}(q^{\mp})^{t_b} L_a^{\text{tot}\pm})^{n-1},
 \end{equation}
-where $P = \sum_{i,j=1}^N e_{ij} \otimes e_{ji}$ and the superscript $t_b$ denotes transposition in the auxiliary space $b$. In particular, we have $H^-[1] = \Tr L^{\text{tot}-}$, which coincides with the defining Hamiltonian of the trigonometric spin RS model introduced in \cite{arutyunov_spin_2026} and generates at the classical level the equations of motion found by Krichever and Zabrodin \cite{krichever_spin_1995}. We remark that in terms of the 4d $\mathcal{N}=2$ necklace quiver gauge theory, the Hamiltonian $H^-[1]$ corresponds to the 't Hooft line which has charge $\square$ under all gauge nodes \cite{maruyoshi_wilson-t_2021}.
+where $P = \sum_{i,j=1}^N e_{ij} \otimes e_{ji}$ and the superscript $t_b$ denotes transposition in the auxiliary space $b$. In particular, we have $H^-[1] = \Tr L^{\text{tot}-}$, which coincides with the defining Hamiltonian of the trigonometric spin RS model introduced in \cite{arutyunov_spin_2026} and generates at the classical level the equations of motion found by Krichever and Zabrodin \cite{krichever_spin_1995}. We remark that in terms of the 4d $\mathcal{N}=2$ necklace quiver gauge theory, the Hamiltonian $H^-[1]$ corresponds to the 't Hooft line which has charge $\square$ under all gauge nodes \cite{maruyoshi_wilsont_2021}.
 
 The Hamiltonians \eqref{eq:traceFormula} can be rewritten in terms of the generalized Macdonald operators
 \begin{equation}\label{eq:macdonald}
@@ -1225,11 +1225,11 @@ Importantly, however, the Hamiltonians $S^\pm[n]$ have the following property:
     for all $w \in W$. Since $\Delta$ is antisymmetric, \emph{i.e.}~$w \cdot \Delta = \operatorname{sgn}(w) \Delta$, it follows that $g$ is also antisymmetric. But antisymmetric Laurent polynomials are divisible by $\Delta$, and so $\frac{g}{\Delta}$ is a Laurent polynomial.
 \end{proof}
 
-In contrast, the paper \cite{lamers_spin-ruijsenaars_2022} defines an a priori distinct quantum trigonometric spin Ruijsenaars--Schneider model whose Hamiltonians are the spin Macdonald operators of Cherednik \cite{cherednik_induced_nodate, uglov_trigonometric_1995}. The spin Macdonald operators are matrix-valued difference operators acting on the physical state space
+In contrast, the paper \cite{lamers_spinruijsenaars_2022} defines an a priori distinct quantum trigonometric spin Ruijsenaars--Schneider model whose Hamiltonians are the spin Macdonald operators of Cherednik \cite{cherednik_induced_1994, uglov_trigonometric_1995}. The spin Macdonald operators are matrix-valued difference operators acting on the physical state space
 \begin{equation}\label{eq:phys_state_space}
     \C[X_1^{\pm 1},\dots,X_N^{\pm 1}] \otimes_{H_N} (\C^\ell)^{\otimes N},
 \end{equation}
-where the relative tensor product is taken with respect to certain left and right actions of the Hecke algebra $H_N$ of type $A_{N-1}$, see \cite[\S 3.1.1]{lamers_spin-ruijsenaars_2022} for details. The appearance of the per-particle state space $\C^\ell$ is interpreted as spin degrees of freedom which are \emph{compact}, \emph{i.e.}~valued in the vector representation $\C^\ell$. We now describe a reduction of our quantum trigonometric spin Ruijsenaars--Schneider model where each particle instead carries spin degrees of freedom valued in the vector representation $\C^\ell$.
+where the relative tensor product is taken with respect to certain left and right actions of the Hecke algebra $H_N$ of type $A_{N-1}$, see \cite[\S 3.1.1]{lamers_spinruijsenaars_2022} for details. The appearance of the per-particle state space $\C^\ell$ is interpreted as spin degrees of freedom which are \emph{compact}, \emph{i.e.}~valued in the vector representation $\C^\ell$. We now describe a reduction of our quantum trigonometric spin Ruijsenaars--Schneider model where each particle instead carries spin degrees of freedom valued in the vector representation $\C^\ell$.
 
 \begin{definition}
     \begin{enumerate}[label=(\roman*)]
@@ -1342,11 +1342,11 @@ we find $\sigma_{\boldsymbol{\beta}}(\varphi_{\boldsymbol{\alpha}}(Q)) = \delta_
     \end{equation}
     where $s_{ij}$ exchanges the particle positions $X_i$ and $X_j$, while $P_{ij}$ exchanges the $i$th and $j$th tensor factors of $(\C^\ell)^{\otimes N}$. Since $S^\pm[n]$ commutes with the action of $W$, it follows in particular that the reduced Hamiltonians $S_\textup{red}^\pm[n]$ commute with $s_{ij} P_{ij}$. We may therefore restrict to the subspace which is invariant under the particle exchange operators $s_{ij} P_{ij}$. We call this subspace the \emph{physical state space} of the model.
 
-    The tensor product over the Hecke algebra $H_N$ in \eqref{eq:phys_state_space} may equivalently be read as the subspace of $\C[X_1^{\pm 1},\dots,X_N^{\pm 1}] \otimes (\C^\ell)^{\otimes N}$ which is invariant under the particle exchange operators $s_{ij} \check R_{ij}(X_j/X_i)$, where $\check R(z)$ is the standard $R$-matrix of two vector representations of the quantum loop algebra, see \cite[\S 3.1.1]{lamers_spin-ruijsenaars_2022}. Following \cite{maillet_drinfeld_1996} in the case $\ell = 2$, there is a Drinfeld twist $F(z)$ such that
+    The tensor product over the Hecke algebra $H_N$ in \eqref{eq:phys_state_space} may equivalently be read as the subspace of $\C[X_1^{\pm 1},\dots,X_N^{\pm 1}] \otimes (\C^\ell)^{\otimes N}$ which is invariant under the particle exchange operators $s_{ij} \check R_{ij}(X_j/X_i)$, where $\check R(z)$ is the standard $R$-matrix of two vector representations of the quantum loop algebra, see \cite[\S 3.1.1]{lamers_spinruijsenaars_2022}. Following \cite{maillet_drinfeld_1996} in the case $\ell = 2$, there is a Drinfeld twist $F(z)$ such that
     \begin{equation}
         \check R_{12}(z) = F(z^{-1})^{-1} P_{12} F(z).
     \end{equation}
-    This Drinfeld twist therefore turns the particle exchange operators $s_{ij} P_{ij}$ into the particle exchange operators $s_{ij} \check R_{ij}(X_j/X_i)$. We conjecture that our Hamiltonians $S_\textup{red}^\pm[n]$ acting on the physical state space reproduce the spin Macdonald operators of \cite{cherednik_induced_nodate,uglov_trigonometric_1995,lamers_spin-ruijsenaars_2022} after this twist.
+    This Drinfeld twist therefore turns the particle exchange operators $s_{ij} P_{ij}$ into the particle exchange operators $s_{ij} \check R_{ij}(X_j/X_i)$. We conjecture that our Hamiltonians $S_\textup{red}^\pm[n]$ acting on the physical state space reproduce the spin Macdonald operators of \cite{cherednik_induced_1994,uglov_trigonometric_1995,lamers_spinruijsenaars_2022} after this twist.
 \end{remark}
 
 \section{Elliptic spin Ruijsenaars--Schneider model from 5d $\mathcal{N}=1$ gauge theory}\label{sec:ellipticCB}
@@ -1355,7 +1355,7 @@ we find $\sigma_{\boldsymbol{\beta}}(\varphi_{\boldsymbol{\alpha}}(Q)) = \delta_
 
 \section{Brane construction}\label{sec:branes}
 
-We recall the brane construction described in \cite[\S 5]{maruyoshi_wilson-t_2021}. We start out with $M$-theory on the eleven-dimensional spacetime
+We recall the brane construction described in \cite[\S 5]{maruyoshi_wilsont_2021}. We start out with $M$-theory on the eleven-dimensional spacetime
 \begin{equation*}
 \R_0 \times \R_{12}^2 \times_\epsilon S_3^1 \times_{-\epsilon} \R_{45}^2 \times S_6^1 \times \R_{789}^3 \times S_{10}^1,
 \end{equation*}
@@ -1420,7 +1420,7 @@ We then place $\ell$ M5 branes in dimensions 0,1,2,3,8,9 at positions $z^\alpha$
         $\ell$ M5 & $\times$ & $\times$ & $\times$ & $\times$ & & & & & $\times$ & $\times$ & \\
         M2 & & & & $\times$ & & & $\times$ & & $\times$ & &
     \end{tabular}
-    \caption[Brane construction]{Brane configuration of \cite[\S 5]{maruyoshi_wilson-t_2021}, drawn in the directions $x^6$, $x^{10}$ and $x^8$; the common directions $0,1,2,3$ are suppressed. The $N$ M5 branes wrap the torus $E_{6,10}$ (opposite edges of the fundamental domain are identified as indicated by the arrows), the $\ell$ M5 branes intersect it at the punctures $z^\alpha$, and the M2 brane wraps $S^1_6$ at $x^{10}=\theta$ and ends on the $N$ M5 branes. The table lists the directions spanned by each brane.}
+    \caption[Brane construction]{Brane configuration of \cite[\S 5]{maruyoshi_wilsont_2021}, drawn in the directions $x^6$, $x^{10}$ and $x^8$; the common directions $0,1,2,3$ are suppressed. The $N$ M5 branes wrap the torus $E_{6,10}$ (opposite edges of the fundamental domain are identified as indicated by the arrows), the $\ell$ M5 branes intersect it at the punctures $z^\alpha$, and the M2 brane wraps $S^1_6$ at $x^{10}=\theta$ and ends on the $N$ M5 branes. The table lists the directions spanned by each brane.}
     \label{fig:branes}
 \end{figure}
 
