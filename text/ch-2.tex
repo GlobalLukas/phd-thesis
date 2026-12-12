@@ -86,7 +86,7 @@ Quiver gauge theories generally provide a large class of tractably computable th
 
 \subsection{Poisson reduction}
 
-Suppose we are handed a Poisson manifold $(M,\{ -,- \}_M)$, which we interpret as the phase space of a classical system, on which some symmetries act. Following \cite{semenov-tian-shansky_dressing_1985,alekseev_symplectic_1994}, the action of the symmetry may be formalized by the notion of Poisson--Lie groups:
+Suppose we are handed a Poisson manifold $(M,\{ -,- \}_M)$, which we interpret as the phase space of a classical system, on which some symmetries act. Following \cite{semenovtianshansky_dressing_1985,alekseev_symplectic_1994}, the action of the symmetry may be formalized by the notion of Poisson--Lie groups:
 
 \begin{definition}
 	\begin{enumerate}[label=(\roman*)]
@@ -198,7 +198,7 @@ Suppose we are handed a Poisson manifold $(M,\{ -,- \}_M)$, which we interpret a
 		Trigonometric CM & $T^* \mathrm{GL}_N$ & \cite{kazhdan_hamiltonian_1978} \\
 		Elliptic CM & $T^* \mathfrak{gl}_N(z,\bar z)$ & \cite{gorsky_elliptic_1994} \\
 		Rational RS & $T^* \mathrm{GL}_N$ & \cite{fock_duality_2000} \\
-		Trigonometric RS & Heisenberg double of $\mathrm{GL}_N$ & \cite{feher_poisson-lie_2009} \\
+		Trigonometric RS & Heisenberg double of $\mathrm{GL}_N$ & \cite{feher_poissonlie_2009} \\
 		Trigonometric RS & $T^* \mathrm{GL}_N(t)$ & \cite{gorsky_relativistic_1995} \\
 		Elliptic RS & $T^* \mathrm{GL}_N(z,\bar z)$ & \cite{arutyunov_elliptic_1997} \\
 		Elliptic RS & Affine Heisenberg double of $\mathrm{GL}_N$ & \cite{arutyunov_elliptic_1997-1} \\
@@ -506,7 +506,7 @@ Let $G$ be a complex reductive algebraic group (the complexified gauge group) wi
 \end{prop}
 
 \begin{remark}
-	Proposition \ref{prop:finDimApprox} is the basis for any finite-dimensional approximations that are needed to define the Borel--Moore homological constructions rigorously. For the purposes of this thesis, we will sweep these technicalities under the rug. The interested reader can go back to the original reference \cite{braverman_towards_2018} for details.
+	Proposition \ref{prop:finDimApprox} is the basis for any finite-dimensional approximations that are needed to define the Borel--Moore homological constructions rigorously. For the purposes of this thesis, we will sweep these technicalities under the rug. The interested reader can go back to the original reference \cite{braverman_mathematical_2018} for details.
 \end{remark}
 
 \begin{definition}
@@ -517,7 +517,7 @@ Let $G$ be a complex reductive algebraic group (the complexified gauge group) wi
 	where $s \in \C_\hbar^\times$ acts on $\mathcal{O}$ by $t \mapsto st$ and $\hbar$ is the generator of $H_{\C_\hbar^\times}^\textup{BM}(\textup{pt}) = \C[\hbar]$. Then $\tilde G$ acts on $V_\mathcal{O}$ where $\C_\hbar^\times$ acts on $V$ with weight $\frac{\hbar}{2}$.
 \end{definition}
 
-\begin{definition}[\cite{braverman_towards_2018}]
+\begin{definition}[\cite{braverman_mathematical_2018}]
 	Equip $T_{G,V} \coloneq G_\mathcal{K} \times^{G_\mathcal{O}} V_\mathcal{O}$ with the natural action of $\tilde G$ from the left. There are $\tilde G$-equivariant maps
 	\begin{align}
 		\rho & \colon T_{G,V} \to V_\mathcal{K}, \qquad &&[g,v] \mapsto gv, \\
@@ -537,7 +537,7 @@ Let $G$ be a complex reductive algebraic group (the complexified gauge group) wi
 	The spaces $R_{G,V}^{\leq \lambda}$ serve as approximations for the full space $R_{G,V}$ in the same way $\overline{\textup{Gr}_G^\lambda}$ serve as approximations for $\textup{Gr}_G$.
 \end{remark}
 
-\begin{prop}[\cite{braverman_towards_2018}]
+\begin{prop}[\cite{braverman_mathematical_2018}]
 	The equivariant Borel--Moore homology $H_{\tilde G}^\textup{BM}(R_{G,V})$ comes equipped with a convolution product.
 \end{prop}
 
@@ -577,11 +577,11 @@ Let $G$ be a complex reductive algebraic group (the complexified gauge group) wi
 	The \emph{quantized Coulomb branch algebra} is $\mathfrak{C}_\hbar \coloneq H_{\tilde G}^\textup{BM}(R)$ equipped with the convolution product, which is an algebra over $\C[\hbar]$. The \emph{(classical) Coulomb branch algebra} is its specialization $\mathfrak{C} \coloneq \mathfrak{C}_\hbar/\hbar \mathfrak{C}_\hbar$.
 \end{definition}
 
-\begin{prop}[\cite{braverman_towards_2018}]
+\begin{prop}[\cite{braverman_mathematical_2018}]
 	The Coulomb branch algebra $\mathfrak{C}$ is commutative and has the structure of a Poisson algebra.
 \end{prop}
 
-\begin{definition}[\cite{braverman_towards_2018}]
+\begin{definition}[\cite{braverman_mathematical_2018}]
 	The \emph{Coulomb branch} is the affine complex Poisson variety
 	\begin{equation}
 		\mathfrak{M} \coloneq \operatorname{Spec} \mathfrak{C}.
@@ -619,7 +619,7 @@ Let $G$ be a complex reductive algebraic group (the complexified gauge group) wi
 	More generally, we obtain the following:
 \end{example}
 
-\begin{prop}[\cite{braverman_towards_2018}]
+\begin{prop}[\cite{braverman_mathematical_2018}]
 	Suppose $G' = G = T = (\C^\times)^N$ and $V=0$. Then $\mathfrak{C}_{\hbar,\textup{loc}} \coloneq H_{\tilde G}^\textup{BM}(R)_\textup{loc}$ is generated by the fixed point fundamental classes $[x^\lambda]$ for $\lambda \in X_*(T)$ as a right module over $\operatorname{Frac}(H_{\tilde G}^\textup{BM}(\text{pt})) = \C(\hbar,a_1,\dots,a_N)$. The convolution product is given by
 	\begin{equation}
 		(f_1(a) [x^{\lambda_1}]) * (f_2(a) [x^{\lambda_2}]) = f_1(a) f_2(a+\lambda_1 \hbar) [x^{\lambda_1 + \lambda_2}].
@@ -633,7 +633,7 @@ Let $G$ be a complex reductive algebraic group (the complexified gauge group) wi
 	exhibits $\mathfrak{C}_{\hbar,\textup{loc}}$ as an algebra of difference operators on $\C(\hbar,a_1,\dots,a_N)$.
 \end{prop}
 
-\begin{prop}[\cite{braverman_towards_2018,braverman_coulomb_2018}]
+\begin{prop}[\cite{braverman_mathematical_2018,braverman_coulomb_2018}]
 	Let $\mathbf{z} \colon R_{T,0} \to R_{T,V}$ be the zero section and let $\iota\colon R_{T,V} \to R_{G,V}$ be the abelianization map. Then
 	\begin{equation}
 		H_{\tilde G}^\textup{BM}(R_{G,V})_\textup{loc} \cong H_{\tilde T}^\textup{BM}(R_{G,V})_\textup{loc}^W \overset{(\iota_*)^{-1}}{\to} H_{\tilde T}^\textup{BM}(R_{T,V})_\textup{loc}^W \overset{\mathbf{z}^*}{\to} H_{\tilde T}^\textup{BM}(R_{T,0})_\textup{loc}^W \hookrightarrow H_{\tilde T}^\textup{BM}(R_{T,0})_\textup{loc}
@@ -750,11 +750,11 @@ We now restrict our attention to quiver gauge theories whose quiver is an ADE qu
 
 \subsection{$K$-theoretic and elliptic Coulomb branches}
 
-The BFN construction of Coulomb branches of 3d $\mathcal{N}=4$ gauge theories has natural trigonometric and elliptic deformations. Namely, instead of taking equivariant Borel--Moore homology of the BFN space $R_{G,V}$, we can take equivariant $K$-theory, or equivariant elliptic Borel--Moore homology. The former case is well-known, while the latter case is less explored. However, the description of Coulomb branches of quivers of (finite) type ADE in terms of the open zastava is known to generalize to the trigonometric and elliptic cases \cite{finkelberg_towards_2018,finkelberg_elliptic_2022}.
+The BFN construction of Coulomb branches of 3d $\mathcal{N}=4$ gauge theories has natural trigonometric and elliptic deformations. Namely, instead of taking equivariant Borel--Moore homology of the BFN space $R_{G,V}$, we can take equivariant $K$-theory, or equivariant elliptic Borel--Moore homology. The former case is well-known, while the latter case is less explored. However, the description of Coulomb branches of quivers of (finite) type ADE in terms of the open zastava is known to generalize to the trigonometric and elliptic cases \cite{finkelberg_cluster_2018,finkelberg_elliptic_2022}.
 
 Physically speaking, the trigonometric and elliptic deformations describe the Coulomb branches of 4d $\mathcal{N}=2$ and 5d $\mathcal{N}=1$ gauge theories on the compactified spacetimes $\R^3 \times S^1$ and $\R^3 \times T^2$. The fields in the effective three-dimensional theory then consist of infinite towers of Kaluza--Klein modes (Fourier modes of the fields along $S^1$ or $T^2$) and summing over them yields periodic or doubly quasi-periodic---\emph{i.e.} trigonometric or elliptic---functions, which are exactly the gauge covariant combinations of the fields under the large gauge group, as discussed in subsection~\ref{subsection:multiplets}.
 
-\begin{prop}[\cite{finkelberg_towards_2018,finkelberg_elliptic_2022}]
+\begin{prop}[\cite{finkelberg_cluster_2018,finkelberg_elliptic_2022}]
 	Let $Q$ be a quiver of finite type ADE with dimension vector $N_\bullet$ and $G,V$ the corresponding complexified gauge group and matter representation.
 	\begin{enumerate}[label=(\roman*)]
 	\item Then
