@@ -13,43 +13,48 @@
 \chapter{Mathematical background}\label{chap:background}
 
 \begin{chapterabstract}
-	This chapter is dedicated to the introduction of the necessary mathematical background used in the body of this thesis. Section~\ref{sec:susy} is a mini primer on supersymmetry for mathematicians. Section~\ref{sec:HamRed} discusses various methods of reducing algebras by symmetries relevant to chapter~\ref{chap:spinRSRed}. Specifically, we discuss Poisson reduction of a Poisson algebra by a Lie bialgebra, which in the special case of the trivial bialgebra structure reduces to ordinary Hamiltonian reduction, as well as quantum Hamiltonian reduction, which applies to Hopf algebras acting on non-commutative algebras. Section~\ref{sec:CB} discusses the construction of Coulomb branches following Braverman--Finkelberg--Nakajima relevant to chapter~\ref{chap:spinRSCB}.
+	This chapter is dedicated to the introduction of the necessary mathematical background used in the body of this thesis. Section~\ref{sec:susy} is a mini primer on supersymmetry for mathematicians. Section~\ref{sec:HamRed} discusses various methods of reducing Poisson manifolds and non-commutative algebras by symmetries relevant to chapter~\ref{chap:spinRSRed}. Specifically, we discuss Poisson reduction of a Poisson manifold by a Poisson--Lie group, which in the special case of the trivial Poisson--Lie structure reduces to ordinary Hamiltonian reduction, as well as quantum Hamiltonian reduction, which applies to Hopf algebras acting on non-commutative algebras. Section~\ref{sec:CB} discusses the construction of Coulomb branches following Braverman--Finkelberg--Nakajima relevant to chapter~\ref{chap:spinRSCB}.
 \end{chapterabstract}
 
 \section{Supersymmetric gauge theory}\label{sec:susy}
 
+A large part of this thesis concerns supersymmetric quiver gauge theories with eight supercharges. To familiarize the mathematical reader with this topic, we illustrate a few basic constructions assuming introductory knowledge of mathematics internal to the category of super vector spaces and the representation theory of $\mathrm{Spin}$ groups.
+
 \subsection{Vector multiplets and hypermultiplets}\label{subsection:multiplets}
 
-This section is dedicated to explaining the physics terminology surrounding supersymmetry with a more mathematical grounding. An exceedingly useful reference in this regard is \cite{deligne_quantum_1999}. Specifically, we will be concerned with a detailed description of the field content of supersymmetric field theories with eight supercharges in terms of the representation theory of the corresponding super Poincaré algebras in 3d, 4d, and 5d, which are the spacetime symmetries of the super Minkowski spacetimes $\R^{1,2|8}$, $\R^{1,3|8}$, and $\R^{1,4|8}$.
+This section is dedicated to explaining the physics terminology surrounding supersymmetry with a more mathematical grounding. An exceedingly useful reference in this regard is \cite{deligne_quantum_1999}. A detailed catalog of supersymmetry in various dimensions is also given in \cite{yu_crash_2026}. Specifically, we will be concerned with a detailed description of supersymmetric field theories with eight supercharges in terms of the representation theory of the corresponding super Poincaré algebras in 3d, 4d, and 5d, which are the spacetime symmetries of the super Minkowski spacetimes $\R^{1,2|8}$, $\R^{1,3|8}$, and $\R^{1,4|8}$.
 
 \begin{definition}
-    Let $d=3,4,5$ and $S$ an irreducible real spinorial representation of $\operatorname{Spin}(1,d-1)$. By \cite[Part 1, Notes on spinors, Theorem 6.1 (i)]{deligne_quantum_1999}, up to a real scalar, there exists a unique equivariant linear map $\Gamma\colon \operatorname{Sym}^2 S \to \R^{1,d-1}$. Let $\Sigma \coloneq S_\C \otimes \C^\mathcal{N}$, where $\C^\mathcal{N}$ is equipped with the standard bilinear form $B$ and let $C\colon \operatorname{Sym}^2 \Sigma \to \mathfrak{z}$ be an invariant linear map to a complex vector space $\mathfrak{z}$.
+    Let $d=3,4,5$ and $S$ an irreducible real spinorial representation of $\operatorname{Spin}(1,d-1)$. By \cite[Part 1, Notes on spinors, Theorem 6.1 (i)]{deligne_quantum_1999}, up to a real scalar, there exists a unique equivariant linear map $\Gamma\colon \operatorname{Sym}^2 S \to \R^{1,d-1}$. Let $\Sigma \coloneq S \otimes \R^\mathcal{N}$, where $\R^\mathcal{N}$ is equipped with the standard bilinear form $B$ and let $C\colon \operatorname{Sym}^2 \Sigma \to \mathfrak{z}$ be the projection onto the invariant subspace $\mathfrak{z} \subseteq \operatorname{Sym}^2 \Sigma$.
     \begin{enumerate}[label=(\roman*)]
-        \item The \emph{(complexified) centrally extended translation Lie superalgebra} is
+        \item The \emph{centrally extended translation Lie superalgebra} is
         \begin{equation}
-            \mathfrak{t}_d^\mathcal{N} \coloneq \C^d \oplus \mathfrak{z} \oplus \Pi \Sigma,
+            \mathfrak{t}_d^\mathcal{N} \coloneq \R^{1,d-1} \oplus \mathfrak{z} \oplus \Pi \Sigma,
         \end{equation}
-        where $\Pi$ reverses parity in the category of super vector spaces. The Lie superbracket is zero on any element of $\C^d \oplus \mathfrak{z}$ and is given by $(\Gamma_\C \otimes B) \oplus C$ on $\Pi\Sigma$.
-        \item The elements of the odd part $\Pi\Sigma$ are the \emph{supercharges}.
+        where $\Pi$ reverses parity in the category of super vector spaces. The Lie superbracket is zero on any element of $\R^{1,d-1} \oplus \mathfrak{z}$ and is given by $(\Gamma \otimes B) \oplus C$ on $\Pi\Sigma$.
+        \item The elements of $\R^{1,d-1}$ are the \emph{translations}.
         \item The elements of $\mathfrak{z}$ are the \emph{central charges}.
-        \item The \emph{(complexified) super Poincaré algebra} is the semidirect product
+        \item The elements of the odd part $\Pi\Sigma$ are the \emph{supercharges}.
+        \item The \emph{super Poincaré algebra} is the semidirect product
         \begin{equation}
-            \mathfrak{poin}_d^\mathcal{N} \coloneq (\mathfrak{spin}(1,d-1)_\C \oplus \mathfrak{r}) \ltimes \mathfrak{t}_d^\mathcal{N},
+            \mathfrak{poin}_d^\mathcal{N} \coloneq (\mathfrak{spin}(1,d-1) \oplus \mathfrak{r}) \ltimes \mathfrak{t}_d^\mathcal{N},
         \end{equation}
-        where $\mathfrak{r}$ is the Lie algebra of $\mathfrak{spin}(1,d-1)_\C$-equivariant endomorphisms $X$ of $\Sigma$ that preserve the bracket, i.e.\ $(\Gamma_\C \otimes B)(Xs,t) + (\Gamma_\C \otimes B)(s,Xt) = 0$ for all $s,t \in \Sigma$. It is also called the \emph{$R$-symmetry}.
+        where $\mathfrak{r}$ is the Lie algebra of equivariant endomorphisms of $\Sigma$ preserving $\Gamma \otimes B$, also called the \emph{$R$-symmetry}.
     \end{enumerate}
 \end{definition}
 
 \begin{example}
     \begin{enumerate}[label=(\roman*)]
-        \item In the case $d=3$, we take $S$ to be the Majorana spinor representation $\R^2$ of $\operatorname{Spin}(1,2)$ and take $\mathcal{N}=4$. In particular, there are $\dim_\C \Sigma = 8$ independent supercharges and $\mathfrak{r} = \mathfrak{so}(4)_\C \cong \mathfrak{su}(2)_\C \oplus \mathfrak{su}(2)_\C$.
-        \item In the case $d=4$, we take $S$ to be the real Majorana spinor representation $\C^2$ of $\operatorname{Spin}(1,3)$ and take $\mathcal{N}=2$. In particular, there are $\dim_\C \Sigma = 8$ independent supercharges and $\mathfrak{r} = \mathfrak{gl}(2)_\C = \mathfrak{su}(2)_\C \oplus \mathfrak{u}(1)_\C$.
-        \item In the case $d=5$, we take $S$ to be the symplectic Majorana spinor representation $\mathbb H^2$ of $\operatorname{Spin}(1,4)$ and take $\mathcal{N}=1$. In particular, there are $\dim_\C \Sigma = 8$ independent supercharges and $\mathfrak{r} = \mathfrak{sp}(2)_\C \cong \mathfrak{su}(2)_\C$.
+        \item In the case $d=5$, $S$ is the symplectic Majorana spinor representation $\mathbb H^2$ of $\operatorname{Spin}(1,4)$. Taking $\mathcal{N}=1$, there are $\dim_\R \Sigma = 8$ independent supercharges, $\mathfrak{r} = \mathfrak{sp}(2) \cong \mathfrak{su}(2)$, and $\mathfrak{z} \cong \R$, the trivial representation.
+        
+        \item In the case $d=4$, $S$ is the Majorana spinor representation $\C^2$ of $\operatorname{Spin}(1,3)$. Taking $\mathcal{N}=2$, there are $\dim_\R \Sigma = 8$ independent supercharges, $\mathfrak{r} = \mathfrak{u}(2) = \mathfrak{su}(2) \oplus \mathfrak{u}(1)$, and $\mathfrak{z} \cong \C$, which is trivial under the $\mathfrak{su}(2)$ factor of the $R$-symmetry and has weight 1 under $\mathfrak{u}(1)$.
+        
+        \item In the case $d=3$, $S$ is the Majorana spinor representation $\R^2$ of $\operatorname{Spin}(1,2)$. Taking $\mathcal{N}=4$, there are $\dim_\R \Sigma = 8$ independent supercharges, $\mathfrak{r} = \mathfrak{so}(4) \cong \mathfrak{su}(2)_H \oplus \mathfrak{su}(2)_C$, and $\mathfrak{z} \cong \R_H^3 \oplus \R_C^3$. Here, the subscripts distinguish between the two copies of $\mathfrak{su}(2)$ of the $R$-symmetry, respectively called the \emph{Higgs side} and \emph{Coulomb side}.
     \end{enumerate}
 \end{example}
 
 \begin{remark}
-The general pattern that these super Lie algebras follow is explained in \cite{strathdee_extended_1987}. Firstly, it contains the generators $J$ of the Lorentz algebra $\mathfrak{spin}(1,d-1)$, as well as the translations $P$. Secondly, it contains the odd supercharges $Q$ and the generators $R$ of the $R$-symmetry. Finally, there are the central charges $Z$, valued in a representation of the $R$-symmetry and commuting with everything else. The Lie superbracket follows the schematic form
+The general pattern that these super Lie algebras follow is recalled in \cite{strathdee_extended_1987}. Firstly, it contains the generators $J$ of the Lorentz algebra $\mathfrak{spin}(1,d-1)$, as well as the translations $P$. Secondly, it contains the odd supercharges $Q$ and the generators $R$ of the $R$-symmetry. Finally, there are the central charges $Z$, valued in a representation of the $R$-symmetry and commuting with everything else. The Lie superbracket follows the schematic form
 \begin{align}
 	[J,J] &= J, \qquad &[P,J] &= P, \qquad &[P,P] &= 0, \\
 	[Q,J] &= Q, \qquad &[Q,P] &= 0, \qquad &[Q,Q] &= P+Z, \\
@@ -58,109 +63,119 @@ The general pattern that these super Lie algebras follow is explained in \cite{s
 \end{align}
 \end{remark}
 
-\begin{definition}
+\begin{definition}[Wigner construction]
+    Let $P \in \R^{1,d-1}$ be a \emph{momentum vector}, which may be \emph{lightlike} ($P \cdot P = 0$) or \emph{timelike} ($P \cdot P = M^2 > 0$), and let $Z \in \mathfrak{z}$ be a central charge. Let $\mathfrak{spin}(1,d-1)_P$ and $\mathfrak{r}_Z$ be the corresponding stabilizing Lie subalgebras. A \emph{multiplet} of $\mathfrak{poin}_d^\mathcal{N}$ is an induced representation of the form
+    \begin{equation}
+        \operatorname{Ind}_{(\mathfrak{spin}(1,d-1)_P \oplus \mathfrak{r}_Z) \ltimes \mathfrak{t}_d^\mathcal{N}}^{\mathfrak{poin}_d^\mathcal{N}}(W),
+    \end{equation}
+    where $W$ is an irreducible representation of $(\mathfrak{spin}(1,d-1)_P \oplus \mathfrak{r}_Z) \ltimes \mathfrak{t}_d^\mathcal{N}$ on which translations and central charges act by $P$ and $Z$, respectively. If $P$ is lightlike, the multiplet is called \emph{massless}. If $P$ is timelike, the multiplet is called \emph{massive} with \emph{mass} $M$. If $P \cdot P = Z \cdot Z$, then the multiplet is called \emph{BPS}.
+\end{definition}
+
+\begin{example}
     \begin{enumerate}[label=(\roman*)]
-        \item The \emph{(complexified) massless vector multiplet representation} of $\mathfrak{poin}_{d=5}^{\mathcal{N}=1}$: at a fixed lightlike momentum, its on-shell states decompose under the little group $\mathfrak{spin}(3)_\C$ and $\mathfrak{r}$ as follows:
+        \item We consider multiplets of $\mathfrak{poin}_{d=5}^{\mathcal{N}=1}$. The \emph{massless vector multiplet} has $P \cdot P = 0, Z=0$ and is induced from a representation $W$ which decomposes into a direct sum of tensor products of representations of $\mathfrak{spin}(1,4)_P = \mathfrak{spin}(3)$ and $\mathfrak{r}_Z = \mathfrak{su}(2)$ as follows:
         \begin{center}
             \begin{tabular}{|l|c|c|c|}
                 \hline
-                field & parity & $\mathfrak{spin}(3)_\C$-rep. & $\mathfrak{r} = \mathfrak{su}(2)_\C$-rep. \\
+                field & parity & $\mathfrak{spin}(3)$-rep. & $\mathfrak{su}(2)$-rep. \\
                 \hline
-                $A$ & even & vector $\C^3$ & trivial \\
+                $A$ & even & vector $\R^3$ & trivial \\
                 $\phi$ & even & trivial & trivial \\
                 $\lambda$ & odd & spinor $\C^2$ & defining $\C^2$ \\
                 \hline
             \end{tabular}
         \end{center}
         One calls $A$ the \emph{gauge field}, $\phi$ the \emph{scalar}, and $\lambda$ the \emph{gaugino}.
-        \item The \emph{(complexified) massive hypermultiplet representation} of $\mathfrak{poin}_{d=5}^{\mathcal{N}=1}$ with central charge $Z \neq 0$: in the rest frame, its on-shell states decompose under the little group $\mathfrak{spin}(4)_\C \cong \mathfrak{su}(2)_\C \oplus \mathfrak{su}(2)_\C$ and $\mathfrak{r}_Z = \mathfrak{r}$ as follows:
+
+        On the other hand, the \emph{massive hypermultiplet} has $Z \cdot Z = P \cdot P = M^2 > 0$ and is induced from a representation $W$ which decomposes into a direct sum of tensor products of representations of $\mathfrak{spin}(1,4)_P = \mathfrak{spin}(4) \cong \mathfrak{su}(2) \oplus \mathfrak{su}(2)$ and $\mathfrak{r}_Z = \mathfrak{su}(2)$ as follows:
         \begin{center}
             \begin{tabular}{|l|c|c|c|}
                 \hline
-                field & parity & $\mathfrak{spin}(4)_\C$-rep. & $\mathfrak{r}_Z = \mathfrak{su}(2)_\C$-rep. \\
+                field & parity & $\mathfrak{su}(2) \oplus \mathfrak{su}(2)$-rep. & $\mathfrak{su}(2)$-rep. \\
                 \hline
                 $q$ & even & trivial & defining $\C^2$ \\
-                $\psi$ & odd & (spinor $\C^2$, trivial) & trivial \\
+                $\psi$ & odd & spinor $\C^2$, trivial & trivial \\
                 \hline
             \end{tabular}
         \end{center}
-        One calls $q$ the \emph{scalars} and $\psi$ the \emph{hyperino}. Which of the two factors of $\mathfrak{spin}(4)_\C$ acts on $\psi$ depends on the sign of $Z$.
-        \item The \emph{(complexified) massless vector multiplet representation} of $\mathfrak{poin}_{d=4}^{\mathcal{N}=2}$: at a fixed lightlike momentum, its on-shell states decompose under the little group $\mathfrak{so}(2)$, whose eigenvalues are the helicities, and $\mathfrak{r}$ as follows:
+        One calls $q$ the \emph{scalars} and $\psi$ the \emph{hyperino}.
+
+        \item We consider multiplets of $\mathfrak{poin}_{d=4}^{\mathcal{N}=2}$. The \emph{massless vector multiplet} again has $P \cdot P = 0, Z=0$ and is induced from a representation $W$ which decomposes into a direct sum of tensor products of representations of $\mathfrak{spin}(1,3)_P = \mathfrak{spin}(2)$ and $\mathfrak{r}_Z = \mathfrak{su}(2) \oplus \mathfrak{u}(1)$ as follows:
         \begin{center}
             \begin{tabular}{|l|c|c|c|}
                 \hline
-                field & parity & helicity & $\mathfrak{r} = \mathfrak{su}(2)_\C \oplus \mathfrak{u}(1)_\C$-rep. \\
+                field & parity & $\mathfrak{spin}(2)$-weight/helicity & $\mathfrak{su}(2) \oplus \mathfrak{u}(1)$-rep. \\
                 \hline
-                $A$ & even & $\pm 1$ & trivial, charge $0$ \\
-                $\phi$ & even & $0$ & trivial, charge $+2$ \\
-                $\bar\phi$ & even & $0$ & trivial, charge $-2$ \\
-                $\lambda$ & odd & $-\tfrac12$ & defining $\C^2$, charge $+1$ \\
-                $\bar\lambda$ & odd & $+\tfrac12$ & defining $\C^2$, charge $-1$ \\
+                $A$ & even & $\pm 1$ & trivial, weight $0$ \\
+                $\varphi$ & even & $0$ & trivial, weight $+2$ \\
+                $\bar \varphi$ & even & $0$ & trivial, weight $-2$ \\
+                $\lambda$ & odd & $-\tfrac12$ & defining $\C^2$, weight $+1$ \\
+                $\bar \lambda$ & odd & $+\tfrac12$ & defining $\C^2$, weight $-1$ \\
                 \hline
             \end{tabular}
         \end{center}
-        Here the $\mathfrak{u}(1)_\C$-charges are normalized such that the supercharges in the left-handed spinor representation have charge $-1$. One calls $A$ the \emph{gauge field}, $\phi$ the \emph{complex scalar}, and $\lambda$ the \emph{gaugino}.
-        \item The \emph{(complexified) massive hypermultiplet representation} of $\mathfrak{poin}_{d=4}^{\mathcal{N}=2}$ with central charge $Z \neq 0$: in the rest frame, its on-shell states decompose under the little group $\mathfrak{spin}(3)_\C$ and the subalgebra $\mathfrak{r}_Z = \mathfrak{su}(2)_\C$ of $\mathfrak{r}$ fixing $Z$ as follows:
+        One calls $A$ the \emph{gauge field}, $\varphi$ the \emph{scalar}, and $\lambda$ the \emph{gaugino}.
+
+        On the other hand, the \emph{massive hypermultiplet} has $Z \cdot Z = P \cdot P = M^2 > 0$ and is induced from a representation $W$ which decomposes into a direct sum of tensor products of representations of $\mathfrak{spin}(1,3)_P = \mathfrak{spin}(3)$ and $\mathfrak{r}_Z = \mathfrak{su}(2)$ as follows:
         \begin{center}
             \begin{tabular}{|l|c|c|c|}
                 \hline
-                field & parity & $\mathfrak{spin}(3)_\C$-rep. & $\mathfrak{r}_Z = \mathfrak{su}(2)_\C$-rep. \\
+                field & parity & $\mathfrak{spin}(3)$-rep. & $\mathfrak{su}(2)$-rep. \\
                 \hline
                 $q$ & even & trivial & defining $\C^2$ \\
                 $\psi$ & odd & spinor $\C^2$ & trivial \\
                 \hline
             \end{tabular}
         \end{center}
-        One calls $q$ the \emph{scalars} and $\psi$ the \emph{hyperino}.
-        \item The \emph{(complexified) massless vector multiplet representation} of $\mathfrak{poin}_{d=3}^{\mathcal{N}=4}$: at a fixed lightlike momentum, its on-shell states decompose under the (trivial) little group $\mathfrak{spin}(1)$ and $\mathfrak{r}$ as follows:
+        One again calls $q$ the \emph{scalars} and $\psi$ the \emph{hyperino}.
+
+        \item We consider multiplets of $\mathfrak{poin}_{d=3}^{\mathcal{N}=4}$. The \emph{massless vector multiplet} again has $P \cdot P = 0, Z=0$ and is induced from a representation $W$ which decomposes into a direct sum of tensor products of representations of $\mathfrak{spin}(1,2)_P = \mathfrak{spin}(1)$ and $\mathfrak{r}_Z = \mathfrak{su}(2)_H \oplus \mathfrak{su}(2)_C$ as follows:
         \begin{center}
             \begin{tabular}{|l|c|c|c|}
                 \hline
-                field & parity & $\mathfrak{spin}(1)$-rep. & $\mathfrak{r} = \mathfrak{su}(2)_H \oplus \mathfrak{su}(2)_C$-rep. \\
+                field & parity & $\mathfrak{spin}(1)$-rep. & $\mathfrak{su}(2)_H \oplus \mathfrak{su}(2)_C$-rep. \\
                 \hline
-                $\sigma$ & even & trivial & (trivial, trivial) \\
-                $\phi$ & even & trivial & (trivial, adjoint $\C^3$) \\
-                $\lambda$ & odd & trivial & (defining $\C^2$, defining $\C^2$) \\
+                $\sigma$ & even & trivial & trivial, trivial \\
+                $\phi$ & even & trivial & trivial, adjoint $\R^3$ \\
+                $\lambda$ & odd & trivial & defining $\C^2$, defining $\C^2$ \\
                 \hline
             \end{tabular}
         \end{center}
-        Here $\mathfrak{su}(2)_H$ and $\mathfrak{su}(2)_C$ denote the two (complexified) factors of $\mathfrak{r} \cong \mathfrak{so}(4)_\C$. One calls $\sigma$ the \emph{dual photon}, $\phi$ the \emph{scalars}, and $\lambda$ the \emph{gaugino}.
-        \item The \emph{(complexified) massive hypermultiplet representation} of $\mathfrak{poin}_{d=3}^{\mathcal{N}=4}$ with central charge $Z \neq 0$: in the rest frame, its on-shell states decompose under the little group $\mathfrak{spin}(2) \cong \mathfrak{u}(1)$, whose eigenvalues are the spins, and the subalgebra $\mathfrak{r}_Z = \mathfrak{su}(2)_H \oplus \mathfrak{u}(1)_C$ of $\mathfrak{r}$ fixing $Z$ as follows:
+        One calls $\sigma$ the \emph{dual photon}, $\phi$ the \emph{scalars}, and $\lambda$ the \emph{gaugino}.
+
+        On the other hand, the \emph{massive hypermultiplet} has $Z \cdot Z = P \cdot P = M^2 > 0$ and is induced from a representation $W$ which decomposes into a direct sum of tensor products of representations of $\mathfrak{spin}(1,2)_P = \mathfrak{spin}(2)$ and $\mathfrak{r}_Z = \mathfrak{su}(2)_H \oplus \mathfrak{u}(1)_C$ as follows:
         \begin{center}
             \begin{tabular}{|l|c|c|c|}
                 \hline
-                field & parity & spin & $\mathfrak{r}_Z = \mathfrak{su}(2)_H \oplus \mathfrak{u}(1)_C$-rep. \\
+                field & parity & $\mathfrak{spin}(2)$-weight & $\mathfrak{su}(2)_H \oplus \mathfrak{u}(1)_C$-rep. \\
                 \hline
-                $q$ & even & $0$ & (defining $\C^2$, charge $0$) \\
-                $\psi_+$ & odd & $+\tfrac12$ & (trivial, charge $+1$) \\
-                $\psi_-$ & odd & $-\tfrac12$ & (trivial, charge $-1$) \\
+                $q$ & even & $0$ & defining $\C^2$, weight $0$ \\
+                $\psi_+$ & odd & $+\tfrac12$ & trivial, weight $+1$ \\
+                $\psi_-$ & odd & $-\tfrac12$ & trivial, weight $-1$ \\
                 \hline
             \end{tabular}
         \end{center}
-        One calls $q$ the \emph{scalars} and $\psi_\pm$ the \emph{hyperinos}. The signs of the spins are reversed if the sign of $Z$ is.
+        One calls $q$ the \emph{scalars} and $\psi_\pm$ the \emph{hyperinos}.
     \end{enumerate}
-\end{definition}
+\end{example}
 
 \begin{remark}
-    The tables list on-shell states, i.e.\ the representations are realized on solutions of the equations of motion, and every multiplet has $4$ bosonic and $4$ fermionic real states. Of the $8$ supercharges, only $4$ act nontrivially on a massless multiplet, while on a massive hypermultiplet with central charge $Z$ the mass is fixed to $|Z|$ and the multiplet is short (BPS). Off-shell, the vector multiplets contain in addition an auxiliary field $D$ in the adjoint representation of $\mathfrak{su}(2)_\C$, $\mathfrak{su}(2)_\C$ and $\mathfrak{su}(2)_H$ in $d=5,4,3$, respectively, which is eliminated by its equation of motion; integrating it out produces the scalar potential whose vanishing locus is cut out by the hyperkähler moment map equations. In $d=3$, the gauge field $A$ carries a single on-shell degree of freedom, which is dualized to the periodic scalar $\sigma$; in $d=4$, the central charge $Z$ carries $\mathfrak{u}(1)_\C$-charge $\pm 2$, so that $\mathfrak{u}(1)_\C$ does not act on massive BPS states. Hypermultiplets do not admit an off-shell formulation with finitely many auxiliary fields unless a central charge is present.
-
-    In a gauge theory, all fields of the vector multiplet additionally take values in the complexified adjoint representation $\mathfrak{g}$ of the gauge group. The fields of the hypermultiplets additionally take values in a complex vector space $W$ of even dimension with a symplectic form, i.e.\ a quaternionic representation of the gauge and flavor symmetries, compatible with a reality condition. A single hypermultiplet corresponds to $W = \C^2 \cong \mathbb{H}$, and below we will take $W = T^*V$.
+    In a gauge theory with complexified gauge group $G$ and $\mathfrak{g} = \operatorname{Lie}(G)$, all fields of the vector multiplet additionally take values in the complexified adjoint representation $\mathfrak{g}$ of the gauge group. The fields of the hypermultiplets additionally take values in a complex vector space $W$ of even dimension with a symplectic form, \emph{i.e.}~a quaternionic representation of the gauge and flavor symmetries, compatible with a reality condition.
 \end{remark}
 
-{\color{red}
-In any such dimension, there are two particularly important representations that we want to focus on: \emph{vector multiplets} and \emph{hypermultiplets}. In 5d, the \emph{vector multiplet} comprises a gauge field $A$, a real-valued scalar field $\phi$, as well as fermionic fields\footnote{We will not need to discuss the fermionic (odd-graded) field content in detail for our purposes.}. On the other hand, the \emph{hypermultiplet} consists of a scalar field $q$ valued in the defining representation of $\mathrm{SU}(2)_R$, as well as fermionic fields.
+There is a unifying description of vector multiplets and hypermultiplets in $d=3,4,5$, starting with the multiplets in five dimensions and compactifying, \emph{i.e.}~replacing the spacetime $\R^{1,4}$ by $\R^{1,3} \times S^1$. This means that the fields are decomposed into Fourier modes along the compactification circle $S^1$.
 
-The field content of vector multiplets and hypermultiplets in 4d can be obtained by compactifying five dimensions on a circle $S^1$. This means that all fields are decomposed into Fourier modes along the compactification circle $S^1$. In particular, the zero mode of the gauge field $A = (A_0,\dots,A_4)$ of the 5d vector multiplet splits into a 4d gauge field $A_\text{4d} = (A_0,\dots,A_3)$ and a 4d scalar field $A_4$, which combines with the real-valued scalar field $\phi$ to yield a complex scalar field
+We discuss the behavior of the even-parity part of the vector multiplets under compactification in more detail: The zero mode of the $d=5$ gauge field $A = (A_0,\dots,A_4)$ of the vector multiplet splits into a $d=4$ gauge field $A_{d=4} = (A_0,\dots,A_3)$ and a $d=4$ scalar field $A_4$, which combines with the real-valued scalar field $\phi$ to yield the complex conjugate scalar fields
 \begin{equation}
-	\varphi \coloneq \phi + \I A_4.
+	\varphi \coloneq \phi + \I A_4, \qquad \bar \varphi \coloneq \phi - \I A_4.
 \end{equation}
-In the presence of a compactification circle of non-zero radius, the large gauge group acts on $A_4$ as follows:
+If the compactification circle has radius $R$ then the large gauge group acts on $A_4$ as follows:
 \begin{equation}
 	A_4 \mapsto A_4 + n/R, \qquad n \in \Z.
 \end{equation}
-Gauge invariant combinations of the complex scalar field $\varphi$ thus become functions of $\exp(2\pi R \varphi)$. This mechanism will also be relevant later for the description of $K$-theoretic Coulomb branches. The 4d hypermultiplet remains a scalar field valued in the defining representation of $\mathrm{SU}(2)_R$.
+Gauge invariant combinations of the complex scalar field $\varphi$ thus become functions of $\exp(2\pi R \varphi)$.
 
-We can instead also compactify the 5d field theory on a torus $T^2$ of non-zero volume with modular parameter $\tau$ (an elliptic curve). In this case, the zero mode of the 5d gauge field $A$ of the 5d vector multiplet splits into a 3d gauge field $A_\text{3d} = (A_0,A_1,A_2)$ and a 3d complex scalar
+We can instead also replace the spacetime $\R^{1,4}$ by $\R^{1,2} \times T^2$, where the torus $T^2$ is taken to have non-zero volume and modular parameter $\tau$ (giving a complex structure and making $T^2$ an elliptic curve). In this case, the zero mode of the $d=5$ gauge field $A$ of the vector multiplet splits into a $d=3$ gauge field $A_{d=3} = (A_0,A_1,A_2)$ and a $d=3$ complex scalar
 \begin{equation}
 	\varphi \coloneq A_3 + \tau A_4,
 \end{equation}
@@ -168,15 +183,17 @@ which in the presence of the compactification torus gets acted upon as
 \begin{equation}
 	\varphi \mapsto \varphi + n + \tau m, \qquad n,m \in \Z
 \end{equation}
-by the large gauge group. Gauge covariant combinations must thus be expressed in terms of theta functions $\theta(\varphi;\tau)$. The scalar field $\phi$ in the vector multiplet remains a scalar field, and the scalar in the 3d hypermultiplet are valued in the defining representation of $\mathrm{SU}(2)_H$.}
+by the large gauge group. Gauge covariant combinations must thus be expressed in terms of theta functions $\theta(\varphi;\tau)$.
 
-With this in hand, we have the following recipe for constructing 5d $\mathcal{N}=1$, 4d $\mathcal{N}=2$, and 3d $\mathcal{N}=4$ supersymmetric gauge theories. The gauge group---a choice of a compact Lie group $G_c$---gives rise to a massless vector multiplet valued in the adjoint representation of $G_c$. Given a complex representation $V$ of the complexified gauge group $G$, called the \emph{matter representation}, we can then add possibly massive hypermultiplets---called \emph{matter content}---valued in the cotangent representation $T^* V$, which is a \emph{quaternionic} representation on which $\mathrm{SU}(2)_R$ or $\mathrm{SU}(2)_H$ act by unit quaternions. Given this field content, there is then an essentially unique action functional which is invariant under the action of the super-Poincaré and gauge group actions.
+With this in hand, we have the following recipe for constructing 5d $\mathcal{N}=1$, 4d $\mathcal{N}=2$, and 3d $\mathcal{N}=4$ supersymmetric gauge theories. The gauge group---a choice of a compact Lie group $G_c$---gives rise to a massless vector multiplet valued in the adjoint representation of $G_c$. Given a complex representation $V$ of the complexified gauge group $G$, called the \emph{matter representation}, we can then add possibly massive hypermultiplets---called \emph{matter content}---valued in the cotangent representation $T^* V$, which is a \emph{quaternionic} representation on which $\mathrm{SU}(2)_R$ or $\mathrm{SU}(2)_H$ act by unit quaternions. There is then an essentially unique action functional which is invariant under the action of the super-Poincaré and gauge group actions.
 
-Of course, there are many more supersymmetric quantum field theories which do not fall under this construction, which however still retain some of the flavor of gauge theories. Many of these do not even have a description in terms of an action functional, including, but not restricted to, Argyres--Douglas theories \cite{argyres_new_1995}, which do not possess natural weak-coupling descriptions. Computations in these theories are thus restricted to their non-perturbative content, such as the Seiberg--Witten torus fibration and Coulomb branches. The class of supersymmetric quantum field theories which will be discussed in this thesis and generically does not fall under the construction described above are the theories of class $\mathcal{S}$ and $\mathcal{S}_k$, which we briefly mentioned in the introduction. They are constructed by compactifying the 6d $\mathcal{N}=(2,0)$ superconformal field theory of type $A_{N-1}$ or the 6d $\mathcal{N}=(1,0)$ superconformal field theory of type $(A_{N-1},A_{k-1})$, respectively, on a punctured Riemann surface. As discussed in the introduction, the Coulomb branches of class $\mathcal{S}$ theories have rigorous mathematical definitions in terms of Hitchin moduli spaces and character varieties.
+Of course, there are many more supersymmetric quantum field theories which do not fall under this construction, which however still retain some of the flavor of gauge theories. Many of these do not even have a description in terms of an action functional, including, but not restricted to, Argyres--Douglas theories \cite{argyres_new_1995}, which do not possess natural weak-coupling descriptions. Computations in these theories are thus restricted to their non-perturbative content, such as the Seiberg--Witten torus fibration and Coulomb branches.
+
+There is a class of supersymmetric quantum field theories which will be discussed in this thesis but generically does not fall under the construction described above. These are the theories of class $\mathcal{S}$ and $\mathcal{S}_k$, which we briefly mentioned in the introduction. They are constructed by compactifying the 6d $\mathcal{N}=(2,0)$ superconformal field theory of type $A_{N-1}$ or the 6d $\mathcal{N}=(1,0)$ superconformal field theory of type $(A_{N-1},A_{k-1})$, respectively, on a punctured Riemann surface. While it is hard (or even impossible) to make Lagrangian aspects of these theories mathematically rigorous, some non-perturbative aspects are amenable to mathematically rigorous methods. For example, the Coulomb branches of class $\mathcal{S}$ theories have rigorous mathematical definitions in terms of Hitchin moduli spaces and character varieties.
 
 \subsection{Quiver gauge theories}
 
-Quiver gauge theories with 5d $\mathcal{N}=1$, 4d $\mathcal{N}=2$, or 3d $\mathcal{N}=4$ supersymmetry are supersymmetric gauge theories whose gauge group and matter content are determined by the data of a quiver with a dimension vector as follows.
+Quiver gauge theories with 5d $\mathcal{N}=1$, 4d $\mathcal{N}=2$, or 3d $\mathcal{N}=4$ supersymmetry are supersymmetric gauge theories constructed along the lines laid out in the preceding section. Specifically, their gauge group and matter content are determined by the data of a quiver with a dimension vector as follows.
 
 \begin{definition}
 	\begin{enumerate}[label=(\roman*)]
@@ -197,7 +214,11 @@ Quiver gauge theories with 5d $\mathcal{N}=1$, 4d $\mathcal{N}=2$, or 3d $\mathc
 
 In this way, the data of a quiver $Q$ and a dimension vector $N_\bullet$ define a supersymmetric gauge theory with gauge group $G_c$ (determining the vector multiplets, which have to be valued in the adjoint representation of $G_c$) and hypermultiplets valued in the cotangent representation $T^* V$.
 
-Quiver gauge theories generally provide a large class of tractably computable theories, which furnish a useful testing ground for establishing and testing conjectures. A particularly nice example of an invariant that can be computed simply from the data of the quiver is the moduli space of Higgs vacua of the quiver gauge theory, or \emph{Higgs branch} for short. Concretely, it is the hyperkähler variety defined as the hyperkähler quotient which is the Hamiltonian reduction of (a certain stable locus of) $T^* V$ by the complexified gauge group $G$. The precise construction of \emph{Hamiltonian reductions} is the topic of the next section.
+Quiver gauge theories generally provide a large class of tractably computable theories, which furnish a useful testing ground for establishing and testing conjectures. A particularly nice example of an invariant that can be computed simply from the data of the quiver is the moduli space of Higgs vacua of the quiver gauge theory, or \emph{Higgs branch} for short. Concretely, it is the hyperkähler variety defined as the hyperkähler quotient which is the Hamiltonian reduction
+\begin{equation}
+    T^* V \hred G
+\end{equation}
+of (a certain stable locus of) $T^* V$ by the complexified gauge group $G$. The precise definition of \emph{Hamiltonian reduction} is the topic of the next section.
 
 \section{Hamiltonian reduction}\label{sec:HamRed}
 
@@ -464,7 +485,7 @@ The main property that makes quantum Hamiltonian reduction useful to us is that 
 
 As discussed in section \ref{sec:motivation} of the introduction, the Coulomb branch of a 3d $\mathcal{N}=4$ gauge theory---with compact gauge group $G_c$ and matter in the hypermultiplet representation $T^* V$ for some representation $V$ of the complexification $G$ of $G_c$---is the moduli space of vacua where the scalars inside the vector multiplets acquire non-zero expectation values.
 
-Classically speaking, the Coulomb branch is described by the quotient $(\R^3 \times S^1)^{\operatorname{rk} G}/W$, parametrized by the three real scalars of the vector multiplet together with the dual photon of section \ref{sec:motivation} modulo the action of the Weyl group $W$. Quantum mechanically, this description has to be corrected, and finding the correct algebra of functions on the Coulomb branch was a long-standing open problem. A leap of progress was made when Cremonesi--Hanany--Zaffaroni found the \emph{monopole formula} \cite{cremonesi_monopole_2014}, which gives the Hilbert series of the algebra of functions on the Coulomb branch. However, the monopole formula is only a character, and says little about the Coulomb branch as a variety. Subsequently, the construction of Braverman, Finkelberg, Nakajima (BFN), and others supplied the algebra structure, recovering the monopole formula as a Hilbert series.
+Classically speaking, the Coulomb branch is described by the quotient $(\R^3 \times S^1)^{\operatorname{rk} G}/W$, parametrized by the three real scalars of the vector multiplet together with the dual photon of section \ref{sec:motivation} modulo the action of the Weyl group $W$. Quantum mechanically, this description has to be corrected, and finding the correct algebra of functions on the Coulomb branch was a long-standing open problem. A leap of progress was made when Cremonesi--Hanany--Zaffaroni found the \emph{monopole formula} \cite{cremonesi_monopole_2014}, which gives the Hilbert series of the algebra of functions on the Coulomb branch. However, the monopole formula is only the Hilbert series, and does not determine the Coulomb branch as a variety. Subsequently, the construction of Braverman, Finkelberg, Nakajima (BFN), and others supplied the algebra structure, recovering the monopole formula as a Hilbert series.
 
 The BFN construction employs the machinery of equivariant Borel--Moore homology of certain infinite-dimensional spaces to solve this problem. The following subsections are meant to familiarize the reader with the basics of their construction.
 
