@@ -64,12 +64,16 @@ The general pattern that these super Lie algebras follow is recalled in \cite{st
 \end{remark}
 
 \begin{definition}[Wigner construction]
-    Let $P \in \R^{1,d-1}$ be a \emph{momentum vector}, which may be \emph{lightlike} ($P \cdot P = 0$) or \emph{timelike} ($P \cdot P = M^2 > 0$), and let $Z \in \mathfrak{z}$ be a central charge. Let $\mathfrak{spin}(1,d-1)_P$ and $\mathfrak{r}_Z$ be the corresponding stabilizing Lie subalgebras. A \emph{multiplet} of $\mathfrak{poin}_d^\mathcal{N}$ is a representation obtained by induction on the level of supergroups from an irreducible representation of $(\mathfrak{spin}(1,d-1)_P \oplus \mathfrak{r}_Z) \ltimes \mathfrak{t}_d^\mathcal{N}$ on which translations and central charges act by $P$ and $Z$, respectively. If $P$ is lightlike, the multiplet is called \emph{massless}. If $P$ is timelike, the multiplet is called \emph{massive} with \emph{mass} $M$. If $M = |Z|$, where $|Z|$ is the norm of the endomorphism of \todo{tba}, then the multiplet is called \emph{BPS}.
+    Let $P \in \R^{1,d-1}$ be a \emph{momentum vector}, which may be \emph{lightlike} ($P \cdot P = 0$) or \emph{timelike} ($P \cdot P = M^2 > 0$), and let $Z \in \mathfrak{z}$ be a central charge. Let $\mathfrak{spin}(1,d-1)_P$ and $\mathfrak{r}_Z$ be the corresponding stabilizing Lie subalgebras. A \emph{multiplet} of $\mathfrak{poin}_d^\mathcal{N}$ is a representation obtained by induction on the level of supergroups from an irreducible representation of $(\mathfrak{spin}(1,d-1)_P \oplus \mathfrak{r}_Z) \ltimes \mathfrak{t}_d^\mathcal{N}$ on which translations and central charges act by $P$ and $Z$, respectively. If $P$ is lightlike, the multiplet is called \emph{massless} with \emph{mass} $M = 0$. If $P$ is timelike, the multiplet is called \emph{massive} with \emph{mass} $M > 0$.
 \end{definition}
+
+\begin{remark}
+    Suppose we are given a multiplet that is induced from a unitary representation. For fixed $P$ and $Z$ and any supercharge $Q$, since $[Q,Q^\dagger] = QQ^\dagger + Q^\dagger Q$ is a positive-semidefinite operator, it follows that $[Q,Q^\dagger] = (\Gamma \otimes B)(Q,Q^\dagger) + C(Q,Q^\dagger)$ acts by a non-negative scalar. This scalar is non-negative for all $Q$ if and only if $M \geq |Z|$ for a unique scalar $|Z|$. The multiplet is called \emph{BPS} if $M = |Z|$.
+\end{remark}
 
 \begin{example}
     \begin{enumerate}[label=(\roman*)]
-        \item We consider multiplets of $\mathfrak{poin}_{d=5}^{\mathcal{N}=1}$. The \emph{massless vector multiplet} has $P \cdot P = 0, Z=0$, and is induced from a representation $W$ which decomposes into a direct sum of tensor products of representations of $\mathfrak{spin}(1,4)_P = \mathfrak{spin}(3) \ltimes \R^3$ (where $\R^3$ acts trivially) and $\mathfrak{r}_Z = \mathfrak{su}(2)$ as follows:
+        \item We consider multiplets of $\mathfrak{poin}_{d=5}^{\mathcal{N}=1}$. The \emph{massless vector multiplet} has $P \cdot P = 0, Z=0$, and is induced from the representation which decomposes into a direct sum of tensor products of representations of $\mathfrak{spin}(1,4)_P = \mathfrak{spin}(3) \ltimes \R^3$ (where $\R^3$ acts trivially) and $\mathfrak{r}_Z = \mathfrak{su}(2)$ as follows:
         \begin{center}
             \begin{tabular}{|l|c|c|c|}
                 \hline
@@ -83,7 +87,7 @@ The general pattern that these super Lie algebras follow is recalled in \cite{st
         \end{center}
         One calls $A$ the \emph{gauge field}, $\phi$ the \emph{scalar}, and $\lambda$ the \emph{gaugino}.
 
-        On the other hand, the \emph{massive hypermultiplet} has $P \cdot P = M^2 > 0,|Z|=M$, and is induced from a representation $W$ which decomposes into a direct sum of tensor products of representations of $\mathfrak{spin}(1,4)_P = \mathfrak{spin}(4) \cong \mathfrak{su}(2) \oplus \mathfrak{su}(2)$ and $\mathfrak{r}_Z = \mathfrak{su}(2)$ as follows:
+        On the other hand, the \emph{massive hypermultiplet} has $P \cdot P = M^2 > 0,|Z|=M$, and is induced from the representation which decomposes into a direct sum of tensor products of representations of $\mathfrak{spin}(1,4)_P = \mathfrak{spin}(4) \cong \mathfrak{su}(2) \oplus \mathfrak{su}(2)$ and $\mathfrak{r}_Z = \mathfrak{su}(2)$ as follows:
         \begin{center}
             \begin{tabular}{|l|c|c|c|}
                 \hline
@@ -96,7 +100,7 @@ The general pattern that these super Lie algebras follow is recalled in \cite{st
         \end{center}
         One calls $q$ the \emph{scalars} and $\psi$ the \emph{hyperino}.
 
-        \item We consider multiplets of $\mathfrak{poin}_{d=4}^{\mathcal{N}=2}$. The \emph{massless vector multiplet} again has $P \cdot P = 0, Z=0$, and is induced from a representation $W$ which decomposes into a direct sum of tensor products of representations of $\mathfrak{spin}(1,3)_P = \mathfrak{spin}(2) \ltimes \R^2$ (where $\R^2$ acts trivially) and $\mathfrak{r}_Z = \mathfrak{su}(2) \oplus \mathfrak{u}(1)$ as follows:
+        \item We consider multiplets of $\mathfrak{poin}_{d=4}^{\mathcal{N}=2}$. The \emph{massless vector multiplet} again has $P \cdot P = 0, Z=0$, and is induced from the representation which decomposes into a direct sum of tensor products of representations of $\mathfrak{spin}(1,3)_P = \mathfrak{spin}(2) \ltimes \R^2$ (where $\R^2$ acts trivially) and $\mathfrak{r}_Z = \mathfrak{su}(2) \oplus \mathfrak{u}(1)$ as follows:
         \begin{center}
             \begin{tabular}{|l|c|c|c|}
                 \hline
@@ -110,9 +114,9 @@ The general pattern that these super Lie algebras follow is recalled in \cite{st
                 \hline
             \end{tabular}
         \end{center}
-        One calls $A$ the \emph{gauge field}, $\varphi$ the \emph{scalar}, and $\lambda$ the \emph{gaugino}.
+        Here the $\mathfrak{u}(1)$-weights are normalized such that the left-handed supercharges have weight $-1$. One calls $A$ the \emph{gauge field}, $\varphi$ the \emph{scalar}, and $\lambda$ the \emph{gaugino}.
 
-        On the other hand, the \emph{massive hypermultiplet} has $P \cdot P = M^2 > 0, |Z| = M$, and is induced from a representation $W$ which decomposes into a direct sum of tensor products of representations of $\mathfrak{spin}(1,3)_P = \mathfrak{spin}(3)$ and $\mathfrak{r}_Z = \mathfrak{su}(2)$ as follows:
+        On the other hand, the \emph{massive hypermultiplet} has $P \cdot P = M^2 > 0, |Z| = M$, and is induced from the representation which decomposes into a direct sum of tensor products of representations of $\mathfrak{spin}(1,3)_P = \mathfrak{spin}(3)$ and $\mathfrak{r}_Z = \mathfrak{su}(2)$ as follows:
         \begin{center}
             \begin{tabular}{|l|c|c|c|}
                 \hline
@@ -125,7 +129,7 @@ The general pattern that these super Lie algebras follow is recalled in \cite{st
         \end{center}
         One again calls $q$ the \emph{scalars} and $\psi$ the \emph{hyperino}.
 
-        \item We consider multiplets of $\mathfrak{poin}_{d=3}^{\mathcal{N}=4}$. In this case, we decompose $Z \in \mathfrak{z} = \R_H^3 \oplus \R_C^3$ into $Z = Z_H + Z_C$. The \emph{massless vector multiplet} again has $P \cdot P = 0, Z_H = Z_C = 0$, and is induced from a representation $W$ which decomposes into a direct sum of tensor products of representations of $\mathfrak{spin}(1,2)_P = \mathfrak{spin}(1) \ltimes \R$ (where $\R$ acts trivially) and $\mathfrak{r}_Z = \mathfrak{su}(2)_H \oplus \mathfrak{su}(2)_C$ as follows:
+        \item We consider multiplets of $\mathfrak{poin}_{d=3}^{\mathcal{N}=4}$. In this case, we decompose $Z \in \mathfrak{z} = \R_H^3 \oplus \R_C^3$ into $Z = Z_H + Z_C$. The \emph{massless vector multiplet} again has $P \cdot P = 0, Z_H = Z_C = 0$, and is induced from the representation which decomposes into a direct sum of tensor products of representations of $\mathfrak{spin}(1,2)_P = \mathfrak{spin}(1) \ltimes \R$ (where $\R$ acts trivially) and $\mathfrak{r}_Z = \mathfrak{su}(2)_H \oplus \mathfrak{su}(2)_C$ as follows:
         \begin{center}
             \begin{tabular}{|l|c|c|c|}
                 \hline
@@ -139,7 +143,7 @@ The general pattern that these super Lie algebras follow is recalled in \cite{st
         \end{center}
         One calls $\sigma$ the \emph{dual photon}, $\phi$ the \emph{scalars}, and $\lambda$ the \emph{gaugino}.
 
-        On the other hand, the \emph{massive hypermultiplet} has $P \cdot P = M^2 > 0, Z_H = 0, |Z_C|=M$, and is induced from a representation $W$ which decomposes into a direct sum of tensor products of representations of $\mathfrak{spin}(1,2)_P = \mathfrak{spin}(2)$ and $\mathfrak{r}_Z = \mathfrak{su}(2)_H \oplus \mathfrak{u}(1)_C$ as follows:
+        On the other hand, the \emph{massive hypermultiplet} has $P \cdot P = M^2 > 0, Z_H = 0, |Z_C|=M$, and is induced from the representation which decomposes into a direct sum of tensor products of representations of $\mathfrak{spin}(1,2)_P = \mathfrak{spin}(2)$ and $\mathfrak{r}_Z = \mathfrak{su}(2)_H \oplus \mathfrak{u}(1)_C$ as follows:
         \begin{center}
             \begin{tabular}{|l|c|c|c|}
                 \hline
@@ -159,9 +163,7 @@ The general pattern that these super Lie algebras follow is recalled in \cite{st
     In a gauge theory with compact gauge group $G_c$, all fields of the vector multiplet additionally take values in the adjoint representation of the gauge group. The fields of the hypermultiplets additionally take values in a complex vector space $W$ of even dimension with a symplectic form, \emph{i.e.}~a quaternionic representation of the gauge group.
 \end{remark}
 
-There is a unifying description of vector multiplets and hypermultiplets in $d=3,4,5$, starting with the multiplets in five dimensions and compactifying, \emph{i.e.}~replacing the spacetime $\R^{1,4}$ by $\R^{1,3} \times S^1$. This means that the fields are decomposed into Fourier modes along the compactification circle $S^1$.
-
-We discuss the behavior of the even-parity part of the vector multiplets under compactification in more detail: The zero mode of the $d=5$ gauge field $A = (A_0,\dots,A_4)$ of the vector multiplet splits into a $d=4$ gauge field $A_{d=4} = (A_0,\dots,A_3)$ and a $d=4$ scalar field $A_4$, which combines with the real-valued scalar field $\phi$ to yield the complex conjugate scalar fields
+There is a unifying description of vector multiplets and hypermultiplets in $d=3,4,5$, starting with the multiplets in five dimensions and compactifying, \emph{i.e.}~replacing the spacetime $\R^{1,4}$ by $\R^{1,3} \times S^1$. This means that the fields are decomposed into Fourier modes along the compactification circle $S^1$. We discuss the behavior of the even-parity part of the vector multiplets under compactification in more detail: The zero mode of the $d=5$ gauge field $A = (A_0,\dots,A_4)$ of the vector multiplet splits into a $d=4$ gauge field $A_{d=4} = (A_0,\dots,A_3)$ and a $d=4$ scalar field $A_4$, which combines with the real-valued scalar field $\phi$ to yield the complex conjugate scalar fields
 \begin{equation}
 	\varphi \coloneq \phi + \I A_4, \qquad \bar \varphi \coloneq \phi - \I A_4.
 \end{equation}
@@ -185,11 +187,11 @@ With this in hand, we have the following recipe for constructing 5d $\mathcal{N}
 
 Of course, there are many more supersymmetric quantum field theories which do not fall under this construction, which however still retain some of the flavor of gauge theories. Many of these do not even have a description in terms of an action functional, including, but not restricted to, Argyres--Douglas theories \cite{argyres_new_1995}, which do not possess natural weak-coupling descriptions. Computations in these theories are thus restricted to their non-perturbative content, such as the Seiberg--Witten torus fibration and Coulomb branches.
 
-There is a class of supersymmetric quantum field theories which will be discussed in this thesis but generically does not fall under the construction described above. These are the 4d $\mathcal{N}=1$ theories of class $\mathcal{S}_k$, which we briefly mentioned in the introduction. They are constructed by compactifying the 6d $\mathcal{N}=(1,0)$ superconformal field theory, describing the world-volume theory of $N$ M5 branes probing $\C^2/\Z_k$, on a punctured Riemann surface. The case $k=1$ is also called \emph{class $\mathcal{S}$}, in which case supersymmetry enhances to 6d $\mathcal{N}=(2,0)$ and 4d $\mathcal{N}=2$ supersymmetry before and after compactification, respectively. While it is hard (or even impossible) to make Lagrangian aspects of these theories mathematically rigorous, some non-perturbative aspects are amenable to mathematically rigorous methods. For example, the Coulomb branches of class $\mathcal{S}$ theories have rigorous mathematical definitions in terms of Hitchin moduli spaces and character varieties.
+There is a class of supersymmetric quantum field theories which will be discussed in this thesis but generically does not fall under the construction described above. These are the \emph{4d $\mathcal{N}=1$ theories of class $\mathcal{S}_k$}, which we briefly mentioned in the introduction. They are constructed by compactifying the 6d $\mathcal{N}=(1,0)$ superconformal field theory, describing the world-volume theory of $N$ M5 branes probing $\C^2/\Z_k$, on a punctured Riemann surface. The case $k=1$ is also called \emph{class $\mathcal{S}$}, in which case supersymmetry enhances to 6d $\mathcal{N}=(2,0)$ and 4d $\mathcal{N}=2$ supersymmetry before and after compactification, respectively. While it is hard (or even impossible) to make Lagrangian aspects of these theories mathematically rigorous, some non-perturbative aspects are amenable to mathematically rigorous methods. For example, the Coulomb branches of class $\mathcal{S}$ theories have rigorous mathematical definitions in terms of Hitchin moduli spaces and character varieties.
 
 \subsection{Quiver gauge theories}
 
-Quiver gauge theories with 5d $\mathcal{N}=1$, 4d $\mathcal{N}=2$, or 3d $\mathcal{N}=4$ supersymmetry are supersymmetric gauge theories constructed along the lines laid out in the preceding section. Specifically, their gauge group and matter content are determined by the data of a quiver with a dimension vector as follows.
+Quiver gauge theories with 5d $\mathcal{N}=1$, 4d $\mathcal{N}=2$, or 3d $\mathcal{N}=4$ supersymmetry are special supersymmetric gauge theories constructed along the lines laid out in the preceding section. Specifically, their gauge group and matter content are determined by the data of a quiver with a dimension vector as follows.
 
 \begin{definition}
 	\begin{enumerate}[label=(\roman*)]
@@ -210,11 +212,11 @@ Quiver gauge theories with 5d $\mathcal{N}=1$, 4d $\mathcal{N}=2$, or 3d $\mathc
 
 In this way, the data of a quiver $Q$ and a dimension vector $N_\bullet$ define a supersymmetric gauge theory with gauge group $G_c$ (determining the vector multiplets, which have to be valued in the adjoint representation of $G_c$) and hypermultiplets valued in the cotangent representation $T^* V$.
 
-Quiver gauge theories generally provide a large class of tractably computable theories, which furnish a useful testing ground for establishing and testing conjectures. A particularly nice example of an invariant that can be computed simply from the data of the quiver is the moduli space of Higgs vacua of the quiver gauge theory, or \emph{Higgs branch} for short. Concretely, it is the (possibly singular) hyperkähler variety defined as the hyperkähler quotient which is the Hamiltonian reduction
+Quiver gauge theories generally provide a large class of tractably computable theories, which furnish a useful testing ground for establishing and testing conjectures. A particularly nice example of an invariant that can be computed simply from the data of the quiver is the moduli space of Higgs vacua of the quiver gauge theory, or \emph{Higgs branch} for short. Concretely, its resolution is the hyperkähler variety defined as the hyperkähler quotient which is the Hamiltonian reduction
 \begin{equation}
     T^* V \hred G
 \end{equation}
-of $T^* V$ by the complexified gauge group $G$. The precise definition of \emph{Hamiltonian reduction} is the topic of the next section.
+of (a certain stable locus of) $T^* V$ by the complexified gauge group $G$. The precise definition of \emph{Hamiltonian reduction} is the topic of the next section.
 
 \section{Hamiltonian reduction}\label{sec:HamRed}
 
@@ -768,6 +770,7 @@ Let $G$ be a complex reductive algebraic group (the complexified gauge group) wi
 \end{prop}
 
 \begin{prop}[\cite{braverman_mathematical_2018,braverman_coulomb_2018}]
+\label{prop:CB_GKLO}
 	Let $\mathbf{z} \colon R_{T,0} \to R_{T,V}$ be the zero section and let $\iota\colon R_{T,V} \to R_{G,V}$ be the abelianization map. Then
 	\begin{equation}
 		H_{\tilde G}^\textup{BM}(R_{G,V})_\textup{loc} \cong H_{\tilde T}^\textup{BM}(R_{G,V})_\textup{loc}^W \overset{(\iota_*)^{-1}}{\to} H_{\tilde T}^\textup{BM}(R_{T,V})_\textup{loc}^W \overset{\mathbf{z}^*}{\to} H_{\tilde T}^\textup{BM}(R_{T,0})_\textup{loc}^W \hookrightarrow H_{\tilde T}^\textup{BM}(R_{T,0})_\textup{loc}
@@ -848,11 +851,11 @@ We now restrict our attention to quiver gauge theories whose quiver is an ADE qu
 \end{prop}
 
 \begin{remark}
-	These Poisson brackets are exactly the generalization of the Poisson brackets obtained in \cite{bullimore_coulomb_2015} for Coulomb branches of linear quivers using the abelianization method. We will therefore refer to the Poisson algebra of the étale rational coordinates as the \emph{abelianized Coulomb branch algebra}. They furthermore compute the deformation quantization of these Poisson brackets coming from the $\Omega$-background parameter $\hbar$, which is the equivariant parameter for loop rotation group $\C_\hbar^\times$ above. Their natural generalization to the necklace quiver gives the following
+	These Poisson brackets are exactly the analog of the Poisson brackets obtained in \cite{bullimore_coulomb_2015} for Coulomb branches of linear quivers using the abelianization method. We will therefore refer to the Poisson algebra of the étale rational coordinates as the \emph{(abelianized) Coulomb branch algebra} and denote it by $\mathfrak{C}^\textup{ab}$. The paper \cite{bullimore_coulomb_2015} furthermore computes the deformation quantization of these Poisson brackets coming from the $\Omega$-background parameter $\hbar$, which is the equivariant parameter for loop rotation group $\C_\hbar^\times$ above. Since the generators and relations of this quantization are local in the quiver (depending only on a node and its adjacent nodes), we obtain the following
 \end{remark}
 
-\begin{prop}[\cite{bullimore_coulomb_2015}]
-    The $\hbar$-deformation quantization of the Poisson algebra of the étale rational coordinates is given by
+\begin{definition}[Following \cite{bullimore_coulomb_2015}]
+    The \emph{(abelianized) quantized Coulomb branch algebra} $\mathfrak{C}_\hbar^\textup{ab}$ is generated by $u_i^\alpha$ and rational functions in $\varphi_i^\alpha$ for $i=1,\dots,N$ and $\alpha \in \Z_\ell$ subject to the relations
     \begin{equation}\label{eq:QuantCBRel}
     \begin{aligned}
     [\varphi_i^\alpha,\varphi_j^\beta] = 0, \qquad
@@ -880,13 +883,13 @@ We now restrict our attention to quiver gauge theories whose quiver is an ADE qu
             1, & \textup{otherwise}.
         \end{cases}
 	\end{align}
-\end{prop}
+\end{definition}
 
 \subsection{$K$-theoretic and elliptic Coulomb branches}
 
 The BFN construction of Coulomb branches of 3d $\mathcal{N}=4$ gauge theories has natural trigonometric and elliptic deformations. Namely, instead of taking equivariant Borel--Moore homology of the BFN space $R_{G,V}$, we can take equivariant $K$-theory, or equivariant elliptic Borel--Moore homology. The former case is well-known, while the latter case is less explored. However, the description of Coulomb branches of quivers of (finite) type ADE in terms of the open zastava is known to generalize to the trigonometric and elliptic cases \cite{finkelberg_cluster_2018,finkelberg_elliptic_2022}.
 
-Physically speaking, the trigonometric and elliptic deformations describe the Coulomb branches of 4d $\mathcal{N}=2$ and 5d $\mathcal{N}=1$ gauge theories on the compactified spacetimes $\R^3 \times S^1$ and $\R^3 \times T^2$. The fields in the effective three-dimensional theory then consist of infinite towers of Kaluza--Klein modes (Fourier modes of the fields along $S^1$ or $T^2$) and summing over them yields periodic or doubly quasi-periodic---\emph{i.e.} trigonometric or elliptic---functions, which are exactly the gauge covariant combinations of the fields under the large gauge group, as discussed in subsection~\ref{subsection:multiplets}.
+Physically speaking, the trigonometric and elliptic deformations describe the Coulomb branches of 4d $\mathcal{N}=2$ and 5d $\mathcal{N}=1$ gauge theories on the compactified spacetimes $\R^3 \times S^1$ and $\R^3 \times T^2$. The fields in the effective three-dimensional theory then consist of infinite towers of Kaluza--Klein modes (Fourier modes of the fields along $S^1$ or $T^2$) and summing over them yields periodic or doubly quasi-periodic---\emph{i.e.}~trigonometric or elliptic---functions, which are exactly the gauge covariant combinations of the fields under the large gauge group, as discussed in subsection~\ref{subsection:multiplets}.
 
 \begin{prop}[\cite{finkelberg_cluster_2018,finkelberg_elliptic_2022}]
 	Let $Q$ be a quiver of finite type ADE with dimension vector $N_\bullet$ and $G,V$ the corresponding complexified gauge group and matter representation.
@@ -941,11 +944,11 @@ Physically speaking, the trigonometric and elliptic deformations describe the Co
 \end{prop}
 
 \begin{remark}
-	Since the generators and relations of the Poisson algebras of the étale rational coordinates are local in the quiver (depending only on a single node and its adjacent nodes), the Poisson algebras for linear quivers (finite type A) are easily generalized to necklace quivers (affine type A). In this thesis, we will assume that the description of classical and quantized $K$-theoretic and elliptic Coulomb branches of quivers of finite type ADE in terms of the étale rational coordinates on open zastavas and their étale rational coordinates extends to quivers of affine type A as in the rational case. The deformation quantization is then given by the following
+	Since the generators and relations of the Poisson algebras of the étale rational coordinates are local in the quiver, the Poisson algebras for linear quivers (finite type A) are easily generalized to necklace quivers (affine type A). In this thesis, we will assume that the description of classical and quantized $K$-theoretic and elliptic Coulomb branches of quivers of finite type ADE in terms of the étale rational coordinates on open zastavas and their étale rational coordinates extends to quivers of affine type A as in the rational case. We refer to them as the \emph{(abelianized) $K$-theoretic and elliptic Coulomb branch algebras of the necklace quiver}, denoted by ${}^K\mathfrak{C}^\textup{ab}$ and ${}^\textup{ell}\mathfrak{C}^\textup{ab}$, respectively. The deformation quantization is then given by the following
 \end{remark}
 
 \begin{definition}
-    The \emph{quantized $K$-theoretic/elliptic Coulomb branch algebras of the necklace quiver} are generated by $u_i^\alpha$ and holomorphic functions in $\varphi_i^\alpha$ for $i=1,\dots,N$ and $\alpha \in \Z_\ell$ subject to the relations \eqref{eq:QuantCBRel} except that the rational quantum structure functions $g_\textup{rat}^{\alpha \to \beta}(z)$, $g_\textup{rat}^{\alpha = \beta}(z)$, and $g_\textup{rat}^{\alpha \leftarrow \beta}(z)$ are replaced by their trigonometric and elliptic analogs
+    The \emph{(abelianized) quantized $K$-theoretic and elliptic Coulomb branch algebras of the necklace quiver}, respectively denoted by ${}^K\mathfrak{C}_\hbar^\textup{ab}$ and ${}^\textup{ell}\mathfrak{C}_\hbar^\textup{ab}$, are generated by $u_i^\alpha$ and meromorphic functions in $\varphi_i^\alpha$ for $i=1,\dots,N$ and $\alpha \in \Z_\ell$ subject to the relations \eqref{eq:QuantCBRel} except that the rational quantum structure functions $g_\textup{rat}^{\alpha \to \beta}(z)$, $g_\textup{rat}^{\alpha = \beta}(z)$, and $g_\textup{rat}^{\alpha \leftarrow \beta}(z)$ are replaced by their trigonometric and elliptic analogs
     \begin{align}
 		g_\textup{tri}^{\alpha \to \beta}(z)
         &=
@@ -991,19 +994,19 @@ Physically speaking, the trigonometric and elliptic deformations describe the Co
 \begin{remark}
     In the $K$-theoretic case, we write $Q_i^\alpha \coloneq \exp(2 \I \varphi_i^\alpha)$, $q \coloneq \exp(2\I \hbar)$, as well as $\mu^{\alpha\to\beta} \coloneq \exp(-2\I m^{\alpha\to\beta})$ and $\mu^{\beta\leftarrow\alpha} \coloneq \exp(-2\I m^{\beta\leftarrow\alpha}) = (\mu^{\alpha\to\beta})^{-1}$. In this parametrization with $Q \coloneq \exp(2\I z)$, the quantum structure functions become
     \begin{align}
-		g_\textup{tri}^{\alpha \to \beta}(z)
+		g_\textup{tri}^{\alpha \to \beta}(Q)
         &=
         \begin{cases}
             \frac{q^{-1/2} \mu^{\alpha\to\beta} Q-q^{1/2}}{\mu^{\alpha\to\beta} Q-1}, & \alpha\to\beta, \\
             1, & \textup{otherwise},
         \end{cases} \\
-		g_\textup{tri}^{\alpha = \beta}(z)
+		g_\textup{tri}^{\alpha = \beta}(Q)
         &=
         \begin{cases}
             \frac{q Q-1}{Q-q}, \qquad \quad \ & \alpha=\beta, z \neq 0, \\
             1, & \textup{otherwise},
         \end{cases} \\
-		g_\textup{tri}^{\alpha \leftarrow \beta}(z)
+		g_\textup{tri}^{\alpha \leftarrow \beta}(Q)
         &= \begin{cases}
             \frac{\mu^{\alpha\leftarrow\beta} Q-1}{q^{1/2} \mu^{\alpha\leftarrow\beta} Q-q^{-1/2}}, & \alpha\leftarrow\beta, \\
             1, & \textup{otherwise},
@@ -1011,28 +1014,49 @@ Physically speaking, the trigonometric and elliptic deformations describe the Co
 	\end{align}
     and the classical structure functions become
     \begin{align}
-		G_\textup{tri}^{\alpha \to \beta}(z)
+		G_\textup{tri}^{\alpha \to \beta}(Q)
         &=
         \begin{cases}
             -\I \frac{\mu^{\alpha\to\beta} Q+1}{\mu^{\alpha\to\beta} Q-1}, & \alpha\to\beta, \\
             0, & \textup{otherwise},
         \end{cases} \\
-		G_\textup{tri}^{\alpha = \beta}(z)
+		G_\textup{tri}^{\alpha = \beta}(Q)
         &=
         \begin{cases}
             2\I \frac{Q+1}{Q-1}, \quad \ \ & \alpha=\beta, \\
             0, & \textup{otherwise},
         \end{cases} \\
-		G_\textup{tri}^{\alpha \leftarrow \beta}(z)
+		G_\textup{tri}^{\alpha \leftarrow \beta}(Q)
         &= \begin{cases}
             -\I \frac{\mu^{\alpha\leftarrow\beta} Q+1}{\mu^{\alpha\leftarrow\beta} Q-1}, & \alpha\leftarrow\beta, \\
             0, & \textup{otherwise}.
         \end{cases}
 	\end{align}
+    The commutation relations of the quantized $K$-theoretic Coulomb branch algebra then read
+    \begin{equation}
+        [Q_i^\alpha,Q_j^\beta] = 0, \qquad u_i^\alpha Q_j^\beta = q^{\delta_{ij} \delta^{\alpha\beta}} Q_j^\beta P_i^\alpha, \qquad u_i^\alpha u_j^\beta = g_\textup{tri}^{\alpha\beta}(Q_i^\alpha/Q_j^\beta) u_j^\beta u_i^\alpha,
+    \end{equation}
+    which reproduces \cite[remark 2.10]{tsymbaliuk_shuffle_2023}. In contrast, to my knowledge, the relations of the quantized elliptic Coulomb branch algebra have not been written down in this way in the literature.
 \end{remark}
 
 \subsection{GKLO difference operator representation}
 
-The quantized elliptic Coulomb branch algebra of the necklace quiver has a difference operator representation on functions in the coordinates $\varphi_i^\alpha$. This representation generalizes GKLO representations \cite{gerasimov_class_2005,gerasimov_class_2005-1}.
+The quantized elliptic Coulomb branch algebra of the necklace quiver has a difference operator representation on functions in the coordinates $\varphi_i^\alpha$. In the rational and trigonometric degenerations, this representation is nothing but the GKLO representation \cite{gerasimov_class_2005,gerasimov_class_2005-1} and was explicitly identified with the difference operator representation of the BFN Coulomb branch algebras described in proposition~\ref{prop:CB_GKLO} in \cite{braverman_coulomb_2018,finkelberg_multiplicative_2019,finkelberg_shifted_2019}.
 
-\todo{tba}
+\begin{prop}[GKLO representation]
+    Let $\mathcal{R}$ be the algebra of meromorphic functions in the variables $\varphi_i^\alpha$ for $i=1,\dots,N$ and $\alpha \in \Z_\ell$. Let $P_i^\alpha \coloneq \exp(\hbar \frac{\partial}{\partial \varphi_i^\alpha})$ be the $\hbar$-shift operator in the variable $\varphi_i^\alpha$ and let
+    \begin{equation}
+        \mathcal{D} \coloneq \mathcal{R} \langle (P_i^\alpha)^{\pm 1} \mid i=1,\dots,N, \alpha \in \Z_\ell \rangle.
+    \end{equation}
+    be the algebra of $\hbar$-difference operators on $\mathcal{R}$. Then
+    \begin{equation}
+        \begin{aligned}
+            \rho\colon {}^\textup{ell} \mathfrak{C}_\hbar^\textup{ab} \to \mathcal{D}, \qquad f \in \mathcal{R} \mapsto f \qquad u_i^\alpha \mapsto \frac{\prod_{k=1}^N \theta(\varphi_i^\alpha-\varphi_k^{\alpha+1}-m^{\alpha \to \alpha+1})}{\prod_{k(\neq i)} \theta(\varphi_i^\alpha - \varphi_k^\alpha)} P_i^\alpha.
+        \end{aligned}
+    \end{equation}
+    is an algebra homomorphism.
+\end{prop}
+
+\begin{remark}
+    The relevance of the GKLO representation is explained as follows. Firstly, it may be used to make explicit checks of relations satisfied by elements of the Coulomb branch algebras. Secondly, it reexpresses elements of the Coulomb branch algebras in terms of the quantum Darboux variables $\varphi_i^\alpha$ and $P_i^\alpha$.
+\end{remark}
