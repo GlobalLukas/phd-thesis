@@ -45,9 +45,9 @@ This section is dedicated to explaining the physics terminology surrounding supe
 
 \begin{example}
     \begin{enumerate}[label=(\roman*)]
-        \item In the case $d=5$, $S$ is the symplectic Majorana spinor representation $\mathbb H^2$ of $\operatorname{Spin}(1,4)$. Taking $\mathcal{N}=1$, there are $\dim_\R \Sigma = 8$ independent supercharges, $\mathfrak{r} = \mathfrak{sp}(2) \cong \mathfrak{su}(2)$, and $\mathfrak{z} \cong \R$, the trivial representation.
+        \item In the case $d=5$, $S$ is the symplectic Majorana spinor representation $\mathbb H^2$ of $\operatorname{Spin}(1,4)$. Taking $\mathcal{N}=1$, there are $\dim_\R \Sigma = 8$ independent supercharges, $\mathfrak{r} = \mathfrak{sp}(1) \cong \mathfrak{su}(2)$, and $\mathfrak{z} \cong \R$, the trivial representation.
         
-        \item In the case $d=4$, $S$ is the Majorana spinor representation $\C^2$ of $\operatorname{Spin}(1,3)$. Taking $\mathcal{N}=2$, there are $\dim_\R \Sigma = 8$ independent supercharges, $\mathfrak{r} = \mathfrak{u}(2) = \mathfrak{su}(2) \oplus \mathfrak{u}(1)$, and $\mathfrak{z} \cong \C$, which is trivial under the $\mathfrak{su}(2)$ factor of the $R$-symmetry and has weight 1 under $\mathfrak{u}(1)$.
+        \item In the case $d=4$, $S$ is the Majorana spinor representation $\C^2$ of $\operatorname{Spin}(1,3)$. Taking $\mathcal{N}=2$, there are $\dim_\R \Sigma = 8$ independent supercharges, $\mathfrak{r} = \mathfrak{u}(2) = \mathfrak{su}(2) \oplus \mathfrak{u}(1)$, and $\mathfrak{z} \cong \C$, which is trivial under the $\mathfrak{su}(2)$ factor of the $R$-symmetry and has weight 2 under $\mathfrak{u}(1)$.
         
         \item In the case $d=3$, $S$ is the Majorana spinor representation $\R^2$ of $\operatorname{Spin}(1,2)$. Taking $\mathcal{N}=4$, there are $\dim_\R \Sigma = 8$ independent supercharges, $\mathfrak{r} = \mathfrak{so}(4) \cong \mathfrak{su}(2)_H \oplus \mathfrak{su}(2)_C$, and $\mathfrak{z} \cong \R_H^3 \oplus \R_C^3$. Here, the subscripts distinguish between the two copies of $\mathfrak{su}(2)$ of the $R$-symmetry, respectively called the \emph{Higgs side} and \emph{Coulomb side}.
     \end{enumerate}
@@ -64,16 +64,12 @@ The general pattern that these super Lie algebras follow is recalled in \cite{st
 \end{remark}
 
 \begin{definition}[Wigner construction]
-    Let $P \in \R^{1,d-1}$ be a \emph{momentum vector}, which may be \emph{lightlike} ($P \cdot P = 0$) or \emph{timelike} ($P \cdot P = M^2 > 0$), and let $Z \in \mathfrak{z}$ be a central charge. Let $\mathfrak{spin}(1,d-1)_P$ and $\mathfrak{r}_Z$ be the corresponding stabilizing Lie subalgebras. A \emph{multiplet} of $\mathfrak{poin}_d^\mathcal{N}$ is an induced representation of the form
-    \begin{equation}
-        \operatorname{Ind}_{(\mathfrak{spin}(1,d-1)_P \oplus \mathfrak{r}_Z) \ltimes \mathfrak{t}_d^\mathcal{N}}^{\mathfrak{poin}_d^\mathcal{N}}(W),
-    \end{equation}
-    where $W$ is an irreducible representation of $(\mathfrak{spin}(1,d-1)_P \oplus \mathfrak{r}_Z) \ltimes \mathfrak{t}_d^\mathcal{N}$ on which translations and central charges act by $P$ and $Z$, respectively. If $P$ is lightlike, the multiplet is called \emph{massless}. If $P$ is timelike, the multiplet is called \emph{massive} with \emph{mass} $M$. If $P \cdot P = Z \cdot Z$, then the multiplet is called \emph{BPS}.
+    Let $P \in \R^{1,d-1}$ be a \emph{momentum vector}, which may be \emph{lightlike} ($P \cdot P = 0$) or \emph{timelike} ($P \cdot P = M^2 > 0$), and let $Z \in \mathfrak{z}$ be a central charge. Let $\mathfrak{spin}(1,d-1)_P$ and $\mathfrak{r}_Z$ be the corresponding stabilizing Lie subalgebras. A \emph{multiplet} of $\mathfrak{poin}_d^\mathcal{N}$ is a representation obtained by induction on the level of supergroups from an irreducible representation of $(\mathfrak{spin}(1,d-1)_P \oplus \mathfrak{r}_Z) \ltimes \mathfrak{t}_d^\mathcal{N}$ on which translations and central charges act by $P$ and $Z$, respectively. If $P$ is lightlike, the multiplet is called \emph{massless}. If $P$ is timelike, the multiplet is called \emph{massive} with \emph{mass} $M$. If $M = |Z|$, where $|Z|$ is the norm of the endomorphism of \todo{tba}, then the multiplet is called \emph{BPS}.
 \end{definition}
 
 \begin{example}
     \begin{enumerate}[label=(\roman*)]
-        \item We consider multiplets of $\mathfrak{poin}_{d=5}^{\mathcal{N}=1}$. The \emph{massless vector multiplet} has $P \cdot P = 0, Z=0$ and is induced from a representation $W$ which decomposes into a direct sum of tensor products of representations of $\mathfrak{spin}(1,4)_P = \mathfrak{spin}(3)$ and $\mathfrak{r}_Z = \mathfrak{su}(2)$ as follows:
+        \item We consider multiplets of $\mathfrak{poin}_{d=5}^{\mathcal{N}=1}$. The \emph{massless vector multiplet} has $P \cdot P = 0, Z=0$, and is induced from a representation $W$ which decomposes into a direct sum of tensor products of representations of $\mathfrak{spin}(1,4)_P = \mathfrak{spin}(3) \ltimes \R^3$ (where $\R^3$ acts trivially) and $\mathfrak{r}_Z = \mathfrak{su}(2)$ as follows:
         \begin{center}
             \begin{tabular}{|l|c|c|c|}
                 \hline
@@ -87,7 +83,7 @@ The general pattern that these super Lie algebras follow is recalled in \cite{st
         \end{center}
         One calls $A$ the \emph{gauge field}, $\phi$ the \emph{scalar}, and $\lambda$ the \emph{gaugino}.
 
-        On the other hand, the \emph{massive hypermultiplet} has $Z \cdot Z = P \cdot P = M^2 > 0$ and is induced from a representation $W$ which decomposes into a direct sum of tensor products of representations of $\mathfrak{spin}(1,4)_P = \mathfrak{spin}(4) \cong \mathfrak{su}(2) \oplus \mathfrak{su}(2)$ and $\mathfrak{r}_Z = \mathfrak{su}(2)$ as follows:
+        On the other hand, the \emph{massive hypermultiplet} has $P \cdot P = M^2 > 0,|Z|=M$, and is induced from a representation $W$ which decomposes into a direct sum of tensor products of representations of $\mathfrak{spin}(1,4)_P = \mathfrak{spin}(4) \cong \mathfrak{su}(2) \oplus \mathfrak{su}(2)$ and $\mathfrak{r}_Z = \mathfrak{su}(2)$ as follows:
         \begin{center}
             \begin{tabular}{|l|c|c|c|}
                 \hline
@@ -100,7 +96,7 @@ The general pattern that these super Lie algebras follow is recalled in \cite{st
         \end{center}
         One calls $q$ the \emph{scalars} and $\psi$ the \emph{hyperino}.
 
-        \item We consider multiplets of $\mathfrak{poin}_{d=4}^{\mathcal{N}=2}$. The \emph{massless vector multiplet} again has $P \cdot P = 0, Z=0$ and is induced from a representation $W$ which decomposes into a direct sum of tensor products of representations of $\mathfrak{spin}(1,3)_P = \mathfrak{spin}(2)$ and $\mathfrak{r}_Z = \mathfrak{su}(2) \oplus \mathfrak{u}(1)$ as follows:
+        \item We consider multiplets of $\mathfrak{poin}_{d=4}^{\mathcal{N}=2}$. The \emph{massless vector multiplet} again has $P \cdot P = 0, Z=0$, and is induced from a representation $W$ which decomposes into a direct sum of tensor products of representations of $\mathfrak{spin}(1,3)_P = \mathfrak{spin}(2) \ltimes \R^2$ (where $\R^2$ acts trivially) and $\mathfrak{r}_Z = \mathfrak{su}(2) \oplus \mathfrak{u}(1)$ as follows:
         \begin{center}
             \begin{tabular}{|l|c|c|c|}
                 \hline
@@ -116,7 +112,7 @@ The general pattern that these super Lie algebras follow is recalled in \cite{st
         \end{center}
         One calls $A$ the \emph{gauge field}, $\varphi$ the \emph{scalar}, and $\lambda$ the \emph{gaugino}.
 
-        On the other hand, the \emph{massive hypermultiplet} has $Z \cdot Z = P \cdot P = M^2 > 0$ and is induced from a representation $W$ which decomposes into a direct sum of tensor products of representations of $\mathfrak{spin}(1,3)_P = \mathfrak{spin}(3)$ and $\mathfrak{r}_Z = \mathfrak{su}(2)$ as follows:
+        On the other hand, the \emph{massive hypermultiplet} has $P \cdot P = M^2 > 0, |Z| = M$, and is induced from a representation $W$ which decomposes into a direct sum of tensor products of representations of $\mathfrak{spin}(1,3)_P = \mathfrak{spin}(3)$ and $\mathfrak{r}_Z = \mathfrak{su}(2)$ as follows:
         \begin{center}
             \begin{tabular}{|l|c|c|c|}
                 \hline
@@ -129,7 +125,7 @@ The general pattern that these super Lie algebras follow is recalled in \cite{st
         \end{center}
         One again calls $q$ the \emph{scalars} and $\psi$ the \emph{hyperino}.
 
-        \item We consider multiplets of $\mathfrak{poin}_{d=3}^{\mathcal{N}=4}$. The \emph{massless vector multiplet} again has $P \cdot P = 0, Z=0$ and is induced from a representation $W$ which decomposes into a direct sum of tensor products of representations of $\mathfrak{spin}(1,2)_P = \mathfrak{spin}(1)$ and $\mathfrak{r}_Z = \mathfrak{su}(2)_H \oplus \mathfrak{su}(2)_C$ as follows:
+        \item We consider multiplets of $\mathfrak{poin}_{d=3}^{\mathcal{N}=4}$. In this case, we decompose $Z \in \mathfrak{z} = \R_H^3 \oplus \R_C^3$ into $Z = Z_H + Z_C$. The \emph{massless vector multiplet} again has $P \cdot P = 0, Z_H = Z_C = 0$, and is induced from a representation $W$ which decomposes into a direct sum of tensor products of representations of $\mathfrak{spin}(1,2)_P = \mathfrak{spin}(1) \ltimes \R$ (where $\R$ acts trivially) and $\mathfrak{r}_Z = \mathfrak{su}(2)_H \oplus \mathfrak{su}(2)_C$ as follows:
         \begin{center}
             \begin{tabular}{|l|c|c|c|}
                 \hline
@@ -143,7 +139,7 @@ The general pattern that these super Lie algebras follow is recalled in \cite{st
         \end{center}
         One calls $\sigma$ the \emph{dual photon}, $\phi$ the \emph{scalars}, and $\lambda$ the \emph{gaugino}.
 
-        On the other hand, the \emph{massive hypermultiplet} has $Z \cdot Z = P \cdot P = M^2 > 0$ and is induced from a representation $W$ which decomposes into a direct sum of tensor products of representations of $\mathfrak{spin}(1,2)_P = \mathfrak{spin}(2)$ and $\mathfrak{r}_Z = \mathfrak{su}(2)_H \oplus \mathfrak{u}(1)_C$ as follows:
+        On the other hand, the \emph{massive hypermultiplet} has $P \cdot P = M^2 > 0, Z_H = 0, |Z_C|=M$, and is induced from a representation $W$ which decomposes into a direct sum of tensor products of representations of $\mathfrak{spin}(1,2)_P = \mathfrak{spin}(2)$ and $\mathfrak{r}_Z = \mathfrak{su}(2)_H \oplus \mathfrak{u}(1)_C$ as follows:
         \begin{center}
             \begin{tabular}{|l|c|c|c|}
                 \hline
@@ -160,7 +156,7 @@ The general pattern that these super Lie algebras follow is recalled in \cite{st
 \end{example}
 
 \begin{remark}
-    In a gauge theory with complexified gauge group $G$ and $\mathfrak{g} = \operatorname{Lie}(G)$, all fields of the vector multiplet additionally take values in the complexified adjoint representation $\mathfrak{g}$ of the gauge group. The fields of the hypermultiplets additionally take values in a complex vector space $W$ of even dimension with a symplectic form, \emph{i.e.}~a quaternionic representation of the gauge and flavor symmetries, compatible with a reality condition.
+    In a gauge theory with compact gauge group $G_c$, all fields of the vector multiplet additionally take values in the adjoint representation of the gauge group. The fields of the hypermultiplets additionally take values in a complex vector space $W$ of even dimension with a symplectic form, \emph{i.e.}~a quaternionic representation of the gauge group.
 \end{remark}
 
 There is a unifying description of vector multiplets and hypermultiplets in $d=3,4,5$, starting with the multiplets in five dimensions and compactifying, \emph{i.e.}~replacing the spacetime $\R^{1,4}$ by $\R^{1,3} \times S^1$. This means that the fields are decomposed into Fourier modes along the compactification circle $S^1$.
@@ -185,11 +181,11 @@ which in the presence of the compactification torus gets acted upon as
 \end{equation}
 by the large gauge group. Gauge covariant combinations must thus be expressed in terms of theta functions $\theta(\varphi;\tau)$.
 
-With this in hand, we have the following recipe for constructing 5d $\mathcal{N}=1$, 4d $\mathcal{N}=2$, and 3d $\mathcal{N}=4$ supersymmetric gauge theories. The gauge group---a choice of a compact Lie group $G_c$---gives rise to a massless vector multiplet valued in the adjoint representation of $G_c$. Given a complex representation $V$ of the complexified gauge group $G$, called the \emph{matter representation}, we can then add possibly massive hypermultiplets---called \emph{matter content}---valued in the cotangent representation $T^* V$, which is a \emph{quaternionic} representation on which $\mathrm{SU}(2)_R$ or $\mathrm{SU}(2)_H$ act by unit quaternions. There is then an essentially unique action functional which is invariant under the action of the super-Poincaré and gauge group actions.
+With this in hand, we have the following recipe for constructing 5d $\mathcal{N}=1$, 4d $\mathcal{N}=2$, and 3d $\mathcal{N}=4$ supersymmetric gauge theories. The gauge group---a choice of a compact Lie group $G_c$---gives rise to a massless vector multiplet valued in the adjoint representation of $G_c$. Given a complex representation $V$ of the complexified gauge group $G$, called the \emph{matter representation}, we can then add possibly massive hypermultiplets---called \emph{matter content}---valued in the cotangent representation $T^* V$, which is a \emph{quaternionic} representation on which the $\mathrm{SU}(2)$ corresponding to the $R$-symmetry $\mathfrak{su}(2)$ (or $\mathfrak{su}(2)_H$) acts by unit quaternions. There is then an essentially unique action functional which is invariant under the action of the super-Poincaré and gauge group actions.
 
 Of course, there are many more supersymmetric quantum field theories which do not fall under this construction, which however still retain some of the flavor of gauge theories. Many of these do not even have a description in terms of an action functional, including, but not restricted to, Argyres--Douglas theories \cite{argyres_new_1995}, which do not possess natural weak-coupling descriptions. Computations in these theories are thus restricted to their non-perturbative content, such as the Seiberg--Witten torus fibration and Coulomb branches.
 
-There is a class of supersymmetric quantum field theories which will be discussed in this thesis but generically does not fall under the construction described above. These are the theories of class $\mathcal{S}$ and $\mathcal{S}_k$, which we briefly mentioned in the introduction. They are constructed by compactifying the 6d $\mathcal{N}=(2,0)$ superconformal field theory of type $A_{N-1}$ or the 6d $\mathcal{N}=(1,0)$ superconformal field theory of type $(A_{N-1},A_{k-1})$, respectively, on a punctured Riemann surface. While it is hard (or even impossible) to make Lagrangian aspects of these theories mathematically rigorous, some non-perturbative aspects are amenable to mathematically rigorous methods. For example, the Coulomb branches of class $\mathcal{S}$ theories have rigorous mathematical definitions in terms of Hitchin moduli spaces and character varieties.
+There is a class of supersymmetric quantum field theories which will be discussed in this thesis but generically does not fall under the construction described above. These are the 4d $\mathcal{N}=1$ theories of class $\mathcal{S}_k$, which we briefly mentioned in the introduction. They are constructed by compactifying the 6d $\mathcal{N}=(1,0)$ superconformal field theory, describing the world-volume theory of $N$ M5 branes probing $\C^2/\Z_k$, on a punctured Riemann surface. The case $k=1$ is also called \emph{class $\mathcal{S}$}, in which case supersymmetry enhances to 6d $\mathcal{N}=(2,0)$ and 4d $\mathcal{N}=2$ supersymmetry before and after compactification, respectively. While it is hard (or even impossible) to make Lagrangian aspects of these theories mathematically rigorous, some non-perturbative aspects are amenable to mathematically rigorous methods. For example, the Coulomb branches of class $\mathcal{S}$ theories have rigorous mathematical definitions in terms of Hitchin moduli spaces and character varieties.
 
 \subsection{Quiver gauge theories}
 
@@ -214,11 +210,11 @@ Quiver gauge theories with 5d $\mathcal{N}=1$, 4d $\mathcal{N}=2$, or 3d $\mathc
 
 In this way, the data of a quiver $Q$ and a dimension vector $N_\bullet$ define a supersymmetric gauge theory with gauge group $G_c$ (determining the vector multiplets, which have to be valued in the adjoint representation of $G_c$) and hypermultiplets valued in the cotangent representation $T^* V$.
 
-Quiver gauge theories generally provide a large class of tractably computable theories, which furnish a useful testing ground for establishing and testing conjectures. A particularly nice example of an invariant that can be computed simply from the data of the quiver is the moduli space of Higgs vacua of the quiver gauge theory, or \emph{Higgs branch} for short. Concretely, it is the hyperkähler variety defined as the hyperkähler quotient which is the Hamiltonian reduction
+Quiver gauge theories generally provide a large class of tractably computable theories, which furnish a useful testing ground for establishing and testing conjectures. A particularly nice example of an invariant that can be computed simply from the data of the quiver is the moduli space of Higgs vacua of the quiver gauge theory, or \emph{Higgs branch} for short. Concretely, it is the (possibly singular) hyperkähler variety defined as the hyperkähler quotient which is the Hamiltonian reduction
 \begin{equation}
     T^* V \hred G
 \end{equation}
-of (a certain stable locus of) $T^* V$ by the complexified gauge group $G$. The precise definition of \emph{Hamiltonian reduction} is the topic of the next section.
+of $T^* V$ by the complexified gauge group $G$. The precise definition of \emph{Hamiltonian reduction} is the topic of the next section.
 
 \section{Hamiltonian reduction}\label{sec:HamRed}
 
