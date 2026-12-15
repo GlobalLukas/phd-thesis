@@ -706,7 +706,7 @@ Let $G$ be a complex reductive algebraic group (the complexified gauge group) wi
 \end{proof}
 
 \begin{remark}
-	In the following, we will often suppress the data $G,V$ from the notation and write for example $R$ instead of $R_{G,V}$.
+	In the following, we will often suppress the data $G,V$ from the notation and write for example $R$ instead of $R_{G,V}$. We will also drop $*$ from the convolution product.
 \end{remark}
 
 \begin{definition}
@@ -776,10 +776,14 @@ Let $G$ be a complex reductive algebraic group (the complexified gauge group) wi
 		H_{\tilde G}^\textup{BM}(R_{G,V})_\textup{loc} \cong H_{\tilde T}^\textup{BM}(R_{G,V})_\textup{loc}^W \overset{(\iota_*)^{-1}}{\to} H_{\tilde T}^\textup{BM}(R_{T,V})_\textup{loc}^W \overset{\mathbf{z}^*}{\to} H_{\tilde T}^\textup{BM}(R_{T,0})_\textup{loc}^W \hookrightarrow H_{\tilde T}^\textup{BM}(R_{T,0})_\textup{loc}
 	\end{equation}
 	is a well-defined algebra map into an algebra of difference operators. For a dominant minuscule coweight $\lambda$ and an element $f \in \C[\mathfrak{t}]^{W_\lambda}$, where $W_\lambda$ is the stabilizer of $\lambda$, we have
-	\begin{equation}
+	\begin{equation}\label{eq:localization_formula}
 		\mathbf{z}^* (\iota_*)^{-1}(f [R_{G,V}^\lambda]) = \sum_{w \in W/W_\lambda} wf \frac{\operatorname{eu}_T(t^{w\lambda} V_\mathcal{O}/(t^{w\lambda} V_\mathcal{O} \cap V_\mathcal{O}))}{\operatorname{eu}_T(T_{x^{w\lambda}} \textup{Gr}_G^\lambda)} [x^{w\lambda}].
 	\end{equation}
 \end{prop}
+
+\begin{remark}\label{remark:generation_by_mono}
+    We remark that the dressed monopole operators $f [R_{G,V}^\lambda]$ for finitely many generating $\lambda$ generate the Coulomb branch algebra by \cite[Proof of proposition 6.8]{braverman_coulomb_2018}. This is further simplified in the quiver case, where the dominant minuscule coweights suffice. In fact, in this case it is sufficient to consider coweights $\lambda$ which are dominant minuscule coweights at a single node and zero at all other nodes when $\hbar \neq 0$ \cite{weekes_generators_2019}. The case $\hbar=0$ is known to hold also for quivers of finite ADE type and conjectured more generally \cite{weekes_generators_2019}.
+\end{remark}
 
 \subsection{Coulomb branches of ADE quiver gauge theories}
 
@@ -790,7 +794,7 @@ We now restrict our attention to quiver gauge theories whose quiver is an ADE qu
 		\item We say that a quiver $Q$ is \emph{of finite or affine type ADE} if its diagram is a simply laced Dynkin diagram or its affinization.
 		\item Let $Q$ be a quiver and $N_\bullet$ a dimension vector. Let $G$ be the associated complexified gauge group and $V$ the associated matter representation. Further, let $m^{\alpha\to\beta}$ be the equivariant parameters for the flavor symmetry
         \begin{equation}
-            F_Q \coloneq \C_{m^{\alpha\to\beta}}^\times,
+            F_Q \coloneq \prod_{\alpha \to \beta} \C_{m^{\alpha\to\beta}}^\times,
         \end{equation}
         where $\C_{m^{\alpha\to\beta}}^\times$ acts by rescaling $V_\alpha \otimes V_\beta^\vee$, and we write $m^{\beta \leftarrow \alpha} \coloneq -m^{\alpha\to\beta}$. We denote the Coulomb branch associated to these data by $\mathfrak{M}_Q$.
 		\item If the quiver $Q$ is of finite or affine type ADE, then we associate to it the complex adjoint simple group $G_Q$ of the same type.
@@ -851,11 +855,11 @@ We now restrict our attention to quiver gauge theories whose quiver is an ADE qu
 \end{prop}
 
 \begin{remark}
-	These Poisson brackets are exactly the analog of the Poisson brackets obtained in \cite{bullimore_coulomb_2015} for Coulomb branches of linear quivers using the abelianization method. We will therefore refer to the Poisson algebra of the étale rational coordinates as the \emph{(abelianized) Coulomb branch algebra} and denote it by ${}^\textup{ab}\mathfrak{C}$. The paper \cite{bullimore_coulomb_2015} furthermore computes the deformation quantization of these Poisson brackets coming from the $\Omega$-background parameter $\hbar$, which is the equivariant parameter for loop rotation group $\C_\hbar^\times$ above. Since the generators and relations of this quantization are local in the quiver (depending only on a node and its adjacent nodes), we obtain the following
+	These Poisson brackets are exactly the analog of the Poisson brackets obtained in \cite{bullimore_coulomb_2015} for Coulomb branches of linear quivers using the abelianization method. We will therefore refer to the Poisson algebra of the étale rational coordinates as the \emph{abelianized Coulomb branch algebra} and denote it by ${}^\textup{ab}\mathfrak{C}$. The paper \cite{bullimore_coulomb_2015} furthermore computes the deformation quantization of these Poisson brackets coming from the $\Omega$-background parameter $\hbar$, which is the equivariant parameter for loop rotation group $\C_\hbar^\times$ above. Since the generators and relations of this quantization are local in the quiver (depending only on a node and its adjacent nodes), we obtain the following
 \end{remark}
 
 \begin{definition}[Following \cite{bullimore_coulomb_2015}]
-    The \emph{(abelianized) quantized Coulomb branch algebra} ${}^\textup{ab}\mathfrak{C}_\hbar$ is generated by $u_i^\alpha$ and rational functions in $\varphi_i^\alpha$ for $i=1,\dots,N$ and $\alpha \in \Z_\ell$ subject to the relations
+    The \emph{abelianized quantized Coulomb branch algebra} ${}^\textup{ab}\mathfrak{C}_\hbar$ is generated by $u_i^\alpha$ and rational functions in $\varphi_i^\alpha$ for $i=1,\dots,N$ and $\alpha \in \Z_\ell$ subject to the relations
     \begin{equation}\label{eq:QuantCBRel}
     \begin{aligned}
     [\varphi_i^\alpha,\varphi_j^\beta] = 0, \qquad
@@ -887,7 +891,16 @@ We now restrict our attention to quiver gauge theories whose quiver is an ADE qu
 
 \subsection{$K$-theoretic and elliptic Coulomb branches}
 
-The BFN construction of Coulomb branches of 3d $\mathcal{N}=4$ gauge theories has natural trigonometric and elliptic deformations. Namely, instead of taking equivariant Borel--Moore homology of the BFN space $R_{G,V}$, we can take equivariant $K$-theory, or equivariant elliptic Borel--Moore homology. The former case is well-known, while the latter case is less explored. However, the description of Coulomb branches of quivers of (finite) type ADE in terms of the open zastava is known to generalize to the trigonometric and elliptic cases \cite{finkelberg_cluster_2018,finkelberg_elliptic_2022}.
+The BFN construction of Coulomb branches of 3d $\mathcal{N}=4$ gauge theories has natural trigonometric and elliptic deformations. Namely, instead of taking equivariant Borel--Moore homology of the BFN space $R_{G,V}$, we can take equivariant $K$-theory $K_{\tilde G}(-)$, or equivariant elliptic Borel--Moore homology $E_{\tilde G}(-)$\footnote{Equivariant elliptic Borel--Moore homology takes values in quasi-coherent sheaves over the underlying elliptic curve rather than modules.}.
+
+\begin{definition}
+    The \emph{$K$-theoretic} and \emph{elliptic Coulomb branch algebras} are defined by
+    \begin{equation}
+        \mathfrak{C}^K \coloneq K_{G_\mathcal{O}}(R_{G,V}), \qquad \mathfrak{C}^\textup{ell} \coloneq E_{G_\mathcal{O}}(R_{G,V}).
+    \end{equation}
+\end{definition}
+
+\noindent The former case is well-known, while the latter case is much less explored, since a fully workable definition of equivariant elliptic Borel--Moore homology is lacking. However, the description of Coulomb branches of quivers of (finite) type ADE in terms of the open zastava is known to generalize to the trigonometric and elliptic cases \cite{finkelberg_cluster_2018, finkelberg_elliptic_2022}, subject to announced but as-of-yet unpublished work of Perunov and Prikhodko in the elliptic case. The group of Yamashita \emph{et al.}~is also working in this direction.
 
 Physically speaking, the trigonometric and elliptic deformations describe the Coulomb branches of 4d $\mathcal{N}=2$ and 5d $\mathcal{N}=1$ gauge theories on the compactified spacetimes $\R^3 \times S^1$ and $\R^3 \times T^2$. The fields in the effective three-dimensional theory then consist of infinite towers of Kaluza--Klein modes (Fourier modes of the fields along $S^1$ or $T^2$) and summing over them yields periodic or doubly quasi-periodic---\emph{i.e.}~trigonometric or elliptic---functions, which are exactly the gauge covariant combinations of the fields under the large gauge group, as discussed in subsection~\ref{subsection:multiplets}.
 
@@ -896,9 +909,9 @@ Physically speaking, the trigonometric and elliptic deformations describe the Co
 	\begin{enumerate}[label=(\roman*)]
 	\item Then
 	\begin{equation}
-		\operatorname{Spec} K_{G_\mathcal{O}}(R_{G,V}) \cong \mathring Z_Q^\textup{tri}, \qquad \operatorname{\underline{Spec}} E_{G_\mathcal{O}}(R_{G,V}) \cong \mathring Z_Q^\textup{ell},
+		\operatorname{Spec} \mathfrak{C}^K \cong \mathring Z_Q^\textup{tri}, \qquad \operatorname{\underline{Spec}} \mathfrak{C}^\textup{ell} \cong \mathring Z_Q^\textup{ell},
 	\end{equation}		
-	where $K_{G_\mathcal{O}}(-)$ and $E_{G_\mathcal{O}}(-)$ denote equivariant $K$-theory and elliptic Borel--Moore homology, $\operatorname{\underline{Spec}}$ denotes the relative spectrum, and $\mathring Z_Q^\textup{tri}$ and $\mathring Z_Q^\textup{ell}$ are the trigonometric open zastava and the elliptic (Coulomb) open zastava.
+	where $\operatorname{\underline{Spec}}$ denotes the relative spectrum, and $\mathring Z_Q^\textup{tri}$ and $\mathring Z_Q^\textup{ell}$ are the trigonometric open zastava and the (compactified) elliptic (Coulomb) open zastava.
 	\item $\mathring Z_Q^\textup{tri}$ and $\mathring Z_Q^\textup{ell}$ have étale rational coordinates $\varphi_i^\alpha,u_i^\alpha$ with $\alpha \in Q_0$ and $i=1,\dots,N_\alpha$ with Poisson brackets exactly as in equation \eqref{eq:etaleCoordsPB}, except that the rational structure functions $G_\textup{rat}^{\alpha \to \beta}(z)$, $G_\textup{rat}^{\alpha = \beta}(z)$, and $G_\textup{rat}^{\alpha \leftarrow \beta}(z)$ are replaced by their trigonometric and elliptic analogs
     \begin{align}
 		G_\textup{tri}^{\alpha \to \beta}(z)
@@ -944,11 +957,15 @@ Physically speaking, the trigonometric and elliptic deformations describe the Co
 \end{prop}
 
 \begin{remark}
-	Since the generators and relations of the Poisson algebras of the étale rational coordinates are local in the quiver, the Poisson algebras for linear quivers (finite type A) are easily generalized to necklace quivers (affine type A). In this thesis, we will assume that the description of classical and quantized $K$-theoretic and elliptic Coulomb branches of quivers of finite type ADE in terms of the étale rational coordinates on open zastavas and their étale rational coordinates extends to quivers of affine type A as in the rational case. We refer to them as the \emph{(abelianized) $K$-theoretic and elliptic Coulomb branch algebras of the necklace quiver}, denoted by ${}^\textup{ab}\mathfrak{C}^K$ and ${}^\textup{ab}\mathfrak{C}^\textup{ell}$, respectively. The deformation quantization is then given by the following
+    The careful reader will note that the elliptic Poisson algebra uses the function $E_1(z) = \frac{\theta'(z)}{\theta(z)}$ in place of the Weierstraß $\zeta$-function used in \cite{finkelberg_elliptic_2022}. These two conventions differ only by a rescaling of $u_i^\alpha$.
+\end{remark}
+
+\begin{remark}
+	Since the generators and relations of the Poisson algebras of the étale rational coordinates are local in the quiver, the Poisson algebras for linear quivers (finite type A) are easily generalized to necklace quivers (affine type A). In this thesis, we will assume that the description of classical and quantized $K$-theoretic and elliptic Coulomb branches of quivers of finite type ADE in terms of open zastavas and their étale rational coordinates extends to quivers of affine type A as in the rational case. We refer to them as the \emph{abelianized $K$-theoretic} and \emph{elliptic Coulomb branch algebras of the necklace quiver}, denoted by ${}^\textup{ab}\mathfrak{C}^K$ and ${}^\textup{ab}\mathfrak{C}^\textup{ell}$, respectively. The deformation quantization is then given by the following
 \end{remark}
 
 \begin{definition}
-    The \emph{(abelianized) quantized $K$-theoretic and elliptic Coulomb branch algebras of the necklace quiver}, respectively denoted by ${}^\textup{ab}\mathfrak{C}_\hbar^K$ and ${}^\textup{ab}\mathfrak{C}_\hbar^\textup{ell}$, are generated by $u_i^\alpha$ and meromorphic functions in $\varphi_i^\alpha$ for $i=1,\dots,N$ and $\alpha \in \Z_\ell$ subject to the relations \eqref{eq:QuantCBRel} except that the rational quantum structure functions $g_\textup{rat}^{\alpha \to \beta}(z)$, $g_\textup{rat}^{\alpha = \beta}(z)$, and $g_\textup{rat}^{\alpha \leftarrow \beta}(z)$ are replaced by their trigonometric and elliptic analogs
+    The \emph{abelianized quantized $K$-theoretic and elliptic Coulomb branch algebras of the necklace quiver}, respectively denoted by ${}^\textup{ab}\mathfrak{C}_\hbar^K$ and ${}^\textup{ab}\mathfrak{C}_\hbar^\textup{ell}$, are generated by $u_i^\alpha$ and meromorphic functions in $\varphi_i^\alpha$ for $i=1,\dots,N$ and $\alpha \in \Z_\ell$ subject to the relations \eqref{eq:QuantCBRel} except that the rational quantum structure functions $g_\textup{rat}^{\alpha \to \beta}(z)$, $g_\textup{rat}^{\alpha = \beta}(z)$, and $g_\textup{rat}^{\alpha \leftarrow \beta}(z)$ are replaced by their trigonometric and elliptic analogs
     \begin{align}
 		g_\textup{tri}^{\alpha \to \beta}(z)
         &=
@@ -1036,7 +1053,11 @@ Physically speaking, the trigonometric and elliptic deformations describe the Co
     \begin{equation}
         [Q_i^\alpha,Q_j^\beta] = 0, \qquad u_i^\alpha Q_j^\beta = q^{\delta_{ij} \delta^{\alpha\beta}} Q_j^\beta u_i^\alpha, \qquad u_i^\alpha u_j^\beta = g_\textup{tri}^{\alpha\beta}(Q_i^\alpha/Q_j^\beta) u_j^\beta u_i^\alpha,
     \end{equation}
-    which reproduces \cite[remark 2.10]{tsymbaliuk_shuffle_2023}. In contrast, to my knowledge, the relations of the quantized elliptic Coulomb branch algebra have not been written down in this way in the literature.
+    which reproduces \cite[remark 2.10]{tsymbaliuk_difference_2023}.
+\end{remark}
+
+\begin{remark}
+    In the elliptic case, it should be noted that no direct derivation of the proposed quantized algebra from elliptic cohomology exists in the literature as of yet. Instead, we fix it by asking for elliptic quasi-periodicity of the $\varphi_i^\alpha$-dependence together with the correct classical and $K$-theoretic limits. In physical terms, elliptic quasi-periodicity is necessary for invariance (up to a phase) under large gauge transformations coming from a compactification torus.
 \end{remark}
 
 \subsection{GKLO difference operator representation}
@@ -1049,14 +1070,30 @@ The quantized elliptic Coulomb branch algebra of the necklace quiver has a diffe
         \mathcal{D} \coloneq \mathcal{R} \langle (P_i^\alpha)^{\pm 1} \mid i=1,\dots,N, \alpha \in \Z_\ell \rangle.
     \end{equation}
     be the algebra of $\hbar$-difference operators on $\mathcal{R}$. Then
-    \begin{equation}
+    \begin{equation}\label{eq:ell_GKLO_rep}
         \begin{aligned}
-            \rho\colon {}^\textup{ab} \mathfrak{C}_\hbar^\textup{ell} \to \mathcal{D}, \qquad f \in \mathcal{R} \mapsto f \qquad u_i^\alpha \mapsto \frac{\prod_{k=1}^N \theta(\varphi_i^\alpha-\varphi_k^{\alpha-1}+m^{\alpha-1 \to \alpha})}{\prod_{k(\neq i)} \theta(\varphi_i^\alpha - \varphi_k^\alpha)} (P_i^\alpha)^{-1}.
+            \rho^\textup{ell} \colon {}^\textup{ab} \mathfrak{C}_\hbar^\textup{ell} \to \mathcal{D}, \qquad f \in \mathcal{R} \mapsto f \qquad u_i^\alpha \mapsto \frac{\prod_{k=1}^N \theta(\varphi_i^\alpha-\varphi_k^{\alpha-1}+m^{\alpha-1 \to \alpha})}{\prod_{k(\neq i)} \theta(\varphi_i^\alpha - \varphi_k^\alpha)} (P_i^\alpha)^{-1}.
         \end{aligned}
     \end{equation}
-    is an algebra homomorphism.
+    is an injective algebra homomorphism.
 \end{prop}
 
 \begin{remark}
-    The relevance of the GKLO representation is explained as follows. Firstly, it may be used to make explicit checks of relations satisfied by elements of the Coulomb branch algebras. Secondly, it reexpresses elements of the Coulomb branch algebras in terms of the quantum Darboux variables $\varphi_i^\alpha$ and $P_i^\alpha$.
+    The relevance of the GKLO representation is explained as follows. Firstly, it may be used to make explicit checks of relations satisfied by elements of any of the Coulomb branch algebras. Secondly, it re-expresses elements of the Coulomb branch algebras in terms of the quantum Darboux variables $\varphi_i^\alpha$ and $P_i^\alpha$. And thirdly, writing $\rho\colon u_i^\alpha \mapsto f_i^\alpha (P_i^\alpha)^{-1}$ we notice that the divisor of $f_i^\alpha$ matches exactly what we would expect from the elliptic cohomology version of the localization formula for minuscule monopole operators \eqref{eq:localization_formula} of proposition \ref{prop:CB_GKLO}. In the $K$-theoretic limit, we can phrase this concretely as the following
 \end{remark}
+
+\begin{prop}
+    Let $G,V$ be the complexified gauge group and matter representation for a quiver. The difference operator representation 
+    \begin{equation}
+        \mathbf{z}^* (\iota_*)^{-1}\colon K_{\tilde G}(R_{G,V})_\textup{loc} \to K_{\tilde T}(R_{T,0})_\textup{loc} \hookrightarrow \mathcal{D}
+    \end{equation}
+    of proposition \ref{prop:CB_GKLO} factors through the following map to the abelianized quantized $K$-theoretic Coulomb branch algebra
+    \begin{equation}
+        K_{\tilde G}(R_{G,V})_\textup{loc} \to {}^\textup{ab}\mathfrak{C}_\hbar^K, \qquad f \in \mathcal{R} \mapsto f, \qquad f[R_{G,V}^{\pm\square}] \mapsto \sum_{w \in W/W^\square} (wf) u_{w(1)}^{\alpha\pm}
+    \end{equation}
+    via the $K$-theoretic limit of the GKLO representation $\rho^\textup{ell}$ above.
+\end{prop}
+
+\begin{proof}
+    This follows from explicit comparison between eqs. (8.1), (8.2) of \cite{finkelberg_multiplicative_2019} and the $K$-theoretic limit of the GKLO representation \eqref{eq:ell_GKLO_rep}, as well as the fact that Coulomb branch algebras are generated by dressed monopole operators. In the rational limit, the latter holds by remark \ref{remark:generation_by_mono}, while in the $K$-theoretic case, \cite{finkelberg_shifted_2019} gave the proof in type A, which according to \cite{weekes_generators_2019} should generalize to the general case.
+\end{proof}
