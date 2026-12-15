@@ -557,10 +557,10 @@ which induces a Poincaré duality isomorphism for (possibly non-compact!) orient
 \end{theorem}
 
 \begin{corollary}
-	Let $X$ and $Y$ be complex varieties on which a complex torus $T$ acts with finitely many and non-singular fixed points. Let $f\colon X \to Y$ be a smooth equivariant map and let $\iota_x$ denote the equivariant inclusions of fixed points. The pullback and pushforward along $f$ may be described in terms of fixed point data as follows:
+	Let $X$ and $Y$ be complex varieties on which a complex torus $T$ acts with finitely many and non-singular fixed points. Let $f\colon X \to Y$ be an equivariant map and let $\iota_x$ denote the equivariant inclusions of fixed points. The pullback and pushforward along $f$ may be described in terms of fixed point data as follows:
 	\begin{enumerate}[label=(\roman*)]
-		\item Let $c \in H_T^\textup{BM}(Y)_\textup{loc}$. Then $\iota_x^* f^* c = \iota_{f(x)}^* c$ for all fixed points $x \in X^T$.
-		\item Let $c \in H_T^\textup{BM}(X)_\textup{loc}$. Then $\iota_y^* f_* c = \sum_{x \in f^{-1}(y)^T} \frac{\operatorname{eu}_T(T_y Y)}{\operatorname{eu}_T(T_x X)} \iota_x^* c$ for all fixed points $y \in Y^T$.
+		\item Let $c \in H_T^\textup{BM}(Y)_\textup{loc}$ and $f$ be smooth. Then $\iota_x^* f^* c = \iota_{f(x)}^* c$ for all fixed points $x \in X^T$.
+		\item Let $c \in H_T^\textup{BM}(X)_\textup{loc}$ and $f$ be proper. Then $\iota_y^* f_* c = \sum_{x \in f^{-1}(y)^T} \frac{\operatorname{eu}_T(T_y Y)}{\operatorname{eu}_T(T_x X)} \iota_x^* c$ for all fixed points $y \in Y^T$.
 	\end{enumerate}
 \end{corollary}
 
@@ -650,7 +650,7 @@ Let $G$ be a complex reductive algebraic group (the complexified gauge group) wi
 	\begin{equation}
 		\tilde G \coloneq G_\mathcal{O}' \rtimes \C_\hbar^\times,
 	\end{equation}
-	where $s \in \C_\hbar^\times$ acts on $\mathcal{O}$ by $t \mapsto st$ and $\hbar$ is the generator of $H_{\C_\hbar^\times}^\textup{BM}(\textup{pt}) = \C[\hbar]$. Then $\tilde G$ acts on $V_\mathcal{O}$ where $\C_\hbar^\times$ acts on $V$ with weight $\frac{\hbar}{2}$.
+	where $s \in \C_\hbar^\times$ acts on $\mathcal{O}$ by $t \mapsto s^{-1} t$ and $\hbar$ is the generator of $H_{\C_\hbar^\times}^\textup{BM}(\textup{pt}) = \C[\hbar]$. Then $\tilde G$ acts on $V_\mathcal{O}$ where $\C_\hbar^\times$ acts on $V$ with weight $-\frac{\hbar}{2}$.
 \end{definition}
 
 \begin{definition}[\cite{braverman_mathematical_2018}]
@@ -727,7 +727,7 @@ Let $G$ be a complex reductive algebraic group (the complexified gauge group) wi
 \begin{example}
 	Let $G = \C^\times$ and $V = 0$. Then $R_{G,V} = \textup{Gr}_{\C^\times} = \bigsqcup_{\lambda \in \Z} \{ x^\lambda \} \cong \Z$ is discrete and all points are fixed points under $\mathcal{O}^\times$ with trivial equivariant Euler class. By the localization theorem, the fundamental classes $[x^\lambda]$ thus generate the Coulomb branch algebra over $\operatorname{Frac}(H_{\tilde G}^\textup{BM}(\textup{pt})) = \C(\hbar,a)$ and they multiply according to
 	\begin{equation}
-		(f_1(a) [x^{\lambda_1}]) * (f_2(a) [x^{\lambda_2}]) = f_1(a) f_2(a+\lambda_1 \hbar) [x^{\lambda_1 + \lambda_2}].
+		(f_1(a) [x^{\lambda_1}]) * (f_2(a) [x^{\lambda_2}]) = f_1(a) f_2(a-\lambda_1 \hbar) [x^{\lambda_1 + \lambda_2}].
 	\end{equation}
 	To see this, we apply the localization theorem to the convolution diagram, which in this case reduces to
 	\begin{center}
@@ -744,13 +744,13 @@ Let $G$ be a complex reductive algebraic group (the complexified gauge group) wi
 	\begin{equation}
 		(t^{\lambda_1},t^{\lambda_2} \mathcal{O}^\times) = (h_1,h_2) \cdot (t^{\lambda_1},t^{\lambda_2} \mathcal{O}^\times) = (h_1 t^{\lambda_1} h_2^{-1}, h_2 t^{\lambda_2} \mathcal{O}^\times),
 	\end{equation}
-	which is equivalent to $h_2 = t^{-\lambda_1} h_1 t^{\lambda_1}$, fixing $a_2 = a_1 + \lambda_1 \hbar$. It follows that
+	which is equivalent to $h_2 = t^{-\lambda_1} h_1 t^{\lambda_1}$, fixing $a_2 = a_1 - \lambda_1 \hbar$. It follows that
 	\begin{equation}
-		(q^*)^{-1} p^*((f_1(a_1) [x^{\lambda_1}]) \boxtimes (f_2(a_2) [x^{\lambda_2}])) = f_1(a) f_2(a+\lambda_1\hbar) [x^{\lambda_1,\lambda_2}].
+		(q^*)^{-1} p^*((f_1(a_1) [x^{\lambda_1}]) \boxtimes (f_2(a_2) [x^{\lambda_2}])) = f_1(a) f_2(a-\lambda_1\hbar) [x^{\lambda_1,\lambda_2}].
 	\end{equation}
 	Since the fixed point $x^{\lambda_1,\lambda_2}$ maps to $x^{\lambda_1+\lambda_2}$ under $m$, we find
 	\begin{equation}
-		m_* (q^*)^{-1} p^*((f_1(a_1) [x^{\lambda_1}]) \boxtimes (f_2(a_2) [x^{\lambda_2}])) = f_1(a) f_2(a+\lambda_1\hbar) [x^{\lambda_1+\lambda_2}].
+		m_* (q^*)^{-1} p^*((f_1(a_1) [x^{\lambda_1}]) \boxtimes (f_2(a_2) [x^{\lambda_2}])) = f_1(a) f_2(a - \lambda_1\hbar) [x^{\lambda_1+\lambda_2}].
 	\end{equation}
 	More generally, we obtain the following:
 \end{example}
@@ -758,13 +758,13 @@ Let $G$ be a complex reductive algebraic group (the complexified gauge group) wi
 \begin{prop}[\cite{braverman_mathematical_2018}]
 	Suppose $G' = G = T = (\C^\times)^N$ and $V=0$. Then $\mathfrak{C}_{\hbar,\textup{loc}} \coloneq H_{\tilde G}^\textup{BM}(R)_\textup{loc}$ is generated by the fixed point fundamental classes $[x^\lambda]$ for $\lambda \in X_*(T)$ as a right module over $\operatorname{Frac}(H_{\tilde G}^\textup{BM}(\text{pt})) = \C(\hbar,a_1,\dots,a_N)$. The convolution product is given by
 	\begin{equation}
-		(f_1(a) [x^{\lambda_1}]) * (f_2(a) [x^{\lambda_2}]) = f_1(a) f_2(a+\lambda_1 \hbar) [x^{\lambda_1 + \lambda_2}].
+		(f_1(a) [x^{\lambda_1}]) * (f_2(a) [x^{\lambda_2}]) = f_1(a) f_2(a - \lambda_1 \hbar) [x^{\lambda_1 + \lambda_2}].
 	\end{equation}
 	In particular, the isomorphism
 	\begin{align}
 		H_{\tilde G}^\textup{BM}(R)_\textup{loc} &\to \C(\hbar,a_1,\dots,a_N)\langle e^{\pm\hbar\partial_1},\dots,e^{\pm\hbar\partial_N} \rangle, \\[6pt]
 		f(a_1,\dots,a_N) &\mapsto f(a_1,\dots,a_N) \\[-2pt]
-		[x^\lambda] &\mapsto \prod_{i=1}^N e^{\hbar \lambda_i \partial_i}
+		[x^\lambda] &\mapsto \prod_{i=1}^N e^{-\hbar \lambda_i \partial_i}
 	\end{align}
 	exhibits $\mathfrak{C}_{\hbar,\textup{loc}}$ as an algebra of difference operators on $\C(\hbar,a_1,\dots,a_N)$.
 \end{prop}
@@ -782,7 +782,7 @@ Let $G$ be a complex reductive algebraic group (the complexified gauge group) wi
 \end{prop}
 
 \begin{remark}\label{remark:generation_by_mono}
-    We remark that the dressed monopole operators $f [R_{G,V}^\lambda]$ for finitely many generating $\lambda$ generate the Coulomb branch algebra by \cite[Proof of proposition 6.8]{braverman_coulomb_2018}. This is further simplified in the quiver case, where the dominant minuscule coweights suffice when $\hbar \neq 0$. In fact, in this case it is sufficient to consider the coweights $\square_\alpha$ and $\square_\alpha^*$, which are the first fundamental coweight and its dual at a single node $\alpha$ and zero at all other nodes \cite[Theorem 3.7]{weekes_generators_2019}. In the classical limit $\hbar=0$, the same property is known to hold for quivers of finite ADE type and conjectured more generally \cite[Theorem 3.13, conjecture 3.8]{weekes_generators_2019}.
+    We remark that the dressed monopole operators $f [R_{G,V}^\lambda]$ for finitely many generating $\lambda$ generate the Coulomb branch algebra by \cite[Proof of proposition 6.8]{braverman_mathematical_2018}. This is further simplified in the quiver case, where the dominant minuscule coweights suffice. In fact, when $\hbar \neq 0$, it is sufficient to consider the coweights $\square_\alpha^\pm$, which are the first fundamental coweight and its dual at a single node $\alpha$ and zero at all other nodes \cite[Theorem 3.7]{weekes_generators_2019}. In the classical limit $\hbar=0$, the same generators are known to generate the Poisson algebra for quivers of finite ADE type, which is conjectured to be true more generally \cite[Theorem 3.13, conjecture 3.8]{weekes_generators_2019}.
 \end{remark}
 
 \subsection{Coulomb branches of ADE quiver gauge theories}
@@ -792,11 +792,11 @@ We now restrict our attention to quiver gauge theories whose quiver is an ADE qu
 \begin{definition}
 	\begin{enumerate}[label=(\roman*)]
 		\item We say that a quiver $Q$ is \emph{of finite or affine type ADE} if its diagram is a simply laced Dynkin diagram or its affinization.
-		\item Let $Q$ be a quiver and $N_\bullet$ a dimension vector. Let $G$ be the associated complexified gauge group and $V$ the associated matter representation. Further, let $m^{\alpha\to\beta}$ be the equivariant parameters for the flavor symmetry
+		\item Let $Q$ be a quiver and $N_\bullet$ a dimension vector. Let $G$ be the associated complexified gauge group and $V$ the associated matter representation. Further, consider the flavor symmetry
         \begin{equation}
-            F_Q \coloneq \prod_{\alpha \to \beta} \C_{m^{\alpha\to\beta}}^\times,
+            F_Q \coloneq \prod_{\alpha \to \beta} \C_{\alpha\to\beta}^\times,
         \end{equation}
-        where $\C_{m^{\alpha\to\beta}}^\times$ acts by rescaling $V_\alpha \otimes V_\beta^\vee$, and we write $m^{\beta \leftarrow \alpha} \coloneq -m^{\alpha\to\beta}$. We denote the Coulomb branch associated to these data by $\mathfrak{M}_Q$.
+        where $\C_{\alpha\to\beta}^\times$ acts on $V_\alpha \otimes V_\beta^\vee$ by inverse rescaling. Denoting its equivariant parameter by $m_F^{\alpha\to\beta}$, we define the \emph{bifundamental masses} $m^{\alpha\to\beta} \coloneq m_F^{\alpha\to\beta} - \frac{\hbar}{2}$ and write $m^{\beta \leftarrow \alpha} \coloneq -m^{\alpha\to\beta}$. We denote the Coulomb branch associated to these data by $\mathfrak{M}_Q$.
 		\item If the quiver $Q$ is of finite or affine type ADE, then we associate to it the complex adjoint simple group $G_Q$ of the same type.
 	\end{enumerate}
 \end{definition}
@@ -860,7 +860,7 @@ We now restrict our attention to quiver gauge theories whose quiver is an ADE qu
 \end{prop}
 
 \begin{remark}
-	These Poisson brackets are exactly the analog of the Poisson brackets obtained in \cite{bullimore_coulomb_2015} for Coulomb branches of linear quivers using the abelianization method. We will therefore refer to the Poisson algebra of the étale rational coordinates as the \emph{abelianized Coulomb branch algebra} and denote it by ${}^\textup{ab}\mathfrak{C}$. The paper \cite{bullimore_coulomb_2015} furthermore computes the deformation quantization of these Poisson brackets coming from the $\Omega$-background parameter $\hbar$, which is the equivariant parameter for loop rotation group $\C_\hbar^\times$ above. Since the generators and relations of this quantization are local in the quiver (depending only on a node and its adjacent nodes), we obtain the following
+    The Coulomb branch literature (such as \cite{braverman_coulomb_2018}) mostly uses the étale rational coordinates $y_i^{\alpha\pm} \coloneq u_i^{\alpha\pm} \prod_{k(\neq i)} (\varphi_i^\alpha-\varphi_k^\alpha)$ in place of $u_i^{\alpha\pm}$. We choose to use $u_i^{\alpha\pm}$ to be able to make an exact comparison with the Poisson brackets obtained in \cite{bullimore_coulomb_2015} for Coulomb branches of linear quivers using the abelianization method. This exact comparison motivates us to refer to the Poisson algebra of the étale rational coordinates as the \emph{abelianized Coulomb branch algebra}, and we denote it by ${}^\textup{ab}\mathfrak{C}$. The paper \cite{bullimore_coulomb_2015} furthermore computes the deformation quantization of these Poisson brackets coming from the $\Omega$-background parameter $\hbar$, which is the equivariant parameter for loop rotation group $\C_\hbar^\times$ above. Since the generators and relations of this quantization are local in the quiver (depending only on a node and its adjacent nodes), we obtain the following
 \end{remark}
 
 \begin{definition}[Following \cite{bullimore_coulomb_2015}]
@@ -872,11 +872,11 @@ We now restrict our attention to quiver gauge theories whose quiver is an ADE qu
         u_i^{\alpha\pm} u_j^{\beta\pm} = g_\textup{rat}^{\alpha\beta}(\varphi_i^\alpha-\varphi_j^\beta)^{\pm 1} u_j^{\beta\pm} u_i^{\alpha\pm},
     \end{aligned}
     \end{equation}
-    as well as\footnote{In the case where the quiver has a 1-cycle, which happens for $\ell=1$ of our necklace quiver, the numerators of the $u_i^{\alpha\pm} u_i^{\alpha\mp}$ relations have a different shift of $\hbar$, \emph{cf.}~the explicit GKLO representation of section \ref{sec:GKLO}.}
+    as well as\footnote{In the case where the quiver has a 1-cycle, which happens for our necklace quiver when $\ell=1$, the numerators of the $u_i^{\alpha\pm} u_i^{\alpha\mp}$-relations have a different shift of $\hbar$, \emph{cf.}~the explicit GKLO representation of section \ref{sec:GKLO}.}
     \begin{equation}
         \begin{aligned}
-            u_i^{\alpha+} u_i^{\alpha-} &= \frac{\prod_{k=1}^N (\varphi_i^\alpha - \varphi_k^{\alpha-1} + m^{\alpha-1\to\alpha})(\varphi_i^\alpha - \varphi_k^{\alpha+1} - m^{\alpha\to\alpha+1} - \hbar)}{\prod_{k(\neq i)} (\varphi_i^\alpha - \varphi_k^\alpha)(\varphi_i^\alpha - \varphi_k^\alpha - \hbar)}, \\
-            u_i^{\alpha-} u_i^{\alpha+} &= \frac{\prod_{k=1}^N (\varphi_i^\alpha - \varphi_k^{\alpha-1} + m^{\alpha-1\to\alpha} + \hbar)(\varphi_i^\alpha - \varphi_k^{\alpha+1} - m^{\alpha\to\alpha+1})}{\prod_{k(\neq i)} (\varphi_i^\alpha - \varphi_k^\alpha + \hbar)(\varphi_i^\alpha - \varphi_k^\alpha)},
+            u_i^{\alpha+} u_i^{\alpha-} &= \frac{\prod_{\alpha^- \to \alpha \to \alpha^+} \prod_{k=1}^N (\varphi_i^\alpha - \varphi_k^{\alpha^-} + m^{\alpha^-\to\alpha})(\varphi_i^\alpha - \varphi_k^{\alpha^+} - m^{\alpha\to\alpha^+} - \hbar)}{\prod_{k(\neq i)} (\varphi_i^\alpha - \varphi_k^\alpha)(\varphi_i^\alpha - \varphi_k^\alpha - \hbar)}, \\
+            u_i^{\alpha-} u_i^{\alpha+} &= \frac{\prod_{\alpha^- \to \alpha \to \alpha^+} \prod_{k=1}^N (\varphi_i^\alpha - \varphi_k^{\alpha^-} + m^{\alpha^-\to\alpha} + \hbar)(\varphi_i^\alpha - \varphi_k^{\alpha^+} - m^{\alpha\to\alpha^+})}{\prod_{k(\neq i)} (\varphi_i^\alpha - \varphi_k^\alpha + \hbar)(\varphi_i^\alpha - \varphi_k^\alpha)},
         \end{aligned}
     \end{equation}
     where the rational quantum structure function $g_\textup{rat}^{\alpha\beta}(z)$ decomposes according to the adjacency of the nodes $\alpha$ and $\beta$ as $g_\textup{rat}^{\alpha\beta}(z) = g_\textup{rat}^{\alpha \to \beta}(z) g_\textup{rat}^{\alpha = \beta}(z) g_\textup{rat}^{\alpha \leftarrow \beta}(z)$, with
@@ -906,10 +906,11 @@ We now restrict our attention to quiver gauge theories whose quiver is an ADE qu
 The BFN construction of Coulomb branches of 3d $\mathcal{N}=4$ gauge theories possesses natural trigonometric and elliptic deformations. Namely, instead of taking the equivariant Borel--Moore homology of the BFN space $R_{G,V}$, we can take the equivariant $K$-theory $K_{\tilde G}(-)$, or the equivariant elliptic Borel--Moore homology $E_{\tilde G}(-)$\footnote{Equivariant elliptic Borel--Moore homology takes values in quasi-coherent sheaves over the underlying elliptic curve rather than modules.}.
 
 \begin{definition}
-    The \emph{$K$-theoretic} and \emph{elliptic Coulomb branch algebras} are defined by
+    The \emph{quantized $K$-theoretic} and \emph{elliptic Coulomb branch algebras} are defined by
     \begin{equation}
-        \mathfrak{C}^K \coloneq K_{G_\mathcal{O}}(R_{G,V}), \qquad \mathfrak{C}^\textup{ell} \coloneq E_{G_\mathcal{O}}(R_{G,V}).
+        \mathfrak{C}_\hbar^K \coloneq K_{\tilde G}(R_{G,V}), \qquad \mathfrak{C}_\hbar^\textup{ell} \coloneq E_{\tilde G}(R_{G,V}).
     \end{equation}
+    We denote their Poisson algebras in the classical limit $\hbar = 0$ by $\mathfrak{C}^K$ and $\mathfrak{C}^\textup{ell}$, respectively.
 \end{definition}
 
 \noindent The former case is well-known, while the latter case is much less explored, since a fully workable definition of equivariant elliptic Borel--Moore homology is lacking. However, the description of Coulomb branches of quivers of (finite) type ADE in terms of the open zastava is known to generalize to the trigonometric and elliptic cases \cite{finkelberg_cluster_2018, finkelberg_elliptic_2022}, subject to announced but as-of-yet unpublished work of Perunov and Prikhodko in the elliptic case. The group of Yamashita \emph{et al.}~is also working in this direction.
@@ -955,7 +956,7 @@ Physically speaking, the trigonometric and elliptic deformations describe the Co
 		G_\textup{ell}^{\alpha = \beta}(z)
         &=
         \begin{cases}
-            2E_1(z), \qquad \quad ~\ & \alpha=\beta, z \neq 0 \\
+            2E_1(z), \qquad \quad ~\ & \alpha=\beta, z \neq 0, \\
             0, & \textup{otherwise},
         \end{cases} \\
 		G_\textup{ell}^{\alpha \leftarrow \beta}(z)
@@ -964,7 +965,7 @@ Physically speaking, the trigonometric and elliptic deformations describe the Co
             0, & \textup{otherwise},
         \end{cases}
 	\end{align}
-	respectively, and the $u_i^{\alpha\pm} u_i^{\alpha\mp}$ relations are obtained by replacing each linear factor $z$ by $\sin(z)$ and $\theta(z)$, respectively.
+	respectively, and the $u_i^{\alpha\pm} u_i^{\alpha\mp}$-relations are obtained by replacing each linear factor $z$ by $\sin(z)$ and $\theta(z)$, respectively.
 	\end{enumerate}
 \end{prop}
 
@@ -1017,7 +1018,7 @@ Physically speaking, the trigonometric and elliptic deformations describe the Co
             1, & \textup{otherwise},
         \end{cases}
 	\end{align}
-    respectively, and the $u_i^{\alpha\pm} u_i^{\alpha\mp}$ relations are obtained by replacing each linear factor $z$ by $\sin(z)$ and $\theta(z)$, respectively.
+    respectively, and the $u_i^{\alpha\pm} u_i^{\alpha\mp}$-relations are obtained by replacing each linear factor $z$ by $\sin(z)$ and $\theta(z)$, respectively.
 \end{definition}
 
 \begin{remark}
@@ -1063,10 +1064,8 @@ Physically speaking, the trigonometric and elliptic deformations describe the Co
 	\end{align}
     The commutation relations of the quantized $K$-theoretic Coulomb branch algebra then read
     \begin{equation}
-        \begin{aligned}
-        [Q_i^\alpha,Q_j^\beta] &= 0, \qquad u_i^{\alpha\pm} Q_j^\beta = q^{\mp\delta_{ij} \delta^{\alpha\beta}} Q_j^\beta u_i^{\alpha\pm}, \\
-        u_i^{\alpha\pm} u_j^{\beta\pm} &= g_\textup{tri}^{\alpha\beta}(Q_i^\alpha/Q_j^\beta)^{-1} u_j^{\beta\pm} u_i^{\alpha\pm},
-        \end{aligned}
+        [Q_i^\alpha,Q_j^\beta] = 0, \quad u_i^{\alpha\pm} Q_j^\beta = q^{\mp\delta_{ij} \delta^{\alpha\beta}} Q_j^\beta u_i^{\alpha\pm}, \quad
+        u_i^{\alpha\pm} u_j^{\beta\pm} = g_\textup{tri}^{\alpha\beta}(Q_i^\alpha/Q_j^\beta)^{\pm1} u_j^{\beta\pm} u_i^{\alpha\pm},
     \end{equation}
     together with the $u_i^{\alpha+} u_i^{\alpha-}$ relations. The relations between the $u_i^{\alpha+}$ reproduce \cite[remark 2.10]{tsymbaliuk_difference_2023}.
 \end{remark}
@@ -1096,26 +1095,24 @@ The quantized elliptic Coulomb branch algebra of the necklace quiver has a diffe
 \end{prop}
 
 \begin{remark}
-    The relevance of the GKLO representation is explained as follows. Firstly, it may be used to make explicit checks of relations satisfied by elements of any of the Coulomb branch algebras. Secondly, it re-expresses elements of the Coulomb branch algebras in terms of the quantum Darboux variables $\varphi_i^\alpha$ and $P_i^\alpha$. And thirdly, writing $\rho\colon u_i^{\alpha\pm} \mapsto f_i^{\alpha\pm} (P_i^\alpha)^{\mp1}$ we notice that the divisors of $f_i^{\alpha\pm}$ matches exactly what we would expect from the elliptic cohomology version of the localization formula for minuscule monopole operators \eqref{eq:localization_formula} of proposition \ref{prop:CB_GKLO}. In the $K$-theoretic limit, we can phrase this concretely as the following
+    The relevance of the GKLO representation is explained as follows. Firstly, it may be used to make explicit checks of relations satisfied by elements of any of the Coulomb branch algebras. Secondly, it re-expresses elements of the Coulomb branch algebras in terms of the quantum Darboux variables $\varphi_i^\alpha$ and $P_i^\alpha$. And thirdly, writing $\rho\colon u_i^{\alpha\pm} \mapsto f_i^{\alpha\pm} (P_i^\alpha)^{\mp1}$ we notice that the divisors of $f_i^{\alpha\pm}$ match exactly what we would expect from the elliptic cohomology version of the localization formula for minuscule monopole operators \eqref{eq:localization_formula} of proposition \ref{prop:CB_GKLO}. In the $K$-theoretic limit, we can phrase this rigorously as the following
 \end{remark}
 
 \begin{prop}
-    Let $G,V$ be the complexified gauge group and matter representation for a quiver. The difference operator representation 
+    Let $G,V$ be the complexified gauge group and matter representation for a quiver with dimension vector $N_\bullet$. The difference operator representation 
     \begin{equation}
         K_{\tilde G}(R_{G,V})_\textup{loc} \overset{\mathbf{z}^* (\iota_*)^{-1}}{\longrightarrow} K_{\tilde T}(R_{T,0})_\textup{loc} \hookrightarrow \mathcal{D}
     \end{equation}
     of proposition \ref{prop:CB_GKLO} factors through the following map to the abelianized quantized $K$-theoretic Coulomb branch algebra
     \begin{equation}
         \begin{aligned}
-            K_{\tilde G}(R_{G,V})_\textup{loc} &\to {}^\textup{ab}\mathfrak{C}_\hbar^K, \\
-            f \in \mathcal{R} &\mapsto f, \\ 
-            f[R_{G,V}^{\square_\alpha}] &\mapsto \sum_{w \in W/W^\square} (wf) u_{w(1)}^{\alpha+} \\ 
-            f[R_{G,V}^{\square_\alpha^*}] &\mapsto \sum_{w \in W/W^\square} (wf) u_{w(1)}^{\alpha-}
+            K_{\tilde G}(R_{G,V})_\textup{loc} &\to {}^\textup{ab}\mathfrak{C}_\hbar^K, \quad
+            f \in \mathcal{R}^W \mapsto f, \quad f[R_{G,V}^{\square_\alpha^\pm}] \mapsto \pm (-1)^{N_\alpha} \sum_{w \in W/W^{\square_\alpha^\pm}} (wf) u_{w(1)}^{\alpha\pm}
         \end{aligned}
     \end{equation}
-    via the $K$-theoretic limit of the GKLO representation $\rho^\textup{ell}$ above, where $\square_\alpha$ and $\square_\alpha^*$ denote the first fundamental and dual first fundamental coweights of the $\alpha$th factor $\mathrm{GL}_N$ of the complexified gauge group.
+    via the $K$-theoretic limit of the GKLO representation $\rho^\textup{ell}$ above, where $\square_\alpha^\pm$ denote the first fundamental and dual first fundamental coweights of the $\alpha$th factor $\mathrm{GL}_N$ of the complexified gauge group.
 \end{prop}
 
 \begin{proof}
-    This follows from explicit comparison between eqs. (8.1), (8.2) of \cite{finkelberg_multiplicative_2019} and the $K$-theoretic limit of the GKLO representation \eqref{eq:ell_GKLO_rep}. The fact that the map is well-defined by the image of the dressed monopole operators $f[R_{G,V}^{\square_\alpha}]$ and $f[R_{G,V}^{\square_\alpha^*}]$ is owed to the fact that these are generators. In the rational limit, this was remark \ref{remark:generation_by_mono}, while in the $K$-theoretic case, \cite{finkelberg_shifted_2019} gave the proof of generation in type A, and \cite{weekes_generators_2019} claims the statement should generalize to any quiver.
+    This follows from explicit comparison between eqs. (8.1), (8.2) of \cite{finkelberg_multiplicative_2019} and the $K$-theoretic limit of the GKLO representation \eqref{eq:ell_GKLO_rep}. The fact that the map is well-defined by the image of the dressed monopole operators $f[R_{G,V}^{\square_\alpha^\pm}]$ is owed to the fact that they are generators. In the rational limit, this was remark \ref{remark:generation_by_mono}, while in the $K$-theoretic case, \cite{finkelberg_shifted_2019} gave the proof of generation in type A, and \cite{weekes_generators_2019} says the statement should generalize to any quiver.
 \end{proof}
