@@ -530,7 +530,7 @@ which induces a Poincaré duality isomorphism for (possibly non-compact!) orient
 		\end{equation}
 		The fundamental class of a fixed point is defined by $[x] \coloneq \iota_{x*} 1$.
 		\item Given a fixed point $x \in X^G$, the map $\iota_x^* \circ \iota_{x*} \colon H_G^\textup{BM}(\textup{pt}) \to H_G^\textup{BM}(\textup{pt})$ corresponds to multiplication by an element $\operatorname{eu}_G(T_x X)$ of $H_G^\textup{BM}(\textup{pt})$ called the \emph{equivariant Euler class} of the tangent bundle at $x$.
-		\item Let $G=T$ be a torus and $x \in X^T$ a fixed point. Let $V$ be a vector bundle over $X$. The fiber $\iota_x^* V$ of $V$ over $x$ decomposes into 1-dimensional weight spaces $L_{\varphi_k}$ of weight $\varphi_k$ for $k=1,\dots,r$ and its equivariant Euler class factorizes accordingly:
+		\item Let $G=T$ be a torus and $x \in X^T$ a fixed point. Let $V$ be a $T$-equivariant vector bundle over $X$. The fiber $\iota_x^* V$ of $V$ over $x$ decomposes into 1-dimensional weight spaces $L_{\varphi_k}$ of weight $\varphi_k$ for $k=1,\dots,r$ and its equivariant Euler class factorizes accordingly:
 		\begin{equation}
 			\iota_x^* V = \bigoplus_{k=1}^r L_{\varphi_k}, \qquad \operatorname{eu}_T(\iota_x^* V) = \prod_{k=1}^r \varphi_k.
 		\end{equation}
@@ -545,10 +545,10 @@ which induces a Poincaré duality isomorphism for (possibly non-compact!) orient
 	where $\operatorname{Frac}(H_G^\textup{BM}(\textup{pt}))$ is the fraction field of $H_G^\textup{BM}(\textup{pt}) = S(\mathfrak{g}^*)^G$.
 \end{definition}
 
-\begin{theorem}[Localization theorem {\cite{anderson_equivariant_2023}}]
+\begin{theorem}[Localization theorem {\cite[Ch.~17, theorem 3.1, proposition 3.3]{anderson_equivariant_2023}}]
 	Let $T$ be a complex torus acting on a complex variety $X$. The inclusion $\iota \colon X^T \to X$ yields a pushforward map
 	\begin{equation}
-		\iota_* \colon \bigoplus_{x \in X^T} H_T^\textup{BM}(\{ x \}) \to H_T^\textup{BM}(X)
+		\iota_* \colon H_T^\textup{BM}(X^T) \to H_T^\textup{BM}(X)
 	\end{equation}
 	which is an isomorphism after localization. If $X^T$ consists of finitely many and non-singular points, then $\iota^* \circ \iota_* = \operatorname{eu}_T$ is the componentwise multiplication by the Euler class of the tangent bundle. In particular, $\operatorname{eu}_T^{-1} \iota_*$ is the inverse of $\iota^*$ on localized equivariant Borel--Moore homology:
 	\begin{equation}
@@ -576,7 +576,7 @@ which induces a Poincaré duality isomorphism for (possibly non-compact!) orient
 	which shows (ii).
 \end{proof}
 
-\begin{example}
+\begin{example}[{\cite[Ch.~5, example 1.1]{anderson_equivariant_2023}}]
 	Consider a torus $T \coloneq (\C^\times)^N$ and write $H_T^\textup{BM}(\textup{pt}) = \C[a_1,\dots,a_N]$ as well as $\operatorname{Frac}(H_T^\textup{BM}(\textup{pt})) = \C(a_1,\dots,a_N)$. Let $T$ act on $\mathbb{P}^{N-1}$ by
 	\begin{equation}
 		(t_1,\dots,t_N) \cdot [z_1 : \cdots : z_N] \coloneq [t_1 z_1 : \cdots : t_N z_N].
@@ -642,7 +642,7 @@ Let $G$ be a complex reductive algebraic group (the complexified gauge group) wi
 \end{prop}
 
 \begin{remark}
-	Proposition \ref{prop:finDimApprox} is the basis for any finite-dimensional approximations that are needed to define the Borel--Moore homological constructions rigorously. For the purposes of this thesis, we will sweep these technicalities under the rug. The interested reader can go back to the original reference \cite{braverman_mathematical_2018} for details.
+	Proposition \ref{prop:finDimApprox} is the basis for any finite-dimensional approximations that are needed to define the Borel--Moore homological constructions rigorously. For the purposes of this thesis, we will sweep these technicalities under the rug. The interested reader can go back to the original reference \cite[\S 2(ii)]{braverman_mathematical_2018} for details.
 \end{remark}
 
 \begin{definition}
@@ -782,7 +782,7 @@ Let $G$ be a complex reductive algebraic group (the complexified gauge group) wi
 \end{prop}
 
 \begin{remark}\label{remark:generation_by_mono}
-    We remark that the dressed monopole operators $f [R_{G,V}^\lambda]$ for finitely many generating $\lambda$ generate the Coulomb branch algebra by \cite[Proof of proposition 6.8]{braverman_mathematical_2018}. This is further simplified in the quiver case, where the dominant minuscule coweights suffice. In fact, when $\hbar \neq 0$, it is sufficient to consider the coweights $\square_\alpha^\pm$, which are the first fundamental coweight and its dual at a single node $\alpha$ and zero at all other nodes \cite[Theorem 3.7]{weekes_generators_2019}. In the classical limit $\hbar=0$, the same generators are known to generate the Poisson algebra for quivers of finite ADE type, which is conjectured to be true more generally \cite[Theorem 3.13, conjecture 3.8]{weekes_generators_2019}.
+    We remark that the dressed monopole operators $f [R_{G,V}^\lambda]$ for finitely many generating $\lambda$ generate the Coulomb branch algebra by \cite[Proof of proposition 6.8]{braverman_mathematical_2018}. This is further simplified in the quiver case, where the dominant minuscule coweights suffice. In fact, when $\hbar \neq 0$, it is sufficient to consider $f=1$ together with the coweights $\square_\alpha^\pm$, which are the first fundamental coweight and its dual at a single node $\alpha$ and zero at all other nodes \cite[Theorem 3.7]{weekes_generators_2019}. In the classical limit $\hbar=0$, the same generators are known to generate the Poisson algebra for quivers of finite ADE type, which is conjectured to be true more generally \cite[Theorem 3.13, conjecture 3.8]{weekes_generators_2019}.
 \end{remark}
 
 \subsection{Coulomb branches of ADE quiver gauge theories}
@@ -913,7 +913,7 @@ The BFN construction of Coulomb branches of 3d $\mathcal{N}=4$ gauge theories po
     We denote their Poisson algebras in the classical limit $\hbar = 0$ by $\mathfrak{C}^K$ and $\mathfrak{C}^\textup{ell}$, respectively.
 \end{definition}
 
-\noindent The former case is well-known, while the latter case is much less explored, since a fully workable definition of equivariant elliptic Borel--Moore homology is lacking. However, the description of Coulomb branches of quivers of (finite) type ADE in terms of the open zastava is known to generalize to the trigonometric and elliptic cases \cite{finkelberg_cluster_2018, finkelberg_elliptic_2022}, subject to announced but as-of-yet unpublished work of Perunov and Prikhodko in the elliptic case. The group of Yamashita \emph{et al.}~is also working in this direction.
+\noindent The former case is well-studied, while the latter case is much less explored, since a fully workable definition of equivariant elliptic Borel--Moore homology is lacking. However, the description of Coulomb branches of quivers of (finite) type ADE in terms of the open zastava is known to generalize to the trigonometric and elliptic cases \cite{finkelberg_cluster_2018, finkelberg_elliptic_2022}, subject to announced but as-of-yet unpublished work of Perunov and Prikhodko in the elliptic case. The group of Yamashita \emph{et al.}~is also working in this direction.
 
 Physically speaking, the trigonometric and elliptic deformations describe the Coulomb branches of 4d $\mathcal{N}=2$ and 5d $\mathcal{N}=1$ gauge theories on the compactified spacetimes $\R^3 \times S^1$ and $\R^3 \times T^2$. The fields in the effective three-dimensional theory then consist of infinite towers of Kaluza--Klein modes (Fourier modes of the fields along $S^1$ or $T^2$) and summing over them yields periodic or doubly quasi-periodic---\emph{i.e.}~trigonometric or elliptic---functions, which are exactly the gauge covariant combinations of the fields under the large gauge group, as discussed in subsection~\ref{subsection:multiplets}.
 
@@ -1103,16 +1103,16 @@ The quantized elliptic Coulomb branch algebra of the necklace quiver has a diffe
     \begin{equation}
         K_{\tilde G}(R_{G,V})_\textup{loc} \overset{\mathbf{z}^* (\iota_*)^{-1}}{\longrightarrow} K_{\tilde T}(R_{T,0})_\textup{loc} \hookrightarrow \mathcal{D}
     \end{equation}
-    of proposition \ref{prop:CB_GKLO} factors through the following map to the abelianized quantized $K$-theoretic Coulomb branch algebra
+    of proposition \ref{prop:CB_GKLO} factors through the following explicit map to the abelianized quantized $K$-theoretic Coulomb branch algebra
     \begin{equation}
         \begin{aligned}
             K_{\tilde G}(R_{G,V})_\textup{loc} &\to {}^\textup{ab}\mathfrak{C}_\hbar^K, \quad
-            f \in \mathcal{R}^W \mapsto f, \quad f[R_{G,V}^{\square_\alpha^\pm}] \mapsto \pm (-1)^{N_\alpha} \sum_{w \in W/W^{\square_\alpha^\pm}} (wf) u_{w(1)}^{\alpha\pm}
+            f \in \mathcal{R}^W \mapsto f, \quad [R_{G,V}^{\square_\alpha^\pm}] \mapsto C^\alpha \sum_{i=1}^{N_\alpha} u_i^{\alpha\pm}
         \end{aligned}
     \end{equation}
-    via the $K$-theoretic limit of the GKLO representation $\rho^\textup{ell}$ above, up to a nonzero constant factor in the images of $f[R_{G,V}^{\square_\alpha^\pm}]$ that depends on the normalization of the $K$-theoretic Euler class, where $\square_\alpha^\pm$ denote the first fundamental and dual first fundamental coweights of the $\alpha$th factor $\mathrm{GL}_N$ of the complexified gauge group.
+    via the $K$-theoretic limit of the GKLO representation $\rho^\textup{ell}$ above, where $\square_\alpha^\pm$ denote the first fundamental and dual first fundamental coweights of the $\alpha$th factor $\mathrm{GL}_N$ of the complexified gauge group. The non-zero constant $C^\alpha$ depends only on the node $\alpha$.
 \end{prop}
 
 \begin{proof}
-    This follows from explicit comparison between eqs. (8.1), (8.2) of \cite{finkelberg_multiplicative_2019} and the $K$-theoretic limit of the GKLO representation \eqref{eq:ell_GKLO_rep}. The fact that the map is well-defined by the image of the dressed monopole operators $f[R_{G,V}^{\square_\alpha^\pm}]$ is owed to the fact that they are generators. In the rational limit, this was remark \ref{remark:generation_by_mono}, while in the $K$-theoretic case, \cite{finkelberg_shifted_2019} gave the proof of generation in type A, and \cite{weekes_generators_2019} says the statement should generalize to any quiver.
+    This follows from explicit comparison between eqs. (8.1), (8.2) of \cite{finkelberg_multiplicative_2019} and the $K$-theoretic limit of the GKLO representation \eqref{eq:ell_GKLO_rep}. The fact that the map is well-defined by the image of the monopole operators $f[R_{G,V}^{\square_\alpha^\pm}]$ is owed to the fact that they are generators. In the rational limit, this was remark \ref{remark:generation_by_mono}, while in the $K$-theoretic case, \cite{finkelberg_shifted_2019} gave the proof of generation in type A, and \cite{weekes_generators_2019} says the $K$-theoretic statement should generalize to any quiver.
 \end{proof}
