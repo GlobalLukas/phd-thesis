@@ -835,7 +835,7 @@ We now restrict our attention to quiver gauge theories whose quiver is an ADE qu
 	\end{equation}
     as well as
     \begin{equation}
-        u_i^{\alpha+} u_i^{\alpha-} = \frac{\prod_{k=1}^N (\varphi_i^\alpha - \varphi_k^{\alpha-1} + m^{\alpha-1\to\alpha})(\varphi_i^\alpha - \varphi_k^{\alpha+1} - m^{\alpha\to\alpha+1})}{\prod_{k(\neq i)} (\varphi_i^\alpha - \varphi_k^\alpha)^2},
+        u_i^{\alpha+} u_i^{\alpha-} = \frac{\prod_{\alpha^-\to\alpha} \prod_{k=1}^N (\varphi_i^\alpha - \varphi_k^{\alpha^-} + m^{\alpha^-\to\alpha}) \prod_{\alpha\to\alpha^+} \prod_{k=1}^N (\varphi_i^\alpha - \varphi_k^{\alpha^+} - m^{\alpha\to\alpha^+})}{\prod_{k(\neq i)} (\varphi_i^\alpha - \varphi_k^\alpha)^2},
     \end{equation}
 	where the rational structure function $G_\textup{rat}^{\alpha\beta}(z)$ decomposes according to the adjacency of the nodes $\alpha$ and $\beta$ as $G_\textup{rat}^{\alpha\beta}(z) = G_\textup{rat}^{\alpha \to \beta}(z) + G_\textup{rat}^{\alpha = \beta}(z) + G_\textup{rat}^{\alpha \leftarrow \beta}(z)$, with
 	\begin{align}
@@ -875,8 +875,8 @@ We now restrict our attention to quiver gauge theories whose quiver is an ADE qu
     as well as\footnote{In the case where the quiver has a 1-cycle, which happens for our necklace quiver when $\ell=1$, the numerators of the $u_i^{\alpha\pm} u_i^{\alpha\mp}$-relations have a different shift of $\hbar$, \emph{cf.}~the explicit GKLO representation of section \ref{sec:GKLO}.}
     \begin{equation}
         \begin{aligned}
-            u_i^{\alpha+} u_i^{\alpha-} &= \frac{\prod_{\alpha^- \to \alpha \to \alpha^+} \prod_{k=1}^N (\varphi_i^\alpha - \varphi_k^{\alpha^-} + m^{\alpha^-\to\alpha})(\varphi_i^\alpha - \varphi_k^{\alpha^+} - m^{\alpha\to\alpha^+} - \hbar)}{\prod_{k(\neq i)} (\varphi_i^\alpha - \varphi_k^\alpha)(\varphi_i^\alpha - \varphi_k^\alpha - \hbar)}, \\
-            u_i^{\alpha-} u_i^{\alpha+} &= \frac{\prod_{\alpha^- \to \alpha \to \alpha^+} \prod_{k=1}^N (\varphi_i^\alpha - \varphi_k^{\alpha^-} + m^{\alpha^-\to\alpha} + \hbar)(\varphi_i^\alpha - \varphi_k^{\alpha^+} - m^{\alpha\to\alpha^+})}{\prod_{k(\neq i)} (\varphi_i^\alpha - \varphi_k^\alpha + \hbar)(\varphi_i^\alpha - \varphi_k^\alpha)},
+            u_i^{\alpha+} u_i^{\alpha-} &= \frac{\prod_{\alpha^-\to\alpha} \prod_{k=1}^N (\varphi_i^\alpha - \varphi_k^{\alpha^-} + m^{\alpha^-\to\alpha}) \prod_{\alpha\to\alpha^+} \prod_{k=1}^N (\varphi_i^\alpha - \varphi_k^{\alpha^+} - m^{\alpha\to\alpha^+} - \hbar)}{\prod_{k(\neq i)} (\varphi_i^\alpha - \varphi_k^\alpha)(\varphi_i^\alpha - \varphi_k^\alpha - \hbar)}, \\
+            u_i^{\alpha-} u_i^{\alpha+} &= \frac{\prod_{\alpha^-\to\alpha} \prod_{k=1}^N (\varphi_i^\alpha - \varphi_k^{\alpha^-} + m^{\alpha^-\to\alpha} + \hbar) \prod_{\alpha\to\alpha^+} \prod_{k=1}^N (\varphi_i^\alpha - \varphi_k^{\alpha^+} - m^{\alpha\to\alpha^+})}{\prod_{k(\neq i)} (\varphi_i^\alpha - \varphi_k^\alpha + \hbar)(\varphi_i^\alpha - \varphi_k^\alpha)},
         \end{aligned}
     \end{equation}
     where the rational quantum structure function $g_\textup{rat}^{\alpha\beta}(z)$ decomposes according to the adjacency of the nodes $\alpha$ and $\beta$ as $g_\textup{rat}^{\alpha\beta}(z) = g_\textup{rat}^{\alpha \to \beta}(z) g_\textup{rat}^{\alpha = \beta}(z) g_\textup{rat}^{\alpha \leftarrow \beta}(z)$, with
@@ -1110,7 +1110,7 @@ The quantized elliptic Coulomb branch algebra of the necklace quiver has a diffe
             f \in \mathcal{R}^W \mapsto f, \quad f[R_{G,V}^{\square_\alpha^\pm}] \mapsto \pm (-1)^{N_\alpha} \sum_{w \in W/W^{\square_\alpha^\pm}} (wf) u_{w(1)}^{\alpha\pm}
         \end{aligned}
     \end{equation}
-    via the $K$-theoretic limit of the GKLO representation $\rho^\textup{ell}$ above, where $\square_\alpha^\pm$ denote the first fundamental and dual first fundamental coweights of the $\alpha$th factor $\mathrm{GL}_N$ of the complexified gauge group.
+    via the $K$-theoretic limit of the GKLO representation $\rho^\textup{ell}$ above, up to a nonzero constant factor in the images of $f[R_{G,V}^{\square_\alpha^\pm}]$ that depends on the normalization of the $K$-theoretic Euler class, where $\square_\alpha^\pm$ denote the first fundamental and dual first fundamental coweights of the $\alpha$th factor $\mathrm{GL}_N$ of the complexified gauge group.
 \end{prop}
 
 \begin{proof}
