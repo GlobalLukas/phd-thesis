@@ -7,43 +7,45 @@
 \chapter{Spin Ruijsenaars--Schneider models from Coulomb branches}\label{chap:spinRSCB}
 
 \begin{chapterabstract}
-	This chapter derives spin Ruijsenaars--Schneider (RS) models of $N$ particles with $\ell$ spin states from Coulomb branches of quiver gauge theories, where the quiver is the necklace quiver with $\ell$ nodes and gauge group $\mathrm{U}(N)$ at each node. For the rational model, we start from an $\eta$-deformed GKLO representation of the homological Coulomb branch of a 3d $\mathcal{N}=4$ gauge theory, where $\eta$ is the coupling constant, and show that the resulting Poisson algebra carries representations of the $N$-truncated affine Yangian and of the loop algebra $L(\mathfrak{gl}_\ell)$. Using an algebra of $L$-operators, we show that the model is superintegrable and that its equations of motion are those of the spin RS model of Krichever and Zabrodin, and we compute the Poisson brackets of the spin variables, which reproduce the known brackets of the rational spin RS model after a rescaling. The same programme is carried out for the trigonometric model, using the $K$-theoretic Coulomb branch of a 4d $\mathcal{N}=2$ gauge theory, where the quantum toroidal algebra takes the place of the affine Yangian. Finally, we quantize the trigonometric model: we construct a quantum $L$-operator algebra inside the quantized $K$-theoretic Coulomb branch, write the commuting Hamiltonians in terms of generalized Macdonald operators, identify a horizontal quantum loop algebra whose Bethe subalgebra contains the defining Hamiltonian, and determine the commutation relations and Heisenberg equations of the physical spin variables.
+	This chapter derives spin Ruijsenaars--Schneider (RS) models of $N$ particles with $\ell$ spin states from Coulomb branches of quiver gauge theories, where the quiver is the necklace quiver with $\ell$ nodes and gauge group $\mathrm{U}(N)$ at each node. For the rational model, we start from the GKLO representation of the homological Coulomb branch of a 3d $\mathcal{N}=4$ gauge theory with bifundamental masses, whose sum $\eta$ is the coupling constant, and show that the resulting Poisson algebra carries representations of the $N$-truncated affine Yangian and of the loop algebra $L(\mathfrak{gl}_\ell)$. Using an algebra of $L$-operators, we show that the model is superintegrable and that its equations of motion are those of the spin RS model of Krichever and Zabrodin, and we compute the Poisson brackets of the spin variables, which reproduce the known brackets of the rational spin RS model after a rescaling. The same programme is carried out for the trigonometric model, using the $K$-theoretic Coulomb branch of a 4d $\mathcal{N}=2$ gauge theory, where the quantum toroidal algebra takes the place of the affine Yangian. Finally, we quantize the trigonometric model: we construct a quantum $L$-operator algebra inside the quantized $K$-theoretic Coulomb branch, write the commuting Hamiltonians in terms of generalized Macdonald operators, identify a horizontal quantum loop algebra whose Bethe subalgebra contains the defining Hamiltonian, and determine the commutation relations and Heisenberg equations of the physical spin variables.
 \end{chapterabstract}
 
 \section{Rational spin Ruijsenaars--Schneider model from 3d $\mathcal{N}=4$ gauge theory}
 
 \subsection{GKLO representation of the homological Coulomb branch}
 
-Let $\mathfrak{M}_{N,\ell}$ be the Coulomb branch of the 3d $\mathcal{N}=4$ necklace quiver gauge theory with $\ell$ nodes of rank $N$ (see section \ref{sec:CB}), and let $\mathfrak{C}_{N,\ell} \coloneq \C[\mathfrak{M}_{N,\ell}]$ be its (homological) Coulomb branch algebra. We proceed along the lines of \cite{gerasimov_class_2005-1} to construct an $\eta$-deformed GKLO representation of $\mathfrak{C}_{N,\ell}$. To this end, we give the following
+Let $\mathfrak{M}_{N,\ell}$ be the Coulomb branch of the 3d $\mathcal{N}=4$ necklace quiver gauge theory with $\ell$ nodes of rank $N$ (see section \ref{sec:CB}), and let $\mathfrak{C}_{N,\ell} \coloneq \C[\mathfrak{M}_{N,\ell}]$ be its (homological) Coulomb branch algebra, where the bifundamental masses $m^{\alpha\to\alpha+1} \in \C$ for $\alpha \in \Z_\ell$ are fixed. We write
+\begin{equation}
+    \eta \coloneq \sum_{\alpha \in \Z_\ell} m^{\alpha\to\alpha+1}
+\end{equation}
+for their sum. We proceed along the lines of \cite{gerasimov_class_2005-1} to construct a GKLO representation of $\mathfrak{C}_{N,\ell}$. To this end, we give the following
 
 \begin{definition}\label{def:ratDiffOps}
-    Let $\mathfrak{A}_{N,\ell}$ be the commutative $\C\llbracket \eta \rrbracket$-algebra
+    Let $\mathfrak{A}_{N,\ell}$ be the commutative algebra
     \begin{equation}
-        \mathfrak{A}_{N,\ell} \coloneq \C\llbracket \eta \rrbracket[\varphi_i^\alpha,(P_i^\alpha)^{\pm 1}][(\varphi_i^\alpha-\varphi_j^\beta)^{-1}]/J,
+        \mathfrak{A}_{N,\ell} \coloneq \C(\varphi_i^\alpha)[(P_i^\alpha)^{\pm 1}],
     \end{equation}
-    where the generators $\varphi_i^\alpha,P_i^\alpha$ have indices $i=1,\dots,N$ and $\alpha \in \Z$, we localize at the elements $\varphi_i^\alpha-\varphi_j^\beta$ for $(i,\alpha \bmod \ell) \neq (j,\beta \bmod \ell)$, and $J$ is the ideal generated by the cyclic relations
-    \begin{equation}
-        \varphi_i^{\alpha+\ell} = \varphi_i^\alpha + \eta, \qquad P_i^{\alpha+\ell} = P_i^\alpha.
-    \end{equation}
-    We then make $\mathfrak{A}_{N,\ell}$ into a Poisson $\C\llbracket \eta \rrbracket$-algebra via the log-canonical Poisson bracket
+    where the generators $\varphi_i^\alpha,P_i^\alpha$ have indices $i=1,\dots,N$ and $\alpha \in \Z_\ell$, and $\C(\varphi_i^\alpha)$ denotes the field of rational functions in the $\varphi_i^\alpha$.
+    We then make $\mathfrak{A}_{N,\ell}$ into a Poisson algebra via the log-canonical Poisson bracket
     \begin{equation}
         \{ \varphi_i^\alpha, P_j^\beta \} = \delta_{ij} \delta^{\alpha\beta} P_j^\beta.
     \end{equation}
 \end{definition}
 
-Here and in the following, Kronecker deltas $\delta^{\alpha\beta}$ of node indices are understood modulo $\ell$. We furthermore write
+Here and in the following, node indices are understood modulo $\ell$, and we write $m^{\beta\leftarrow\alpha} \coloneq -m^{\alpha\to\beta}$ as in chapter~\ref{chap:background}. We furthermore write
 \begin{equation}
     \chi^\alpha(z) \coloneq \prod_{k=1}^N (z-\varphi_k^\alpha), \qquad \kappa^{\alpha\beta} \coloneq 2\delta^{\alpha\beta} - \delta^{\alpha+1,\beta} - \delta^{\alpha,\beta+1},
 \end{equation}
 where $\kappa^{\alpha\beta}$ is the Cartan matrix of the affine Lie algebra $\widehat{\mathfrak{sl}}_\ell$.
 
 \begin{prop}
-    There is an injective homomorphism $\psi\colon \mathfrak{C}_{N,\ell} \to \mathfrak{A}_{N,\ell}/\eta \mathfrak{A}_{N,\ell}$ of Poisson algebras that sends
+    There is an injective homomorphism $\psi\colon \mathfrak{C}_{N,\ell} \to \mathfrak{A}_{N,\ell}$ of Poisson algebras that sends
     \begin{equation}
         \begin{aligned}
             \psi\colon \quad 
             \varphi_i^\alpha \mapsto \varphi_i^\alpha, \qquad
-            u_i^{\alpha\pm} \mapsto \pm (P_i^\alpha)^{\pm 1} \frac{\chi^{\alpha \pm 1}(\varphi_i^\alpha)}{\prod_{j \neq i} (\varphi_i^\alpha-\varphi_j^\alpha)} + \eta \mathfrak{A}_{N,\ell}.
+            u_i^{\alpha+} &\mapsto P_i^\alpha \frac{\chi^{\alpha+1}(\varphi_i^\alpha-m^{\alpha\to\alpha+1})}{\prod_{j \neq i} (\varphi_i^\alpha-\varphi_j^\alpha)}, \\
+            u_i^{\alpha-} &\mapsto -(P_i^\alpha)^{-1} \frac{\chi^{\alpha-1}(\varphi_i^\alpha+m^{\alpha-1\to\alpha})}{\prod_{j \neq i} (\varphi_i^\alpha-\varphi_j^\alpha)}.
         \end{aligned}
     \end{equation}
 \end{prop}
@@ -51,18 +53,18 @@ where $\kappa^{\alpha\beta}$ is the Cartan matrix of the affine Lie algebra $\wi
 \begin{remark}
     Because of the existence of $\psi$, we justify abusing notation and writing
     \begin{equation}
-        u_i^{\alpha\pm} \coloneq \pm (P_i^\alpha)^{\pm 1} \frac{\chi^{\alpha\pm1}(\varphi_i^\alpha)}{\prod_{j \neq i} (\varphi_i^\alpha-\varphi_j^\alpha)} \in \mathfrak{A}_{N,\ell}
+        u_i^{\alpha+} \coloneq P_i^\alpha \frac{\chi^{\alpha+1}(\varphi_i^\alpha-m^{\alpha\to\alpha+1})}{\prod_{j \neq i} (\varphi_i^\alpha-\varphi_j^\alpha)}, \qquad u_i^{\alpha-} \coloneq -(P_i^\alpha)^{-1} \frac{\chi^{\alpha-1}(\varphi_i^\alpha+m^{\alpha-1\to\alpha})}{\prod_{j \neq i} (\varphi_i^\alpha-\varphi_j^\alpha)}
     \end{equation}
-    as a shorthand. Henceforth we will only be working with these \emph{$\eta$-deformed} monopole operators inside $\mathfrak{A}_{N,\ell}$.
+    in $\mathfrak{A}_{N,\ell}$ as a shorthand. Henceforth we will only be working with these monopole operators inside $\mathfrak{A}_{N,\ell}$.
 \end{remark}
 
 \begin{proof}
-    When $\ell > 2$, we compute the Poisson brackets inside $\mathfrak{A}_{N,\ell}$ to be \todo{[TODO: The coefficients differ from the brackets \eqref{eq:etaleCoordsPB} ($1/z$ on the diagonal, $1/(z\mp m)$ for neighbours) versus $\kappa^{\alpha\beta}/z$ here ($2/z$ and $-1/z$). Check normalization of $u^\pm$ and of the bracket.]} 
+    When $\ell > 2$, we compute the Poisson brackets inside $\mathfrak{A}_{N,\ell}$ to be
     \begin{equation*}
         \{ u_i^{\alpha\pm},u_j^{\beta\pm} \} = \pm(1-\delta_{ij}\delta^{\alpha\beta})\kappa^{\alpha\beta} u_i^{\alpha\pm} u_j^{\beta\pm}
         \begin{cases}
-            \frac{1}{\varphi_i^\ell-\varphi_j^{\ell-1}}, & (\alpha,\beta) = (0,\ell-1), \\
-            \frac{1}{\varphi_i^{\ell-1}-\varphi_j^\ell}, & (\alpha,\beta) = (\ell-1,0), \\
+            \frac{1}{\varphi_i^\alpha-\varphi_j^\beta-m^{\alpha\to\beta}}, & \beta = \alpha+1, \\
+            \frac{1}{\varphi_i^\alpha-\varphi_j^\beta-m^{\alpha\leftarrow\beta}}, & \alpha = \beta+1, \\
             \frac{1}{\varphi_i^\alpha-\varphi_j^\beta}, & \text{otherwise}.
         \end{cases}
     \end{equation*}
@@ -70,16 +72,15 @@ where $\kappa^{\alpha\beta}$ is the Cartan matrix of the affine Lie algebra $\wi
     \begin{equation*}
         \{ u_i^{\alpha\pm},u_j^{\beta\pm} \} = \pm(1-\delta_{ij}\delta^{\alpha\beta})\kappa^{\alpha\beta} u_i^{\alpha\pm} u_j^{\beta\pm}
         \begin{cases}
-            \frac{1}{2} \big( \frac{1}{\varphi_i^0-\varphi_j^1} + \frac{1}{\varphi_i^2-\varphi_j^1} \big), & (\alpha,\beta) = (0,1), \\
-            \frac{1}{2} \big( \frac{1}{\varphi_i^1-\varphi_j^0} + \frac{1}{\varphi_i^1-\varphi_j^2} \big), & (\alpha,\beta) = (1,0), \\
-            \frac{1}{\varphi_i^\alpha-\varphi_j^\beta}, & \text{otherwise},
+            \frac{1}{2} \big( \frac{1}{\varphi_i^\alpha-\varphi_j^\beta-m^{\alpha\to\beta}} + \frac{1}{\varphi_i^\alpha-\varphi_j^\beta-m^{\alpha\leftarrow\beta}} \big), & \alpha \neq \beta, \\
+            \frac{1}{\varphi_i^\alpha-\varphi_j^\beta}, & \alpha = \beta,
         \end{cases}
     \end{equation*}
     and for $\ell=1$, we have
     \begin{equation*}
-        \{ u_i^{0\pm}, u_j^{0\pm}  \} = \pm (1-\delta_{ij})u_i^{0\pm} u_j^{0\pm} \bigg( \frac{2}{\varphi_i^0-\varphi_j^0} - \frac{1}{\varphi_i^0-\varphi_j^1} - \frac{1}{\varphi_i^1-\varphi_j^0} \bigg).
+        \{ u_i^{0\pm}, u_j^{0\pm}  \} = \pm (1-\delta_{ij})u_i^{0\pm} u_j^{0\pm} \bigg( \frac{2}{\varphi_i^0-\varphi_j^0} - \frac{1}{\varphi_i^0-\varphi_j^0-m^{0\to0}} - \frac{1}{\varphi_i^0-\varphi_j^0+m^{0\to0}} \bigg).
     \end{equation*}
-    Since $\frac{1}{\varphi_i^\ell - \varphi_j^{\ell-1}} \equiv \frac{1}{\varphi_i^0 - \varphi_j^{\ell-1}} \mod \eta \mathfrak{A}_{N,\ell}$, the result follows.
+    These are the Poisson brackets \eqref{eq:etaleCoordsPB}, and the result follows.
 \end{proof}
 
 \subsection{Affine Yangian of $\mathfrak{gl}_\ell$}
@@ -90,7 +91,7 @@ With this in hand, we may define the generating series
 \end{equation}
 as well as
 \begin{equation}
-    h^\alpha(z) \coloneq \frac{\chi^{\alpha+1}(z) \chi^{\alpha-1}(z)}{\chi^\alpha(z)^2} \in \mathfrak{A}_{N,\ell}\llbracket z^{-1} \rrbracket,
+    h^\alpha(z) \coloneq \frac{\chi^{\alpha+1}(z-m^{\alpha\to\alpha+1}) \chi^{\alpha-1}(z+m^{\alpha-1\to\alpha})}{\chi^\alpha(z)^2} \in \mathfrak{A}_{N,\ell}\llbracket z^{-1} \rrbracket,
 \end{equation}
 and check that they satisfy the relations of the classical limit of the affine Yangian:
 
@@ -109,9 +110,9 @@ and check that they satisfy the relations of the classical limit of the affine Y
 \end{prop}
 
 \begin{remark}
-    This representation is nothing but the classical limit of the GKLO representation of the affine Yangian of $\mathfrak{gl}_\ell$ \cite{gerasimov_class_2005-1}. We note that $e^\alpha(z),f^\alpha(z)$ for $\alpha = 1,\dots,\ell-1$ and $\chi^\alpha(z)$ for $\alpha = 0,\dots,\ell-1$ generate the (finite) Yangian of $\mathfrak{gl}_\ell$ with quantum determinant
+    This representation is nothing but the classical limit of the GKLO representation of the affine Yangian of $\mathfrak{gl}_\ell$ \cite{gerasimov_class_2005-1}. Let $M^\alpha \coloneq \sum_{\beta=0}^{\alpha-1} m^{\beta\to\beta+1}$ for $\alpha = 0,\dots,\ell$, so that $M^0 = 0$ and $M^\ell = \eta$. We note that $e^\alpha(z-M^\alpha),f^\alpha(z-M^\alpha)$ for $\alpha = 1,\dots,\ell-1$ and $\chi^\alpha(z-M^\alpha)$ for $\alpha = 0,\dots,\ell-1$ generate the (finite) Yangian of $\mathfrak{gl}_\ell$ with quantum determinant
     \begin{equation}
-        \operatorname{qdet}(z) = \prod_{\alpha=0}^{\ell-1} \frac{\chi^{\alpha+1}(z)}{\chi^\alpha(z)} = \frac{\chi^0(z-\eta)}{\chi^0(z)}.
+        \operatorname{qdet}(z) = \prod_{\alpha=0}^{\ell-1} \frac{\chi^{\alpha+1}(z-M^{\alpha+1})}{\chi^\alpha(z-M^\alpha)} = \frac{\chi^0(z-\eta)}{\chi^0(z)}.
     \end{equation}
     When $\eta = 0$, it follows that $\operatorname{qdet}(z) = 1$, which reduces us to the Yangian of $\mathfrak{sl}_\ell$. In that sense, $\eta$ is the charge under the center of $\mathfrak{gl}_\ell$.
 \end{remark}
@@ -123,7 +124,7 @@ and check that they satisfy the relations of the classical limit of the affine Y
     \end{equation}
     and
     \begin{equation}
-        H^\alpha \coloneq \frac{1}{2\pi\I} \oint_\infty h^\alpha(z) dz = \sum_{i=1}^N (2\varphi_i^\alpha - \varphi_i^{\alpha+1} - \varphi_i^{\alpha-1}),
+        H^\alpha \coloneq \frac{1}{2\pi\I} \oint_\infty h^\alpha(z) dz = \sum_{i=1}^N (2\varphi_i^\alpha - \varphi_i^{\alpha+1} - \varphi_i^{\alpha-1} - m^{\alpha\to\alpha+1} + m^{\alpha-1\to\alpha}),
     \end{equation}
     define a representation of $\widehat{\mathfrak{sl}}_\ell$ in the sense that
     \begin{align}
@@ -144,7 +145,7 @@ Our goal is to exhibit $\mathfrak{A}_{N,\ell}$ as the Poisson algebra of the rat
 \begin{definition}
     Introduce the one-site $L$-operators
     \begin{equation}
-        L_{ij}^{\alpha\pm} \coloneq \frac{u_j^{\alpha+1,\pm}}{\varphi_j^{\alpha+1}-\varphi_i^\alpha} \in \mathfrak{A}_{N,\ell},
+        L_{ij}^{\alpha\pm} \coloneq \frac{u_j^{\alpha+1,\pm}}{\varphi_j^{\alpha+1}-\varphi_i^\alpha+m^{\alpha\to\alpha+1}} \in \mathfrak{A}_{N,\ell},
     \end{equation}
     as well as the total $L$-operator
     \begin{equation}\label{eq:totLRat}
@@ -153,7 +154,7 @@ Our goal is to exhibit $\mathfrak{A}_{N,\ell}$ as the Poisson algebra of the rat
 \end{definition}
 
 \begin{remark}
-    We note that $L^{\alpha+\ell,\pm} = L^{\alpha\pm}$ by the cyclic relations of $\mathfrak{A}_{N,\ell}$.
+    We note that $L^{\alpha+\ell,\pm} = L^{\alpha\pm}$, since node indices are understood modulo $\ell$.
 \end{remark}
 
 \begin{prop}
@@ -229,7 +230,7 @@ with $u^{\alpha\pm} = (u_1^{\alpha\pm},\dots,u_N^{\alpha\pm})$ and $e = (1,\dots
     J^{\alpha\beta}[0] \coloneq
     \begin{cases}
         V_{\beta,\alpha-1}^-, & \alpha > \beta \\
-        \sum_{i=1}^N (\varphi_i^\alpha - \varphi_i^{\alpha-1}), & \alpha = \beta \\
+        \sum_{i=1}^N (\varphi_i^\alpha - \varphi_i^{\alpha-1} + m^{\alpha-1\to\alpha}), & \alpha = \beta \\
         V_{\alpha,\beta-1}^+, & \alpha < \beta
     \end{cases},
 \end{equation}
@@ -270,7 +271,7 @@ From this, we see that the Hamiltonians $H[n]$ are in the center of the subalgeb
 \begin{equation}
     J^{\alpha\alpha}[n], \qquad n=1,\dots,N, \quad \alpha=0,\dots,\ell-1.
 \end{equation}
-Since $\mathfrak{A}_{N,\ell}$ has $2N\ell$ algebraically independent generators as a $\C\llbracket \eta \rrbracket$-algebra, we conclude that $\mathfrak{A}_{N,\ell}$ describes an integrable model in the sense of the Liouville theorem. In fact, $\mathfrak{A}_{N,\ell}$ describes a \emph{superintegrable} model, since the central Hamiltonians $H[n]$ do not just commute among each other, but also commute with the loop algebra $L(\mathfrak{gl}_\ell)$.
+Since $\mathfrak{A}_{N,\ell}$ has $2N\ell$ algebraically independent generators, we conclude that $\mathfrak{A}_{N,\ell}$ describes an integrable model in the sense of the Liouville theorem. In fact, $\mathfrak{A}_{N,\ell}$ describes a \emph{superintegrable} model, since the central Hamiltonians $H[n]$ do not just commute among each other, but also commute with the loop algebra $L(\mathfrak{gl}_\ell)$.
 
 \subsection{Equations of motion}
 
@@ -283,19 +284,19 @@ for $\alpha=0,\dots,\ell-1$. Notice that $a^0 = e$, in other words, we have the 
 \begin{lemma}\label{lemma:ratLOp}
     The total $L$-operator can be written as
     \begin{equation}
-        L_{ij} = -\frac{\sum_{\rho=0}^{\ell-1} a_i^\rho c_j^\rho}{\varphi_i^0-\varphi_j^\ell}.
+        L_{ij} = -\frac{\sum_{\rho=0}^{\ell-1} a_i^\rho c_j^\rho}{\varphi_i^0-\varphi_j^0-\eta}.
 \end{equation}
 \end{lemma}
 
 \begin{proof}
-Indeed,
+With $M^\rho = \sum_{\sigma=0}^{\rho-1} m^{\sigma\to\sigma+1}$ as above, so that $M^{\rho+1}-M^\rho = m^{\rho\to\rho+1}$ and $M^\ell = \eta$, we have
 \begin{equation*}
     \begin{aligned}
         \sum_{\rho=0}^{\ell-1} &a_i^\rho c_j^\rho
         = \sum_{\rho=0}^{\ell-1} \sum_{k,l=1}^N (L^0 \cdots L^{\rho-1})_{il} u_k^{\rho+1,+} (L^{\rho+1} \cdots L^{\ell-1})_{kj} \\
-        ={}& \sum_{\rho=0}^{\ell-1} \sum_{k,l=1}^N (L^0 \cdots L^{\rho-1})_{il} L_{lk}^{\rho} (\varphi_k^{\rho+1}-\varphi_l^{\rho}) (L^{\rho+1} \cdots L^{\ell-1})_{kj} \\
-        ={}& \sum_{\rho=0}^{\ell-1} \sum_{k=1}^N (L^0 \cdots L^{\rho})_{ik} (L^{\rho+1} \cdots L^{\ell-1})_{kj} \varphi_k^{\rho+1} - \sum_{\rho=0}^{\ell-1} \sum_{l=1}^N (L^0 \cdots L^{\rho-1})_{il} (L^{\rho} \cdots L^{\ell-1})_{lj} \varphi_l^{\rho} \\
-        ={}& L_{ij} (\varphi_j^\ell-\varphi_i^0),
+        ={}& \sum_{\rho=0}^{\ell-1} \sum_{k,l=1}^N (L^0 \cdots L^{\rho-1})_{il} L_{lk}^{\rho} (\varphi_k^{\rho+1}+M^{\rho+1}-\varphi_l^{\rho}-M^\rho) (L^{\rho+1} \cdots L^{\ell-1})_{kj} \\
+        ={}& \sum_{\rho=0}^{\ell-1} \sum_{k=1}^N (L^0 \cdots L^{\rho})_{ik} (L^{\rho+1} \cdots L^{\ell-1})_{kj} (\varphi_k^{\rho+1}+M^{\rho+1}) - \sum_{\rho=0}^{\ell-1} \sum_{l=1}^N (L^0 \cdots L^{\rho-1})_{il} (L^{\rho} \cdots L^{\ell-1})_{lj} (\varphi_l^{\rho}+M^\rho) \\
+        ={}& L_{ij} (\varphi_j^0-\varphi_i^0+\eta),
     \end{aligned}
 \end{equation*}
 which yields the result.
@@ -319,8 +320,8 @@ which yields the result.
     \end{align*}
     We then use lemma \ref{lemma:ratLOp} and the identities
     \begin{align*}
-        -\eta \frac{1}{\varphi_i^0-\varphi_j^0} \frac{1}{\varphi_i^0 - \varphi_j^\ell} &= V(x_i-x_j), \\
-        \eta^2 \frac{2}{\varphi_i^0-\varphi_j^0} \frac{1}{\varphi_i^0 - \varphi_j^\ell} \frac{1}{\varphi_j^0 - \varphi_i^\ell} &= V(x_i-x_j)-V(x_j-x_i)
+        -\eta \frac{1}{\varphi_i^0-\varphi_j^0} \frac{1}{\varphi_i^0 - \varphi_j^0 - \eta} &= V(x_i-x_j), \\
+        \eta^2 \frac{2}{\varphi_i^0-\varphi_j^0} \frac{1}{\varphi_i^0 - \varphi_j^0 - \eta} \frac{1}{\varphi_j^0 - \varphi_i^0 - \eta} &= V(x_i-x_j)-V(x_j-x_i)
     \end{align*}
     to arrive at the desired equations of motion.
 \end{proof}
@@ -383,37 +384,37 @@ The rescaling $\hat a_i^\alpha \coloneq a_i^\alpha/\sum_\rho a_i^\rho, \hat c_i^
 
 \subsection{GKLO representation of the $K$-theoretic Coulomb branch}
 
-For the trigonometric case, we proceed in essentially the same way, starting with a $t$-deformation of the GKLO presentation of the $K$-theoretic Coulomb branch written down in \cite{finkelberg_shifted_2019,tsymbaliuk_difference_2023}. We will use essentially the same notation as in the rational case for this section, as no confusion should arise.
+For the trigonometric case, we proceed in essentially the same way, starting with the GKLO presentation of the $K$-theoretic Coulomb branch written down in \cite{finkelberg_shifted_2019,tsymbaliuk_difference_2023}. We will use essentially the same notation as in the rational case for this section, as no confusion should arise.
 
 \begin{definition}\label{def:hypDiffOps}
-    Let $\mathfrak{A}_{N,\ell}^K$ be the commutative $\C\llbracket t-1 \rrbracket$-algebra
+    Let $\mathfrak{A}_{N,\ell}^K$ be the commutative algebra
     \begin{equation}
-        \mathfrak{A}_{N,\ell}^K \coloneq \C\llbracket t-1 \rrbracket[(Q_i^\alpha)^{\pm 1/2},(P_i^\alpha)^{\pm 1}][((Q_i^\alpha/Q_j^\beta)^{1/2}-(Q_j^\beta/Q_i^\alpha)^{1/2})^{-1}]/J,
+        \mathfrak{A}_{N,\ell}^K \coloneq \C((Q_i^\alpha)^{1/2})[(P_i^\alpha)^{\pm 1}],
     \end{equation}
-    where the generators $Q_i^\alpha,P_i^\alpha$ have indices $i=1,\dots,N$ and $\alpha \in \Z$, we localize at the elements $(Q_i^\alpha/Q_j^\beta)^{1/2}-(Q_j^\beta/Q_i^\alpha)^{1/2}$ for $(i,\alpha \bmod \ell) \neq (j,\beta \bmod \ell)$, and $J$ is the ideal generated by the cyclic relations
-    \begin{equation}
-        Q_i^{\alpha+\ell} = t Q_i^\alpha, \qquad P_i^{\alpha+\ell} = P_i^\alpha.
-    \end{equation}
-    We then make $\mathfrak{A}_{N,\ell}^K$ into a Poisson $\C\llbracket t-1 \rrbracket$-algebra via the doubly log-canonical Poisson bracket
+    where the generators $Q_i^\alpha,P_i^\alpha$ have indices $i=1,\dots,N$ and $\alpha \in \Z_\ell$, and $\C((Q_i^\alpha)^{1/2})$ denotes the field of rational functions in the $(Q_i^\alpha)^{1/2}$.
+    We then make $\mathfrak{A}_{N,\ell}^K$ into a Poisson algebra via the doubly log-canonical Poisson bracket
     \begin{equation}
         \{ Q_i^\alpha,P_j^\beta \} = \delta_{ij} \delta^{\alpha\beta} Q_i^\alpha P_j^\beta.
     \end{equation}
 \end{definition}
 
+We use the multiplicative bifundamental masses $\mu^{\alpha\to\alpha+1} \coloneq \exp(-2\I m^{\alpha\to\alpha+1})$ with square roots $(\mu^{\alpha\to\alpha+1})^{1/2} \coloneq \exp(-\I m^{\alpha\to\alpha+1})$, write $\mu^{\beta\leftarrow\alpha} \coloneq (\mu^{\alpha\to\beta})^{-1}$, and set
+\begin{equation}
+    t \coloneq \prod_{\alpha \in \Z_\ell} \mu^{\alpha\to\alpha+1}, \qquad \chi^\alpha(z) \coloneq \prod_{k=1}^N \big( (z/Q_k^\alpha)^{1/2}-(Q_k^\alpha/z)^{1/2} \big).
+\end{equation}
+
 \begin{prop}
-    \todo{[TODO: The multiplicative $\chi^\alpha(z)$ is not defined (only $\tilde\chi^\alpha$ is).]} 
-There exists an injective homomorphism $\psi^K\colon \mathfrak{C}_{N,\ell}^K \to \mathfrak{A}_{N,\ell}^K/(t-1)\mathfrak{A}_{N,\ell}^K$ of Poisson algebras that sends
+There exists an injective homomorphism $\psi^K\colon \mathfrak{C}_{N,\ell}^K \to \mathfrak{A}_{N,\ell}^K$ of Poisson algebras that sends
     \begin{equation}
-        \psi^K\colon \quad Q_i^\alpha \mapsto Q_i^\alpha, \qquad u_i^{\alpha\pm} \mapsto \pm (P_i^\alpha)^{\pm 1} \frac{\chi^{\alpha \pm 1}(Q_i^\alpha)}{\prod_{j \neq i} ((Q_i^\alpha/Q_j^\alpha)^{1/2}-(Q_j^\alpha/Q_i^\alpha)^{1/2})} + (t-1) \mathfrak{A}_{N,\ell}^K.
+        \begin{aligned}
+            \psi^K\colon \quad Q_i^\alpha \mapsto Q_i^\alpha, \qquad u_i^{\alpha+} &\mapsto P_i^\alpha \frac{\chi^{\alpha+1}(\mu^{\alpha\to\alpha+1} Q_i^\alpha)}{\prod_{j \neq i} ((Q_i^\alpha/Q_j^\alpha)^{1/2}-(Q_j^\alpha/Q_i^\alpha)^{1/2})}, \\
+            u_i^{\alpha-} &\mapsto -(P_i^\alpha)^{-1} \frac{\chi^{\alpha-1}(\mu^{\alpha\leftarrow\alpha-1} Q_i^\alpha)}{\prod_{j \neq i} ((Q_i^\alpha/Q_j^\alpha)^{1/2}-(Q_j^\alpha/Q_i^\alpha)^{1/2})}.
+        \end{aligned}
     \end{equation}
 \end{prop}
 
 \begin{remark}
-    We again use the existence of $\psi^K$ as a justification for writing
-    \begin{equation}
-        u_i^{\alpha\pm} \coloneq \pm (P_i^\alpha)^{\pm 1} \frac{\chi^{\alpha \pm 1}(Q_i^\alpha)}{\prod_{j \neq i} ((Q_i^\alpha/Q_j^\alpha)^{1/2}-(Q_j^\alpha/Q_i^\alpha)^{1/2})} \in \mathfrak{A}_{N,\ell}^K
-    \end{equation}
-    as a shorthand.
+    We again use the existence of $\psi^K$ as a justification for writing $u_i^{\alpha\pm} \in \mathfrak{A}_{N,\ell}^K$ for the right-hand sides above as a shorthand.
 \end{remark}
 
 \begin{proof}
@@ -421,8 +422,8 @@ There exists an injective homomorphism $\psi^K\colon \mathfrak{C}_{N,\ell}^K \to
     \begin{equation*}
         \{ u_i^{\alpha\pm},u_j^{\beta\pm} \} = \pm(1-\delta_{ij}\delta^{\alpha\beta}) \kappa^{\alpha\beta} u_i^{\alpha\pm} u_j^{\beta\pm}
         \begin{cases}
-            \frac{1}{2} \frac{Q_i^\ell+Q_j^{\ell-1}}{Q_i^\ell-Q_j^{\ell-1}}, & (\alpha,\beta) = (0,\ell-1) \\
-            \frac{1}{2} \frac{Q_i^{\ell-1}+Q_j^\ell}{Q_i^{\ell-1}-Q_j^\ell}, & (\alpha,\beta) = (\ell-1,0) \\
+            \frac{1}{2} \frac{\mu^{\alpha\to\beta} Q_i^\alpha+Q_j^\beta}{\mu^{\alpha\to\beta} Q_i^\alpha-Q_j^\beta}, & \beta = \alpha+1, \\
+            \frac{1}{2} \frac{\mu^{\alpha\leftarrow\beta} Q_i^\alpha+Q_j^\beta}{\mu^{\alpha\leftarrow\beta} Q_i^\alpha-Q_j^\beta}, & \alpha = \beta+1, \\
             \frac{1}{2} \frac{Q_i^\alpha+Q_j^\beta}{Q_i^\alpha-Q_j^\beta}, & \text{otherwise},
         \end{cases}
     \end{equation*}
@@ -430,16 +431,15 @@ There exists an injective homomorphism $\psi^K\colon \mathfrak{C}_{N,\ell}^K \to
     \begin{equation*}
         \{ u_i^{\alpha\pm},u_j^{\beta\pm} \} = \pm(1-\delta_{ij}\delta^{\alpha\beta})\kappa^{\alpha\beta} u_i^{\alpha\pm} u_j^{\beta\pm}
         \begin{cases}
-            \frac{1}{4} \frac{Q_i^0+Q_j^{\ell-1}}{Q_i^0-Q_j^{\ell-1}} + \frac{1}{4} \frac{Q_i^\ell+Q_j^{\ell-1}}{Q_i^\ell-Q_j^{\ell-1}}, & (\alpha,\beta) = (0,\ell-1) \\
-            \frac{1}{4} \frac{Q_i^{\ell-1}+Q_j^0}{Q_i^{\ell-1}-Q_j^0} + \frac{1}{4} \frac{Q_i^{\ell-1}+Q_j^\ell}{Q_i^{\ell-1}-Q_j^\ell}, & (\alpha,\beta) = (\ell-1,0) \\
-            \frac{1}{2} \frac{Q_i^\alpha+Q_j^\beta}{Q_i^\alpha-Q_j^\beta}, & \text{otherwise},
+            \frac{1}{4} \frac{\mu^{\alpha\to\beta} Q_i^\alpha+Q_j^\beta}{\mu^{\alpha\to\beta} Q_i^\alpha-Q_j^\beta} + \frac{1}{4} \frac{\mu^{\alpha\leftarrow\beta} Q_i^\alpha+Q_j^\beta}{\mu^{\alpha\leftarrow\beta} Q_i^\alpha-Q_j^\beta}, & \alpha \neq \beta, \\
+            \frac{1}{2} \frac{Q_i^\alpha+Q_j^\beta}{Q_i^\alpha-Q_j^\beta}, & \alpha = \beta,
         \end{cases}
     \end{equation*}
     and for $\ell=1$, it is
     \begin{equation*}
-        \{ u_i^{0\pm},u_j^{0\pm} \} = \pm(1-\delta_{ij})u_i^{0\pm} u_j^{0\pm} \bigg( \frac{Q_i^0+Q_j^0}{Q_i^0-Q_j^0} - \frac{1}{2} \frac{Q_i^1+Q_j^0}{Q_i^1-Q_j^0} - \frac{1}{2} \frac{Q_i^0+Q_j^1}{Q_i^0-Q_j^1} \bigg).
+        \{ u_i^{0\pm},u_j^{0\pm} \} = \pm(1-\delta_{ij})u_i^{0\pm} u_j^{0\pm} \bigg( \frac{Q_i^0+Q_j^0}{Q_i^0-Q_j^0} - \frac{1}{2} \frac{\mu^{0\to0} Q_i^0+Q_j^0}{\mu^{0\to0} Q_i^0-Q_j^0} - \frac{1}{2} \frac{Q_i^0+\mu^{0\to0} Q_j^0}{Q_i^0-\mu^{0\to0} Q_j^0} \bigg),
     \end{equation*}
-    Since $\frac{Q_i^\ell+Q_j^{\ell-1}}{Q_i^\ell-Q_j^{\ell-1}} \equiv \frac{Q_i^0+Q_j^{\ell-1}}{Q_i^0-Q_j^{\ell-1}} \mod (t-1) \mathfrak{A}_{N,\ell}^K$, the result follows.
+    and the result follows.
 \end{proof}
 
 \subsection{Quantum toroidal algebra of $\mathfrak{gl}_\ell$}
@@ -451,7 +451,7 @@ In the case of the $K$-theoretic Coulomb branch, the affine Yangian is replaced 
 \end{equation}
 as well as
 \begin{equation}\label{eq:modKthGaugePoly}
-    h^\alpha(z) \coloneq \frac{\tilde \chi^{\alpha+1}(z) \tilde \chi^{\alpha-1}(z)}{\tilde \chi^\alpha(z)^2} \prod_{i=1}^N \frac{Q_i^\alpha}{(Q_i^{\alpha+1} Q_i^{\alpha-1})^{1/2}}, \qquad \tilde \chi^\alpha(z) \coloneq \prod_{i=1}^N (1-Q_i^\alpha/z).
+    h^\alpha(z) \coloneq \frac{\tilde \chi^{\alpha+1}(\mu^{\alpha\to\alpha+1} z) \tilde \chi^{\alpha-1}(\mu^{\alpha\leftarrow\alpha-1} z)}{\tilde \chi^\alpha(z)^2} \prod_{i=1}^N \frac{(\mu^{\alpha\to\alpha+1}/\mu^{\alpha-1\to\alpha})^{1/2} Q_i^\alpha}{(Q_i^{\alpha+1} Q_i^{\alpha-1})^{1/2}}, \qquad \tilde \chi^\alpha(z) \coloneq \prod_{i=1}^N (1-Q_i^\alpha/z).
 \end{equation}
 We then expand them according to
 \begin{equation}
@@ -481,7 +481,7 @@ We then expand them according to
 \begin{corollary}
     The zero modes
     \begin{equation}
-        E^\alpha \coloneq e_0^\alpha = \sum_{i=1}^N u_i^{\alpha+}, \quad F^\alpha \coloneq f_0^\alpha = \sum_{i=1}^N u_i^{\alpha-}, \quad K^\alpha \coloneq k_0^{\alpha+} = (k_0^{\alpha-})^{-1} = \prod_{i=1}^N \frac{Q_i^\alpha}{(Q_i^{\alpha+1} Q_i^{\alpha-1})^{1/2}}
+        E^\alpha \coloneq e_0^\alpha = \sum_{i=1}^N u_i^{\alpha+}, \quad F^\alpha \coloneq f_0^\alpha = \sum_{i=1}^N u_i^{\alpha-}, \quad K^\alpha \coloneq k_0^{\alpha+} = (k_0^{\alpha-})^{-1} = \prod_{i=1}^N \frac{(\mu^{\alpha\to\alpha+1}/\mu^{\alpha-1\to\alpha})^{1/2} Q_i^\alpha}{(Q_i^{\alpha+1} Q_i^{\alpha-1})^{1/2}}
     \end{equation}
     define a representation of the classical limit of the quantum affine algebra in the sense that
     \begin{align}
@@ -502,7 +502,7 @@ As in the rational case, we can write down an algebra of $L$-operators:
 \begin{definition}
     Introduce the one-site $L$-operators
     \begin{equation}
-        L_{ij}^\alpha \coloneq \frac{u_j^{\alpha+1,+}}{1-Q_j^{\alpha+1}/Q_i^\alpha} \in \mathfrak{A}_{N,\ell}^K
+        L_{ij}^\alpha \coloneq \frac{u_j^{\alpha+1,+}}{1-(\mu^{\alpha\to\alpha+1})^{-1} Q_j^{\alpha+1}/Q_i^\alpha} \in \mathfrak{A}_{N,\ell}^K
     \end{equation}
     as well as the total $L$-operator
     \begin{equation}\label{eq:totLHyp}
@@ -568,7 +568,7 @@ where we have used the matrices from \cite{arutyunov_quantum_2019}, except that 
             ={}& {-\delta^{\alpha\beta}} L_1^\alpha u_2^{\beta+1,+} \underline r^{\alpha+1} - \delta^{\alpha,\beta+1} u_2^{\beta+1,+} (\bar r^\alpha+\tfrac{1}{2}) L_1^\alpha + \delta^{\alpha\beta} Z L_1^\alpha \tilde L_2^\beta - \delta^{\alpha+1,\beta} L_1^\alpha Z \tilde L_2^\beta.
         \end{aligned}
     \end{equation*}
-    with $Z = \sum_{i=1}^N e_{ii} \otimes e_i^t$ and the modified $L$-operators $\tilde L^\alpha \coloneq (Q^\alpha)^{-1} L^\alpha Q^{\alpha+1}$, where $Q^\alpha \coloneq \operatorname{diag}(Q_1^\alpha,\dots,Q_N^\alpha)$ (see also section \ref{sec:hypEoms}). Then
+    with $Z = \sum_{i=1}^N e_{ii} \otimes e_i^t$ and the modified $L$-operators $\tilde L^\alpha \coloneq (\mu^{\alpha\to\alpha+1})^{-1} (Q^\alpha)^{-1} L^\alpha Q^{\alpha+1}$, where $Q^\alpha \coloneq \operatorname{diag}(Q_1^\alpha,\dots,Q_N^\alpha)$ (see also section \ref{sec:hypEoms}). Then
     \begin{equation*}
         \begin{aligned}
             \{ H[n],E^\alpha \}
@@ -585,7 +585,7 @@ In analogy with the rational case, this suggests that the central Hamiltonians $
 
 \subsection{Equations of motion}\label{sec:hypEoms}
 
-Let us study the equations of motion under the first Hamiltonian $H[1]$. To this end, we let $Q^\alpha \coloneq \operatorname{diag}(Q_1^\alpha,\dots,Q_N^\alpha)$ and $\tilde L^\alpha \coloneq (Q^\alpha)^{-1} L^\alpha Q^{\alpha+1}$. Then we define the spin vectors
+Let us study the equations of motion under the first Hamiltonian $H[1]$. To this end, we let $Q^\alpha \coloneq \operatorname{diag}(Q_1^\alpha,\dots,Q_N^\alpha)$ and $\tilde L^\alpha \coloneq (\mu^{\alpha\to\alpha+1})^{-1} (Q^\alpha)^{-1} L^\alpha Q^{\alpha+1}$. Then we define the spin vectors
 \begin{equation}
     a^\alpha \coloneq L^0 \cdots L^{\alpha-1} e, \qquad c^\alpha \coloneq u^{\alpha+1,+} \tilde L^{\alpha+1} \cdots \tilde L^{\ell-1}.
 \end{equation}
@@ -594,41 +594,41 @@ for $\alpha=0,\dots,\ell-1$. Notice again that $a_i^0 = 1$ for $i=1,\dots,N$.
 \begin{lemma}\label{lemma:hypLOp}
     The total $L$-operator can be written as
     \begin{equation}
-    L_{ij} = \frac{\sum_{\rho=0}^{\ell-1} a_i^\rho c_j^\rho}{1-Q_j^\ell/Q_i^0}.
+    L_{ij} = \frac{\sum_{\rho=0}^{\ell-1} a_i^\rho c_j^\rho}{1-t^{-1} Q_j^0/Q_i^0}.
 \end{equation}
 \end{lemma}
 
 \begin{proof}
-    Indeed,
+    Let $T^\rho \coloneq \prod_{\sigma=0}^{\rho-1} \mu^{\sigma\to\sigma+1}$ for $\rho=0,\dots,\ell$, so that $T^{\rho+1}/T^\rho = \mu^{\rho\to\rho+1}$, $T^0 = 1$ and $T^\ell = t$. Then
     \begin{equation*}
         \begin{aligned}
             \sum_{\rho=0}^{\ell-1} &a_i^\rho c_j^\rho
-            = \sum_{\rho=0}^{\ell-1} \sum_{k,l=1}^N (L^0 \cdots L^{\rho-1})_{il} u_k^{\rho+1,+}  Q_j^\ell/Q_k^{\rho+1} (L^{\rho+1} \cdots L^{\ell-1})_{kj} \\
-            ={}& \sum_{\rho=0}^{\ell-1} \sum_{k,l=1}^N (L^0 \cdots L^{\rho-1})_{il} L_{lk}^{\rho} (Q_j^\ell/Q_k^{\rho+1}-Q_j^\ell/Q_l^{\rho}) (L^{\rho+1} \cdots L^{\ell-1})_{kj} \\
-            ={}& \sum_{\rho=0}^{\ell-1} \sum_{k=1}^N (L^0 \cdots L^{\rho})_{ik} (L^{\rho+1} \cdots L^{\ell-1})_{kj} Q_j^\ell/Q_k^{\rho+1} - \sum_{\rho=0}^{\ell-1} \sum_{l=1}^N (L^0 \cdots L^{\rho-1})_{il} (L^{\rho} \cdots L^{\ell-1})_{lj} Q_j^\ell/Q_l^{\rho} \\
-            ={}& L_{ij} (1 - Q_j^\ell/Q_i^0),
+            = \sum_{\rho=0}^{\ell-1} \sum_{k,l=1}^N (L^0 \cdots L^{\rho-1})_{il} u_k^{\rho+1,+} \frac{T^{\rho+1} Q_j^0}{t Q_k^{\rho+1}} (L^{\rho+1} \cdots L^{\ell-1})_{kj} \\
+            ={}& \sum_{\rho=0}^{\ell-1} \sum_{k,l=1}^N (L^0 \cdots L^{\rho-1})_{il} L_{lk}^{\rho} \Big( \frac{T^{\rho+1} Q_j^0}{t Q_k^{\rho+1}}-\frac{T^\rho Q_j^0}{t Q_l^{\rho}} \Big) (L^{\rho+1} \cdots L^{\ell-1})_{kj} \\
+            ={}& \sum_{\rho=0}^{\ell-1} \sum_{k=1}^N (L^0 \cdots L^{\rho})_{ik} (L^{\rho+1} \cdots L^{\ell-1})_{kj} \frac{T^{\rho+1} Q_j^0}{t Q_k^{\rho+1}} - \sum_{\rho=0}^{\ell-1} \sum_{l=1}^N (L^0 \cdots L^{\rho-1})_{il} (L^{\rho} \cdots L^{\ell-1})_{lj} \frac{T^\rho Q_j^0}{t Q_l^{\rho}} \\
+            ={}& L_{ij} (1 - t^{-1} Q_j^0/Q_i^0),
         \end{aligned}
     \end{equation*}
     which yields the result.
 \end{proof}
 
 \begin{theorem}
-The time evolution under the Hamiltonian $H \coloneq (1-t) H[1]$ reproduces the equations of motion \eqref{eq:eoms} with the identification $x_i = \log Q_i^0, \eta = \log t$ and the trigonometric potential $V(z) = \tfrac{1}{2} \coth \tfrac{z}{2}-\tfrac{1}{2} \coth \tfrac{z-\eta}{2}$. \todo{TODO: replace hyperbolic functions}
+The time evolution under the Hamiltonian $H \coloneq (1-t^{-1}) H[1]$ reproduces the equations of motion \eqref{eq:eoms} with the identification $x_i = \log Q_i^0, \eta = -\log t$ and the trigonometric potential $V(z) = \tfrac{1}{2} \coth \tfrac{z}{2}-\tfrac{1}{2} \coth \tfrac{z-\eta}{2}$. \todo{TODO: replace hyperbolic functions}
 \end{theorem}
 
 \begin{proof}
     We use the $L$-operator algebra to derive the equations of motion
     \begin{align*}
-        \dot x_i &= \{ H,Q_i^0 \} / Q_i^0 = (t-1)L_{ii},
+        \dot x_i &= \{ H,Q_i^0 \} / Q_i^0 = (t^{-1}-1)L_{ii},
         \\[4pt]
-        \ddot x_i &= \{ H, \{ H,Q_i^0 \} / Q_i^0 \} = (t-1)^2 \sum_{j(\neq i)} L_{ij} L_{ji} \frac{Q_i^0+Q_j^0}{Q_i^0-Q_j^0}, \\
-        \dot a_i^\alpha &= \{ H,a_i^\alpha \} = (t-1)\sum_{j(\neq i)} (a_i^\alpha-a_j^\alpha) \frac{L_{ij}}{1-Q_i^0/Q_j^0}, \\
-        \dot c_i^\alpha &= \{ H,c_i^\alpha \} = -(t-1)\sum_{j(\neq i)} \Big( c_i^\alpha \frac{L_{ij}}{1-Q_i^0/Q_j^0} - c_j^\alpha \frac{L_{ji}}{1-Q_j^0/Q_i^0} \Big).
+        \ddot x_i &= \{ H, \{ H,Q_i^0 \} / Q_i^0 \} = (t^{-1}-1)^2 \sum_{j(\neq i)} L_{ij} L_{ji} \frac{Q_i^0+Q_j^0}{Q_i^0-Q_j^0}, \\
+        \dot a_i^\alpha &= \{ H,a_i^\alpha \} = (t^{-1}-1)\sum_{j(\neq i)} (a_i^\alpha-a_j^\alpha) \frac{L_{ij}}{1-Q_i^0/Q_j^0}, \\
+        \dot c_i^\alpha &= \{ H,c_i^\alpha \} = -(t^{-1}-1)\sum_{j(\neq i)} \Big( c_i^\alpha \frac{L_{ij}}{1-Q_i^0/Q_j^0} - c_j^\alpha \frac{L_{ji}}{1-Q_j^0/Q_i^0} \Big).
     \end{align*}
     We then use lemma \ref{lemma:hypLOp} and the identities
     \begin{align*}
-        (t-1)\frac{1}{1-Q_i^0/Q_j^0} \frac{1}{1-Q_j^\ell/Q_i^0} &= V(x_i-x_j), \\
-        (t-1)^2\frac{Q_i^0+Q_j^0}{Q_i^0-Q_j^0} \frac{1}{1-Q_j^\ell/Q_i^0} \frac{1}{1-Q_i^\ell/Q_j^0} &= V(x_i-x_j)-V(x_j-x_i)
+        (t^{-1}-1)\frac{1}{1-Q_i^0/Q_j^0} \frac{1}{1-t^{-1} Q_j^0/Q_i^0} &= V(x_i-x_j), \\
+        (t^{-1}-1)^2\frac{Q_i^0+Q_j^0}{Q_i^0-Q_j^0} \frac{1}{1-t^{-1} Q_j^0/Q_i^0} \frac{1}{1-t^{-1} Q_i^0/Q_j^0} &= V(x_i-x_j)-V(x_j-x_i)
     \end{align*}
     to arrive at the desired equations of motion \eqref{eq:eoms}.
 \end{proof}
@@ -650,7 +650,7 @@ The time evolution under the Hamiltonian $H \coloneq (1-t) H[1]$ reproduces the 
     \end{align}
     where
     \begin{equation}
-        \tilde L_{ij} = \frac{\sum_{\rho=0}^{\ell-1} a_i^\rho c_j^\rho}{Q_i^0/Q_j^\ell-1}.
+        \tilde L_{ij} = \frac{\sum_{\rho=0}^{\ell-1} a_i^\rho c_j^\rho}{t Q_i^0/Q_j^0-1}.
     \end{equation}
 \end{prop}
 
@@ -694,7 +694,7 @@ The time evolution under the Hamiltonian $H \coloneq (1-t) H[1]$ reproduces the 
     \def\a{\alpha}
     \def\b{\beta}
     \def\sgn{\rm sgn}
-    The rescaling $\hat a_i^\alpha \coloneq a_i^\alpha/\sum_\rho a_i^\rho, \hat c_i^\alpha \coloneq c_i^\alpha \sum_\rho a_i^\rho, \hat{ \tilde{L}}_{ij} \coloneq \frac{\sum_\rho \hat a_i^\rho \hat c_j^\rho}{Q_i^0/Q_j^\ell-1}$ reproduces the Poisson brackets from \cite{arutyunov_hyperbolic_2020, fairon_compatible_2026}:
+    The rescaling $\hat a_i^\alpha \coloneq a_i^\alpha/\sum_\rho a_i^\rho, \hat c_i^\alpha \coloneq c_i^\alpha \sum_\rho a_i^\rho, \hat{ \tilde{L}}_{ij} \coloneq \frac{\sum_\rho \hat a_i^\rho \hat c_j^\rho}{t Q_i^0/Q_j^0-1}$ reproduces the Poisson brackets from \cite{arutyunov_hyperbolic_2020, fairon_compatible_2026}:
     \begin{align}
             \{ Q_i^0, \hat a_j^\alpha \} ={}& 0, \qquad \{ Q_i^0, \hat c_j^\alpha \} = \delta_{ij} Q_i^0 \hat c_j^\alpha, \nonumber \\[4pt]
             \{\hat{a}_i^{\a},\hat{a}_j^{\b} \}
@@ -738,8 +738,8 @@ We now present the Poisson brackets of the quantum current and collective spin v
             +\frac{\sgn(\mu-\a)}{2}S_i^{\mu\b}S_j^{\a\nu}-\frac{\sgn(\nu-\b)}{2}S_i^{\a\nu}S_j^{\mu\b}
             \\
             &
-            -\delta^{\b\mu}\bigg(\tfrac{1}{2}S_i^{\a\b}S_j^{\mu\nu}+\sum_{\rho=0}^{\b-1}S_i^{\a\rho}S_j^{\rho\nu}+\frac{\sum_{\rho=0}^{\ell-1}S_i^{\a\rho}S_j^{\rho\nu}}{Q_i^0/Q_j^{\ell}-1} \bigg) 
-            +\delta^{\a\nu}\bigg(\tfrac{1}{2}S_i^{\a\b}S_j^{\mu\nu}+\sum_{\rho=0}^{\a-1}S_j^{\mu\rho}S_i^{\rho\beta}+\frac{\sum_{\rho=0}^{\ell-1}S_j^{\mu\rho}S_i^{\rho\beta}}{Q_j^0/Q_i^{\ell}-1} \bigg).
+            -\delta^{\b\mu}\bigg(\tfrac{1}{2}S_i^{\a\b}S_j^{\mu\nu}+\sum_{\rho=0}^{\b-1}S_i^{\a\rho}S_j^{\rho\nu}+\frac{\sum_{\rho=0}^{\ell-1}S_i^{\a\rho}S_j^{\rho\nu}}{t Q_i^0/Q_j^0-1} \bigg) 
+            +\delta^{\a\nu}\bigg(\tfrac{1}{2}S_i^{\a\b}S_j^{\mu\nu}+\sum_{\rho=0}^{\a-1}S_j^{\mu\rho}S_i^{\rho\beta}+\frac{\sum_{\rho=0}^{\ell-1}S_j^{\mu\rho}S_i^{\rho\beta}}{t Q_j^0/Q_i^0-1} \bigg).
         \end{aligned}
     \end{equation}
 \end{prop}
@@ -753,7 +753,7 @@ We now present the Poisson brackets of the quantum current and collective spin v
             \{ f_{ij}, f_{kl} \}
             &= (1-\delta_{ik})\bigg(\frac{(f_{kl}-f_{il})f_{ij}}{Q_i^0/Q_k^0-1}-\frac{(f_{kl}-f_{il})f_{kj}}{1-Q_k^0/Q_i^0}\bigg) + (1-\delta_{jl})\bigg(\frac{f_{il} f_{kj}}{Q_j^0/Q_l^0-1}+\frac{f_{ij}f_{kl}}{1-Q_l^0/Q_j^0}\bigg) \\
             &- (1-\delta_{kj})\frac{f_{ij}(f_{jl}-f_{kl})}{1-Q_j^0/Q_k^0}+(1-\delta_{il})\frac{f_{kl}(f_{lj}-f_{ij})}{1-Q_l^0/Q_i^0} \\
-            &+ \frac{f_{ij} f_{il}}{Q_i^0/Q_l^\ell-1} -\frac{f_{ij} f_{jl}}{Q_j^0/Q_l^\ell-1} + \frac{f_{kl} f_{lj}}{Q_l^0/Q_j^\ell-1} - \frac{f_{kl} f_{kj}}{Q_k^0/Q_j^\ell-1} + \frac{f_{il} f_{kj}}{Q_k^0/Q_j^\ell-1} - \frac{f_{kj} f_{il}}{Q_i^0/Q_l^\ell-1}.
+            &+ \frac{f_{ij} f_{il}}{t Q_i^0/Q_l^0-1} -\frac{f_{ij} f_{jl}}{t Q_j^0/Q_l^0-1} + \frac{f_{kl} f_{lj}}{t Q_l^0/Q_j^0-1} - \frac{f_{kl} f_{kj}}{t Q_k^0/Q_j^0-1} + \frac{f_{il} f_{kj}}{t Q_k^0/Q_j^0-1} - \frac{f_{kj} f_{il}}{t Q_i^0/Q_l^0-1}.
         \end{aligned}
     \end{eqnarray}
 \end{prop}
