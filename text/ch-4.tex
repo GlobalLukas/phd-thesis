@@ -707,8 +707,8 @@ In this section, we construct generators of the abelianized quantized $K$-theore
 \end{equation}
 The abelianized monopole operators of minuscule coweight/magnetic charge, which together with the exponentiated vacuum expectation values $Q_i^\alpha$ generate the abelianized quantized $K$-theoretic Coulomb branch algebra, can then be expressed in terms of the $q$-difference operators as 
 \begin{align}
-    u_i^{\alpha+} &\coloneq \prod_{k=1}^N (Q_k^\alpha/Q_k^{\alpha+1})^{1/2} \frac{\prod_{k=1}^N (1-\mu^{\alpha\to\alpha+1} Q_k^{\alpha+1}/Q_i^\alpha)}{\prod_{k(\neq i)} (1-Q_k^\alpha/Q_i^\alpha)} P_i^\alpha, \\
-    u_i^{\alpha-} &\coloneq \prod_{k=1}^N (Q_k^\alpha/Q_k^{\alpha-1})^{1/2} \frac{\prod_{k=1}^N (1-\mu^{\alpha\leftarrow\alpha-1} Q_k^{\alpha-1}/Q_i^\alpha)}{\prod_{k(\neq i)} (1-Q_k^\alpha/Q_i^\alpha)} (P_i^\alpha)^{-1}.
+    u_i^{\alpha+} &\coloneq \prod_{k=1}^N \big(Q_k^\alpha/(\mu^{\alpha\to\alpha+1} Q_k^{\alpha+1})\big)^{1/2} \frac{\prod_{k=1}^N (1-\mu^{\alpha\to\alpha+1} Q_k^{\alpha+1}/Q_i^\alpha)}{\prod_{k(\neq i)} (1-Q_k^\alpha/Q_i^\alpha)} P_i^\alpha, \\
+    u_i^{\alpha-} &\coloneq \prod_{k=1}^N (\mu^{\alpha-1\to\alpha} Q_k^\alpha/Q_k^{\alpha-1})^{1/2} \frac{\prod_{k=1}^N (1-\mu^{\alpha\leftarrow\alpha-1} Q_k^{\alpha-1}/Q_i^\alpha)}{\prod_{k(\neq i)} (1-Q_k^\alpha/Q_i^\alpha)} (P_i^\alpha)^{-1}.
 \end{align}
 Here $\mu^{\alpha\to\alpha+1} = \exp(m^{\alpha\to\alpha+1})$ are the multiplicative masses of the bifundamental hypermultiplets introduced in chapter~\ref{chap:background}, and we set $t \coloneq \prod_{\alpha \in \Z_\ell} \mu^{\alpha\to\alpha+1}$. These operators coincide with the $K$-theoretic limit of the GKLO representation \eqref{eq:ell_GKLO_rep}, in which $\theta(z)$ is replaced by $2\sinh(\tfrac{z}{2})$. We now describe their commutation relations. To this end, we define the structure function
 \begin{equation}
@@ -862,8 +862,8 @@ where $P = \sum_{i,j=1}^N e_{ij} \otimes e_{ji}$ and the superscript $t_b$ denot
 The Hamiltonians \eqref{eq:traceFormula} can be rewritten in terms of the generalized Macdonald operators
 \begin{equation}\label{eq:macdonald}
     \begin{aligned}
-    S^+[n] &\coloneq t^{n(n-1)/2} \!\!\!\!\!\!\!\!\!\! \sum_{\substack{I_0,\dots,I_{\ell-1} \subseteq \{ 1,\dots,N \} \\ |I_\alpha|=n}} \Bigg( \prod_{\alpha=0}^{\ell-1} \frac{\prod_{i \in I_{\alpha-1},k \notin I_\alpha} (Q_i^{\alpha-1}-\mu^{\alpha-1\to\alpha} Q_k^\alpha)}{\prod_{i \in I_{\alpha},k \notin I_\alpha} (Q_i^\alpha-Q_k^\alpha)} \Bigg) \prod_{\alpha=0}^{\ell-1} \prod_{i \in I_\alpha} P_i^\alpha, \\
-    S^-[n] &\coloneq t^{-n(n-1)/2} \!\!\!\!\!\! \sum_{\substack{I_0,\dots,I_{\ell-1} \subseteq \{ 1,\dots,N \} \\ |I_\alpha|=n}} \Bigg( \prod_{\alpha=0}^{\ell-1} \frac{\prod_{i \in I_{\alpha+1},k \notin I_\alpha} (Q_i^{\alpha+1}-\mu^{\alpha+1\leftarrow\alpha} Q_k^\alpha)}{\prod_{i \in I_{\alpha},k \notin I_\alpha} (Q_i^\alpha-Q_k^\alpha)} \Bigg) \prod_{\alpha=0}^{\ell-1} \prod_{i \in I_\alpha} (P_i^\alpha)^{-1}.
+    S^+[n] &\coloneq t^{-n(N-n+1)/2} \!\!\!\!\!\!\!\!\!\! \sum_{\substack{I_0,\dots,I_{\ell-1} \subseteq \{ 1,\dots,N \} \\ |I_\alpha|=n}} \Bigg( \prod_{\alpha=0}^{\ell-1} \frac{\prod_{i \in I_{\alpha-1},k \notin I_\alpha} (Q_i^{\alpha-1}-\mu^{\alpha-1\to\alpha} Q_k^\alpha)}{\prod_{i \in I_{\alpha},k \notin I_\alpha} (Q_i^\alpha-Q_k^\alpha)} \Bigg) \prod_{\alpha=0}^{\ell-1} \prod_{i \in I_\alpha} P_i^\alpha, \\
+    S^-[n] &\coloneq t^{n(N-n+1)/2} \!\!\!\!\!\! \sum_{\substack{I_0,\dots,I_{\ell-1} \subseteq \{ 1,\dots,N \} \\ |I_\alpha|=n}} \Bigg( \prod_{\alpha=0}^{\ell-1} \frac{\prod_{i \in I_{\alpha+1},k \notin I_\alpha} (Q_i^{\alpha+1}-\mu^{\alpha+1\leftarrow\alpha} Q_k^\alpha)}{\prod_{i \in I_{\alpha},k \notin I_\alpha} (Q_i^\alpha-Q_k^\alpha)} \Bigg) \prod_{\alpha=0}^{\ell-1} \prod_{i \in I_\alpha} (P_i^\alpha)^{-1}.
     \end{aligned}
 \end{equation}
 Specifically, we have the identification
@@ -1036,12 +1036,12 @@ The isomorphism between the Drinfeld--Jimbo and the RTT presentation is explicit
 We now build a representation of the quantum loop algebra $U_q(\dot{\mathfrak{gl}}_\ell)$ from the abelianized monopole operators $u_i^\alpha$. Indeed, it may be checked that the generators
 \begin{align}
     t^\alpha &\coloneq \prod_{k=1}^N (\mu^{\alpha-1\to\alpha} Q_k^\alpha/Q_k^{\alpha-1})^{1/2}, \label{eq:DJgen1} \\
-    E^{\alpha} &\coloneq \frac{(\mu^{\alpha-1\to\alpha})^{N/2}}{q^{-1/2}-q^{1/2}} \sum_{i=1}^N u_i^{\alpha+}, \\
-    F^{\alpha} &\coloneq \frac{(\mu^{\alpha\to\alpha+1})^{-N/2}}{q^{1/2}-q^{-1/2}} \sum_{i=1}^N u_i^{\alpha-}, \label{eq:DJgen2}
+    E^{\alpha} &\coloneq \frac{1}{q^{-1/2}-q^{1/2}} \sum_{i=1}^N u_i^{\alpha+}, \\
+    F^{\alpha} &\coloneq \frac{1}{q^{1/2}-q^{-1/2}} \sum_{i=1}^N u_i^{\alpha-}, \label{eq:DJgen2}
 \end{align}
 satisfy the relations \eqref{eq:DJrel1}--\eqref{eq:DJrel2}. More generally, we can use the $L$-operator algebra to define the combinations
 \begin{align}
-    E^{\alpha,\beta} \coloneq \prod_{\rho=\alpha}^{\beta} (\mu^{\rho-1\to\rho})^{N/2} \, u^{\beta+} L^{\beta-1,+} \cdots L^{\alpha+} e, \qquad F^{\alpha,\beta} \coloneq \prod_{\rho=\alpha}^{\beta} (\mu^{\rho\to\rho+1})^{-N/2} \, u^{\alpha-} L^{\alpha-} \cdots L^{\beta-1,-} e,
+    E^{\alpha,\beta} \coloneq u^{\beta+} L^{\beta-1,+} \cdots L^{\alpha+} e, \qquad F^{\alpha,\beta} \coloneq u^{\alpha-} L^{\alpha-} \cdots L^{\beta-1,-} e,
 \end{align}
 where we use the covector $u^{\alpha\pm} \coloneq (u_1^{\alpha\pm},\dots,u_N^{\alpha\pm})$ and the vector $e = (1,\dots,1)^t$. In terms of the 4d $\mathcal{N}=2$ necklace quiver gauge theory, these may be thought of as monopole operators with fundamental charge under the gauge nodes $\alpha$ to $\beta$, see \cite[\S 6.6.1]{bullimore_coulomb_2015}. From the integrable spin chain perspective, they may be thought of as the propagation of an excitation along the spin chain from site $\alpha$ to site $\beta$. Using the isomorphism between the Drinfeld--Jimbo and the RTT presentation \cite{finkelberg_shifted_2019}, we then find the zeroth and first modes of the generator matrices $T^\pm(u)$ to be of the form
 \begin{equation}
@@ -1068,7 +1068,7 @@ One may check that the RTT relations \eqref{eq:RTT} of the quantum loop algebra 
 \end{equation}
 with $S_\ell$ the symmetric group on $\ell$ objects, to extract the first modes of the quantum determinant and find
 \begin{align}\label{eq:qdet}
-    \operatorname{qdet}^\pm[0] = t^{\mp N/2}, \qquad \operatorname{qdet}^\pm[1] = q^{\mp 1/2} (1-t^{\pm 1}) H^\pm[1].
+    \operatorname{qdet}^\pm[0] = t^{\mp N/2}, \qquad \operatorname{qdet}^\pm[1] = q^{\mp 1/2} (1-t^{\pm 1}) t^{\mp N/2} H^\pm[1].
 \end{align}
 It follows that the Bethe subalgebra of the horizontal quantum loop algebra $U_q(\dot{\mathfrak{gl}}_\ell)$ (which includes the quantum determinant) provides a large algebra of commuting Hamiltonians including the defining Hamiltonian $H^-[1]$. By a naive counting, the image of the Bethe subalgebra in the $N$-truncated quotient algebra $U_q^{(N)}(\dot{\mathfrak{gl}}_\ell)$ has $N\ell$ algebraically independent generators, which would provide enough commuting Hamiltonians for Liouville integrability\footnote{We thank J. Lamers and M. Vasilev for this insight.}, since the $K$-theoretic Coulomb branch algebra is generated by the $2N\ell$ algebraically independent generators $Q_i^\alpha$ and $P_i^\alpha$.
 
