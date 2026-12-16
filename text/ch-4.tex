@@ -7,91 +7,30 @@
 \chapter{Spin Ruijsenaars--Schneider models from Coulomb branches}\label{chap:spinRSCB}
 
 \begin{chapterabstract}
-	This chapter derives spin Ruijsenaars--Schneider (RS) models of $N$ particles with $\ell$ spin states from Coulomb branches of quiver gauge theories, where the quiver is the necklace quiver with $\ell$ nodes and gauge group $\mathrm{U}(N)$ at each node. For the rational model, we start from the GKLO representation of the homological Coulomb branch of a 3d $\mathcal{N}=4$ gauge theory with bifundamental masses, whose sum $\eta$ is the coupling constant, and show that the resulting Poisson algebra carries representations of the $N$-truncated affine Yangian and of the loop algebra $L(\mathfrak{gl}_\ell)$. Using an algebra of $L$-operators, we show that the model is superintegrable and that its equations of motion are those of the spin RS model of Krichever and Zabrodin, and we compute the Poisson brackets of the spin variables, which reproduce the known brackets of the rational spin RS model after a rescaling. The same programme is carried out for the trigonometric model, using the $K$-theoretic Coulomb branch of a 4d $\mathcal{N}=2$ gauge theory, where the quantum toroidal algebra takes the place of the affine Yangian. Finally, we quantize the trigonometric model: we construct a quantum $L$-operator algebra inside the quantized $K$-theoretic Coulomb branch, write the commuting Hamiltonians in terms of generalized Macdonald operators, identify a horizontal quantum loop algebra whose Bethe subalgebra contains the defining Hamiltonian, and determine the commutation relations and Heisenberg equations of the physical spin variables.
+	\todo{TODO}
 \end{chapterabstract}
 
 \section{Rational spin Ruijsenaars--Schneider model from 3d $\mathcal{N}=4$ gauge theory}
 
-\subsection{GKLO representation of the homological Coulomb branch}
-
-Let $\mathfrak{M}_{N,\ell}$ be the Coulomb branch of the 3d $\mathcal{N}=4$ necklace quiver gauge theory with $\ell$ nodes of rank $N$ (see section \ref{sec:CB}), and let $\mathfrak{C}_{N,\ell} \coloneq \C[\mathfrak{M}_{N,\ell}]$ be its (homological) Coulomb branch algebra, where the bifundamental masses $m^{\alpha\to\alpha+1} \in \C$ for $\alpha \in \Z_\ell$ are fixed. We write
+In this section, we derive the Poisson algebra of observables of the rational spin Ruijsenaars--Schneider model from the abelianized Coulomb branch algebra of the necklace quiver with $\ell$ nodes of rank $N$, which we abbreviate by ${}^\textup{ab} \mathfrak{C}$. We fix the bifundamental masses $m^{\alpha\to\alpha+1} \in \C$ for $\alpha \in \Z_\ell$ and introduce the coupling constant
 \begin{equation}
     \eta \coloneq \sum_{\alpha \in \Z_\ell} m^{\alpha\to\alpha+1}
 \end{equation}
-for their sum. We proceed along the lines of \cite{gerasimov_class_2005-1} to construct a GKLO representation of $\mathfrak{C}_{N,\ell}$. To this end, we give the following
-
-\begin{definition}\label{def:ratDiffOps}
-    Let $\mathfrak{A}_{N,\ell}$ be the commutative algebra
-    \begin{equation}
-        \mathfrak{A}_{N,\ell} \coloneq \C(\varphi_i^\alpha)[(P_i^\alpha)^{\pm 1}],
-    \end{equation}
-    where the generators $\varphi_i^\alpha,P_i^\alpha$ have indices $i=1,\dots,N$ and $\alpha \in \Z_\ell$, and $\C(\varphi_i^\alpha)$ denotes the field of rational functions in the $\varphi_i^\alpha$.
-    We then make $\mathfrak{A}_{N,\ell}$ into a Poisson algebra via the log-canonical Poisson bracket
-    \begin{equation}
-        \{ \varphi_i^\alpha, P_j^\beta \} = -\delta_{ij} \delta^{\alpha\beta} P_j^\beta.
-    \end{equation}
-\end{definition}
-
-Here and in the following, node indices are understood modulo $\ell$, and we write $m^{\beta\leftarrow\alpha} \coloneq -m^{\alpha\to\beta}$ as in chapter~\ref{chap:background}. We furthermore write
+as well as
 \begin{equation}
     \chi^\alpha(z) \coloneq \prod_{k=1}^N (z-\varphi_k^\alpha), \qquad \kappa^{\alpha\beta} \coloneq 2\delta^{\alpha\beta} - \delta^{\alpha+1,\beta} - \delta^{\alpha,\beta+1},
 \end{equation}
 where $\kappa^{\alpha\beta}$ is the Cartan matrix of the affine Lie algebra $\widehat{\mathfrak{sl}}_\ell$.
 
-\begin{prop}
-    There is an injective homomorphism $\psi\colon \mathfrak{C}_{N,\ell} \to \mathfrak{A}_{N,\ell}$ of Poisson algebras that sends
-    \begin{equation}
-        \begin{aligned}
-            \psi\colon \quad 
-            \varphi_i^\alpha \mapsto \varphi_i^\alpha, \qquad
-            u_i^{\alpha+} &\mapsto P_i^\alpha \frac{\chi^{\alpha+1}(\varphi_i^\alpha-m^{\alpha\to\alpha+1})}{\prod_{j \neq i} (\varphi_i^\alpha-\varphi_j^\alpha)}, \\
-            u_i^{\alpha-} &\mapsto (P_i^\alpha)^{-1} \frac{\chi^{\alpha-1}(\varphi_i^\alpha+m^{\alpha-1\to\alpha})}{\prod_{j \neq i} (\varphi_i^\alpha-\varphi_j^\alpha)}.
-        \end{aligned}
-    \end{equation}
-\end{prop}
-
-\begin{remark}
-    Because of the existence of $\psi$, we justify abusing notation and writing
-    \begin{equation}
-        u_i^{\alpha+} \coloneq P_i^\alpha \frac{\chi^{\alpha+1}(\varphi_i^\alpha-m^{\alpha\to\alpha+1})}{\prod_{j \neq i} (\varphi_i^\alpha-\varphi_j^\alpha)}, \qquad u_i^{\alpha-} \coloneq (P_i^\alpha)^{-1} \frac{\chi^{\alpha-1}(\varphi_i^\alpha+m^{\alpha-1\to\alpha})}{\prod_{j \neq i} (\varphi_i^\alpha-\varphi_j^\alpha)}
-    \end{equation}
-    in $\mathfrak{A}_{N,\ell}$ as a shorthand. Henceforth we will only be working with these monopole operators inside $\mathfrak{A}_{N,\ell}$.
-\end{remark}
-
-\begin{proof}
-    When $\ell > 2$, we compute the Poisson brackets inside $\mathfrak{A}_{N,\ell}$ to be
-    \begin{equation*}
-        \{ u_i^{\alpha\pm},u_j^{\beta\pm} \} = \mp(1-\delta_{ij}\delta^{\alpha\beta})\kappa^{\alpha\beta} u_i^{\alpha\pm} u_j^{\beta\pm}
-        \begin{cases}
-            \frac{1}{\varphi_i^\alpha-\varphi_j^\beta-m^{\alpha\to\beta}}, & \beta = \alpha+1, \\
-            \frac{1}{\varphi_i^\alpha-\varphi_j^\beta-m^{\alpha\leftarrow\beta}}, & \alpha = \beta+1, \\
-            \frac{1}{\varphi_i^\alpha-\varphi_j^\beta}, & \text{otherwise}.
-        \end{cases}
-    \end{equation*}
-    For $\ell=2$, we have
-    \begin{equation*}
-        \{ u_i^{\alpha\pm},u_j^{\beta\pm} \} = \mp(1-\delta_{ij}\delta^{\alpha\beta})\kappa^{\alpha\beta} u_i^{\alpha\pm} u_j^{\beta\pm}
-        \begin{cases}
-            \frac{1}{2} \big( \frac{1}{\varphi_i^\alpha-\varphi_j^\beta-m^{\alpha\to\beta}} + \frac{1}{\varphi_i^\alpha-\varphi_j^\beta-m^{\alpha\leftarrow\beta}} \big), & \alpha \neq \beta, \\
-            \frac{1}{\varphi_i^\alpha-\varphi_j^\beta}, & \alpha = \beta,
-        \end{cases}
-    \end{equation*}
-    and for $\ell=1$, we have
-    \begin{equation*}
-        \{ u_i^{0\pm}, u_j^{0\pm}  \} = \mp (1-\delta_{ij})u_i^{0\pm} u_j^{0\pm} \bigg( \frac{2}{\varphi_i^0-\varphi_j^0} - \frac{1}{\varphi_i^0-\varphi_j^0-m^{0\to0}} - \frac{1}{\varphi_i^0-\varphi_j^0+m^{0\to0}} \bigg).
-    \end{equation*}
-    These are the Poisson brackets \eqref{eq:etaleCoordsPB}, and the result follows.
-\end{proof}
-
 \subsection{Affine Yangian of $\mathfrak{gl}_\ell$}
 
-With this in hand, we may define the generating series
+We start by exhibiting the affine Yangian structure of the abelianized Coulomb branch algebra ${}^\textup{ab} \mathfrak{C}$. To this end, define the generating series
 \begin{equation}
-    e^\alpha(z) \coloneq \sum_{i=1}^N \frac{u_i^{\alpha-}}{z-\varphi_i^\alpha} \in \mathfrak{A}_{N,\ell}\llbracket z^{-1} \rrbracket, \qquad f^\alpha(z) \coloneq \sum_{i=1}^N \frac{u_i^{\alpha+}}{z-\varphi_i^\alpha} \in \mathfrak{A}_{N,\ell}\llbracket z^{-1} \rrbracket,
+    e^\alpha(z) \coloneq \sum_{i=1}^N \frac{u_i^{\alpha-}}{z-\varphi_i^\alpha} \in {}^\textup{ab} \mathfrak{C}\llbracket z^{-1} \rrbracket, \qquad f^\alpha(z) \coloneq \sum_{i=1}^N \frac{u_i^{\alpha+}}{z-\varphi_i^\alpha} \in {}^\textup{ab} \mathfrak{C}\llbracket z^{-1} \rrbracket,
 \end{equation}
 as well as
 \begin{equation}
-    h^\alpha(z) \coloneq \frac{\chi^{\alpha+1}(z-m^{\alpha\to\alpha+1}) \chi^{\alpha-1}(z+m^{\alpha-1\to\alpha})}{\chi^\alpha(z)^2} \in \mathfrak{A}_{N,\ell}\llbracket z^{-1} \rrbracket,
+    h^\alpha(z) \coloneq \frac{\chi^{\alpha+1}(z-m^{\alpha\to\alpha+1}) \chi^{\alpha-1}(z+m^{\alpha-1\to\alpha})}{\chi^\alpha(z)^2} \in {}^\textup{ab} \mathfrak{C}\llbracket z^{-1} \rrbracket,
 \end{equation}
 and check that they satisfy the relations of the classical limit of the affine Yangian:
 
@@ -110,7 +49,7 @@ and check that they satisfy the relations of the classical limit of the affine Y
 \end{prop}
 
 \begin{remark}
-    This representation is nothing but the classical limit of the GKLO representation of the affine Yangian of $\mathfrak{gl}_\ell$ \cite{gerasimov_class_2005-1}. Let $M^\alpha \coloneq \sum_{\beta=0}^{\alpha-1} m^{\beta\to\beta+1}$ for $\alpha = 0,\dots,\ell$, so that $M^0 = 0$ and $M^\ell = \eta$. We note that $e^\alpha(z-M^\alpha),f^\alpha(z-M^\alpha)$ for $\alpha = 1,\dots,\ell-1$ and $\chi^\alpha(z-M^\alpha)$ for $\alpha = 0,\dots,\ell-1$ generate the (finite) Yangian of $\mathfrak{gl}_\ell$ with quantum determinant
+    Via the classical GKLO representation of the abelianized Coulomb branch algebra, this representation reproduces the classical GKLO representation of the affine Yangian of $\mathfrak{gl}_\ell$ \cite{gerasimov_class_2005-1}. Let $M^\alpha \coloneq \sum_{\beta=0}^{\alpha-1} m^{\beta\to\beta+1}$ for $\alpha = 0,\dots,\ell$, so that $M^0 = 0$ and $M^\ell = \eta$. We note that $e^\alpha(z-M^\alpha),f^\alpha(z-M^\alpha)$ for $\alpha = 1,\dots,\ell-1$ and $\chi^\alpha(z-M^\alpha)$ for $\alpha = 0,\dots,\ell-1$ generate the (finite) Yangian of $\mathfrak{gl}_\ell$ with quantum determinant
     \begin{equation}
         \operatorname{qdet}(z) = \prod_{\alpha=0}^{\ell-1} \frac{\chi^{\alpha+1}(z-M^{\alpha+1})}{\chi^\alpha(z-M^\alpha)} = \frac{\chi^0(z-\eta)}{\chi^0(z)}.
     \end{equation}
@@ -140,22 +79,18 @@ and check that they satisfy the relations of the classical limit of the affine Y
 
 \subsection{$L$-operator algebra}
 
-Our goal is to exhibit $\mathfrak{A}_{N,\ell}$ as the Poisson algebra of the rational spin RS model. To make such a connection, it is useful to have an $L$-operator algebra at our disposal.
+Our goal is to exhibit ${}^\textup{ab} \mathfrak{C}$ as the Poisson algebra of the rational spin RS model. To make such a connection, it is useful to have an $L$-operator algebra at our disposal.
 
 \begin{definition}
-    Introduce the one-site $L$-operators
+    Introduce the one-site $L$-operators $L^{\alpha\pm}$, which are $N \times N$-matrices with coefficients
     \begin{equation}
-        L_{ij}^{\alpha\pm} \coloneq \frac{u_j^{\alpha+1,\pm}}{\varphi_j^{\alpha+1}-\varphi_i^\alpha+m^{\alpha\to\alpha+1}} \in \mathfrak{A}_{N,\ell},
+        L_{ij}^{\alpha\pm} \coloneq \frac{u_j^{\alpha+1,\pm}}{\varphi_j^{\alpha+1}-\varphi_i^\alpha+m^{\alpha\to\alpha+1}} \in {}^\textup{ab} \mathfrak{C},
     \end{equation}
     as well as the total $L$-operator
     \begin{equation}\label{eq:totLRat}
         L \coloneq L^{0-} \cdots L^{\ell-1,-}.
     \end{equation}
 \end{definition}
-
-\begin{remark}
-    We note that $L^{\alpha+\ell,\pm} = L^{\alpha\pm}$, since node indices are understood modulo $\ell$.
-\end{remark}
 
 \begin{prop}
     The one-site $L$-operators satisfy the Poisson brackets
@@ -221,7 +156,7 @@ Our goal is to exhibit $\mathfrak{A}_{N,\ell}$ as the Poisson algebra of the rat
 
 \subsection{Superintegrability}
 
-We have already seen that the Hamiltonians $H[n]$ Poisson-commute with the generators $E^\alpha,F^\alpha,H^\alpha$, which define a representation of the loop algebra $\widehat{\mathfrak{sl}}_\ell$. It turns out that this representation factors through a representation of the loop algebra $L(\mathfrak{gl}_\ell)$ with generators $J^{\alpha\beta}[n] \in \mathfrak{A}_{N,\ell}$, which can be expressed in terms of the $L$-operators. To see this, let
+We have already seen that the Hamiltonians $H[n]$ Poisson-commute with the generators $E^\alpha,F^\alpha,H^\alpha$, which define a representation of the loop algebra $\widehat{\mathfrak{sl}}_\ell$. It turns out that this representation factors through a representation of the loop algebra $L(\mathfrak{gl}_\ell)$ with generators $J^{\alpha\beta}[n] \in {}^\textup{ab} \mathfrak{C}$, which can be expressed in terms of the $L$-operators. To see this, let
 \begin{equation}
     V_{\alpha,\beta}^\pm \coloneq (\mp 1)^{\beta-\alpha+1} u^{\alpha\pm} L^{\alpha\pm} \cdots L^{\beta-1,\pm} e
 \end{equation}
@@ -256,7 +191,7 @@ for $n > 0$. The coefficients $J^{\alpha\beta}[n]$ assemble into an $\ell \times
 \end{remark}
 
 \begin{lemma}
-    We have $\Tr J[n] = \eta H[n]$, where $\Tr$ is the operation of taking the trace of an $\ell \times \ell$ matrix.
+    We have $\Tr J[n] = \eta H[n]$.
 \end{lemma}
 
 \begin{remark}
@@ -267,15 +202,15 @@ for $n > 0$. The coefficients $J^{\alpha\beta}[n]$ assemble into an $\ell \times
     This follows from a telescopic argument similar to lemma \ref{lemma:ratLOp}.
 \end{proof}
 
-From this, we see that the Hamiltonians $H[n]$ are in the center of the subalgebra of $\mathfrak{A}_{N,\ell}$ generated by $J^{\alpha\beta}[n]$ and are thus part of a larger Poisson-commutative subalgebra given by the $N\ell$ algebraically independent Hamiltonians
+From this, we see that the Hamiltonians $H[n]$ are in the center of the subalgebra of ${}^\textup{ab} \mathfrak{C}$ generated by $J^{\alpha\beta}[n]$ and are thus part of a larger Poisson-commutative subalgebra given by the $N\ell$ algebraically independent Hamiltonians
 \begin{equation}
     J^{\alpha\alpha}[n], \qquad n=1,\dots,N, \quad \alpha=0,\dots,\ell-1.
 \end{equation}
-Since $\mathfrak{A}_{N,\ell}$ has $2N\ell$ algebraically independent generators, we conclude that $\mathfrak{A}_{N,\ell}$ describes an integrable model in the sense of the Liouville theorem. In fact, $\mathfrak{A}_{N,\ell}$ describes a \emph{superintegrable} model, since the central Hamiltonians $H[n]$ do not just commute among each other, but also commute with the loop algebra $L(\mathfrak{gl}_\ell)$.
+Since ${}^\textup{ab} \mathfrak{C}$ has $2N\ell$ algebraically independent generators, we conclude that ${}^\textup{ab} \mathfrak{C}$ describes an integrable model in the sense of the Liouville theorem. In fact, ${}^\textup{ab} \mathfrak{C}$ describes a \emph{superintegrable} model, since the central Hamiltonians $H[n]$ do not just commute among each other, but also commute with the loop algebra $L(\mathfrak{gl}_\ell)$.
 
 \subsection{Equations of motion}
 
-In this section, we show that the superintegrable model defined by the Poisson algebra $\mathfrak{A}_{N,\ell}$ and the Hamiltonians $J^{\alpha\alpha}[n]$ is the spin Ruijsenaars--Schneider model introduced by Krichever and Zabrodin \cite{krichever_spin_1995}. To show the identification, we introduce
+In this section, we show that the superintegrable model defined by the Poisson algebra ${}^\textup{ab} \mathfrak{C}$ and the Hamiltonians $J^{\alpha\alpha}[n]$ is the spin Ruijsenaars--Schneider model introduced by Krichever and Zabrodin \cite{krichever_spin_1995}. To show the identification, we introduce
 \begin{equation}
     a^\alpha \coloneq L^{0-} \cdots L^{\alpha-1,-} e, \qquad c^\alpha \coloneq u^{\alpha+1,-} L^{\alpha+1,-} \cdots L^{\ell-1,-},
 \end{equation}
