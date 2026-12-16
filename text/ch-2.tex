@@ -1022,12 +1022,12 @@ Physically speaking, the trigonometric and elliptic deformations describe the Co
 \end{definition}
 
 \begin{remark}
-    In the $K$-theoretic case, we write $Q_i^\alpha \coloneq \exp(2 \I \varphi_i^\alpha)$, $q \coloneq \exp(2\I \hbar)$, as well as $\mu^{\alpha\to\beta} \coloneq \exp(-2\I m^{\alpha\to\beta})$ and $\mu^{\beta\leftarrow\alpha} \coloneq \exp(-2\I m^{\beta\leftarrow\alpha}) = (\mu^{\alpha\to\beta})^{-1}$. In this parametrization with $Q \coloneq \exp(2\I z)$, the quantum structure functions become
+    In the $K$-theoretic case, we write $Q_i^\alpha \coloneq \exp(2 \I \varphi_i^\alpha)$, $q \coloneq \exp(2\I \hbar)$, as well as $\mu^{\alpha\to\beta} \coloneq \exp(2\I m^{\alpha\to\beta})$ and $\mu^{\beta\leftarrow\alpha} \coloneq \exp(2\I m^{\beta\leftarrow\alpha}) = (\mu^{\alpha\to\beta})^{-1}$. In this parametrization with $Q \coloneq \exp(2\I z)$, the quantum structure functions become
     \begin{align}
 		g_\textup{tri}^{\alpha \to \beta}(Q)
         &=
         \begin{cases}
-            \frac{q^{-1/2} \mu^{\alpha\to\beta} Q-q^{1/2}}{\mu^{\alpha\to\beta} Q-1}, & \alpha\to\beta, \\
+            \frac{q^{-1/2} Q-q^{1/2} \mu^{\alpha\to\beta}}{Q-\mu^{\alpha\to\beta}}, & \alpha\to\beta, \\
             1, & \textup{otherwise},
         \end{cases} \\
 		g_\textup{tri}^{\alpha = \beta}(Q)
@@ -1038,7 +1038,7 @@ Physically speaking, the trigonometric and elliptic deformations describe the Co
         \end{cases} \\
 		g_\textup{tri}^{\alpha \leftarrow \beta}(Q)
         &= \begin{cases}
-            \frac{\mu^{\alpha\leftarrow\beta} Q-1}{q^{1/2} \mu^{\alpha\leftarrow\beta} Q-q^{-1/2}}, & \alpha\leftarrow\beta, \\
+            \frac{Q-\mu^{\alpha\leftarrow\beta}}{q^{1/2} Q-q^{-1/2} \mu^{\alpha\leftarrow\beta}}, & \alpha\leftarrow\beta, \\
             1, & \textup{otherwise},
         \end{cases}
 	\end{align}
@@ -1047,7 +1047,7 @@ Physically speaking, the trigonometric and elliptic deformations describe the Co
 		G_\textup{tri}^{\alpha \to \beta}(Q)
         &=
         \begin{cases}
-            -\I \frac{\mu^{\alpha\to\beta} Q+1}{\mu^{\alpha\to\beta} Q-1}, & \alpha\to\beta, \\
+            -\I \frac{Q+\mu^{\alpha\to\beta}}{Q-\mu^{\alpha\to\beta}}, & \alpha\to\beta, \\
             0, & \textup{otherwise},
         \end{cases} \\
 		G_\textup{tri}^{\alpha = \beta}(Q)
@@ -1058,7 +1058,7 @@ Physically speaking, the trigonometric and elliptic deformations describe the Co
         \end{cases} \\
 		G_\textup{tri}^{\alpha \leftarrow \beta}(Q)
         &= \begin{cases}
-            -\I \frac{\mu^{\alpha\leftarrow\beta} Q+1}{\mu^{\alpha\leftarrow\beta} Q-1}, & \alpha\leftarrow\beta, \\
+            -\I \frac{Q+\mu^{\alpha\leftarrow\beta}}{Q-\mu^{\alpha\leftarrow\beta}}, & \alpha\leftarrow\beta, \\
             0, & \textup{otherwise}.
         \end{cases}
 	\end{align}

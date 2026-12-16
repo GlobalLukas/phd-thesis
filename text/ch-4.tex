@@ -398,7 +398,7 @@ For the trigonometric case, we proceed in essentially the same way, starting wit
     \end{equation}
 \end{definition}
 
-We use the multiplicative bifundamental masses $\mu^{\alpha\to\alpha+1} \coloneq \exp(-2\I m^{\alpha\to\alpha+1})$ with square roots $(\mu^{\alpha\to\alpha+1})^{1/2} \coloneq \exp(-\I m^{\alpha\to\alpha+1})$, write $\mu^{\beta\leftarrow\alpha} \coloneq (\mu^{\alpha\to\beta})^{-1}$, and set
+We use the multiplicative bifundamental masses $\mu^{\alpha\to\alpha+1} \coloneq \exp(2\I m^{\alpha\to\alpha+1})$ with square roots $(\mu^{\alpha\to\alpha+1})^{1/2} \coloneq \exp(\I m^{\alpha\to\alpha+1})$, write $\mu^{\beta\leftarrow\alpha} \coloneq (\mu^{\alpha\to\beta})^{-1}$, and set
 \begin{equation}
     t \coloneq \prod_{\alpha \in \Z_\ell} \mu^{\alpha\to\alpha+1}, \qquad \chi^\alpha(z) \coloneq \prod_{k=1}^N \big( (z/Q_k^\alpha)^{1/2}-(Q_k^\alpha/z)^{1/2} \big).
 \end{equation}
@@ -407,8 +407,8 @@ We use the multiplicative bifundamental masses $\mu^{\alpha\to\alpha+1} \coloneq
 There exists an injective homomorphism $\psi^K\colon \mathfrak{C}_{N,\ell}^K \to \mathfrak{A}_{N,\ell}^K$ of Poisson algebras that sends
     \begin{equation}
         \begin{aligned}
-            \psi^K\colon \quad Q_i^\alpha \mapsto Q_i^\alpha, \qquad u_i^{\alpha+} &\mapsto P_i^\alpha \frac{\chi^{\alpha+1}(\mu^{\alpha\to\alpha+1} Q_i^\alpha)}{\prod_{j \neq i} ((Q_i^\alpha/Q_j^\alpha)^{1/2}-(Q_j^\alpha/Q_i^\alpha)^{1/2})}, \\
-            u_i^{\alpha-} &\mapsto (P_i^\alpha)^{-1} \frac{\chi^{\alpha-1}(\mu^{\alpha\leftarrow\alpha-1} Q_i^\alpha)}{\prod_{j \neq i} ((Q_i^\alpha/Q_j^\alpha)^{1/2}-(Q_j^\alpha/Q_i^\alpha)^{1/2})}.
+            \psi^K\colon \quad Q_i^\alpha \mapsto Q_i^\alpha, \qquad u_i^{\alpha+} &\mapsto P_i^\alpha \frac{\chi^{\alpha+1}(\mu^{\alpha+1\leftarrow\alpha} Q_i^\alpha)}{\prod_{j \neq i} ((Q_i^\alpha/Q_j^\alpha)^{1/2}-(Q_j^\alpha/Q_i^\alpha)^{1/2})}, \\
+            u_i^{\alpha-} &\mapsto (P_i^\alpha)^{-1} \frac{\chi^{\alpha-1}(\mu^{\alpha-1\to\alpha} Q_i^\alpha)}{\prod_{j \neq i} ((Q_i^\alpha/Q_j^\alpha)^{1/2}-(Q_j^\alpha/Q_i^\alpha)^{1/2})}.
         \end{aligned}
     \end{equation}
 \end{prop}
@@ -422,8 +422,8 @@ There exists an injective homomorphism $\psi^K\colon \mathfrak{C}_{N,\ell}^K \to
     \begin{equation*}
         \{ u_i^{\alpha\pm},u_j^{\beta\pm} \} = \pm(1-\delta_{ij}\delta^{\alpha\beta}) \kappa^{\alpha\beta} u_i^{\alpha\pm} u_j^{\beta\pm}
         \begin{cases}
-            \frac{1}{2} \frac{\mu^{\alpha\to\beta} Q_i^\alpha+Q_j^\beta}{\mu^{\alpha\to\beta} Q_i^\alpha-Q_j^\beta}, & \beta = \alpha+1, \\
-            \frac{1}{2} \frac{\mu^{\alpha\leftarrow\beta} Q_i^\alpha+Q_j^\beta}{\mu^{\alpha\leftarrow\beta} Q_i^\alpha-Q_j^\beta}, & \alpha = \beta+1, \\
+            \frac{1}{2} \frac{Q_i^\alpha+\mu^{\alpha\to\beta} Q_j^\beta}{Q_i^\alpha-\mu^{\alpha\to\beta} Q_j^\beta}, & \beta = \alpha+1, \\
+            \frac{1}{2} \frac{Q_i^\alpha+\mu^{\alpha\leftarrow\beta} Q_j^\beta}{Q_i^\alpha-\mu^{\alpha\leftarrow\beta} Q_j^\beta}, & \alpha = \beta+1, \\
             \frac{1}{2} \frac{Q_i^\alpha+Q_j^\beta}{Q_i^\alpha-Q_j^\beta}, & \text{otherwise},
         \end{cases}
     \end{equation*}
@@ -431,7 +431,7 @@ There exists an injective homomorphism $\psi^K\colon \mathfrak{C}_{N,\ell}^K \to
     \begin{equation*}
         \{ u_i^{\alpha\pm},u_j^{\beta\pm} \} = \pm(1-\delta_{ij}\delta^{\alpha\beta})\kappa^{\alpha\beta} u_i^{\alpha\pm} u_j^{\beta\pm}
         \begin{cases}
-            \frac{1}{4} \frac{\mu^{\alpha\to\beta} Q_i^\alpha+Q_j^\beta}{\mu^{\alpha\to\beta} Q_i^\alpha-Q_j^\beta} + \frac{1}{4} \frac{\mu^{\alpha\leftarrow\beta} Q_i^\alpha+Q_j^\beta}{\mu^{\alpha\leftarrow\beta} Q_i^\alpha-Q_j^\beta}, & \alpha \neq \beta, \\
+            \frac{1}{4} \frac{Q_i^\alpha+\mu^{\alpha\to\beta} Q_j^\beta}{Q_i^\alpha-\mu^{\alpha\to\beta} Q_j^\beta} + \frac{1}{4} \frac{Q_i^\alpha+\mu^{\alpha\leftarrow\beta} Q_j^\beta}{Q_i^\alpha-\mu^{\alpha\leftarrow\beta} Q_j^\beta}, & \alpha \neq \beta, \\
             \frac{1}{2} \frac{Q_i^\alpha+Q_j^\beta}{Q_i^\alpha-Q_j^\beta}, & \alpha = \beta,
         \end{cases}
     \end{equation*}
@@ -451,7 +451,7 @@ In the case of the $K$-theoretic Coulomb branch, the affine Yangian is replaced 
 \end{equation}
 as well as
 \begin{equation}\label{eq:modKthGaugePoly}
-    h^\alpha(z) \coloneq \frac{\tilde \chi^{\alpha+1}(\mu^{\alpha\to\alpha+1} z) \tilde \chi^{\alpha-1}(\mu^{\alpha\leftarrow\alpha-1} z)}{\tilde \chi^\alpha(z)^2} \prod_{i=1}^N \frac{(\mu^{\alpha\to\alpha+1}/\mu^{\alpha-1\to\alpha})^{1/2} Q_i^\alpha}{(Q_i^{\alpha+1} Q_i^{\alpha-1})^{1/2}}, \qquad \tilde \chi^\alpha(z) \coloneq \prod_{i=1}^N (1-Q_i^\alpha/z).
+    h^\alpha(z) \coloneq \frac{\tilde \chi^{\alpha+1}(\mu^{\alpha+1\leftarrow\alpha} z) \tilde \chi^{\alpha-1}(\mu^{\alpha-1\to\alpha} z)}{\tilde \chi^\alpha(z)^2} \prod_{i=1}^N \frac{(\mu^{\alpha-1\to\alpha}/\mu^{\alpha\to\alpha+1})^{1/2} Q_i^\alpha}{(Q_i^{\alpha+1} Q_i^{\alpha-1})^{1/2}}, \qquad \tilde \chi^\alpha(z) \coloneq \prod_{i=1}^N (1-Q_i^\alpha/z).
 \end{equation}
 We then expand them according to
 \begin{equation}
@@ -481,7 +481,7 @@ We then expand them according to
 \begin{corollary}
     The zero modes
     \begin{equation}
-        E^\alpha \coloneq e_0^\alpha = \sum_{i=1}^N u_i^{\alpha+}, \quad F^\alpha \coloneq -f_0^\alpha = -\sum_{i=1}^N u_i^{\alpha-}, \quad K^\alpha \coloneq k_0^{\alpha+} = (k_0^{\alpha-})^{-1} = \prod_{i=1}^N \frac{(\mu^{\alpha\to\alpha+1}/\mu^{\alpha-1\to\alpha})^{1/2} Q_i^\alpha}{(Q_i^{\alpha+1} Q_i^{\alpha-1})^{1/2}}
+        E^\alpha \coloneq e_0^\alpha = \sum_{i=1}^N u_i^{\alpha+}, \quad F^\alpha \coloneq -f_0^\alpha = -\sum_{i=1}^N u_i^{\alpha-}, \quad K^\alpha \coloneq k_0^{\alpha+} = (k_0^{\alpha-})^{-1} = \prod_{i=1}^N \frac{(\mu^{\alpha-1\to\alpha}/\mu^{\alpha\to\alpha+1})^{1/2} Q_i^\alpha}{(Q_i^{\alpha+1} Q_i^{\alpha-1})^{1/2}}
     \end{equation}
     define a representation of the classical limit of the quantum affine algebra in the sense that
     \begin{align}
@@ -502,7 +502,7 @@ As in the rational case, we can write down an algebra of $L$-operators:
 \begin{definition}
     Introduce the one-site $L$-operators
     \begin{equation}
-        L_{ij}^\alpha \coloneq \frac{u_j^{\alpha+1,+}}{1-(\mu^{\alpha\to\alpha+1})^{-1} Q_j^{\alpha+1}/Q_i^\alpha} \in \mathfrak{A}_{N,\ell}^K
+        L_{ij}^\alpha \coloneq \frac{u_j^{\alpha+1,+}}{1-\mu^{\alpha\to\alpha+1} Q_j^{\alpha+1}/Q_i^\alpha} \in \mathfrak{A}_{N,\ell}^K
     \end{equation}
     as well as the total $L$-operator
     \begin{equation}\label{eq:totLHyp}
@@ -568,7 +568,7 @@ where we have used the matrices from \cite{arutyunov_quantum_2019}, except that 
             ={}& {-\delta^{\alpha\beta}} L_1^\alpha u_2^{\beta+1,+} \underline r^{\alpha+1} - \delta^{\alpha,\beta+1} u_2^{\beta+1,+} (\bar r^\alpha+\tfrac{1}{2}) L_1^\alpha + \delta^{\alpha\beta} Z L_1^\alpha \tilde L_2^\beta - \delta^{\alpha+1,\beta} L_1^\alpha Z \tilde L_2^\beta.
         \end{aligned}
     \end{equation*}
-    with $Z = \sum_{i=1}^N e_{ii} \otimes e_i^t$ and the modified $L$-operators $\tilde L^\alpha \coloneq (\mu^{\alpha\to\alpha+1})^{-1} (Q^\alpha)^{-1} L^\alpha Q^{\alpha+1}$, where $Q^\alpha \coloneq \operatorname{diag}(Q_1^\alpha,\dots,Q_N^\alpha)$ (see also section \ref{sec:hypEoms}). Then
+    with $Z = \sum_{i=1}^N e_{ii} \otimes e_i^t$ and the modified $L$-operators $\tilde L^\alpha \coloneq \mu^{\alpha\to\alpha+1} (Q^\alpha)^{-1} L^\alpha Q^{\alpha+1}$, where $Q^\alpha \coloneq \operatorname{diag}(Q_1^\alpha,\dots,Q_N^\alpha)$ (see also section \ref{sec:hypEoms}). Then
     \begin{equation*}
         \begin{aligned}
             \{ H[n],E^\alpha \}
@@ -585,7 +585,7 @@ In analogy with the rational case, this suggests that the central Hamiltonians $
 
 \subsection{Equations of motion}\label{sec:hypEoms}
 
-Let us study the equations of motion under the first Hamiltonian $H[1]$. To this end, we let $Q^\alpha \coloneq \operatorname{diag}(Q_1^\alpha,\dots,Q_N^\alpha)$ and $\tilde L^\alpha \coloneq (\mu^{\alpha\to\alpha+1})^{-1} (Q^\alpha)^{-1} L^\alpha Q^{\alpha+1}$. Then we define the spin vectors
+Let us study the equations of motion under the first Hamiltonian $H[1]$. To this end, we let $Q^\alpha \coloneq \operatorname{diag}(Q_1^\alpha,\dots,Q_N^\alpha)$ and $\tilde L^\alpha \coloneq \mu^{\alpha\to\alpha+1} (Q^\alpha)^{-1} L^\alpha Q^{\alpha+1}$. Then we define the spin vectors
 \begin{equation}
     a^\alpha \coloneq L^0 \cdots L^{\alpha-1} e, \qquad c^\alpha \coloneq u^{\alpha+1,+} \tilde L^{\alpha+1} \cdots \tilde L^{\ell-1}.
 \end{equation}
@@ -594,7 +594,7 @@ for $\alpha=0,\dots,\ell-1$. Notice again that $a_i^0 = 1$ for $i=1,\dots,N$.
 \begin{lemma}\label{lemma:hypLOp}
     The total $L$-operator can be written as
     \begin{equation}
-    L_{ij} = \frac{\sum_{\rho=0}^{\ell-1} a_i^\rho c_j^\rho}{1-t^{-1} Q_j^0/Q_i^0}.
+    L_{ij} = \frac{\sum_{\rho=0}^{\ell-1} a_i^\rho c_j^\rho}{1-t Q_j^0/Q_i^0}.
 \end{equation}
 \end{lemma}
 
@@ -603,32 +603,32 @@ for $\alpha=0,\dots,\ell-1$. Notice again that $a_i^0 = 1$ for $i=1,\dots,N$.
     \begin{equation*}
         \begin{aligned}
             \sum_{\rho=0}^{\ell-1} &a_i^\rho c_j^\rho
-            = \sum_{\rho=0}^{\ell-1} \sum_{k,l=1}^N (L^0 \cdots L^{\rho-1})_{il} u_k^{\rho+1,+} \frac{T^{\rho+1} Q_j^0}{t Q_k^{\rho+1}} (L^{\rho+1} \cdots L^{\ell-1})_{kj} \\
-            ={}& \sum_{\rho=0}^{\ell-1} \sum_{k,l=1}^N (L^0 \cdots L^{\rho-1})_{il} L_{lk}^{\rho} \Big( \frac{T^{\rho+1} Q_j^0}{t Q_k^{\rho+1}}-\frac{T^\rho Q_j^0}{t Q_l^{\rho}} \Big) (L^{\rho+1} \cdots L^{\ell-1})_{kj} \\
-            ={}& \sum_{\rho=0}^{\ell-1} \sum_{k=1}^N (L^0 \cdots L^{\rho})_{ik} (L^{\rho+1} \cdots L^{\ell-1})_{kj} \frac{T^{\rho+1} Q_j^0}{t Q_k^{\rho+1}} - \sum_{\rho=0}^{\ell-1} \sum_{l=1}^N (L^0 \cdots L^{\rho-1})_{il} (L^{\rho} \cdots L^{\ell-1})_{lj} \frac{T^\rho Q_j^0}{t Q_l^{\rho}} \\
-            ={}& L_{ij} (1 - t^{-1} Q_j^0/Q_i^0),
+            = \sum_{\rho=0}^{\ell-1} \sum_{k,l=1}^N (L^0 \cdots L^{\rho-1})_{il} u_k^{\rho+1,+} \frac{t Q_j^0}{T^{\rho+1} Q_k^{\rho+1}} (L^{\rho+1} \cdots L^{\ell-1})_{kj} \\
+            ={}& \sum_{\rho=0}^{\ell-1} \sum_{k,l=1}^N (L^0 \cdots L^{\rho-1})_{il} L_{lk}^{\rho} \Big( \frac{t Q_j^0}{T^{\rho+1} Q_k^{\rho+1}}-\frac{t Q_j^0}{T^\rho Q_l^{\rho}} \Big) (L^{\rho+1} \cdots L^{\ell-1})_{kj} \\
+            ={}& \sum_{\rho=0}^{\ell-1} \sum_{k=1}^N (L^0 \cdots L^{\rho})_{ik} (L^{\rho+1} \cdots L^{\ell-1})_{kj} \frac{t Q_j^0}{T^{\rho+1} Q_k^{\rho+1}} - \sum_{\rho=0}^{\ell-1} \sum_{l=1}^N (L^0 \cdots L^{\rho-1})_{il} (L^{\rho} \cdots L^{\ell-1})_{lj} \frac{t Q_j^0}{T^\rho Q_l^{\rho}} \\
+            ={}& L_{ij} (1 - t Q_j^0/Q_i^0),
         \end{aligned}
     \end{equation*}
     which yields the result.
 \end{proof}
 
 \begin{theorem}
-The time evolution under the Hamiltonian $H \coloneq 2\I(1-t^{-1}) H[1]$ reproduces the equations of motion \eqref{eq:eoms} with the identification $Q_i^0 = \exp(2\I x_i)$, $t = \exp(-2\I\eta)$, matching $\mu^{\alpha\to\alpha+1} = \exp(-2\I m^{\alpha\to\alpha+1})$, and the trigonometric potential $V(z) = \cot(z)-\cot(z-\eta)$.
+The time evolution under the Hamiltonian $H \coloneq 2\I(1-t) H[1]$ reproduces the equations of motion \eqref{eq:eoms} with the identification $Q_i^0 = \exp(2\I x_i)$, $t = \exp(2\I\eta)$, matching $\mu^{\alpha\to\alpha+1} = \exp(2\I m^{\alpha\to\alpha+1})$, and the trigonometric potential $V(z) = \cot(z)-\cot(z-\eta)$.
 \end{theorem}
 
 \begin{proof}
     We use the $L$-operator algebra to derive the equations of motion
     \begin{align*}
-        \dot x_i &= \{ H,Q_i^0 \} / (2\I Q_i^0) = (t^{-1}-1)L_{ii},
+        \dot x_i &= \{ H,Q_i^0 \} / (2\I Q_i^0) = (t-1)L_{ii},
         \\[4pt]
-        \ddot x_i &= \{ H, \{ H,Q_i^0 \} / (2\I Q_i^0) \} = 2\I (t^{-1}-1)^2 \sum_{j(\neq i)} L_{ij} L_{ji} \frac{Q_i^0+Q_j^0}{Q_i^0-Q_j^0}, \\
-        \dot a_i^\alpha &= \{ H,a_i^\alpha \} = 2\I (t^{-1}-1)\sum_{j(\neq i)} (a_i^\alpha-a_j^\alpha) \frac{L_{ij}}{1-Q_i^0/Q_j^0}, \\
-        \dot c_i^\alpha &= \{ H,c_i^\alpha \} = -2\I (t^{-1}-1)\sum_{j(\neq i)} \Big( c_i^\alpha \frac{L_{ij}}{1-Q_i^0/Q_j^0} - c_j^\alpha \frac{L_{ji}}{1-Q_j^0/Q_i^0} \Big).
+        \ddot x_i &= \{ H, \{ H,Q_i^0 \} / (2\I Q_i^0) \} = 2\I (t-1)^2 \sum_{j(\neq i)} L_{ij} L_{ji} \frac{Q_i^0+Q_j^0}{Q_i^0-Q_j^0}, \\
+        \dot a_i^\alpha &= \{ H,a_i^\alpha \} = 2\I (t-1)\sum_{j(\neq i)} (a_i^\alpha-a_j^\alpha) \frac{L_{ij}}{1-Q_i^0/Q_j^0}, \\
+        \dot c_i^\alpha &= \{ H,c_i^\alpha \} = -2\I (t-1)\sum_{j(\neq i)} \Big( c_i^\alpha \frac{L_{ij}}{1-Q_i^0/Q_j^0} - c_j^\alpha \frac{L_{ji}}{1-Q_j^0/Q_i^0} \Big).
     \end{align*}
     We then use lemma \ref{lemma:hypLOp} and the identities
     \begin{align*}
-        2\I (t^{-1}-1)\frac{1}{1-Q_i^0/Q_j^0} \frac{1}{1-t^{-1} Q_j^0/Q_i^0} &= V(x_i-x_j), \\
-        2\I (t^{-1}-1)^2\frac{Q_i^0+Q_j^0}{Q_i^0-Q_j^0} \frac{1}{1-t^{-1} Q_j^0/Q_i^0} \frac{1}{1-t^{-1} Q_i^0/Q_j^0} &= V(x_i-x_j)-V(x_j-x_i)
+        2\I (t-1)\frac{1}{1-Q_i^0/Q_j^0} \frac{1}{1-t Q_j^0/Q_i^0} &= V(x_i-x_j), \\
+        2\I (t-1)^2\frac{Q_i^0+Q_j^0}{Q_i^0-Q_j^0} \frac{1}{1-t Q_j^0/Q_i^0} \frac{1}{1-t Q_i^0/Q_j^0} &= V(x_i-x_j)-V(x_j-x_i)
     \end{align*}
     to arrive at the desired equations of motion \eqref{eq:eoms}.
 \end{proof}
@@ -650,7 +650,7 @@ The time evolution under the Hamiltonian $H \coloneq 2\I(1-t^{-1}) H[1]$ reprodu
     \end{align}
     where
     \begin{equation}
-        \tilde L_{ij} = \frac{\sum_{\rho=0}^{\ell-1} a_i^\rho c_j^\rho}{t Q_i^0/Q_j^0-1}.
+        \tilde L_{ij} = \frac{\sum_{\rho=0}^{\ell-1} a_i^\rho c_j^\rho}{Q_i^0/(t Q_j^0)-1}.
     \end{equation}
 \end{prop}
 
@@ -694,7 +694,7 @@ The time evolution under the Hamiltonian $H \coloneq 2\I(1-t^{-1}) H[1]$ reprodu
     \def\a{\alpha}
     \def\b{\beta}
     \def\sgn{\rm sgn}
-    The rescaling $\hat a_i^\alpha \coloneq a_i^\alpha/\sum_\rho a_i^\rho, \hat c_i^\alpha \coloneq c_i^\alpha \sum_\rho a_i^\rho, \hat{ \tilde{L}}_{ij} \coloneq \frac{\sum_\rho \hat a_i^\rho \hat c_j^\rho}{t Q_i^0/Q_j^0-1}$ reproduces the Poisson brackets from \cite{arutyunov_hyperbolic_2020, fairon_compatible_2026}:
+    The rescaling $\hat a_i^\alpha \coloneq a_i^\alpha/\sum_\rho a_i^\rho, \hat c_i^\alpha \coloneq c_i^\alpha \sum_\rho a_i^\rho, \hat{ \tilde{L}}_{ij} \coloneq \frac{\sum_\rho \hat a_i^\rho \hat c_j^\rho}{Q_i^0/(t Q_j^0)-1}$ reproduces the Poisson brackets from \cite{arutyunov_hyperbolic_2020, fairon_compatible_2026}:
     \begin{align}
             \{ Q_i^0, \hat a_j^\alpha \} ={}& 0, \qquad \{ Q_i^0, \hat c_j^\alpha \} = \delta_{ij} Q_i^0 \hat c_j^\alpha, \nonumber \\[4pt]
             \{\hat{a}_i^{\a},\hat{a}_j^{\b} \}
@@ -738,8 +738,8 @@ We now present the Poisson brackets of the quantum current and collective spin v
             +\frac{\sgn(\mu-\a)}{2}S_i^{\mu\b}S_j^{\a\nu}-\frac{\sgn(\nu-\b)}{2}S_i^{\a\nu}S_j^{\mu\b}
             \\
             &
-            -\delta^{\b\mu}\bigg(\tfrac{1}{2}S_i^{\a\b}S_j^{\mu\nu}+\sum_{\rho=0}^{\b-1}S_i^{\a\rho}S_j^{\rho\nu}+\frac{\sum_{\rho=0}^{\ell-1}S_i^{\a\rho}S_j^{\rho\nu}}{t Q_i^0/Q_j^0-1} \bigg) 
-            +\delta^{\a\nu}\bigg(\tfrac{1}{2}S_i^{\a\b}S_j^{\mu\nu}+\sum_{\rho=0}^{\a-1}S_j^{\mu\rho}S_i^{\rho\beta}+\frac{\sum_{\rho=0}^{\ell-1}S_j^{\mu\rho}S_i^{\rho\beta}}{t Q_j^0/Q_i^0-1} \bigg).
+            -\delta^{\b\mu}\bigg(\tfrac{1}{2}S_i^{\a\b}S_j^{\mu\nu}+\sum_{\rho=0}^{\b-1}S_i^{\a\rho}S_j^{\rho\nu}+\frac{\sum_{\rho=0}^{\ell-1}S_i^{\a\rho}S_j^{\rho\nu}}{Q_i^0/(t Q_j^0)-1} \bigg) 
+            +\delta^{\a\nu}\bigg(\tfrac{1}{2}S_i^{\a\b}S_j^{\mu\nu}+\sum_{\rho=0}^{\a-1}S_j^{\mu\rho}S_i^{\rho\beta}+\frac{\sum_{\rho=0}^{\ell-1}S_j^{\mu\rho}S_i^{\rho\beta}}{Q_j^0/(t Q_i^0)-1} \bigg).
         \end{aligned}
     \end{equation}
 \end{prop}
@@ -753,7 +753,7 @@ We now present the Poisson brackets of the quantum current and collective spin v
             \{ f_{ij}, f_{kl} \}
             &= (1-\delta_{ik})\bigg(\frac{(f_{kl}-f_{il})f_{ij}}{Q_i^0/Q_k^0-1}-\frac{(f_{kl}-f_{il})f_{kj}}{1-Q_k^0/Q_i^0}\bigg) + (1-\delta_{jl})\bigg(\frac{f_{il} f_{kj}}{Q_j^0/Q_l^0-1}+\frac{f_{ij}f_{kl}}{1-Q_l^0/Q_j^0}\bigg) \\
             &- (1-\delta_{kj})\frac{f_{ij}(f_{jl}-f_{kl})}{1-Q_j^0/Q_k^0}+(1-\delta_{il})\frac{f_{kl}(f_{lj}-f_{ij})}{1-Q_l^0/Q_i^0} \\
-            &+ \frac{f_{ij} f_{il}}{t Q_i^0/Q_l^0-1} -\frac{f_{ij} f_{jl}}{t Q_j^0/Q_l^0-1} + \frac{f_{kl} f_{lj}}{t Q_l^0/Q_j^0-1} - \frac{f_{kl} f_{kj}}{t Q_k^0/Q_j^0-1} + \frac{f_{il} f_{kj}}{t Q_k^0/Q_j^0-1} - \frac{f_{kj} f_{il}}{t Q_i^0/Q_l^0-1}.
+            &+ \frac{f_{ij} f_{il}}{Q_i^0/(t Q_l^0)-1} -\frac{f_{ij} f_{jl}}{Q_j^0/(t Q_l^0)-1} + \frac{f_{kl} f_{lj}}{Q_l^0/(t Q_j^0)-1} - \frac{f_{kl} f_{kj}}{Q_k^0/(t Q_j^0)-1} + \frac{f_{il} f_{kj}}{Q_k^0/(t Q_j^0)-1} - \frac{f_{kj} f_{il}}{Q_i^0/(t Q_l^0)-1}.
         \end{aligned}
     \end{eqnarray}
 \end{prop}
@@ -772,20 +772,20 @@ In this section, we construct generators of the abelianized quantized $K$-theore
 \end{equation}
 The abelianized monopole operators of minuscule coweight/magnetic charge, which together with the exponentiated vacuum expectation values $Q_i^\alpha$ generate the abelianized quantized $K$-theoretic Coulomb branch algebra, can then be expressed in terms of the $q$-difference operators as 
 \begin{align}
-    u_i^{\alpha+} &\coloneq \prod_{k=1}^N (Q_k^\alpha/Q_k^{\alpha+1})^{1/2} \frac{\prod_{k=1}^N (1-(\mu^{\alpha\to\alpha+1})^{-1} Q_k^{\alpha+1}/Q_i^\alpha)}{\prod_{k(\neq i)} (1-Q_k^\alpha/Q_i^\alpha)} P_i^\alpha, \\
-    u_i^{\alpha-} &\coloneq \prod_{k=1}^N (Q_k^\alpha/Q_k^{\alpha-1})^{1/2} \frac{\prod_{k=1}^N (1-\mu^{\alpha-1\to\alpha} Q_k^{\alpha-1}/Q_i^\alpha)}{\prod_{k(\neq i)} (1-Q_k^\alpha/Q_i^\alpha)} (P_i^\alpha)^{-1}.
+    u_i^{\alpha+} &\coloneq \prod_{k=1}^N (Q_k^\alpha/Q_k^{\alpha+1})^{1/2} \frac{\prod_{k=1}^N (1-\mu^{\alpha\to\alpha+1} Q_k^{\alpha+1}/Q_i^\alpha)}{\prod_{k(\neq i)} (1-Q_k^\alpha/Q_i^\alpha)} P_i^\alpha, \\
+    u_i^{\alpha-} &\coloneq \prod_{k=1}^N (Q_k^\alpha/Q_k^{\alpha-1})^{1/2} \frac{\prod_{k=1}^N (1-\mu^{\alpha\leftarrow\alpha-1} Q_k^{\alpha-1}/Q_i^\alpha)}{\prod_{k(\neq i)} (1-Q_k^\alpha/Q_i^\alpha)} (P_i^\alpha)^{-1}.
 \end{align}
-Here $\mu^{\alpha\to\alpha+1} = \exp(-2\I m^{\alpha\to\alpha+1})$ are the multiplicative masses of the bifundamental hypermultiplets introduced in chapter~\ref{chap:background}, and we set $t \coloneq \prod_{\alpha \in \Z_\ell} \mu^{\alpha\to\alpha+1}$.
+Here $\mu^{\alpha\to\alpha+1} = \exp(2\I m^{\alpha\to\alpha+1})$ are the multiplicative masses of the bifundamental hypermultiplets introduced in chapter~\ref{chap:background}, and we set $t \coloneq \prod_{\alpha \in \Z_\ell} \mu^{\alpha\to\alpha+1}$.
 We now describe their commutation relations. To this end, we define the structure function
 \begin{equation}
     g_\kappa^\pm(z) \coloneq \frac{q^{\mp\kappa/2} z - 1}{z - q^{\mp\kappa/2}}.
 \end{equation}
 Given $(i,\alpha) \neq (j,\beta)$, we then find
 \begin{align}
-    u_i^{\alpha\pm} u_j^{\beta\pm} &= g_{\kappa^{\alpha\beta}}^\pm\big((q^{-1/2} \mu^{\alpha\to\alpha+1})^{\delta^{\alpha+1,\beta}} (q^{-1/2} \mu^{\beta\to\beta+1})^{-\delta^{\alpha,\beta+1}} Q_{ij}^{\alpha\beta}\big) u_j^{\beta\pm} u_i^{\alpha\pm}, & (\ell > 2) \\
+    u_i^{\alpha\pm} u_j^{\beta\pm} &= g_{\kappa^{\alpha\beta}}^\pm\big((q^{-1/2} \mu^{\beta\leftarrow\alpha})^{\delta^{\alpha+1,\beta}} (q^{-1/2} \mu^{\alpha\leftarrow\beta})^{-\delta^{\alpha,\beta+1}} Q_{ij}^{\alpha\beta}\big) u_j^{\beta\pm} u_i^{\alpha\pm}, & (\ell > 2) \\
     u_i^{\alpha\pm} u_j^{\beta\pm} &= g_{2}^\pm\big(Q_{ij}^{\alpha\beta}\big) u_j^{\beta\pm} u_i^{\alpha\pm}, & (\alpha = \beta,\ell = 2) \\
-    u_i^{\alpha\pm} u_j^{\beta\pm} &= g_{-1}^\pm\big(q^{-1/2}\mu^{\alpha\to\alpha+1} Q_{ij}^{\alpha\beta}\big) g_{-1}^\pm\big(q^{1/2}(\mu^{\beta\to\beta+1})^{-1} Q_{ij}^{\alpha\beta}\big) u_j^{\beta\pm} u_i^{\alpha\pm}, & (\alpha \neq \beta,\ell = 2) \\
-    u_i^{0\pm} u_j^{0\pm} &= g_{2}^\pm\big(Q_{ij}^{00}\big) g_{-1}^\pm\big(q^{-1/2}\mu^{0\to1} Q_{ij}^{00}\big) g_{-1}^\pm\big(q^{1/2}(\mu^{0\to1})^{-1} Q_{ij}^{00}\big) u_j^{0\pm} u_i^{0\pm}, & (\ell = 1)
+    u_i^{\alpha\pm} u_j^{\beta\pm} &= g_{-1}^\pm\big(q^{-1/2}(\mu^{\alpha\to\alpha+1})^{-1} Q_{ij}^{\alpha\beta}\big) g_{-1}^\pm\big(q^{1/2}\mu^{\beta\to\beta+1} Q_{ij}^{\alpha\beta}\big) u_j^{\beta\pm} u_i^{\alpha\pm}, & (\alpha \neq \beta,\ell = 2) \\
+    u_i^{0\pm} u_j^{0\pm} &= g_{2}^\pm\big(Q_{ij}^{00}\big) g_{-1}^\pm\big(q^{-1/2}(\mu^{0\to1})^{-1} Q_{ij}^{00}\big) g_{-1}^\pm\big(q^{1/2}\mu^{0\to1} Q_{ij}^{00}\big) u_j^{0\pm} u_i^{0\pm}, & (\ell = 1)
 \end{align}
 where we have used the abbreviation $Q_{ij}^{\alpha\beta} \coloneq Q_i^\alpha/Q_j^\beta$ and $\kappa^{\alpha\beta} \coloneq 2\delta^{\alpha\beta} - \delta^{\alpha+1,\beta} - \delta^{\alpha,\beta+1}$ is the Cartan matrix of the necklace quiver.
 
@@ -795,10 +795,10 @@ The main tool for obtaining the classical trigonometric spin RS model from the $
 In this section 
 we quantize this algebra. To every arrow $\alpha \to \alpha+1$ in the necklace quiver, we associate two $L$-operators $L^{\alpha\pm}$, which are $N \times N$ matrices with coefficients
 \begin{align}
-    L_{ij}^{\alpha+} &\coloneq \frac{q^{1/2}}{1-(\mu^{\alpha\to\alpha+1})^{-1} Q_i^{\alpha+1}/Q_j^\alpha} u_j^{\alpha+}, \label{eq:LpOp} \\
-    L_{ij}^{\alpha-} &\coloneq \frac{q^{-1/2}}{1-\mu^{\alpha\to\alpha+1} Q_i^\alpha/Q_j^{\alpha+1}} u_j^{\alpha+1,-}. \label{eq:LmOp}
+    L_{ij}^{\alpha+} &\coloneq \frac{q^{1/2}}{1-\mu^{\alpha\to\alpha+1} Q_i^{\alpha+1}/Q_j^\alpha} u_j^{\alpha+}, \label{eq:LpOp} \\
+    L_{ij}^{\alpha-} &\coloneq \frac{q^{-1/2}}{1-(\mu^{\alpha\to\alpha+1})^{-1} Q_i^\alpha/Q_j^{\alpha+1}} u_j^{\alpha+1,-}. \label{eq:LmOp}
 \end{align}
-\todo{[TODO: Compare with the classical $L$-operators of section \ref{sec:hypEoms} (transposed index structure of $L^{\alpha+}$; classical spin variables use $u^+$, quantum ones $L^-,u^-$; $\tilde L$ is $Q^{-1} L Q$ classically and $\mu Q L Q^{-1}$ here; $H^-[1]$ vs.\ $(t-1)\Tr L$). Reconcile conventions.]} 
+\todo{[TODO: Compare with the classical $L$-operators of section \ref{sec:hypEoms} (transposed index structure of $L^{\alpha+}$; classical spin variables use $u^+$, quantum ones $L^-,u^-$; $\tilde L$ is $\mu Q^{-1} L Q$ classically and $\mu^{-1} Q L Q^{-1}$ here; $H^-[1]$ vs.\ $2\I(1-t)\Tr L$). Reconcile conventions.]} 
 In \cite{arutyunov_spin_2026} it was shown that 
 the Poisson brackets of the classical counterparts of these $L$-operators are quadratic in $L^{\alpha\pm}$ and can be written in terms of classical $r$-matrices. Assuming the operator ordering prescribed by equations \eqref{eq:LpOp} and \eqref{eq:LmOp}, we obtain the following commutation relations
 \begin{align}
@@ -928,8 +928,8 @@ where $P = \sum_{i,j=1}^N e_{ij} \otimes e_{ji}$ and the superscript $t_b$ denot
 The Hamiltonians \eqref{eq:traceFormula} can be rewritten in terms of the generalized Macdonald operators
 \begin{equation}\label{eq:macdonald}
     \begin{aligned}
-    S^+[n] &\coloneq t^{-n(n-1)/2} \!\!\!\!\!\!\!\!\!\! \sum_{\substack{I_0,\dots,I_{\ell-1} \subseteq \{ 1,\dots,N \} \\ |I_\alpha|=n}} \Bigg( \prod_{\alpha=0}^{\ell-1} \frac{\prod_{i \in I_{\alpha-1},k \notin I_\alpha} (Q_i^{\alpha-1}-\mu^{\alpha-1 \leftarrow \alpha} Q_k^\alpha)}{\prod_{i \in I_{\alpha},k \notin I_\alpha} (Q_i^\alpha-Q_k^\alpha)} \Bigg) \prod_{\alpha=0}^{\ell-1} \prod_{i \in I_\alpha} P_i^\alpha, \\
-    S^-[n] &\coloneq t^{n(n-1)/2} \!\!\!\!\!\! \sum_{\substack{I_0,\dots,I_{\ell-1} \subseteq \{ 1,\dots,N \} \\ |I_\alpha|=n}} \Bigg( \prod_{\alpha=0}^{\ell-1} \frac{\prod_{i \in I_{\alpha+1},k \notin I_\alpha} (Q_i^{\alpha+1}-\mu^{\alpha\to\alpha+1} Q_k^\alpha)}{\prod_{i \in I_{\alpha},k \notin I_\alpha} (Q_i^\alpha-Q_k^\alpha)} \Bigg) \prod_{\alpha=0}^{\ell-1} \prod_{i \in I_\alpha} (P_i^\alpha)^{-1}.
+    S^+[n] &\coloneq t^{n(n-1)/2} \!\!\!\!\!\!\!\!\!\! \sum_{\substack{I_0,\dots,I_{\ell-1} \subseteq \{ 1,\dots,N \} \\ |I_\alpha|=n}} \Bigg( \prod_{\alpha=0}^{\ell-1} \frac{\prod_{i \in I_{\alpha-1},k \notin I_\alpha} (Q_i^{\alpha-1}-\mu^{\alpha-1\to\alpha} Q_k^\alpha)}{\prod_{i \in I_{\alpha},k \notin I_\alpha} (Q_i^\alpha-Q_k^\alpha)} \Bigg) \prod_{\alpha=0}^{\ell-1} \prod_{i \in I_\alpha} P_i^\alpha, \\
+    S^-[n] &\coloneq t^{-n(n-1)/2} \!\!\!\!\!\! \sum_{\substack{I_0,\dots,I_{\ell-1} \subseteq \{ 1,\dots,N \} \\ |I_\alpha|=n}} \Bigg( \prod_{\alpha=0}^{\ell-1} \frac{\prod_{i \in I_{\alpha+1},k \notin I_\alpha} (Q_i^{\alpha+1}-\mu^{\alpha+1\leftarrow\alpha} Q_k^\alpha)}{\prod_{i \in I_{\alpha},k \notin I_\alpha} (Q_i^\alpha-Q_k^\alpha)} \Bigg) \prod_{\alpha=0}^{\ell-1} \prod_{i \in I_\alpha} (P_i^\alpha)^{-1}.
     \end{aligned}
 \end{equation}
 Specifically, we have the identification
@@ -1101,13 +1101,13 @@ The isomorphism between the Drinfeld--Jimbo and the RTT presentation is explicit
 
 We now build a representation of the quantum loop algebra $U_q(\dot{\mathfrak{gl}}_\ell)$ from the abelianized monopole operators $u_i^\alpha$. Indeed, it may be checked that the generators
 \begin{align}
-    t^\alpha &\coloneq \prod_{k=1}^N ((\mu^{\alpha-1\to\alpha})^{-1} Q_k^\alpha/Q_k^{\alpha-1})^{1/2}, \label{eq:DJgen1} \\
-    E^{\alpha} &\coloneq \frac{(\mu^{\alpha-1\to\alpha})^{-N/2}}{q^{-1/2}-q^{1/2}} \sum_{i=1}^N u_i^{\alpha+}, \\
-    F^{\alpha} &\coloneq \frac{(\mu^{\alpha\to\alpha+1})^{N/2}}{q^{1/2}-q^{-1/2}} \sum_{i=1}^N u_i^{\alpha-}, \label{eq:DJgen2}
+    t^\alpha &\coloneq \prod_{k=1}^N (\mu^{\alpha-1\to\alpha} Q_k^\alpha/Q_k^{\alpha-1})^{1/2}, \label{eq:DJgen1} \\
+    E^{\alpha} &\coloneq \frac{(\mu^{\alpha-1\to\alpha})^{N/2}}{q^{-1/2}-q^{1/2}} \sum_{i=1}^N u_i^{\alpha+}, \\
+    F^{\alpha} &\coloneq \frac{(\mu^{\alpha\to\alpha+1})^{-N/2}}{q^{1/2}-q^{-1/2}} \sum_{i=1}^N u_i^{\alpha-}, \label{eq:DJgen2}
 \end{align}
 satisfy the relations \eqref{eq:DJrel1}--\eqref{eq:DJrel2}. More generally, we can use the $L$-operator algebra to define the combinations
 \begin{align}
-    E^{\alpha,\beta} \coloneq \prod_{\rho=\alpha}^{\beta} (\mu^{\rho-1\to\rho})^{-N/2} \, u^{\beta+} L^{\beta-1,+} \cdots L^{\alpha+} e, \qquad F^{\alpha,\beta} \coloneq \prod_{\rho=\alpha}^{\beta} (\mu^{\rho\to\rho+1})^{N/2} \, u^{\alpha-} L^{\alpha-} \cdots L^{\beta-1,-} e,
+    E^{\alpha,\beta} \coloneq \prod_{\rho=\alpha}^{\beta} (\mu^{\rho-1\to\rho})^{N/2} \, u^{\beta+} L^{\beta-1,+} \cdots L^{\alpha+} e, \qquad F^{\alpha,\beta} \coloneq \prod_{\rho=\alpha}^{\beta} (\mu^{\rho\to\rho+1})^{-N/2} \, u^{\alpha-} L^{\alpha-} \cdots L^{\beta-1,-} e,
 \end{align}
 where we use the covector $u^{\alpha\pm} \coloneq (u_1^{\alpha\pm},\dots,u_N^{\alpha\pm})$ and the vector $e = (1,\dots,1)^t$. In terms of the 4d $\mathcal{N}=2$ necklace quiver gauge theory, these may be thought of as monopole operators with fundamental charge under the gauge nodes $\alpha$ to $\beta$, see \cite[\S 6.6.1]{bullimore_coulomb_2015}. From the integrable spin chain perspective, they may be thought of as the propagation of an excitation along the spin chain from site $\alpha$ to site $\beta$. Using the isomorphism between the Drinfeld--Jimbo and the RTT presentation \cite{finkelberg_shifted_2019}, we then find the zeroth and first modes of the generator matrices $T^\pm(u)$ to be of the form
 \begin{equation}
@@ -1134,7 +1134,7 @@ One may check that the RTT relations \eqref{eq:RTT} of the quantum loop algebra 
 \end{equation}
 with $S_\ell$ the symmetric group on $\ell$ objects, to extract the first modes of the quantum determinant and find
 \begin{align}\label{eq:qdet}
-    \operatorname{qdet}^\pm[0] = t^{\pm N/2}, \qquad \operatorname{qdet}^\pm[1] = q^{\mp 1/2} (1-t^{\mp 1}) H^\pm[1].
+    \operatorname{qdet}^\pm[0] = t^{\mp N/2}, \qquad \operatorname{qdet}^\pm[1] = q^{\mp 1/2} (1-t^{\pm 1}) H^\pm[1].
 \end{align}
 It follows that the Bethe subalgebra of the horizontal quantum loop algebra $U_q(\dot{\mathfrak{gl}}_\ell)$ (which includes the quantum determinant) provides a large algebra of commuting Hamiltonians including the defining Hamiltonian $H^-[1]$. By a naive counting, the image of the Bethe subalgebra in the $N$-truncated quotient algebra $U_q^{(N)}(\dot{\mathfrak{gl}}_\ell)$ has $N\ell$ algebraically independent generators, which would provide enough commuting Hamiltonians for Liouville integrability\footnote{We thank J. Lamers and M. Vasilev for this insight.}, since the $K$-theoretic Coulomb branch algebra is generated by the $2N\ell$ algebraically independent generators $Q_i^\alpha$ and $P_i^\alpha$.
 
@@ -1146,7 +1146,7 @@ Following the formulas for  the classical case elaborated in \cite{arutyunov_spi
 \begin{equation}
     a^\alpha \coloneq L^{0-} \cdots L^{\alpha-1,-} e, \qquad c^\alpha \coloneq u^{\alpha+1,-} \tilde L^{\alpha+1,-} \cdots \tilde L^{\ell-1,-}
 \end{equation}
-for $\alpha = 0,\dots,\ell-1$, where we use the modified $L$-operator $\tilde L^{\alpha-} \coloneq \mu^{\alpha\to\alpha+1} Q^\alpha L^{\alpha-} (Q^{\alpha+1})^{-1}$, which satisfies the equation\footnote{This can be seen as the trigonometric analog of the quantum moment map equations of the chainsaw quiver variety \cite[equation (34)]{finkelberg_quantization_2014}.}
+for $\alpha = 0,\dots,\ell-1$, where we use the modified $L$-operator $\tilde L^{\alpha-} \coloneq (\mu^{\alpha\to\alpha+1})^{-1} Q^\alpha L^{\alpha-} (Q^{\alpha+1})^{-1}$, which satisfies the equation\footnote{This can be seen as the trigonometric analog of the quantum moment map equations of the chainsaw quiver variety \cite[equation (34)]{finkelberg_quantization_2014}.}
 \begin{equation}
     q^{1/2} L^{\alpha-} - q^{-1/2} \tilde L^{\alpha-} = e u^{\alpha+1,-}.
 \end{equation}
@@ -1155,9 +1155,9 @@ The same telescopic argument as in \cite{arutyunov_spin_2026} yields a similar i
         \sum_{\alpha \in \Z_\ell} q^\alpha a^\alpha c^\alpha
         = q^{\ell-1/2} L^{\text{tot},-} - q^{-1/2} \tilde L^{\text{tot},-},
 \end{equation}
-with $\tilde L^{\text{tot}-} \coloneq \tilde L^{0,-} \cdots \tilde L^{\ell-1,-} = t Q^0 L^{\text{tot}-} (Q^0)^{-1}$. We can solve equation \eqref{eq:Ltot} for the matrix coefficients, obtaining
+with $\tilde L^{\text{tot}-} \coloneq \tilde L^{0,-} \cdots \tilde L^{\ell-1,-} = t^{-1} Q^0 L^{\text{tot}-} (Q^0)^{-1}$. We can solve equation \eqref{eq:Ltot} for the matrix coefficients, obtaining
 \begin{equation}
-    L_{ij}^{\text{tot}-} = \frac{q^{1/2-\ell}}{1- tq^{1-\ell} Q_i^0/Q_j^0} \sum_{\alpha \in \Z_\ell} q^\alpha a_i^\alpha c_j^\alpha, \qquad \tilde L_{ij}^{\text{tot}-} = \frac{q^{1/2}}{t^{-1} q^{\ell-1} Q_j^0/Q_i^0-1} \sum_{\alpha \in \Z_\ell} q^\alpha a_i^\alpha c_j^\alpha.
+    L_{ij}^{\text{tot}-} = \frac{q^{1/2-\ell}}{1- t^{-1} q^{1-\ell} Q_i^0/Q_j^0} \sum_{\alpha \in \Z_\ell} q^\alpha a_i^\alpha c_j^\alpha, \qquad \tilde L_{ij}^{\text{tot}-} = \frac{q^{1/2}}{t q^{\ell-1} Q_j^0/Q_i^0-1} \sum_{\alpha \in \Z_\ell} q^\alpha a_i^\alpha c_j^\alpha.
 \end{equation}
 
 We now comment on the commutation relations of the \emph{physical} spin variables $a^\alpha$ and $c^\alpha$, meaning we restrict ourselves to spin states with index $\alpha \neq 0$. We obtain:
@@ -1236,14 +1236,14 @@ where the relative tensor product is taken with respect to certain left and righ
         \item A \emph{spin state} is a tuple $\boldsymbol{\alpha} = (\alpha_1,\dots,\alpha_N) \in \Z_\ell^N$.
         \item Any spin state $\boldsymbol{\alpha}$ defines an ideal $\mathcal{J}_{\boldsymbol{\alpha}}$ in the ring $\C[Q^{\pm 1}]_\textup{loc}$ generated by the $N\ell$ generators
         \begin{equation}\label{eq:ideal_rel}
-            Q_i^\alpha-q^{\delta(\alpha_i = \alpha)} \mu^{\alpha-1 \to \alpha} Q_i^{\alpha-1}, \qquad i \in \{ 1,\dots,N \}, \ \alpha \in \Z_\ell,
+            \mu^{\alpha-1 \to \alpha} Q_i^\alpha-q^{\delta(\alpha_i = \alpha)} Q_i^{\alpha-1}, \qquad i \in \{ 1,\dots,N \}, \ \alpha \in \Z_\ell,
         \end{equation}
         where $\delta(P)$ is the indicator function for the proposition $P$, being 1 when $P$ is true and 0 when $P$ is false.
     \end{enumerate}
 \end{definition}
 
 \begin{remark}
-    Repeated use of the relations \eqref{eq:ideal_rel} shows that $(1-qt) Q_i^0 \in \mathcal J_{\boldsymbol\alpha}$. Since $Q_i^0$ is invertible in $\C[Q^{\pm 1}]_\textup{loc}$, the ideal $\mathcal J_{\boldsymbol\alpha}$ is proper only if $t = q^{-1}$, which we henceforth assume for this subsection.
+    Repeated use of the relations \eqref{eq:ideal_rel} shows that $(t-q) Q_i^0 \in \mathcal J_{\boldsymbol\alpha}$. Since $Q_i^0$ is invertible in $\C[Q^{\pm 1}]_\textup{loc}$, the ideal $\mathcal J_{\boldsymbol\alpha}$ is proper only if $t = q$, which we henceforth assume for this subsection.
 \end{remark}
 
 \begin{prop}
@@ -1257,8 +1257,8 @@ Write
 \end{equation}
 We show that each summand in \eqref{eq:cP} maps $\mathcal{J}$ into $\mathcal J_{\boldsymbol\beta}$ for any given $\boldsymbol{\beta}$. Fix $\boldsymbol\beta\in\mathbb Z_\ell^N$ and a sequence $I_0,\dots,I_{\ell-1}$ corresponding to one of the summands. Under the inverse of the shift operator, a generator of $\mathcal J_{\boldsymbol\beta}$ is mapped according to
 \begin{equation}
-    \prod_{\alpha \in \Z_\ell} (P_{I_\alpha}^\alpha)^{\mp 1} \colon Q_i^\alpha - q^{\delta(\beta_i=\alpha)} \mu^{\alpha-1 \to \alpha} Q_i^{\alpha-1}
-    \mapsto q^{\mp\delta(i\in I_\alpha)}(Q_i^\alpha - q^{\epsilon_i^\alpha} \mu^{\alpha-1 \to \alpha} Q_i^{\alpha-1}),
+    \prod_{\alpha \in \Z_\ell} (P_{I_\alpha}^\alpha)^{\mp 1} \colon \mu^{\alpha-1 \to \alpha} Q_i^\alpha - q^{\delta(\beta_i=\alpha)} Q_i^{\alpha-1}
+    \mapsto q^{\mp\delta(i\in I_\alpha)}(\mu^{\alpha-1 \to \alpha} Q_i^\alpha - q^{\epsilon_i^\alpha} Q_i^{\alpha-1}),
 \end{equation}      
 with
 \begin{equation}
@@ -1275,7 +1275,7 @@ Since $\mathcal J \subseteq \mathcal J_{\boldsymbol\alpha}$, it follows that the
 
 \item Suppose some \(\epsilon_i^\alpha\) is not $0$ or $1$, \emph{i.e.}~it is $-1$ or $2$. If it is $2$, then the value $-1$ must also occur, due to $\sum_{\alpha \in \Z_\ell} \epsilon_i^\alpha = 1$. We may therefore choose $i$ and $\alpha$ such that $\epsilon_i^\alpha = -1$. For $S^+[n]$, this means $\beta_i \neq \alpha$, $i \in I_{\alpha-1}$, and $i \notin I_\alpha$. In this case, the factor of the numerator of $c_{I_0,\dots,I_{\ell-1}}^+[n]$ corresponding to the index $\alpha$ contains the factor
 \begin{equation}
-    Q_i^{\alpha-1} - \mu^{\alpha-1 \leftarrow \alpha} Q_i^\alpha,
+    Q_i^{\alpha-1} - \mu^{\alpha-1 \to \alpha} Q_i^\alpha,
 \end{equation}
 which is a generator of $\mathcal J_{\boldsymbol\beta}$ due to $\beta_i \neq \alpha$ and therefore $c_{I_0,\dots,I_{\ell-1}}^+[n] \in \mathcal J_{\boldsymbol\beta}$. The analogous statement holds for $S^-[n]$.
 \end{enumerate}
@@ -1299,11 +1299,11 @@ We now describe the reduced state space $\C[Q^{\pm 1}]_\textup{loc}/\mathcal{J}$
 \end{equation}
 and observe that the ideal $\mathcal{J}_{\boldsymbol{\alpha}}$ is the kernel of the surjection
 \begin{equation}
-    \sigma_{\boldsymbol{\alpha}} \colon \C[Q^{\pm 1}]_\textup{loc} \to \C[X^{\pm 1}]_\textup{loc}, \qquad Q_i^\alpha \mapsto q^{\delta(0 < \alpha_i \leq \alpha)} \mu^{0 \to \alpha} X_i,
+    \sigma_{\boldsymbol{\alpha}} \colon \C[Q^{\pm 1}]_\textup{loc} \to \C[X^{\pm 1}]_\textup{loc}, \qquad Q_i^\alpha \mapsto q^{\delta(0 < \alpha_i \leq \alpha)} (\mu^{0 \to \alpha})^{-1} X_i,
 \end{equation}
 with $\mu^{0 \to \alpha} \coloneq \mu^{0 \to 1} \cdots \mu^{\alpha-1\to\alpha}$. In particular $Q_i^0 \mapsto X_i$. Furthermore, letting
 \begin{equation}
-    \varphi_{\boldsymbol{\alpha}}(Q) \coloneq \prod_{i=1}^N \frac{Q_i^{\alpha_i}-\mu^{\alpha_i-1 \to \alpha_i} Q_i^{\alpha_i-1}}{(q-1) \mu^{\alpha_i-1 \to \alpha_i} Q_i^{\alpha_i-1}},
+    \varphi_{\boldsymbol{\alpha}}(Q) \coloneq \prod_{i=1}^N \frac{\mu^{\alpha_i-1 \to \alpha_i} Q_i^{\alpha_i}-Q_i^{\alpha_i-1}}{(q-1) Q_i^{\alpha_i-1}},
 \end{equation}
 we find $\sigma_{\boldsymbol{\beta}}(\varphi_{\boldsymbol{\alpha}}(Q)) = \delta_{\boldsymbol{\alpha\beta}}$. We therefore obtain
 
