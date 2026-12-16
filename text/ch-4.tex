@@ -45,7 +45,7 @@ where $\kappa^{\alpha\beta}$ is the Cartan matrix of the affine Lie algebra $\wi
             \psi\colon \quad 
             \varphi_i^\alpha \mapsto \varphi_i^\alpha, \qquad
             u_i^{\alpha+} &\mapsto P_i^\alpha \frac{\chi^{\alpha+1}(\varphi_i^\alpha-m^{\alpha\to\alpha+1})}{\prod_{j \neq i} (\varphi_i^\alpha-\varphi_j^\alpha)}, \\
-            u_i^{\alpha-} &\mapsto -(P_i^\alpha)^{-1} \frac{\chi^{\alpha-1}(\varphi_i^\alpha+m^{\alpha-1\to\alpha})}{\prod_{j \neq i} (\varphi_i^\alpha-\varphi_j^\alpha)}.
+            u_i^{\alpha-} &\mapsto (P_i^\alpha)^{-1} \frac{\chi^{\alpha-1}(\varphi_i^\alpha+m^{\alpha-1\to\alpha})}{\prod_{j \neq i} (\varphi_i^\alpha-\varphi_j^\alpha)}.
         \end{aligned}
     \end{equation}
 \end{prop}
@@ -53,7 +53,7 @@ where $\kappa^{\alpha\beta}$ is the Cartan matrix of the affine Lie algebra $\wi
 \begin{remark}
     Because of the existence of $\psi$, we justify abusing notation and writing
     \begin{equation}
-        u_i^{\alpha+} \coloneq P_i^\alpha \frac{\chi^{\alpha+1}(\varphi_i^\alpha-m^{\alpha\to\alpha+1})}{\prod_{j \neq i} (\varphi_i^\alpha-\varphi_j^\alpha)}, \qquad u_i^{\alpha-} \coloneq -(P_i^\alpha)^{-1} \frac{\chi^{\alpha-1}(\varphi_i^\alpha+m^{\alpha-1\to\alpha})}{\prod_{j \neq i} (\varphi_i^\alpha-\varphi_j^\alpha)}
+        u_i^{\alpha+} \coloneq P_i^\alpha \frac{\chi^{\alpha+1}(\varphi_i^\alpha-m^{\alpha\to\alpha+1})}{\prod_{j \neq i} (\varphi_i^\alpha-\varphi_j^\alpha)}, \qquad u_i^{\alpha-} \coloneq (P_i^\alpha)^{-1} \frac{\chi^{\alpha-1}(\varphi_i^\alpha+m^{\alpha-1\to\alpha})}{\prod_{j \neq i} (\varphi_i^\alpha-\varphi_j^\alpha)}
     \end{equation}
     in $\mathfrak{A}_{N,\ell}$ as a shorthand. Henceforth we will only be working with these monopole operators inside $\mathfrak{A}_{N,\ell}$.
 \end{remark}
@@ -100,7 +100,7 @@ and check that they satisfy the relations of the classical limit of the affine Y
     \begin{align}
         \{ \chi^\alpha(z), \chi^\beta(w) \} &=0, \\
         \{ e^\alpha(z),f^\beta(w) \}
-        &= -\delta^{\alpha\beta} \frac{h^\alpha(z)-h^\beta(w)}{z-w}, \\
+        &= \delta^{\alpha\beta} \frac{h^\alpha(z)-h^\beta(w)}{z-w}, \\
         \{ \chi^\alpha(z),e^\beta(w) \}
         &= \delta^{\alpha\beta} \chi^\alpha(z) \frac{e^\beta(z)-e^\beta(w)}{z-w}, \\
         \{ \chi^\alpha(z),f^\beta(w) \}
@@ -134,7 +134,7 @@ and check that they satisfy the relations of the classical limit of the affine Y
         \\[4pt]
         \{ H^\alpha,F^\beta \} &= -\kappa^{\alpha\beta} F^\beta,
         \\[4pt]
-        \{ E^\alpha,F^\beta \} &= \delta^{\alpha\beta} H^\alpha.
+        \{ E^\alpha,F^\beta \} &= -\delta^{\alpha\beta} H^\alpha.
     \end{align}
 \end{corollary}
 
@@ -223,7 +223,7 @@ Our goal is to exhibit $\mathfrak{A}_{N,\ell}$ as the Poisson algebra of the rat
 
 We have already seen that the Hamiltonians $H[n]$ Poisson-commute with the generators $E^\alpha,F^\alpha,H^\alpha$, which define a representation of the loop algebra $\widehat{\mathfrak{sl}}_\ell$. It turns out that this representation factors through a representation of the loop algebra $L(\mathfrak{gl}_\ell)$ with generators $J^{\alpha\beta}[n] \in \mathfrak{A}_{N,\ell}$, which can be expressed in terms of the $L$-operators. To see this, let
 \begin{equation}
-    V_{\alpha,\beta}^\pm \coloneq u^{\alpha\pm} L^{\alpha\pm} \cdots L^{\beta-1,\pm} e
+    V_{\alpha,\beta}^\pm \coloneq (\pm 1)^{\beta-\alpha+1} u^{\alpha\pm} L^{\alpha\pm} \cdots L^{\beta-1,\pm} e
 \end{equation}
 with $u^{\alpha\pm} = (u_1^{\alpha\pm},\dots,u_N^{\alpha\pm})$ and $e = (1,\dots,1)^t$. Then we can define
 \begin{equation}
@@ -408,7 +408,7 @@ There exists an injective homomorphism $\psi^K\colon \mathfrak{C}_{N,\ell}^K \to
     \begin{equation}
         \begin{aligned}
             \psi^K\colon \quad Q_i^\alpha \mapsto Q_i^\alpha, \qquad u_i^{\alpha+} &\mapsto P_i^\alpha \frac{\chi^{\alpha+1}(\mu^{\alpha\to\alpha+1} Q_i^\alpha)}{\prod_{j \neq i} ((Q_i^\alpha/Q_j^\alpha)^{1/2}-(Q_j^\alpha/Q_i^\alpha)^{1/2})}, \\
-            u_i^{\alpha-} &\mapsto -(P_i^\alpha)^{-1} \frac{\chi^{\alpha-1}(\mu^{\alpha\leftarrow\alpha-1} Q_i^\alpha)}{\prod_{j \neq i} ((Q_i^\alpha/Q_j^\alpha)^{1/2}-(Q_j^\alpha/Q_i^\alpha)^{1/2})}.
+            u_i^{\alpha-} &\mapsto (P_i^\alpha)^{-1} \frac{\chi^{\alpha-1}(\mu^{\alpha\leftarrow\alpha-1} Q_i^\alpha)}{\prod_{j \neq i} ((Q_i^\alpha/Q_j^\alpha)^{1/2}-(Q_j^\alpha/Q_i^\alpha)^{1/2})}.
         \end{aligned}
     \end{equation}
 \end{prop}
@@ -464,7 +464,7 @@ We then expand them according to
         \{ k_r^\alpha, k_s^\beta \} &= 0,
         \\[8pt]
         \{ e_r^\alpha,f_s^\beta \}
-        &= \delta^{\alpha\beta} (k_{r+s}^{\alpha+} - k_{r+s}^{\alpha-}),
+        &= -\delta^{\alpha\beta} (k_{r+s}^{\alpha+} - k_{r+s}^{\alpha-}),
         \\[2pt]
         \{ \tilde \chi^\alpha(z),e^\beta(w) \}
         &= \delta^{\alpha\beta} \tilde \chi^\alpha(z) \frac{e^\beta(z)-e^\beta(w)}{z/w-1},
@@ -491,7 +491,7 @@ We then expand them according to
         \\[4pt]
         \{ K^\alpha, F^\beta\} &= -\tfrac{1}{2} \kappa^{\alpha\beta} K^\alpha F^\beta,
         \\[4pt]
-        \{ E^\alpha,F^\beta \} &= \delta^{\alpha\beta} (K^\alpha - (K^\alpha)^{-1}).
+        \{ E^\alpha,F^\beta \} &= -\delta^{\alpha\beta} (K^\alpha - (K^\alpha)^{-1}).
     \end{align}
 \end{corollary}
 
