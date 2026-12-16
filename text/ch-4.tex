@@ -7,7 +7,7 @@
 \chapter{Spin Ruijsenaars--Schneider models from Coulomb branches}\label{chap:spinRSCB}
 
 \begin{chapterabstract}
-	This chapter derives spin Ruijsenaars--Schneider (RS) models of $N$ particles with $\ell$ spin states from Coulomb branches of quiver gauge theories, where the quiver is the necklace quiver with $\ell$ nodes and gauge group $\mathrm{U}(N)$ at each node. For the rational model, we start from the GKLO representation of the homological Coulomb branch of a 3d $\mathcal{N}=4$ gauge theory with bifundamental masses, whose sum $\eta$ is the coupling constant, and show that the resulting Poisson algebra carries representations of the $N$-truncated affine Yangian and of the loop algebra $L(\mathfrak{gl}_\ell)$. Using an algebra of $L$-operators, we show that the model is superintegrable and that its equations of motion are those of the spin RS model of Krichever and Zabrodin, and we compute the Poisson brackets of the spin variables, which reproduce the known brackets of the rational spin RS model after a rescaling. The same programme is carried out for the trigonometric model, using the $K$-theoretic Coulomb branch of a 4d $\mathcal{N}=2$ gauge theory, where the quantum toroidal algebra takes the place of the affine Yangian. Finally, we quantize the trigonometric model: we construct a quantum $L$-operator algebra inside the quantized $K$-theoretic Coulomb branch, write the commuting Hamiltonians in terms of generalized Macdonald operators, identify a horizontal quantum loop algebra whose Bethe subalgebra contains the defining Hamiltonian, and determine the commutation relations and Heisenberg equations of the physical spin variables.
+	This chapter derives spin Ruijsenaars--Schneider (RS) models of $N$ particles with $\ell$ spin states from Coulomb branches of quiver gauge theories, where the quiver is the necklace quiver with $\ell$ nodes and gauge group $\mathrm{U}(N)$ at each node. For the rational model, we start from the GKLO representation of the homological Coulomb branch of a 3d $\mathcal{N}=4$ gauge theory with bifundamental masses, whose sum $\eta$ is the coupling constant, and show that the resulting Poisson algebra carries representations of the $N$-truncated affine Yangian and of the loop algebra $L(\mathfrak{gl}_\ell)$. Using an algebra of $L$-operators, we show that the model is superintegrable and that its equations of motion are those of the spin RS model of Krichever and Zabrodin, and we compute the Poisson brackets of the spin variables, which reproduce the known brackets of the rational spin RS model after a rescaling. The same programme is carried out for the hyperbolic model, using the $K$-theoretic Coulomb branch of a 4d $\mathcal{N}=2$ gauge theory, where the quantum toroidal algebra takes the place of the affine Yangian. Finally, we quantize the hyperbolic model: we construct a quantum $L$-operator algebra inside the quantized $K$-theoretic Coulomb branch, write the commuting Hamiltonians in terms of generalized Macdonald operators, identify a horizontal quantum loop algebra whose Bethe subalgebra contains the defining Hamiltonian, and determine the commutation relations and Heisenberg equations of the physical spin variables.
 \end{chapterabstract}
 
 \section{Rational spin Ruijsenaars--Schneider model from 3d $\mathcal{N}=4$ gauge theory}
@@ -380,11 +380,11 @@ The rescaling $\hat a_i^\alpha \coloneq a_i^\alpha/\sum_\rho a_i^\rho, \hat c_i^
 \end{corollary}
 
 
-\section{Trigonometric spin Ruijsenaars--Schneider model from 4d $\mathcal{N}=2$ gauge theory}
+\section{Hyperbolic spin Ruijsenaars--Schneider model from 4d $\mathcal{N}=2$ gauge theory}
 
 \subsection{GKLO representation of the $K$-theoretic Coulomb branch}
 
-For the trigonometric case, we proceed in essentially the same way, starting with the GKLO presentation of the $K$-theoretic Coulomb branch written down in \cite{finkelberg_shifted_2019,tsymbaliuk_difference_2023}. We will use essentially the same notation as in the rational case for this section, as no confusion should arise.
+For the hyperbolic case, we proceed in essentially the same way, starting with the GKLO presentation of the $K$-theoretic Coulomb branch written down in \cite{finkelberg_shifted_2019,tsymbaliuk_difference_2023}. We will use essentially the same notation as in the rational case for this section, as no confusion should arise.
 
 \begin{definition}\label{def:hypDiffOps}
     Let $\mathfrak{A}_{N,\ell}^K$ be the commutative algebra
@@ -398,7 +398,7 @@ For the trigonometric case, we proceed in essentially the same way, starting wit
     \end{equation}
 \end{definition}
 
-We use the multiplicative bifundamental masses $\mu^{\alpha\to\alpha+1} \coloneq \exp(2\I m^{\alpha\to\alpha+1})$ with square roots $(\mu^{\alpha\to\alpha+1})^{1/2} \coloneq \exp(\I m^{\alpha\to\alpha+1})$, write $\mu^{\beta\leftarrow\alpha} \coloneq (\mu^{\alpha\to\beta})^{-1}$, and set
+We use the multiplicative bifundamental masses $\mu^{\alpha\to\alpha+1} \coloneq \exp(m^{\alpha\to\alpha+1})$ with square roots $(\mu^{\alpha\to\alpha+1})^{1/2} \coloneq \exp(\tfrac{1}{2} m^{\alpha\to\alpha+1})$, write $\mu^{\beta\leftarrow\alpha} \coloneq (\mu^{\alpha\to\beta})^{-1}$, and set
 \begin{equation}
     t \coloneq \prod_{\alpha \in \Z_\ell} \mu^{\alpha\to\alpha+1}, \qquad \chi^\alpha(z) \coloneq \prod_{k=1}^N \big( (z/Q_k^\alpha)^{1/2}-(Q_k^\alpha/z)^{1/2} \big).
 \end{equation}
@@ -581,7 +581,7 @@ where we have used the matrices from \cite{arutyunov_quantum_2019}, except that 
     where we have used $(\underline r^\alpha + \bar r^\alpha) e_2 = -\tfrac{1}{2} e_2$.
 \end{proof}
 
-In analogy with the rational case, this suggests that the central Hamiltonians $H[n]$ together with the rest of the Bethe subalgebra of the classical limit of the quantum affine algebra define a superintegrable system with the $K$-theoretic Coulomb branch as its phase space. In the next section, we identify this superintegrable model with the trigonometric spin RS model.
+In analogy with the rational case, this suggests that the central Hamiltonians $H[n]$ together with the rest of the Bethe subalgebra of the classical limit of the quantum affine algebra define a superintegrable system with the $K$-theoretic Coulomb branch as its phase space. In the next section, we identify this superintegrable model with the hyperbolic spin RS model.
 
 \subsection{Equations of motion}\label{sec:hypEoms}
 
@@ -613,22 +613,22 @@ for $\alpha=0,\dots,\ell-1$. Notice again that $a_i^0 = 1$ for $i=1,\dots,N$.
 \end{proof}
 
 \begin{theorem}
-The time evolution under the Hamiltonian $H \coloneq 2\I(1-t) H[1]$ reproduces the equations of motion \eqref{eq:eoms} with the identification $Q_i^0 = \exp(2\I x_i)$, $t = \exp(2\I\eta)$, matching $\mu^{\alpha\to\alpha+1} = \exp(2\I m^{\alpha\to\alpha+1})$, and the trigonometric potential $V(z) = \cot(z)-\cot(z-\eta)$.
+The time evolution under the Hamiltonian $H \coloneq (1-t) H[1]$ reproduces the equations of motion \eqref{eq:eoms} with the identification $Q_i^0 = \exp(x_i)$, $t = \exp(\eta)$, matching $\mu^{\alpha\to\alpha+1} = \exp(m^{\alpha\to\alpha+1})$, and the hyperbolic potential $V(z) = \tfrac{1}{2}\coth(\tfrac{z}{2})-\tfrac{1}{2}\coth(\tfrac{z-\eta}{2})$.
 \end{theorem}
 
 \begin{proof}
     We use the $L$-operator algebra to derive the equations of motion
     \begin{align*}
-        \dot x_i &= \{ H,Q_i^0 \} / (2\I Q_i^0) = (t-1)L_{ii},
+        \dot x_i &= \{ H,Q_i^0 \} / Q_i^0 = (t-1)L_{ii},
         \\[4pt]
-        \ddot x_i &= \{ H, \{ H,Q_i^0 \} / (2\I Q_i^0) \} = 2\I (t-1)^2 \sum_{j(\neq i)} L_{ij} L_{ji} \frac{Q_i^0+Q_j^0}{Q_i^0-Q_j^0}, \\
-        \dot a_i^\alpha &= \{ H,a_i^\alpha \} = 2\I (t-1)\sum_{j(\neq i)} (a_i^\alpha-a_j^\alpha) \frac{L_{ij}}{1-Q_i^0/Q_j^0}, \\
-        \dot c_i^\alpha &= \{ H,c_i^\alpha \} = -2\I (t-1)\sum_{j(\neq i)} \Big( c_i^\alpha \frac{L_{ij}}{1-Q_i^0/Q_j^0} - c_j^\alpha \frac{L_{ji}}{1-Q_j^0/Q_i^0} \Big).
+        \ddot x_i &= \{ H, \{ H,Q_i^0 \} / Q_i^0 \} = (t-1)^2 \sum_{j(\neq i)} L_{ij} L_{ji} \frac{Q_i^0+Q_j^0}{Q_i^0-Q_j^0}, \\
+        \dot a_i^\alpha &= \{ H,a_i^\alpha \} = (t-1)\sum_{j(\neq i)} (a_i^\alpha-a_j^\alpha) \frac{L_{ij}}{1-Q_i^0/Q_j^0}, \\
+        \dot c_i^\alpha &= \{ H,c_i^\alpha \} = -(t-1)\sum_{j(\neq i)} \Big( c_i^\alpha \frac{L_{ij}}{1-Q_i^0/Q_j^0} - c_j^\alpha \frac{L_{ji}}{1-Q_j^0/Q_i^0} \Big).
     \end{align*}
     We then use lemma \ref{lemma:hypLOp} and the identities
     \begin{align*}
-        2\I (t-1)\frac{1}{1-Q_i^0/Q_j^0} \frac{1}{1-t Q_j^0/Q_i^0} &= V(x_i-x_j), \\
-        2\I (t-1)^2\frac{Q_i^0+Q_j^0}{Q_i^0-Q_j^0} \frac{1}{1-t Q_j^0/Q_i^0} \frac{1}{1-t Q_i^0/Q_j^0} &= V(x_i-x_j)-V(x_j-x_i)
+        (t-1)\frac{1}{1-Q_i^0/Q_j^0} \frac{1}{1-t Q_j^0/Q_i^0} &= V(x_i-x_j), \\
+        (t-1)^2\frac{Q_i^0+Q_j^0}{Q_i^0-Q_j^0} \frac{1}{1-t Q_j^0/Q_i^0} \frac{1}{1-t Q_i^0/Q_j^0} &= V(x_i-x_j)-V(x_j-x_i)
     \end{align*}
     to arrive at the desired equations of motion \eqref{eq:eoms}.
 \end{proof}
@@ -687,7 +687,7 @@ The time evolution under the Hamiltonian $H \coloneq 2\I(1-t) H[1]$ reproduces t
 \end{proof}
 
 \begin{remark}
-    We again have the constraint $a_i^0 = 1$, which restricts the ``physical'' spin degrees of freedom of the trigonometric spin RS model to $a^\alpha,c^\alpha$ for $\alpha > 0$ and notice that they form a quadratic Poisson algebra.
+    We again have the constraint $a_i^0 = 1$, which restricts the ``physical'' spin degrees of freedom of the hyperbolic spin RS model to $a^\alpha,c^\alpha$ for $\alpha > 0$ and notice that they form a quadratic Poisson algebra.
 \end{remark}
 
 \begin{corollary}
@@ -725,13 +725,13 @@ The variables $S_i^{\alpha\beta}$ were dubbed \emph{quantum current} in \cite{ar
 \begin{eqnarray}
     \{ Q_i^0,S_j^{\alpha\beta} \} = \delta_{ij} Q_i^0 S_j^{\alpha\beta}, \qquad \{ Q_i^0,f_{jk} \} = \delta_{ik} Q_i^0 f_{jk}.
 \end{eqnarray}
-We now present the Poisson brackets of the quantum current and collective spin variables of the trigonometric spin Ruijsenaars--Schneider model.
+We now present the Poisson brackets of the quantum current and collective spin variables of the hyperbolic spin Ruijsenaars--Schneider model.
 
 \begin{prop}
     \def\a{\alpha}
     \def\b{\beta}
     \def\sgn{\rm sgn}
-    The trigonometric quantum current satisfies the Poisson bracket
+    The hyperbolic quantum current satisfies the Poisson bracket
     \begin{equation}
         \begin{aligned}
             \{&S_i^{\a\b},S_j^{\mu\nu}\}=(1-\delta_{ij})\frac{1}{2}\frac{Q^0_i+Q^0_j}{Q^0_i-Q^0_j}(S_i^{\mu\beta}S_j^{\a\nu}+S_i^{\a\nu}S_j^{\mu\beta})
@@ -762,7 +762,7 @@ We now present the Poisson brackets of the quantum current and collective spin v
     It can be checked that the rational degeneration of these Poisson brackets yields the Poisson bracket found in \cite{arutyunov_hamiltonian_1998} and that the form of the Poisson brackets of the collective spin variables matches the conjecture put forth in \emph{loc.\ cit.}
 \end{remark}
 
-\section{Quantization of the trigonometric spin Ruijsenaars--Schneider model}
+\section{Quantization of the hyperbolic spin Ruijsenaars--Schneider model}
 
 \subsection{The $K$-theoretic Coulomb branch algebra}\label{sec:CBAlg}
 
@@ -775,7 +775,7 @@ The abelianized monopole operators of minuscule coweight/magnetic charge, which 
     u_i^{\alpha+} &\coloneq \prod_{k=1}^N (Q_k^\alpha/Q_k^{\alpha+1})^{1/2} \frac{\prod_{k=1}^N (1-\mu^{\alpha\to\alpha+1} Q_k^{\alpha+1}/Q_i^\alpha)}{\prod_{k(\neq i)} (1-Q_k^\alpha/Q_i^\alpha)} P_i^\alpha, \\
     u_i^{\alpha-} &\coloneq \prod_{k=1}^N (Q_k^\alpha/Q_k^{\alpha-1})^{1/2} \frac{\prod_{k=1}^N (1-\mu^{\alpha\leftarrow\alpha-1} Q_k^{\alpha-1}/Q_i^\alpha)}{\prod_{k(\neq i)} (1-Q_k^\alpha/Q_i^\alpha)} (P_i^\alpha)^{-1}.
 \end{align}
-Here $\mu^{\alpha\to\alpha+1} = \exp(2\I m^{\alpha\to\alpha+1})$ are the multiplicative masses of the bifundamental hypermultiplets introduced in chapter~\ref{chap:background}, and we set $t \coloneq \prod_{\alpha \in \Z_\ell} \mu^{\alpha\to\alpha+1}$.
+Here $\mu^{\alpha\to\alpha+1} = \exp(m^{\alpha\to\alpha+1})$ are the multiplicative masses of the bifundamental hypermultiplets introduced in chapter~\ref{chap:background}, and we set $t \coloneq \prod_{\alpha \in \Z_\ell} \mu^{\alpha\to\alpha+1}$. With $Q_i^\alpha = \exp(\varphi_i^\alpha)$ and $P_i^\alpha = \exp(\hbar \partial/\partial \varphi_i^\alpha)$, these operators are $(\mu^{\alpha\to\alpha+1})^{N/2}$ and $(\mu^{\alpha-1\to\alpha})^{-N/2}$ times the images of $u_i^{\alpha+}$ and $u_i^{\alpha-}$ under the $K$-theoretic limit of the GKLO representation \eqref{eq:ell_GKLO_rep}, in which $\theta(z)$ is replaced by $2\sinh(\tfrac{z}{2})$. These constant rescalings do not affect the commutation relations below.
 We now describe their commutation relations. To this end, we define the structure function
 \begin{equation}
     g_\kappa^\pm(z) \coloneq \frac{q^{\mp\kappa/2} z - 1}{z - q^{\mp\kappa/2}}.
@@ -791,14 +791,14 @@ where we have used the abbreviation $Q_{ij}^{\alpha\beta} \coloneq Q_i^\alpha/Q_
 
 \subsection{The $L$-operator algebra}\label{sec:LOpAlgebra}
 
-The main tool for obtaining the classical trigonometric spin RS model from the $K$-theoretic Coulomb branch algebra is the $L$-operator algebra introduced in \cite{arutyunov_spin_2026}.
+The main tool for obtaining the classical hyperbolic spin RS model from the $K$-theoretic Coulomb branch algebra is the $L$-operator algebra introduced in \cite{arutyunov_spin_2026}.
 In this section 
 we quantize this algebra. To every arrow $\alpha \to \alpha+1$ in the necklace quiver, we associate two $L$-operators $L^{\alpha\pm}$, which are $N \times N$ matrices with coefficients
 \begin{align}
     L_{ij}^{\alpha+} &\coloneq \frac{q^{1/2}}{1-\mu^{\alpha\to\alpha+1} Q_i^{\alpha+1}/Q_j^\alpha} u_j^{\alpha+}, \label{eq:LpOp} \\
     L_{ij}^{\alpha-} &\coloneq \frac{q^{-1/2}}{1-(\mu^{\alpha\to\alpha+1})^{-1} Q_i^\alpha/Q_j^{\alpha+1}} u_j^{\alpha+1,-}. \label{eq:LmOp}
 \end{align}
-\todo{[TODO: Compare with the classical $L$-operators of section \ref{sec:hypEoms} (transposed index structure of $L^{\alpha+}$; at $q=1$, $L^{\alpha-}$ reduces to $-\tilde L^\alpha$ of section \ref{sec:hypEoms}; $\tilde L$ is $\mu Q^{-1} L Q$ classically and $\mu^{-1} Q L Q^{-1}$ here; $H^-[1]$ vs.\ $2\I(1-t)\Tr L$). Reconcile conventions.]} 
+\todo{[TODO: Compare with the classical $L$-operators of section \ref{sec:hypEoms} (transposed index structure of $L^{\alpha+}$; at $q=1$, $L^{\alpha-}$ reduces to $-\tilde L^\alpha$ of section \ref{sec:hypEoms}; $\tilde L$ is $\mu Q^{-1} L Q$ classically and $\mu^{-1} Q L Q^{-1}$ here; $H^-[1]$ vs.\ $(1-t)\Tr L$). Reconcile conventions.]} 
 In \cite{arutyunov_spin_2026} it was shown that 
 the Poisson brackets of the classical counterparts of these $L$-operators are quadratic in $L^{\alpha\pm}$ and can be written in terms of classical $r$-matrices. Assuming the operator ordering prescribed by equations \eqref{eq:LpOp} and \eqref{eq:LmOp}, we obtain the following commutation relations
 \begin{align}
@@ -923,7 +923,7 @@ The commutation relations \eqref{eq:totalAlg} of the total $L$-operator coincide
 \begin{equation}\label{eq:traceFormula}
     H^\pm[n] \coloneq \Tr_{ab} P_{ab}^{t_b} L_a^{\text{tot}\pm} (\bar R_{ba}^{00}(q^{\mp})^{t_b} R_{ab}^{00}(q^{\mp})^{t_b} L_a^{\text{tot}\pm})^{n-1},
 \end{equation}
-where $P = \sum_{i,j=1}^N e_{ij} \otimes e_{ji}$ and the superscript $t_b$ denotes transposition in the auxiliary space $b$. In particular, we have $H^-[1] = \Tr L^{\text{tot}-}$, which coincides with the defining Hamiltonian of the trigonometric spin RS model introduced in \cite{arutyunov_spin_2026} and generates at the classical level the equations of motion found by Krichever and Zabrodin \cite{krichever_spin_1995}. We remark that in terms of the 4d $\mathcal{N}=2$ necklace quiver gauge theory, the Hamiltonian $H^-[1]$ corresponds to the 't Hooft line which has charge $\square$ under all gauge nodes \cite{maruyoshi_wilsont_2021}.
+where $P = \sum_{i,j=1}^N e_{ij} \otimes e_{ji}$ and the superscript $t_b$ denotes transposition in the auxiliary space $b$. In particular, we have $H^-[1] = \Tr L^{\text{tot}-}$, which coincides with the defining Hamiltonian of the hyperbolic spin RS model introduced in \cite{arutyunov_spin_2026} and generates at the classical level the equations of motion found by Krichever and Zabrodin \cite{krichever_spin_1995}. We remark that in terms of the 4d $\mathcal{N}=2$ necklace quiver gauge theory, the Hamiltonian $H^-[1]$ corresponds to the 't Hooft line which has charge $\square$ under all gauge nodes \cite{maruyoshi_wilsont_2021}.
 
 The Hamiltonians \eqref{eq:traceFormula} can be rewritten in terms of the generalized Macdonald operators
 \begin{equation}\label{eq:macdonald}
@@ -946,7 +946,7 @@ where we make use of the $q$-numbers $[n]_q = \sum_{k=0}^{n-1} q^k$. This sugges
 \begin{equation}\label{eq:spectralCurve}
     : {\det(q^{\mp\ell/2} L^{\text{tot}\pm}+z)} : \, = \sum_{n=0}^N z^{N-n} S^\pm[n],
 \end{equation}
-where $::$ means that the $P_i^\alpha$ are normal ordered to the right of the $Q_i^\alpha$. Note that introducing a spectral parameter dependence in $L^{\text{tot}\pm}$ would turn equation \eqref{eq:spectralCurve} into the quantum spectral curve of the trigonometric spin RS model. Figure~\ref{fig:paths} illustrates the sum-over-paths interpretation of the Hamiltonians $S^\pm[n]$.
+where $::$ means that the $P_i^\alpha$ are normal ordered to the right of the $Q_i^\alpha$. Note that introducing a spectral parameter dependence in $L^{\text{tot}\pm}$ would turn equation \eqref{eq:spectralCurve} into the quantum spectral curve of the hyperbolic spin RS model. Figure~\ref{fig:paths} illustrates the sum-over-paths interpretation of the Hamiltonians $S^\pm[n]$.
 
 \begin{figure}[h]
     \centering
@@ -1029,7 +1029,7 @@ where $::$ means that the $P_i^\alpha$ are normal ordered to the right of the $Q
       \draw[-{Stealth[length=2mm]}, thick] (-1.25,-0.2) -- (-1.25,\yE+0.5)
         node[above] {$\rho\in\mathbb{Z}_\ell$};
     \end{tikzpicture}
-    \caption[The trigonometric Hamiltonians as sums-over-paths]{The Hamiltonians $S^\pm[n]$ are defined by a sum over sequences $I_0,\dots,I_{\ell-1}$ of subsets of $\{ 1,\dots,N \}$ with cardinality $n$. Such a sequence of subsets may be visualized as a collection of $n$ excitations traveling along non-intersecting paths as depicted above in the case $N=7$ and $n=3$. Such a path carries a $Q$-dependent amplitude and effects a $q$-shift in all of the variables $Q_i^\alpha$ where an excitation lives.}
+    \caption[The hyperbolic Hamiltonians as sums-over-paths]{The Hamiltonians $S^\pm[n]$ are defined by a sum over sequences $I_0,\dots,I_{\ell-1}$ of subsets of $\{ 1,\dots,N \}$ with cardinality $n$. Such a sequence of subsets may be visualized as a collection of $n$ excitations traveling along non-intersecting paths as depicted above in the case $N=7$ and $n=3$. Such a path carries a $Q$-dependent amplitude and effects a $q$-shift in all of the variables $Q_i^\alpha$ where an excitation lives.}
     \label{fig:paths}
 \end{figure}
 
@@ -1191,11 +1191,11 @@ where on the way we have used the identity $\underline R_{ba}^{\beta\alpha}(q)^{
 \end{align}
 which give the natural operator ordering for the operator form of the classical equations of motion by Krichever and Zabrodin \cite{krichever_spin_1995}.
 
-%\subsection{Schur quantization of the trigonometric spin Ruijsenaars--Schneider model}
+%\subsection{Schur quantization of the hyperbolic spin Ruijsenaars--Schneider model}
 
-\subsection{The reduced trigonometric spin Ruijsenaars--Schneider model}
+\subsection{The reduced hyperbolic spin Ruijsenaars--Schneider model}
 
-The quantum trigonometric spin Ruijsenaars--Schneider model discussed so far describes particles carrying spin degrees of freedom which are \emph{non-compact}\footnote{The term \emph{non-compact} is physics terminology which is used to describe the standard polynomial representation $\C[x]$ of $\mathfrak{sl}_2$ as opposed to the vector representation $\C^2$ of $\mathfrak{sl}_2$, which is called \emph{compact}.}. Specifically, the space on which the commuting Hamiltonians $S^\pm[n]$ of equation \eqref{eq:macdonald} naturally act is the following localization of the ring of Laurent polynomials
+The quantum hyperbolic spin Ruijsenaars--Schneider model discussed so far describes particles carrying spin degrees of freedom which are \emph{non-compact}\footnote{The term \emph{non-compact} is physics terminology which is used to describe the standard polynomial representation $\C[x]$ of $\mathfrak{sl}_2$ as opposed to the vector representation $\C^2$ of $\mathfrak{sl}_2$, which is called \emph{compact}.}. Specifically, the space on which the commuting Hamiltonians $S^\pm[n]$ of equation \eqref{eq:macdonald} naturally act is the following localization of the ring of Laurent polynomials
 \begin{equation}
     \C[Q^{\pm 1}]_\textup{loc} \coloneq \C[(Q_i^\alpha)^{\pm 1} \mid i \in \{ 1,\dots,N \}, \alpha \in \Z_\ell][(Q_i^\alpha-q^n Q_k^\alpha)^{-1} \mid i \neq k, n \in \Z].
 \end{equation}
@@ -1229,7 +1229,7 @@ In contrast, the paper \cite{lamers_spinruijsenaars_2022} defines an a priori di
 \begin{equation}\label{eq:phys_state_space}
     \C[X_1^{\pm 1},\dots,X_N^{\pm 1}] \otimes_{H_N} (\C^\ell)^{\otimes N},
 \end{equation}
-where the relative tensor product is taken with respect to certain left and right actions of the Hecke algebra $H_N$ of type $A_{N-1}$, see \cite[\S 3.1.1]{lamers_spinruijsenaars_2022} for details. The appearance of the per-particle state space $\C^\ell$ is interpreted as spin degrees of freedom which are \emph{compact}, \emph{i.e.}~valued in the vector representation $\C^\ell$. We now describe a reduction of our quantum trigonometric spin Ruijsenaars--Schneider model where each particle instead carries spin degrees of freedom valued in the vector representation $\C^\ell$.
+where the relative tensor product is taken with respect to certain left and right actions of the Hecke algebra $H_N$ of type $A_{N-1}$, see \cite[\S 3.1.1]{lamers_spinruijsenaars_2022} for details. The appearance of the per-particle state space $\C^\ell$ is interpreted as spin degrees of freedom which are \emph{compact}, \emph{i.e.}~valued in the vector representation $\C^\ell$. We now describe a reduction of our quantum hyperbolic spin Ruijsenaars--Schneider model where each particle instead carries spin degrees of freedom valued in the vector representation $\C^\ell$.
 
 \begin{definition}
     \begin{enumerate}[label=(\roman*)]
@@ -1326,7 +1326,7 @@ we find $\sigma_{\boldsymbol{\beta}}(\varphi_{\boldsymbol{\alpha}}(Q)) = \delta_
 \end{prop}
 
 \begin{definition}
-    The \emph{reduced quantum trigonometric spin Ruijsenaars--Schneider model} is defined on the reduced state space
+    The \emph{reduced quantum hyperbolic spin Ruijsenaars--Schneider model} is defined on the reduced state space
     \begin{equation}
         \mathcal{H}_\textup{red} \coloneq \C[X^{\pm 1}]_\textup{loc} \otimes (\C^\ell)^{\otimes N}
     \end{equation}

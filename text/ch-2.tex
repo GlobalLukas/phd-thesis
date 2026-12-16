@@ -903,7 +903,7 @@ We now restrict our attention to quiver gauge theories whose quiver is an ADE qu
 
 \subsection{$K$-theoretic and elliptic Coulomb branches}
 
-The BFN construction of Coulomb branches of 3d $\mathcal{N}=4$ gauge theories possesses natural trigonometric and elliptic deformations. Namely, instead of taking the equivariant Borel--Moore homology of the BFN space $R_{G,V}$, we can take the equivariant $K$-theory $K_{\tilde G}(-)$, or the equivariant elliptic Borel--Moore homology $E_{\tilde G}(-)$\footnote{Equivariant elliptic Borel--Moore homology takes values in quasi-coherent sheaves over the underlying elliptic curve rather than modules.}.
+The BFN construction of Coulomb branches of 3d $\mathcal{N}=4$ gauge theories possesses natural hyperbolic and elliptic deformations. Namely, instead of taking the equivariant Borel--Moore homology of the BFN space $R_{G,V}$, we can take the equivariant $K$-theory $K_{\tilde G}(-)$, or the equivariant elliptic Borel--Moore homology $E_{\tilde G}(-)$\footnote{Equivariant elliptic Borel--Moore homology takes values in quasi-coherent sheaves over the underlying elliptic curve rather than modules.}.
 
 \begin{definition}
     The \emph{quantized $K$-theoretic} and \emph{elliptic Coulomb branch algebras} are defined by
@@ -915,7 +915,7 @@ The BFN construction of Coulomb branches of 3d $\mathcal{N}=4$ gauge theories po
 
 \noindent The former case is well-studied, while the latter case is much less explored, since a fully workable definition of equivariant elliptic Borel--Moore homology is lacking. However, the description of Coulomb branches of quivers of (finite) type ADE in terms of the open zastava is known to generalize to the trigonometric and elliptic cases \cite{finkelberg_cluster_2018, finkelberg_elliptic_2022}, subject to announced but as-of-yet unpublished work of Perunov and Prikhodko in the elliptic case. The group of Yamashita \emph{et al.}~is also working in this direction.
 
-Physically speaking, the trigonometric and elliptic deformations describe the Coulomb branches of 4d $\mathcal{N}=2$ and 5d $\mathcal{N}=1$ gauge theories on the compactified spacetimes $\R^3 \times S^1$ and $\R^3 \times T^2$. The fields in the effective three-dimensional theory then consist of infinite towers of Kaluza--Klein modes (Fourier modes of the fields along $S^1$ or $T^2$) and summing over them yields periodic or doubly quasi-periodic---\emph{i.e.}~trigonometric or elliptic---functions, which are exactly the gauge covariant combinations of the fields under the large gauge group, as discussed in subsection~\ref{subsection:multiplets}.
+Physically speaking, the hyperbolic and elliptic deformations describe the Coulomb branches of 4d $\mathcal{N}=2$ and 5d $\mathcal{N}=1$ gauge theories on the compactified spacetimes $\R^3 \times S^1$ and $\R^3 \times T^2$. The fields in the effective three-dimensional theory then consist of infinite towers of Kaluza--Klein modes (Fourier modes of the fields along $S^1$ or $T^2$) and summing over them yields periodic or doubly quasi-periodic---\emph{i.e.}~hyperbolic or elliptic---functions, which are exactly the gauge covariant combinations of the fields under the large gauge group, as discussed in subsection~\ref{subsection:multiplets}.
 
 \begin{prop}[\cite{finkelberg_cluster_2018,finkelberg_elliptic_2022}, elliptic case unpublished]
 	Let $Q$ be a quiver of finite type ADE with dimension vector $N_\bullet$ and $G,V$ the corresponding complexified gauge group and matter representation.
@@ -925,23 +925,23 @@ Physically speaking, the trigonometric and elliptic deformations describe the Co
 		\operatorname{Spec} \mathfrak{C}^K \cong \mathring Z_Q^\textup{tri}, \qquad \operatorname{\underline{Spec}} \mathfrak{C}^\textup{ell} \cong \mathring Z_Q^\textup{ell},
 	\end{equation}		
 	where $\operatorname{\underline{Spec}}$ denotes the relative spectrum, and $\mathring Z_Q^\textup{tri}$ and $\mathring Z_Q^\textup{ell}$ are the trigonometric open zastava and the (compactified) elliptic (Coulomb) open zastava.
-	\item $\mathring Z_Q^\textup{tri}$ and $\mathring Z_Q^\textup{ell}$ have étale rational coordinates $\varphi_i^\alpha,u_i^{\alpha\pm}$ with $\alpha \in Q_0$ and $i=1,\dots,N_\alpha$ with Poisson brackets exactly as in equation \eqref{eq:etaleCoordsPB}, except that the rational structure functions $G_\textup{rat}^{\alpha \to \beta}(z)$, $G_\textup{rat}^{\alpha = \beta}(z)$, and $G_\textup{rat}^{\alpha \leftarrow \beta}(z)$ are replaced by their trigonometric and elliptic analogs
+	\item $\mathring Z_Q^\textup{tri}$ and $\mathring Z_Q^\textup{ell}$ have étale rational coordinates $\varphi_i^\alpha,u_i^{\alpha\pm}$ with $\alpha \in Q_0$ and $i=1,\dots,N_\alpha$ with Poisson brackets exactly as in equation \eqref{eq:etaleCoordsPB}, except that the rational structure functions $G_\textup{rat}^{\alpha \to \beta}(z)$, $G_\textup{rat}^{\alpha = \beta}(z)$, and $G_\textup{rat}^{\alpha \leftarrow \beta}(z)$ are replaced by their hyperbolic and elliptic analogs
     \begin{align}
-		G_\textup{tri}^{\alpha \to \beta}(z)
+		G_\textup{hyp}^{\alpha \to \beta}(z)
         &=
         \begin{cases}
-            -\cot(z-m^{\alpha\to\beta}), & \alpha\to\beta, \\
+            -\tfrac{1}{2}\coth(\tfrac{z-m^{\alpha\to\beta}}{2}), & \alpha\to\beta, \\
             0, & \textup{otherwise},
         \end{cases} \\
-		G_\textup{tri}^{\alpha = \beta}(z)
+		G_\textup{hyp}^{\alpha = \beta}(z)
         &=
         \begin{cases}
-            2\cot(z), \qquad \quad ~\ & \alpha=\beta, z \neq 0, \\
+            \coth(\tfrac{z}{2}), \qquad \quad ~\ & \alpha=\beta, z \neq 0, \\
             0, & \textup{otherwise},
         \end{cases} \\
-		G_\textup{tri}^{\alpha \leftarrow \beta}(z)
+		G_\textup{hyp}^{\alpha \leftarrow \beta}(z)
         &= \begin{cases}
-            -\cot(z-m^{\alpha\leftarrow\beta}), & \alpha\leftarrow\beta, \\
+            -\tfrac{1}{2}\coth(\tfrac{z-m^{\alpha\leftarrow\beta}}{2}), & \alpha\leftarrow\beta, \\
             0, & \textup{otherwise},
         \end{cases}
 	\end{align}
@@ -965,7 +965,7 @@ Physically speaking, the trigonometric and elliptic deformations describe the Co
             0, & \textup{otherwise},
         \end{cases}
 	\end{align}
-	respectively, and the $u_i^{\alpha\pm} u_i^{\alpha\mp}$-relations are obtained by replacing each linear factor $z$ by $\sin(z)$ and $\theta(z)$, respectively.
+	respectively, and the $u_i^{\alpha\pm} u_i^{\alpha\mp}$-relations are obtained by replacing each linear factor $z$ by $2\sinh(\tfrac{z}{2})$ and $\theta(z)$, respectively.\footnote{We use hyperbolic conventions adapted to the exponentiated variables $Q_i^\alpha = \exp(\varphi_i^\alpha)$. They arise from the elliptic ones by degenerating an elliptic curve with periods $2\pi\I$ and $2\pi\I\tau$, for which the normalized odd theta function is $2\pi\I\,\theta(z/2\pi\I)$ in terms of the theta function of appendix~\ref{app:ellipticFuncs}; in the limit $\tau \to \I\infty$ it tends to $2\sinh(\tfrac{z}{2})$, while its logarithmic derivative tends to $\tfrac{1}{2}\coth(\tfrac{z}{2})$. The trigonometric functions of the real form with imaginary $\varphi_i^\alpha$ are recovered by $\varphi_i^\alpha \mapsto 2\I\varphi_i^\alpha$, together with the same substitution for the masses and $\hbar$.}
 	\end{enumerate}
 \end{prop}
 
@@ -978,23 +978,23 @@ Physically speaking, the trigonometric and elliptic deformations describe the Co
 \end{remark}
 
 \begin{definition}
-    The \emph{abelianized quantized $K$-theoretic and elliptic Coulomb branch algebras of the necklace quiver}, respectively denoted by ${}^\textup{ab}\mathfrak{C}_\hbar^K$ and ${}^\textup{ab}\mathfrak{C}_\hbar^\textup{ell}$, are generated by $u_i^{\alpha\pm}$ and meromorphic functions in $\varphi_i^\alpha$ for $i=1,\dots,N$ and $\alpha \in \Z_\ell$ subject to the relations \eqref{eq:QuantCBRel} except that the rational quantum structure functions $g_\textup{rat}^{\alpha \to \beta}(z)$, $g_\textup{rat}^{\alpha = \beta}(z)$, and $g_\textup{rat}^{\alpha \leftarrow \beta}(z)$ are replaced by their trigonometric and elliptic analogs
+    The \emph{abelianized quantized $K$-theoretic and elliptic Coulomb branch algebras of the necklace quiver}, respectively denoted by ${}^\textup{ab}\mathfrak{C}_\hbar^K$ and ${}^\textup{ab}\mathfrak{C}_\hbar^\textup{ell}$, are generated by $u_i^{\alpha\pm}$ and meromorphic functions in $\varphi_i^\alpha$ for $i=1,\dots,N$ and $\alpha \in \Z_\ell$ subject to the relations \eqref{eq:QuantCBRel} except that the rational quantum structure functions $g_\textup{rat}^{\alpha \to \beta}(z)$, $g_\textup{rat}^{\alpha = \beta}(z)$, and $g_\textup{rat}^{\alpha \leftarrow \beta}(z)$ are replaced by their hyperbolic and elliptic analogs
     \begin{align}
-		g_\textup{tri}^{\alpha \to \beta}(z)
+		g_\textup{hyp}^{\alpha \to \beta}(z)
         &=
         \begin{cases}
-            \frac{\sin(z-m^{\alpha\to\beta}-\hbar)}{\sin(z-m^{\alpha\to\beta})}, & \alpha\to\beta, \\
+            \frac{\sinh(\frac{1}{2}(z-m^{\alpha\to\beta}-\hbar))}{\sinh(\frac{1}{2}(z-m^{\alpha\to\beta}))}, & \alpha\to\beta, \\
             1, & \textup{otherwise},
         \end{cases} \\
-		g_\textup{tri}^{\alpha = \beta}(z)
+		g_\textup{hyp}^{\alpha = \beta}(z)
         &=
         \begin{cases}
-            \frac{\sin(z+\hbar)}{\sin(z-\hbar)}, \qquad & \alpha=\beta, z \neq 0, \\
+            \frac{\sinh(\frac{1}{2}(z+\hbar))}{\sinh(\frac{1}{2}(z-\hbar))}, \qquad & \alpha=\beta, z \neq 0, \\
             1, & \textup{otherwise},
         \end{cases} \\
-		g_\textup{tri}^{\alpha \leftarrow \beta}(z)
+		g_\textup{hyp}^{\alpha \leftarrow \beta}(z)
         &= \begin{cases}
-            \frac{\sin(z-m^{\alpha \leftarrow \beta})}{\sin(z-m^{\alpha \leftarrow \beta}+\hbar)}, & \alpha\leftarrow\beta, \\
+            \frac{\sinh(\frac{1}{2}(z-m^{\alpha \leftarrow \beta}))}{\sinh(\frac{1}{2}(z-m^{\alpha \leftarrow \beta}+\hbar))}, & \alpha\leftarrow\beta, \\
             1, & \textup{otherwise},
         \end{cases}
 	\end{align}
@@ -1018,25 +1018,25 @@ Physically speaking, the trigonometric and elliptic deformations describe the Co
             1, & \textup{otherwise},
         \end{cases}
 	\end{align}
-    respectively, and the $u_i^{\alpha\pm} u_i^{\alpha\mp}$-relations are obtained by replacing each linear factor $z$ by $\sin(z)$ and $\theta(z)$, respectively.
+    respectively, and the $u_i^{\alpha\pm} u_i^{\alpha\mp}$-relations are obtained by replacing each linear factor $z$ by $2\sinh(\tfrac{z}{2})$ and $\theta(z)$, respectively.
 \end{definition}
 
 \begin{remark}
-    In the $K$-theoretic case, we write $Q_i^\alpha \coloneq \exp(2 \I \varphi_i^\alpha)$, $q \coloneq \exp(2\I \hbar)$, as well as $\mu^{\alpha\to\beta} \coloneq \exp(2\I m^{\alpha\to\beta})$ and $\mu^{\beta\leftarrow\alpha} \coloneq \exp(2\I m^{\beta\leftarrow\alpha}) = (\mu^{\alpha\to\beta})^{-1}$. In this parametrization with $Q \coloneq \exp(2\I z)$, the quantum structure functions become
+    In the $K$-theoretic case, we write $Q_i^\alpha \coloneq \exp(\varphi_i^\alpha)$, $q \coloneq \exp(\hbar)$, as well as $\mu^{\alpha\to\beta} \coloneq \exp(m^{\alpha\to\beta})$ and $\mu^{\beta\leftarrow\alpha} \coloneq \exp(m^{\beta\leftarrow\alpha}) = (\mu^{\alpha\to\beta})^{-1}$. In this parametrization with $Q \coloneq \exp(z)$, the quantum structure functions become
     \begin{align}
-		g_\textup{tri}^{\alpha \to \beta}(Q)
+		g_\textup{hyp}^{\alpha \to \beta}(Q)
         &=
         \begin{cases}
             \frac{q^{-1/2} Q-q^{1/2} \mu^{\alpha\to\beta}}{Q-\mu^{\alpha\to\beta}}, & \alpha\to\beta, \\
             1, & \textup{otherwise},
         \end{cases} \\
-		g_\textup{tri}^{\alpha = \beta}(Q)
+		g_\textup{hyp}^{\alpha = \beta}(Q)
         &=
         \begin{cases}
             \frac{q Q-1}{Q-q}, \qquad \quad \ & \alpha=\beta, z \neq 0, \\
             1, & \textup{otherwise},
         \end{cases} \\
-		g_\textup{tri}^{\alpha \leftarrow \beta}(Q)
+		g_\textup{hyp}^{\alpha \leftarrow \beta}(Q)
         &= \begin{cases}
             \frac{Q-\mu^{\alpha\leftarrow\beta}}{q^{1/2} Q-q^{-1/2} \mu^{\alpha\leftarrow\beta}}, & \alpha\leftarrow\beta, \\
             1, & \textup{otherwise},
@@ -1044,28 +1044,28 @@ Physically speaking, the trigonometric and elliptic deformations describe the Co
 	\end{align}
     and the classical structure functions become
     \begin{align}
-		G_\textup{tri}^{\alpha \to \beta}(Q)
+		G_\textup{hyp}^{\alpha \to \beta}(Q)
         &=
         \begin{cases}
-            -\I \frac{Q+\mu^{\alpha\to\beta}}{Q-\mu^{\alpha\to\beta}}, & \alpha\to\beta, \\
+            -\frac{1}{2} \frac{Q+\mu^{\alpha\to\beta}}{Q-\mu^{\alpha\to\beta}}, & \alpha\to\beta, \\
             0, & \textup{otherwise},
         \end{cases} \\
-		G_\textup{tri}^{\alpha = \beta}(Q)
+		G_\textup{hyp}^{\alpha = \beta}(Q)
         &=
         \begin{cases}
-            2\I \frac{Q+1}{Q-1}, \quad \ \ & \alpha=\beta, \\
+            \frac{Q+1}{Q-1}, \quad \ \ & \alpha=\beta, \\
             0, & \textup{otherwise},
         \end{cases} \\
-		G_\textup{tri}^{\alpha \leftarrow \beta}(Q)
+		G_\textup{hyp}^{\alpha \leftarrow \beta}(Q)
         &= \begin{cases}
-            -\I \frac{Q+\mu^{\alpha\leftarrow\beta}}{Q-\mu^{\alpha\leftarrow\beta}}, & \alpha\leftarrow\beta, \\
+            -\frac{1}{2} \frac{Q+\mu^{\alpha\leftarrow\beta}}{Q-\mu^{\alpha\leftarrow\beta}}, & \alpha\leftarrow\beta, \\
             0, & \textup{otherwise}.
         \end{cases}
 	\end{align}
     The commutation relations of the quantized $K$-theoretic Coulomb branch algebra then read
     \begin{equation}
         [Q_i^\alpha,Q_j^\beta] = 0, \quad u_i^{\alpha\pm} Q_j^\beta = q^{\pm\delta_{ij} \delta^{\alpha\beta}} Q_j^\beta u_i^{\alpha\pm}, \quad
-        u_i^{\alpha\pm} u_j^{\beta\pm} = g_\textup{tri}^{\alpha\beta}(Q_i^\alpha/Q_j^\beta)^{\mp1} u_j^{\beta\pm} u_i^{\alpha\pm},
+        u_i^{\alpha\pm} u_j^{\beta\pm} = g_\textup{hyp}^{\alpha\beta}(Q_i^\alpha/Q_j^\beta)^{\mp1} u_j^{\beta\pm} u_i^{\alpha\pm},
     \end{equation}
     together with the $u_i^{\alpha+} u_i^{\alpha-}$ relations. The relations between the $u_i^{\alpha-}$ reproduce \cite[remark 2.10]{tsymbaliuk_difference_2023}.
 \end{remark}
@@ -1076,7 +1076,7 @@ Physically speaking, the trigonometric and elliptic deformations describe the Co
 
 \subsection{GKLO difference operator representation}\label{sec:GKLO}
 
-The quantized elliptic Coulomb branch algebra of the necklace quiver has a difference operator representation on functions in the coordinates $\varphi_i^\alpha$. In the rational and trigonometric degenerations, this representation is nothing but the GKLO representation \cite{gerasimov_class_2005,gerasimov_class_2005-1} and was explicitly identified with the difference operator representation of the BFN Coulomb branch algebras described in proposition~\ref{prop:CB_GKLO} in \cite{braverman_coulomb_2018,finkelberg_multiplicative_2019,finkelberg_shifted_2019}.
+The quantized elliptic Coulomb branch algebra of the necklace quiver has a difference operator representation on functions in the coordinates $\varphi_i^\alpha$. In the rational and hyperbolic degenerations, this representation is nothing but the GKLO representation \cite{gerasimov_class_2005,gerasimov_class_2005-1} and was explicitly identified with the difference operator representation of the BFN Coulomb branch algebras described in proposition~\ref{prop:CB_GKLO} in \cite{braverman_coulomb_2018,finkelberg_multiplicative_2019,finkelberg_shifted_2019}.
 
 \begin{prop}[GKLO representation]
     Let $\mathcal{R}$ be the algebra of meromorphic functions in the variables $\varphi_i^\alpha$ for $i=1,\dots,N$ and $\alpha \in \Z_\ell$. Let $P_i^\alpha \coloneq \exp(\hbar \frac{\partial}{\partial \varphi_i^\alpha})$ be the $\hbar$-shift operator in the variable $\varphi_i^\alpha$ and let
