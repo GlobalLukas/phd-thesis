@@ -336,7 +336,6 @@ The rescaling $\hat a_i^\alpha \coloneq a_i^\alpha/\sum_\rho a_i^\rho, \hat c_i^
 \end{align}
 \end{corollary}
 
-
 \section{Hyperbolic spin Ruijsenaars--Schneider model from 4d $\mathcal{N}=2$ gauge theory}
 
 For the hyperbolic case, we proceed in essentially the same way, starting with the GKLO representation of the abelianized $K$-theoretic Coulomb branch algebra ${}^\textup{ab} \mathfrak{C}^K$. We will use essentially the same notation as in the rational case for this section, as no confusion should arise. We further set
@@ -442,7 +441,7 @@ where we have used the matrices from \cite{arutyunov_quantum_2019}, except that 
 \begin{corollary}
     The total $L$-operators satisfy
     \begin{equation}
-        \{ L_1^{\textup{tot}\pm}, L_2^{\textup{tot}\pm} \} = \pm \big( r^0 L_1^{\textup{tot}\pm} L_2^{\textup{tot}\pm} - L_1^{\textup{tot}\pm} L_2^{\textup{tot}\pm} \underline r^0 + L_1^{\textup{tot}\pm} \bar r_{21}^0 L_2^{\textup{tot}\pm} - L_2^{\textup{tot}\pm} \bar r^0 L_1^{\textup{tot}\pm} \big),
+        \{ L_1^{\textup{tot}\pm}, L_2^{\textup{tot}\pm} \} = \pm ( r^0 L_1^{\textup{tot}\pm} L_2^{\textup{tot}\pm} - L_1^{\textup{tot}\pm} L_2^{\textup{tot}\pm} \underline r^0 + L_1^{\textup{tot}\pm} \bar r_{21}^0 L_2^{\textup{tot}\pm} - L_2^{\textup{tot}\pm} \bar r^0 L_1^{\textup{tot}\pm} ),
     \end{equation}
     which reproduces the Poisson bracket of the Lax matrix from \cite{arutyunov_quantum_2019}.
 \end{corollary}
@@ -460,9 +459,9 @@ where we have used the matrices from \cite{arutyunov_quantum_2019}, except that 
 \end{corollary}
 
 \begin{prop}
-    The Hamiltonians $H^-[n]$ are central in the classical limit of the quantum affine algebra:
+    The Hamiltonians $H^\pm[n]$ are central in the classical limit of the quantum affine algebra:
     \begin{equation}
-        \{ H^-[n], E^\alpha \} = 0, \qquad \{ H^-[n], F^\alpha \} = 0, \qquad \{ H^-[n], K^\alpha \} = 0.
+        \{ H^\pm[n], E^\alpha \} = 0, \qquad \{ H^\pm[n], F^\alpha \} = 0, \qquad \{ H^\pm[n], K^\alpha \} = 0.
     \end{equation}
 \end{prop}
 
@@ -501,7 +500,7 @@ for $\alpha=0,\dots,\ell-1$. Notice again that $a_i^0 = 1$ for $i=1,\dots,N$.
 \begin{lemma}\label{lemma:hypLOp}
     The total $L$-operator can be written as
     \begin{equation}
-    L_{ij}^{\textup{tot}-} = \frac{\sum_{\rho=0}^{\ell-1} a_i^\rho c_j^\rho}{1-t Q_j^0/Q_i^0}.
+    L_{ij}^{\textup{tot}-} = \frac{\sum_{\rho \in \Z_\ell} a_i^\rho c_j^\rho}{1-t Q_j^0/Q_i^0}.
 \end{equation}
 \end{lemma}
 
@@ -520,7 +519,7 @@ for $\alpha=0,\dots,\ell-1$. Notice again that $a_i^0 = 1$ for $i=1,\dots,N$.
 \end{proof}
 
 \begin{theorem}
-The time evolution under the Hamiltonian $H \coloneq (1-t) H^-[1]$ reproduces the equations of motion \eqref{eq:eoms} with the identification $Q_i^0 = \exp(x_i)$, $t = \exp(\eta)$, matching $\mu^{\alpha\to\alpha+1} = \exp(m^{\alpha\to\alpha+1})$, and the hyperbolic potential $V(z) = \tfrac{1}{2}\coth(\tfrac{z}{2})-\tfrac{1}{2}\coth(\tfrac{z-\eta}{2})$.
+The time evolution under the Hamiltonian $H \coloneq (1-t) H^-[1]$ reproduces the equations of motion \eqref{eq:eoms} with the identification $Q_i^0 = \exp(x_i)$, $t = \exp(\eta)$, and the hyperbolic potential $V(z) = \tfrac{1}{2}\coth(\tfrac{z}{2})-\tfrac{1}{2}\coth(\tfrac{z-\eta}{2})$.
 \end{theorem}
 
 \begin{proof}
@@ -557,7 +556,7 @@ The time evolution under the Hamiltonian $H \coloneq (1-t) H^-[1]$ reproduces th
     \end{align}
     where
     \begin{equation}
-        \tilde L_{ij}^{\textup{tot}-} = \frac{\sum_{\rho=0}^{\ell-1} a_i^\rho c_j^\rho}{Q_i^0/(t Q_j^0)-1}.
+        \tilde L_{ij}^{\textup{tot}-} = \frac{\sum_{\rho\in\Z_\ell} a_i^\rho c_j^\rho}{Q_i^0/(t Q_j^0)-1}.
     \end{equation}
 \end{prop}
 
@@ -600,7 +599,7 @@ The time evolution under the Hamiltonian $H \coloneq (1-t) H^-[1]$ reproduces th
     \def\a{\alpha}
     \def\b{\beta}
     \def\sgn{\rm sgn}
-    The rescaling $\hat a_i^\alpha \coloneq a_i^\alpha/\sum_\rho a_i^\rho, \hat c_i^\alpha \coloneq c_i^\alpha \sum_\rho a_i^\rho, \hat{ \tilde{L}}_{ij}^{\textup{tot}-} \coloneq \frac{\sum_\rho \hat a_i^\rho \hat c_j^\rho}{Q_i^0/(t Q_j^0)-1}$ reproduces the Poisson brackets from \cite{arutyunov_hyperbolic_2020, fairon_compatible_2026}:
+    The rescaling $\hat a_i^\alpha \coloneq a_i^\alpha/\sum_\rho a_i^\rho, \hat c_i^\alpha \coloneq c_i^\alpha \sum_\rho a_i^\rho, \hat{ \tilde{L}}_{ij}^{\textup{tot}-} \coloneq \frac{\sum_{\rho \in \Z_\ell} \hat a_i^\rho \hat c_j^\rho}{Q_i^0/(t Q_j^0)-1}$ reproduces the Poisson brackets from \cite{arutyunov_hyperbolic_2020, fairon_compatible_2026}:
     \begin{align}
             \{ Q_i^0, \hat a_j^\alpha \} ={}& 0, \qquad \{ Q_i^0, \hat c_j^\alpha \} = \delta_{ij} Q_i^0 \hat c_j^\alpha, \nonumber \\[4pt]
             \{\hat{a}_i^{\a},\hat{a}_j^{\b} \}
@@ -625,7 +624,7 @@ The time evolution under the Hamiltonian $H \coloneq (1-t) H^-[1]$ reproduces th
 
 In this section, we give supplementary Poisson brackets of certain variables introduced in \cite{arutyunov_hamiltonian_1998}:
 \begin{equation}
-    S_i^{\alpha\beta} \coloneq c_i^\alpha a_i^\beta, \qquad f_{ij} \coloneq \sum_{\rho=0}^{\ell-1} a_i^\rho c_j^\rho.
+    S_i^{\alpha\beta} \coloneq c_i^\alpha a_i^\beta, \qquad f_{ij} \coloneq \sum_{\rho\in\Z_\ell} a_i^\rho c_j^\rho.
 \end{equation}
 The variables $S_i^{\alpha\beta}$ were dubbed \emph{quantum current} in \cite{arutyunov_quantized_2026} due to the form of their quantum commutation relations, which are similar to the commutation relations of the quantum current defined in \cite{reshetikhin_central_1990}. The variables $f_{ij}$ are the \emph{collective spin variables}. They Poisson-commute with $Q_i^0$ according to
 \begin{eqnarray}
@@ -683,12 +682,10 @@ we quantize this algebra. As in the classical case, we label the $L$-operators b
 \end{align}
 and we use the products $L^{\alpha\to\beta}$ and $L^{\beta\leftarrow\alpha}$ for $\alpha \leq \beta$ as in the classical case.
 \todo{[TODO: Compare with the classical $L$-operators of section \ref{sec:hypEoms} (at $q=1$, $L^{\alpha\to\alpha+1}$ reduces to $-\tilde L^{\alpha\to\alpha+1}$ of section \ref{sec:hypEoms}; $\tilde L$ is $\mu Q^{-1} L Q$ classically and $\mu^{-1} Q L Q^{-1}$ here; $H^-[1]$ vs.\ $(1-t)\Tr L^{\textup{tot}-}$). Reconcile conventions.]} 
-In \cite{arutyunov_spin_2026} it was shown that 
-the Poisson brackets of the classical counterparts of these $L$-operators are quadratic in the $L$-operators and can be written in terms of classical $r$-matrices. Assuming the operator ordering prescribed by equations \eqref{eq:LmOp} and \eqref{eq:LpOp}, and using the notation $\alpha \rightleftarrows \alpha\pm1$ of the classical case, we obtain the commutation relations
+In \cite{arutyunov_spin_2026} it was shown that  the Poisson brackets of the classical counterparts of these $L$-operators are quadratic in the $L$-operators and can be written in terms of classical $r$-matrices. Assuming the operator ordering prescribed by equations \eqref{eq:LmOp} and \eqref{eq:LpOp}, and using the notation $\alpha \rightleftarrows \alpha\pm1$ of the classical case, we obtain the commutation relations
 \begin{equation}\label{eq:oneSiteLAlg}
     \begin{aligned}
-        &R_{12}^{\alpha\beta}(q^{\pm1}) L_2^{\beta\rightleftarrows\beta\pm1} \bar R_{12}^{\beta\pm1,\alpha}(q^{\pm1})^{-1} L_1^{\alpha\rightleftarrows\alpha\pm1} \\
-        &\qquad = L_1^{\alpha\rightleftarrows\alpha\pm1} \bar R_{21}^{\beta,\alpha\pm1}(q^{\pm1})^{-1} L_2^{\beta\rightleftarrows\beta\pm1} \underline R_{12}^{\alpha\pm1,\beta\pm1}(q^{\pm1}).
+        R_{12}^{\alpha\beta}(q^{\pm1}) L_2^{\beta\rightleftarrows\beta\pm1} \bar R_{12}^{\beta\pm1,\alpha}(q^{\pm1})^{-1} L_1^{\alpha\rightleftarrows\alpha\pm1} = L_1^{\alpha\rightleftarrows\alpha\pm1} \bar R_{21}^{\beta,\alpha\pm1}(q^{\pm1})^{-1} L_2^{\beta\rightleftarrows\beta\pm1} \underline R_{12}^{\alpha\pm1,\beta\pm1}(q^{\pm1}).
     \end{aligned}
 \end{equation}
 These relations provide a quantization of the aforementioned Poisson brackets.
@@ -935,7 +932,7 @@ This repeats the known pattern of the spinless trigonometric RS model.
 
 \subsection{Quantum loop algebra}\label{sec:quantumLoopAlg}
 
-In this section, we exhibit a quantum loop algebra structure inside the $K$-theoretic Coulomb branch algebra. As discussed in the introduction, the general theory of \cite[appendix B]{braverman_coulomb_2018} and the technology developed in \cite{tsymbaliuk_difference_2023} suggest that the $K$-theoretic Coulomb branch of the necklace quiver should be identified with the $N$-truncated quantum toroidal algebra $U_{q,t}^{(N)}(\ddot{\mathfrak{gl}}_\ell)$. Specializing to zero central charge, the quantum toroidal algebra has two subalgebras isomorphic to the $N$-truncated quantum loop algebra $U_q^{(N)}(\dot{\mathfrak{gl}}_\ell)$, called \emph{horizontal} and \emph{vertical}. Here, we exhibit the horizontal quantum loop subalgebra.
+In this section, we exhibit a quantum loop algebra structure inside the $K$-theoretic Coulomb branch algebra. The general theory of \cite[appendix B]{braverman_coulomb_2018} and the technology developed in \cite{tsymbaliuk_difference_2023} suggest that the $K$-theoretic Coulomb branch of the necklace quiver should be identified with the $N$-truncated quantum toroidal algebra $U_{q,t}^{(N)}(\ddot{\mathfrak{gl}}_\ell)$. Specializing to zero central charge, the quantum toroidal algebra has two subalgebras isomorphic to the $N$-truncated quantum loop algebra $U_q^{(N)}(\dot{\mathfrak{gl}}_\ell)$, called \emph{horizontal} and \emph{vertical}. Here, we exhibit the horizontal quantum loop subalgebra.
 
 The quantum loop algebra $U_q(\dot{\mathfrak{gl}}_\ell)$ has various useful presentations. Firstly, it may be presented in the Drinfeld--Jimbo generators
 \begin{equation}
@@ -1239,11 +1236,10 @@ we find $\sigma_{\boldsymbol{\beta}}(\varphi_{\boldsymbol{\alpha}}(Q)) = \delta_
 
 \subsection{$L$-operator algebra}\label{sec:ellLOpAlg}
 
-In the elliptic case, the $L$-operators acquire a spectral parameter $z \in \C$. We use the odd theta function $\theta(z)$, the Kronecker function $\Phi(z,u)$ and their conventions from appendix \ref{app:ellipticFuncs}, including $\Phi(z,0) = \Phi(0,z) \coloneq E_1(z)$, and we work in the quantized elliptic Coulomb branch algebra with its GKLO representation \eqref{eq:ell_GKLO_rep}. As in the rational and hyperbolic cases, the $L$-operators are labeled by the arrows of the necklace quiver read in either direction, and their rows and columns are labeled by the color indices of the node on the left and on the right of the arrow, respectively. To every such arrow, we associate the \emph{dynamical inhomogeneity}
+In the elliptic case, the $L$-operators acquire a spectral parameter $z \in \C$. As in the rational and hyperbolic cases, the $L$-operators are labeled by the arrows of the necklace quiver. To every such arrow, we associate the \emph{dynamical inhomogeneity}
 \begin{equation}
-    \Delta^{\alpha\to\alpha+1} \coloneq \sum_{i=1}^N (\varphi_i^\alpha - \varphi_i^{\alpha+1}), \qquad \Delta^{\alpha+1\leftarrow\alpha} \coloneq -\Delta^{\alpha\to\alpha+1},
+    \Delta^{\alpha\to\alpha+1} \coloneq \sum_{i=1}^N (\varphi_i^\alpha - \varphi_i^{\alpha+1}), \qquad \Delta^{\alpha+1\leftarrow\alpha} \coloneq -\Delta^{\alpha\to\alpha+1}.
 \end{equation}
-\emph{i.e.}\ the sum of the $\varphi_i$ of the node on the left minus the sum of the $\varphi_i$ of the node on the right.
 
 \begin{definition}
     The one-site $L$-operators $L^{\alpha\to\alpha+1}(z)$ and $L^{\alpha+1\leftarrow\alpha}(z)$ are the $N \times N$-matrices with coefficients
@@ -1267,37 +1263,21 @@ The $R$-matrix $\underline R^{\alpha\beta}(z;\hbar)$ is Felder's elliptic dynami
 \end{equation}
 
 \begin{prop}\label{prop:ellLOpAlg}
-    Using the notation $\alpha \rightleftarrows \alpha\pm1$ of section \ref{sec:ratLOpAlg} and writing $\Delta_\pm^\alpha \coloneq \Delta^{\alpha\rightleftarrows\alpha\pm1}$, the one-site $L$-operators satisfy the commutation relations
+    The one-site $L$-operators satisfy the commutation relations
     \begin{equation}\label{eq:ellLOpAlg}
         \begin{aligned}
-            &R_{12}^{\alpha\beta}(z+\Delta_\pm^\alpha,w+\Delta_\pm^\beta;\pm\hbar) L_2^{\beta\rightleftarrows\beta\pm1}(w) \bar R_{12}^{\beta\pm1,\alpha}(z+\Delta_\pm^\alpha;\pm\hbar)^{-1} L_1^{\alpha\rightleftarrows\alpha\pm1}(z) \\
-            &\qquad = L_1^{\alpha\rightleftarrows\alpha\pm1}(z) \bar R_{21}^{\beta,\alpha\pm1}(w+\Delta_\pm^\beta;\pm\hbar)^{-1} L_2^{\beta\rightleftarrows\beta\pm1}(w) \underline R_{12}^{\alpha\pm1,\beta\pm1}(z-w;\pm\hbar),
+            &R_{12}^{\alpha\beta}(z+\Delta^{\alpha \rightleftarrows \alpha \pm 1},w+\Delta^{\beta \rightleftarrows \beta \pm 1};\pm\hbar) L_2^{\beta\rightleftarrows\beta\pm1}(w) \bar R_{12}^{\beta\pm1,\alpha}(z+\Delta^{\alpha \rightleftarrows \alpha \pm 1};\pm\hbar)^{-1} L_1^{\alpha\rightleftarrows\alpha\pm1}(z) \\
+            &\qquad = L_1^{\alpha\rightleftarrows\alpha\pm1}(z) \bar R_{21}^{\beta,\alpha\pm1}(w+\Delta^{\beta \rightleftarrows \beta \pm 1};\pm\hbar)^{-1} L_2^{\beta\rightleftarrows\beta\pm1}(w) \underline R_{12}^{\alpha\pm1,\beta\pm1}(z-w;\pm\hbar),
         \end{aligned}
     \end{equation}
     where $1$ and $2$ label auxiliary spaces.
 \end{prop}
 
 \begin{remark}
-    The relations for arrows of the form $\alpha+1\leftarrow\alpha$ follow from those for arrows of the form $\alpha\to\alpha+1$ by means of the reflection of remark \ref{rem:reflection}. Indeed, the reflection maps $L^{-\alpha-1\to-\alpha}(z)$ to $L^{\alpha+1\leftarrow\alpha}(-z)$, where the masses are relabeled as in remark \ref{rem:reflection}, and the $R$-matrices are invariant under the simultaneous sign flip of $z$, $w$, $\varphi_i^\alpha$ and $\hbar$, since $\theta$ is odd.
+    The relations for arrows of the form $\alpha \leftarrow \alpha-1$ follow from those for arrows of the form $\alpha\to\alpha+1$ by means of the reflection automorphism of remark \ref{rem:reflection}. Indeed, the reflection automorphism maps $L^{-\alpha-1\to-\alpha}(z)$ to $L^{\alpha+1\leftarrow\alpha}(-z)$, where the masses are relabeled as in remark \ref{rem:reflection}, and the $R$-matrices are invariant under the simultaneous reflection of $z$, $w$, $\varphi_i^\alpha$ and $\hbar$.
 \end{remark}
 
-\begin{remark}
-    After rescaling the periods of the elliptic curve such that $\theta(z)$ degenerates to $2\sinh(\tfrac{z}{2})$, the limit $z \to +\infty$ yields $L^{\alpha\rightleftarrows\alpha\pm1}(z) \to q^{\pm1/2} L^{\alpha\rightleftarrows\alpha\pm1}$ with the hyperbolic $L$-operators \eqref{eq:LmOp} and \eqref{eq:LpOp}. In the limit $z,w \to +\infty$ with $w-z \to +\infty$, the $R$-matrices $R^{\alpha\beta}(z,w;\pm\hbar)$, $\bar R^{\alpha\beta}(z;\pm\hbar)$ and $\underline R^{\alpha\beta}(z-w;\pm\hbar)$ degenerate to the $R$-matrices $R^{\alpha\beta}(q^{\pm1})$, $\bar R^{\alpha\beta}(q^{\pm1})$ and $\underline R^{\alpha\beta}(q^{\pm1})$ of section \ref{sec:LOpAlgebra}, and the relations \eqref{eq:ellLOpAlg} degenerate to the relations \eqref{eq:oneSiteLAlg}.
-\end{remark}
-
-\begin{prop}\label{prop:ellLInv}
-    Let $P^\alpha \coloneq \operatorname{diag}(P_1^\alpha,\dots,P_N^\alpha)$ be the diagonal matrix of the $\hbar$-shift operators $P_i^\alpha = \exp(\hbar \frac{\partial}{\partial \varphi_i^\alpha})$ of the GKLO representation \eqref{eq:ell_GKLO_rep}. In this representation, the one-site $L$-operator $L^{\alpha\to\alpha+1}(z)$ is invertible, and its two-sided inverse is given by
-    \begin{equation}\label{eq:ellLInv}
-        L^{\alpha\to\alpha+1}(z)^{-1} = P^{\alpha+1} \, L^{\alpha+1\leftarrow\alpha}\big(z + N m^{\alpha\to\alpha+1} + \Delta^{\alpha\to\alpha+1}\big) \, (P^\alpha)^{-1},
-    \end{equation}
-    where $\Delta^{\alpha\to\alpha+1}$ in the argument is understood to stand to the left of all shift operators, so that the first argument of $\Phi$ in $L^{\alpha+1\leftarrow\alpha}$ becomes $z + N m^{\alpha\to\alpha+1}$.
-\end{prop}
-
-\begin{proof}
-    Moving all shift operators to the right, both products $L^{\alpha\to\alpha+1}(z) L^{\alpha\to\alpha+1}(z)^{-1}$ and $L^{\alpha\to\alpha+1}(z)^{-1} L^{\alpha\to\alpha+1}(z)$ become products of the elliptic Cauchy matrices $\big[ \Phi(\lambda, a_j-b_i) \big]_{ij}$ with diagonal matrices of functions. The claim then follows from the inversion formula for the elliptic Cauchy matrix.
-\end{proof}
-
-\section{Class $\mathcal{S}_k$ and the elliptic spin Ruijsenaars--Schneider model}
+\subsection{Class $\mathcal{S}_k$ and the elliptic spin Ruijsenaars--Schneider model}
 
 \section{Brane construction}\label{sec:branes}
 
