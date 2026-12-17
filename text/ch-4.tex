@@ -81,23 +81,29 @@ and we check that they satisfy the relations of the classical limit of the affin
 
 Our goal is to exhibit ${}^\textup{ab} \mathfrak{C}$ as the Poisson algebra of the rational spin RS model. To make such a connection, it is useful to have an $L$-operator algebra at our disposal.
 
+Like the bifundamental masses $m^{\alpha\to\alpha+1}$ and $m^{\alpha+1\leftarrow\alpha} = -m^{\alpha\to\alpha+1}$, the $L$-operators are labeled by the arrows of the necklace quiver, read in either direction. The rows of an $L$-operator are labeled by the color indices of the node on the left of the arrow and its columns by those of the node on the right.
+
 \begin{definition}
-    Introduce the one-site $L$-operators $L^{\alpha\pm}$, which are $N \times N$-matrices with coefficients
+    Introduce the one-site $L$-operators $L^{\alpha\to\alpha+1}$ and $L^{\alpha+1\leftarrow\alpha}$, which are $N \times N$-matrices with coefficients
     \begin{equation}
-        L_{ij}^{\alpha-} \coloneq \frac{u_j^{\alpha+1,-}}{\varphi_j^{\alpha+1}-\varphi_i^\alpha+m^{\alpha\to\alpha+1}}, \qquad
-        L_{ij}^{\alpha+} \coloneq \frac{u_j^{\alpha+}}{\varphi_j^{\alpha}-\varphi_i^{\alpha+1}-m^{\alpha\to\alpha+1}}.
+        L_{ij}^{\alpha\to\alpha+1} \coloneq \frac{u_j^{\alpha+1,-}}{\varphi_j^{\alpha+1}-\varphi_i^\alpha+m^{\alpha\to\alpha+1}}, \qquad
+        L_{ij}^{\alpha+1\leftarrow\alpha} \coloneq \frac{u_j^{\alpha+}}{\varphi_j^{\alpha}-\varphi_i^{\alpha+1}+m^{\alpha+1\leftarrow\alpha}}.
     \end{equation}
-    as well as the total $L$-operator
+    For integers $\alpha \leq \beta$, with node labels read modulo $\ell$, we write
+    \begin{equation}
+        L^{\alpha\to\beta} \coloneq L^{\alpha\to\alpha+1} \cdots L^{\beta-1\to\beta}, \qquad L^{\beta\leftarrow\alpha} \coloneq L^{\beta\leftarrow\beta-1} \cdots L^{\alpha+1\leftarrow\alpha},
+    \end{equation}
+    with $L^{\alpha\to\alpha} = L^{\alpha\leftarrow\alpha} = 1$, and introduce the total $L$-operator
     \begin{equation}\label{eq:totLRat}
-        L \coloneq L^{0-} \cdots L^{\ell-1,-}.
+        L \coloneq L^{0\to\ell}.
     \end{equation}
 \end{definition}
 
 \begin{prop}
-    The one-site $L$-operators satisfy the Poisson brackets
+    Let $A$ and $B$ be two arrows of the necklace quiver read in the same direction, \emph{i.e.}\ both of the form $\alpha\to\alpha+1$ or both of the form $\alpha+1\leftarrow\alpha$. Denote by $\mathrm{l}(A)$ and $\mathrm{r}(A)$ the nodes on the left and on the right of $A$, and let $\epsilon = 1$ for arrows of the form $\alpha\to\alpha+1$ and $\epsilon = -1$ for arrows of the form $\alpha+1\leftarrow\alpha$. Then the one-site $L$-operators satisfy the Poisson brackets
     \begin{align}
-        \{ L_1^{\alpha-}, L_2^{\beta-} \} &= \delta^{\alpha\beta} r^\alpha L_1^{\alpha-} L_2^{\beta-} - \delta^{\alpha\beta} L_1^{\alpha-} L_2^{\beta-} \underline r^{\alpha+1} + \delta^{\alpha+1,\beta} L_1^{\alpha-} \bar r_{21}^\beta L_2^{\beta-} - \delta^{\alpha,\beta+1} L_2^{\beta-} \bar r^\alpha L_1^{\alpha-}, \\
-        \{ L_1^{\alpha+}, L_2^{\beta+} \} &= -\delta^{\alpha\beta} r^{\alpha+1} L_1^{\alpha+} L_2^{\beta+} + \delta^{\alpha\beta} L_1^{\alpha+} L_2^{\beta+} \underline r^{\alpha} - \delta^{\alpha,\beta+1} L_1^{\alpha+} \bar r_{21}^\alpha L_2^{\beta+} + \delta^{\alpha+1,\beta} L_2^{\beta+} \bar r^{\alpha+1} L_1^{\alpha+}.
+        \{ L_1^A, L_2^B \} = \epsilon \Big( &\delta^{\mathrm{l}(A)\mathrm{l}(B)} r^{\mathrm{l}(A)} L_1^A L_2^B - \delta^{\mathrm{r}(A)\mathrm{r}(B)} L_1^A L_2^B \underline r^{\mathrm{r}(A)} \nonumber \\
+        &+ \delta^{\mathrm{r}(A)\mathrm{l}(B)} L_1^A \bar r_{21}^{\mathrm{r}(A)} L_2^B - \delta^{\mathrm{l}(A)\mathrm{r}(B)} L_2^B \bar r^{\mathrm{l}(A)} L_1^A \Big),
     \end{align}
     where we have used the matrices from \cite{arutyunov_quantum_1996}:
     \begin{align}\label{eq:ratMat}
@@ -139,17 +145,18 @@ Our goal is to exhibit ${}^\textup{ab} \mathfrak{C}$ as the Poisson algebra of t
     Let us consider the bracket $\{ H[n],E^\alpha \}$ as an example. From the $L$-operator algebra, we derive the bracket
     \begin{equation*}
         \begin{aligned}
-            \{ L_1^{\alpha-},u_2^{\beta+1,-} \}
-            ={}& {-\delta^{\alpha\beta}} L_1^{\alpha-} u_2^{\beta+1,-} \underline r^{\alpha+1} - \delta^{\alpha,\beta+1} u_2^{\beta+1,-} \bar r^\alpha L_1^{\alpha-} - \delta^{\alpha\beta} Z L_1^{\alpha-} L_2^{\beta-} + \delta^{\alpha+1,\beta} L_1^{\alpha-} Z L_2^{\beta-}.
+            \{ L_1^{\alpha\to\alpha+1},u_2^{\beta+1,-} \}
+            ={}& {-\delta^{\alpha\beta}} L_1^{\alpha\to\alpha+1} u_2^{\beta+1,-} \underline r^{\alpha+1} - \delta^{\alpha,\beta+1} u_2^{\beta+1,-} \bar r^\alpha L_1^{\alpha\to\alpha+1} \\
+            &- \delta^{\alpha\beta} Z L_1^{\alpha\to\alpha+1} L_2^{\beta\to\beta+1} + \delta^{\alpha+1,\beta} L_1^{\alpha\to\alpha+1} Z L_2^{\beta\to\beta+1}.
         \end{aligned}
     \end{equation*}
     with $Z = \sum_{i=1}^N e_{ii} \otimes e_i^t$. Then
     \begin{equation*}
         \begin{aligned}
             \{ H[n],E^\alpha \}
-            ={}& \sum_{\mu=0}^{n\ell-1} \Tr_1 L_1^{0,-} \cdots L_1^{\mu-1,-} \{ L_1^\mu, u_2^{\alpha,-} \} L_1^{\mu+1,-} \cdots L_1^{n\ell-1,-} e_2 \\
-            ={}& -\sum_{\mu=1}^{n\ell-1} \delta^{\mu\alpha} \Tr_1 L_1^{0,-} \cdots L_1^{\alpha-1,-} u_2^{\alpha,-} (\underline r^{\alpha} + \bar r^\alpha) L_1^{\alpha,-} \cdots L_1^{n\ell-1,-} e_2 - \delta^{\ell\alpha} \Tr_1 L_1^n u_2^{\alpha,-} (\underline r^{0}+\bar r^0) e_2 \\
-            & + \delta^{0,\alpha-1} \Tr_1 (L_1^n Z L_2^{\alpha-1,-}-Z  L_2^{\alpha-1,-} L_1^n) e_2 \\
+            ={}& \sum_{\mu=0}^{n\ell-1} \Tr_1 L_1^{0\to\mu} \{ L_1^{\mu\to\mu+1}, u_2^{\alpha,-} \} L_1^{\mu+1\to n\ell} e_2 \\
+            ={}& -\sum_{\mu=1}^{n\ell-1} \delta^{\mu\alpha} \Tr_1 L_1^{0\to\alpha} u_2^{\alpha,-} (\underline r^{\alpha} + \bar r^\alpha) L_1^{\alpha\to n\ell} e_2 - \delta^{\ell\alpha} \Tr_1 L_1^n u_2^{\alpha,-} (\underline r^{0}+\bar r^0) e_2 \\
+            & + \delta^{0,\alpha-1} \Tr_1 (L_1^n Z L_2^{\alpha-1\to\alpha}-Z  L_2^{\alpha-1\to\alpha} L_1^n) e_2 \\
             ={}& 0,
         \end{aligned}
     \end{equation*}
@@ -160,8 +167,8 @@ Our goal is to exhibit ${}^\textup{ab} \mathfrak{C}$ as the Poisson algebra of t
 
 We have already seen that the Hamiltonians $H[n]$ Poisson-commute with the generators $E^\alpha,F^\alpha,H^\alpha$, which define a representation of the loop algebra $\widehat{\mathfrak{sl}}_\ell$. It turns out that this representation factors through a representation of the loop algebra $L(\mathfrak{gl}_\ell)$ with generators $J^{\alpha\beta}[n] \in {}^\textup{ab} \mathfrak{C}$, which can be expressed in terms of the $L$-operators. To see this, let
 \begin{equation}
-    V_{\alpha,\beta}^+ \coloneq -u^{\beta+} L^{\beta-1,+} \cdots L^{\alpha+} e, \qquad
-    V_{\alpha,\beta}^- \coloneq u^{\alpha-} L^{\alpha-} \cdots L^{\beta-1,-} e.
+    V_{\alpha,\beta}^+ \coloneq -u^{\beta+} L^{\beta\leftarrow\alpha} e, \qquad
+    V_{\alpha,\beta}^- \coloneq u^{\alpha-} L^{\alpha\to\beta} e,
 \end{equation}
 with $u^{\alpha\pm} = (u_1^{\alpha\pm},\dots,u_N^{\alpha\pm})$ and $e = (1,\dots,1)^t$. Then we can define
 \begin{equation}
@@ -215,7 +222,7 @@ Since $u_i^{\alpha+} u_i^{\alpha-}$ is a non-zero rational function of the $\var
 
 In this section, we show that the superintegrable model defined by the Poisson algebra ${}^\textup{ab} \mathfrak{C}$ and the Hamiltonians $J^{\alpha\alpha}[n]$ is the spin Ruijsenaars--Schneider model introduced by Krichever and Zabrodin \cite{krichever_spin_1995}. To show the identification, we introduce
 \begin{equation}
-    a^\alpha \coloneq L^{0-} \cdots L^{\alpha-1,-} e, \qquad c^\alpha \coloneq u^{\alpha+1,-} L^{\alpha+1,-} \cdots L^{\ell-1,-},
+    a^\alpha \coloneq L^{0\to\alpha} e, \qquad c^\alpha \coloneq u^{\alpha+1,-} L^{\alpha+1\to\ell},
 \end{equation}
 for $\alpha=0,\dots,\ell-1$. Notice that $a^0 = e$, in other words, we have the constraints $a_i^0 = 1$ for $i=1,\dots,N$. This should be contrasted with \cite{arutyunov_hamiltonian_1998,chalykh_hamiltonian_2020,arutyunov_hyperbolic_2020,fairon_compatible_2026}, where the spin vectors satisfy the alternative constraint $\sum_{\rho \in \Z_\ell} a_i^\rho = 1$. However, they differ only by an overall rescaling of the spin variables.
 
@@ -231,9 +238,9 @@ With $M^\rho = \sum_{\sigma=0}^{\rho-1} m^{\sigma\to\sigma+1}$ as above, so that
 \begin{equation*}
     \begin{aligned}
         \sum_{\rho=0}^{\ell-1} &a_i^\rho c_j^\rho
-        = \sum_{\rho=0}^{\ell-1} \sum_{k,l=1}^N (L^0 \cdots L^{\rho-1})_{il} u_k^{\rho+1,-} (L^{\rho+1} \cdots L^{\ell-1})_{kj} \\
-        ={}& \sum_{\rho=0}^{\ell-1} \sum_{k,l=1}^N (L^0 \cdots L^{\rho-1})_{il} L_{lk}^{\rho} (\varphi_k^{\rho+1}+M^{\rho+1}-\varphi_l^{\rho}-M^\rho) (L^{\rho+1} \cdots L^{\ell-1})_{kj} \\
-        ={}& \sum_{\rho=0}^{\ell-1} \sum_{k=1}^N (L^0 \cdots L^{\rho})_{ik} (L^{\rho+1} \cdots L^{\ell-1})_{kj} (\varphi_k^{\rho+1}+M^{\rho+1}) - \sum_{\rho=0}^{\ell-1} \sum_{l=1}^N (L^0 \cdots L^{\rho-1})_{il} (L^{\rho} \cdots L^{\ell-1})_{lj} (\varphi_l^{\rho}+M^\rho) \\
+        = \sum_{\rho=0}^{\ell-1} \sum_{k,l=1}^N L_{il}^{0\to\rho} u_k^{\rho+1,-} L_{kj}^{\rho+1\to\ell} \\
+        ={}& \sum_{\rho=0}^{\ell-1} \sum_{k,l=1}^N L_{il}^{0\to\rho} L_{lk}^{\rho\to\rho+1} (\varphi_k^{\rho+1}+M^{\rho+1}-\varphi_l^{\rho}-M^\rho) L_{kj}^{\rho+1\to\ell} \\
+        ={}& \sum_{\rho=0}^{\ell-1} \sum_{k=1}^N L_{ik}^{0\to\rho+1} L_{kj}^{\rho+1\to\ell} (\varphi_k^{\rho+1}+M^{\rho+1}) - \sum_{\rho=0}^{\ell-1} \sum_{l=1}^N L_{il}^{0\to\rho} L_{lj}^{\rho\to\ell} (\varphi_l^{\rho}+M^\rho) \\
         ={}& L_{ij} (\varphi_j^0-\varphi_i^0+\eta),
     \end{aligned}
 \end{equation*}
@@ -279,12 +286,12 @@ which yields the result.
 \end{prop}
 
 \begin{proof}
-    Let us consider the Poisson bracket $\{ a_1^\alpha,a_2^\beta \}$ as an example, where $1$ and $2$ label auxiliary spaces. Introduce the partial monodromies $L^{\alpha,\beta} \coloneq L^\alpha \cdots L^\beta$. Then
+    Let us consider the Poisson bracket $\{ a_1^\alpha,a_2^\beta \}$ as an example, where $1$ and $2$ label auxiliary spaces. Then
     \begin{equation*}
         \begin{aligned}
-            \{ &a_1^\alpha,a_2^\beta \} = \sum_{\mu=0}^{\alpha-1} \sum_{\nu=0}^{\beta-1} L_1^{0,\mu-1} L_2^{0,\nu-1} \{ L_1^\mu, L_2^\nu \} L_1^{\mu+1,\alpha-1} L_2^{\nu+1,\beta-1} e_1 e_2 \\
-            ={}& \sum_{\mu=0}^{\alpha-1} \sum_{\nu=0}^{\beta-1} \delta^{\mu\nu} L_1^{0,\mu-1} L_2^{0,\nu-1} r^\mu L_1^{\mu,\alpha-1} L_2^{\nu,\beta-1} e_1 e_2 - \sum_{\mu=1}^{\alpha} \sum_{\nu=1}^{\beta} \delta^{\mu\nu} L_1^{0,\mu-1} L_2^{0,\nu-1} \underline r^\mu L_1^{\mu,\alpha-1} L_2^{\nu,\beta-1} e_1 e_2 \\
-            &+ \sum_{\mu=1}^{\alpha} \sum_{\nu=1}^{\beta-1} \delta^{\mu\nu} L_1^{0,\mu-1} L_2^{0,\nu-1} \bar r_{21}^\mu L_1^{\mu,\alpha-1} L_2^{\nu,\beta-1} e_1 e_2 - \sum_{\mu=1}^{\alpha-1} \sum_{\nu=1}^{\beta} \delta^{\mu\nu} L_1^{0,\mu-1} L_2^{0,\nu-1} \bar r^\mu L_1^{\mu,\alpha-1} L_2^{\nu,\beta-1} e_1 e_2 \\
+            \{ &a_1^\alpha,a_2^\beta \} = \sum_{\mu=0}^{\alpha-1} \sum_{\nu=0}^{\beta-1} L_1^{0\to\mu} L_2^{0\to\nu} \{ L_1^{\mu\to\mu+1}, L_2^{\nu\to\nu+1} \} L_1^{\mu+1\to\alpha} L_2^{\nu+1\to\beta} e_1 e_2 \\
+            ={}& \sum_{\mu=0}^{\alpha-1} \sum_{\nu=0}^{\beta-1} \delta^{\mu\nu} L_1^{0\to\mu} L_2^{0\to\nu} r^\mu L_1^{\mu\to\alpha} L_2^{\nu\to\beta} e_1 e_2 - \sum_{\mu=1}^{\alpha} \sum_{\nu=1}^{\beta} \delta^{\mu\nu} L_1^{0\to\mu} L_2^{0\to\nu} \underline r^\mu L_1^{\mu\to\alpha} L_2^{\nu\to\beta} e_1 e_2 \\
+            &+ \sum_{\mu=1}^{\alpha} \sum_{\nu=1}^{\beta-1} \delta^{\mu\nu} L_1^{0\to\mu} L_2^{0\to\nu} \bar r_{21}^\mu L_1^{\mu\to\alpha} L_2^{\nu\to\beta} e_1 e_2 - \sum_{\mu=1}^{\alpha-1} \sum_{\nu=1}^{\beta} \delta^{\mu\nu} L_1^{0\to\mu} L_2^{0\to\nu} \bar r^\mu L_1^{\mu\to\alpha} L_2^{\nu\to\beta} e_1 e_2 \\
             ={}& \delta_{\alpha>0,\beta>0} r^0 a_1^\alpha a_2^\beta = r^0 a_1^\alpha a_2^\beta,
         \end{aligned}
     \end{equation*}
@@ -385,21 +392,22 @@ We then expand them according to
 As in the rational case, we can write down an algebra of $L$-operators:
 
 \begin{definition}
-    Introduce the one-site $L$-operators $L^\alpha$, which are $N \times N$-matrices with coefficients
+    Introduce the one-site $L$-operators $L^{\alpha\to\alpha+1}$, which are $N \times N$-matrices with coefficients
     \begin{equation}
-        L_{ij}^\alpha \coloneq \frac{u_j^{\alpha+1,-}}{1-\mu^{\alpha\to\alpha+1} Q_j^{\alpha+1}/Q_i^\alpha} \in {}^\textup{ab} \mathfrak{C}^K
+        L_{ij}^{\alpha\to\alpha+1} \coloneq \frac{u_j^{\alpha+1,-}}{1-\mu^{\alpha\to\alpha+1} Q_j^{\alpha+1}/Q_i^\alpha} \in {}^\textup{ab} \mathfrak{C}^K,
     \end{equation}
-    as well as the total $L$-operator
+    the products $L^{\alpha\to\beta} \coloneq L^{\alpha\to\alpha+1} \cdots L^{\beta-1\to\beta}$ for $\alpha \leq \beta$ as in the rational case, and the total $L$-operator
     \begin{equation}\label{eq:totLHyp}
-        L \coloneq L^0 \cdots L^{\ell-1}.
+        L \coloneq L^{0\to\ell}.
     \end{equation}
 \end{definition}
 
 \begin{prop}
 The $L$-operators satisfy the Poisson bracket
-\begin{equation}\label{eq:Lops}
-    \{ L_1^\alpha, L_2^\beta \} = \delta^{\alpha\beta} r^\alpha L_1^\alpha L_2^\beta - \delta^{\alpha\beta} L_1^\alpha L_2^\beta \underline r^{\alpha+1} + \delta^{\alpha+1,\beta} L_1^\alpha \bar r_{21}^\beta L_2^\beta - \delta^{\alpha,\beta+1} L_2^\beta \bar r^\alpha L_1^\alpha,
-\end{equation}
+\begin{align}\label{eq:Lops}
+    \{ L_1^{\alpha\to\alpha+1}, L_2^{\beta\to\beta+1} \} ={}& \delta^{\alpha\beta} r^\alpha L_1^{\alpha\to\alpha+1} L_2^{\beta\to\beta+1} - \delta^{\alpha\beta} L_1^{\alpha\to\alpha+1} L_2^{\beta\to\beta+1} \underline r^{\alpha+1} \\
+    &+ \delta^{\alpha+1,\beta} L_1^{\alpha\to\alpha+1} \bar r_{21}^\beta L_2^{\beta\to\beta+1} - \delta^{\alpha,\beta+1} L_2^{\beta\to\beta+1} \bar r^\alpha L_1^{\alpha\to\alpha+1}, \nonumber
+\end{align}
 where we have used the matrices from \cite{arutyunov_quantum_2019}, except that $\bar r^\alpha$ is shifted by $-\tfrac{1}{2}$:
 \begin{align}\label{eq:hypMat}
     r^\alpha &\coloneq \sum_{i \neq j} \Big( \frac{1}{Q_i^\alpha/Q_j^\alpha-1} e_{ii} - \frac{1}{1-Q_j^\alpha/Q_i^\alpha} e_{ij} \Big) \otimes (e_{jj} - e_{ji}),
@@ -449,17 +457,18 @@ where we have used the matrices from \cite{arutyunov_quantum_2019}, except that 
     Let us consider the bracket $\{ H[n],E^\alpha \}$ as an example. From the $L$-operator algebra, we derive the bracket
     \begin{equation*}
         \begin{aligned}
-            \{ L_1^\alpha,u_2^{\beta+1,-} \}
-            ={}& {-\delta^{\alpha\beta}} L_1^\alpha u_2^{\beta+1,-} \underline r^{\alpha+1} - \delta^{\alpha,\beta+1} u_2^{\beta+1,-} (\bar r^\alpha+\tfrac{1}{2}) L_1^\alpha + \delta^{\alpha\beta} Z L_1^\alpha \tilde L_2^\beta - \delta^{\alpha+1,\beta} L_1^\alpha Z \tilde L_2^\beta.
+            \{ L_1^{\alpha\to\alpha+1},u_2^{\beta+1,-} \}
+            ={}& {-\delta^{\alpha\beta}} L_1^{\alpha\to\alpha+1} u_2^{\beta+1,-} \underline r^{\alpha+1} - \delta^{\alpha,\beta+1} u_2^{\beta+1,-} (\bar r^\alpha+\tfrac{1}{2}) L_1^{\alpha\to\alpha+1} \\
+            &+ \delta^{\alpha\beta} Z L_1^{\alpha\to\alpha+1} \tilde L_2^{\beta\to\beta+1} - \delta^{\alpha+1,\beta} L_1^{\alpha\to\alpha+1} Z \tilde L_2^{\beta\to\beta+1}.
         \end{aligned}
     \end{equation*}
-    with $Z = \sum_{i=1}^N e_{ii} \otimes e_i^t$ and the modified $L$-operators $\tilde L^\alpha \coloneq \mu^{\alpha\to\alpha+1} (Q^\alpha)^{-1} L^\alpha Q^{\alpha+1}$, where $Q^\alpha \coloneq \operatorname{diag}(Q_1^\alpha,\dots,Q_N^\alpha)$ (see also section \ref{sec:hypEoms}). Then
+    with $Z = \sum_{i=1}^N e_{ii} \otimes e_i^t$ and the modified $L$-operators $\tilde L^{\alpha\to\alpha+1} \coloneq \mu^{\alpha\to\alpha+1} (Q^\alpha)^{-1} L^{\alpha\to\alpha+1} Q^{\alpha+1}$, where $Q^\alpha \coloneq \operatorname{diag}(Q_1^\alpha,\dots,Q_N^\alpha)$ (see also section \ref{sec:hypEoms}). Then
     \begin{equation*}
         \begin{aligned}
             \{ H[n],E^\alpha \}
-            ={}& \sum_{\mu=0}^{n\ell-1} \Tr_1 L_1^0 \cdots L_1^{\mu-1} \{ L_1^\mu, u_2^{\alpha,-} \} L_1^{\mu+1} \cdots L_1^{n\ell-1} e_2 \\
-            ={}& -\sum_{\mu=1}^{n\ell-1} \delta^{\mu\alpha} \Tr_1 L_1^0 \cdots L_1^{\alpha-1} u_2^{\alpha,-} (\underline r^{\alpha} + \bar r^\alpha) L_1^{\alpha} \cdots L_1^{n\ell-1} e_2 - \delta^{\ell\alpha} \Tr_1 L_1^n u_2^{\alpha,-} (\underline r^{0}+\bar r^0) e_2 \\
-            &- \sum_{\mu=2}^{n\ell+1} \tfrac{1}{2} \delta^{\mu\alpha} \Tr_1 L_1^n u_2^{\alpha,-} e_2 + \delta^{0,\alpha-1} \Tr_1 (Z \tilde L_2^{\alpha-1} L_1^n-L_1^n Z \tilde L_2^{\alpha-1}) e_2 \\
+            ={}& \sum_{\mu=0}^{n\ell-1} \Tr_1 L_1^{0\to\mu} \{ L_1^{\mu\to\mu+1}, u_2^{\alpha,-} \} L_1^{\mu+1\to n\ell} e_2 \\
+            ={}& -\sum_{\mu=1}^{n\ell-1} \delta^{\mu\alpha} \Tr_1 L_1^{0\to\alpha} u_2^{\alpha,-} (\underline r^{\alpha} + \bar r^\alpha) L_1^{\alpha\to n\ell} e_2 - \delta^{\ell\alpha} \Tr_1 L_1^n u_2^{\alpha,-} (\underline r^{0}+\bar r^0) e_2 \\
+            &- \sum_{\mu=2}^{n\ell+1} \tfrac{1}{2} \delta^{\mu\alpha} \Tr_1 L_1^n u_2^{\alpha,-} e_2 + \delta^{0,\alpha-1} \Tr_1 (Z \tilde L_2^{\alpha-1\to\alpha} L_1^n-L_1^n Z \tilde L_2^{\alpha-1\to\alpha}) e_2 \\
             ={}& 0,
         \end{aligned}
     \end{equation*}
@@ -470,9 +479,9 @@ In analogy with the rational case, this suggests that the central Hamiltonians $
 
 \subsection{Equations of motion}\label{sec:hypEoms}
 
-Let us study the equations of motion under the first Hamiltonian $H[1]$. To this end, we let $Q^\alpha \coloneq \operatorname{diag}(Q_1^\alpha,\dots,Q_N^\alpha)$ and $\tilde L^\alpha \coloneq \mu^{\alpha\to\alpha+1} (Q^\alpha)^{-1} L^\alpha Q^{\alpha+1}$. Then we define the spin vectors
+Let us study the equations of motion under the first Hamiltonian $H[1]$. To this end, we let $Q^\alpha \coloneq \operatorname{diag}(Q_1^\alpha,\dots,Q_N^\alpha)$ and $\tilde L^{\alpha\to\alpha+1} \coloneq \mu^{\alpha\to\alpha+1} (Q^\alpha)^{-1} L^{\alpha\to\alpha+1} Q^{\alpha+1}$, with products $\tilde L^{\alpha\to\beta}$ defined as for $L^{\alpha\to\beta}$. Then we define the spin vectors
 \begin{equation}
-    a^\alpha \coloneq L^0 \cdots L^{\alpha-1} e, \qquad c^\alpha \coloneq u^{\alpha+1,-} \tilde L^{\alpha+1} \cdots \tilde L^{\ell-1}.
+    a^\alpha \coloneq L^{0\to\alpha} e, \qquad c^\alpha \coloneq u^{\alpha+1,-} \tilde L^{\alpha+1\to\ell}.
 \end{equation}
 for $\alpha=0,\dots,\ell-1$. Notice again that $a_i^0 = 1$ for $i=1,\dots,N$.
 
@@ -488,9 +497,9 @@ for $\alpha=0,\dots,\ell-1$. Notice again that $a_i^0 = 1$ for $i=1,\dots,N$.
     \begin{equation*}
         \begin{aligned}
             \sum_{\rho=0}^{\ell-1} &a_i^\rho c_j^\rho
-            = \sum_{\rho=0}^{\ell-1} \sum_{k,l=1}^N (L^0 \cdots L^{\rho-1})_{il} u_k^{\rho+1,-} \frac{t Q_j^0}{T^{\rho+1} Q_k^{\rho+1}} (L^{\rho+1} \cdots L^{\ell-1})_{kj} \\
-            ={}& \sum_{\rho=0}^{\ell-1} \sum_{k,l=1}^N (L^0 \cdots L^{\rho-1})_{il} L_{lk}^{\rho} \Big( \frac{t Q_j^0}{T^{\rho+1} Q_k^{\rho+1}}-\frac{t Q_j^0}{T^\rho Q_l^{\rho}} \Big) (L^{\rho+1} \cdots L^{\ell-1})_{kj} \\
-            ={}& \sum_{\rho=0}^{\ell-1} \sum_{k=1}^N (L^0 \cdots L^{\rho})_{ik} (L^{\rho+1} \cdots L^{\ell-1})_{kj} \frac{t Q_j^0}{T^{\rho+1} Q_k^{\rho+1}} - \sum_{\rho=0}^{\ell-1} \sum_{l=1}^N (L^0 \cdots L^{\rho-1})_{il} (L^{\rho} \cdots L^{\ell-1})_{lj} \frac{t Q_j^0}{T^\rho Q_l^{\rho}} \\
+            = \sum_{\rho=0}^{\ell-1} \sum_{k,l=1}^N L_{il}^{0\to\rho} u_k^{\rho+1,-} \frac{t Q_j^0}{T^{\rho+1} Q_k^{\rho+1}} L_{kj}^{\rho+1\to\ell} \\
+            ={}& \sum_{\rho=0}^{\ell-1} \sum_{k,l=1}^N L_{il}^{0\to\rho} L_{lk}^{\rho\to\rho+1} \Big( \frac{t Q_j^0}{T^{\rho+1} Q_k^{\rho+1}}-\frac{t Q_j^0}{T^\rho Q_l^{\rho}} \Big) L_{kj}^{\rho+1\to\ell} \\
+            ={}& \sum_{\rho=0}^{\ell-1} \sum_{k=1}^N L_{ik}^{0\to\rho+1} L_{kj}^{\rho+1\to\ell} \frac{t Q_j^0}{T^{\rho+1} Q_k^{\rho+1}} - \sum_{\rho=0}^{\ell-1} \sum_{l=1}^N L_{il}^{0\to\rho} L_{lj}^{\rho\to\ell} \frac{t Q_j^0}{T^\rho Q_l^{\rho}} \\
             ={}& L_{ij} (1 - t Q_j^0/Q_i^0),
         \end{aligned}
     \end{equation*}
@@ -540,12 +549,12 @@ The time evolution under the Hamiltonian $H \coloneq (1-t) H[1]$ reproduces the 
 \end{prop}
 
 \begin{proof}
-    We again consider the bracket $\{ a_1^\alpha,a_2^\beta \}$ as an example and make use of the partial monodromies $L^{\alpha,\beta} \coloneq L^\alpha \cdots L^\beta$. Here $1$ and $2$ again label auxiliary spaces. Then
+    We again consider the bracket $\{ a_1^\alpha,a_2^\beta \}$ as an example. Here $1$ and $2$ again label auxiliary spaces. Then
     \begin{equation*}
         \begin{aligned}
-            \{ &a_1^\alpha,a_2^\beta \} = \sum_{\mu=0}^{\alpha-1} \sum_{\nu=0}^{\beta-1} L_1^{0,\mu-1} L_2^{0,\nu-1} \{ L_1^\mu, L_2^\nu \} L_1^{\mu+1,\alpha-1} L_2^{\nu+1,\beta-1} e_1 e_2 \\
-            ={}& \sum_{\mu=0}^{\alpha-1} \sum_{\nu=0}^{\beta-1} \delta^{\mu\nu} L_1^{0,\mu-1} L_2^{0,\nu-1} r^\mu L_1^{\mu,\alpha-1} L_2^{\nu,\beta-1} e_1 e_2 - \sum_{\mu=1}^{\alpha} \sum_{\nu=1}^{\beta} \delta^{\mu\nu} L_1^{0,\mu-1} L_2^{0,\nu-1} \underline r^\mu L_1^{\mu,\alpha-1} L_2^{\nu,\beta-1} e_1 e_2 \\
-            &+ \sum_{\mu=1}^{\alpha} \sum_{\nu=1}^{\beta-1} \delta^{\mu\nu} L_1^{0,\mu-1} L_2^{0,\nu-1} \bar r_{21}^\mu L_1^{\mu,\alpha-1} L_2^{\nu,\beta-1} e_1 e_2 - \sum_{\mu=1}^{\alpha-1} \sum_{\nu=1}^{\beta} \delta^{\mu\nu} L_1^{0,\mu-1} L_2^{0,\nu-1} \bar r^\mu L_1^{\mu,\alpha-1} L_2^{\nu,\beta-1} e_1 e_2 \\
+            \{ &a_1^\alpha,a_2^\beta \} = \sum_{\mu=0}^{\alpha-1} \sum_{\nu=0}^{\beta-1} L_1^{0\to\mu} L_2^{0\to\nu} \{ L_1^{\mu\to\mu+1}, L_2^{\nu\to\nu+1} \} L_1^{\mu+1\to\alpha} L_2^{\nu+1\to\beta} e_1 e_2 \\
+            ={}& \sum_{\mu=0}^{\alpha-1} \sum_{\nu=0}^{\beta-1} \delta^{\mu\nu} L_1^{0\to\mu} L_2^{0\to\nu} r^\mu L_1^{\mu\to\alpha} L_2^{\nu\to\beta} e_1 e_2 - \sum_{\mu=1}^{\alpha} \sum_{\nu=1}^{\beta} \delta^{\mu\nu} L_1^{0\to\mu} L_2^{0\to\nu} \underline r^\mu L_1^{\mu\to\alpha} L_2^{\nu\to\beta} e_1 e_2 \\
+            &+ \sum_{\mu=1}^{\alpha} \sum_{\nu=1}^{\beta-1} \delta^{\mu\nu} L_1^{0\to\mu} L_2^{0\to\nu} \bar r_{21}^\mu L_1^{\mu\to\alpha} L_2^{\nu\to\beta} e_1 e_2 - \sum_{\mu=1}^{\alpha-1} \sum_{\nu=1}^{\beta} \delta^{\mu\nu} L_1^{0\to\mu} L_2^{0\to\nu} \bar r^\mu L_1^{\mu\to\alpha} L_2^{\nu\to\beta} e_1 e_2 \\
             ={}& (r^0 - \delta_{0<\alpha<\beta} P + \tfrac{1}{2}\delta_{0<\alpha<\beta} + \tfrac{1}{2} \delta_{0<\beta<\alpha}) a_1^\alpha a_2^\beta
         \end{aligned}
     \end{equation*}
@@ -555,7 +564,7 @@ The time evolution under the Hamiltonian $H \coloneq (1-t) H[1]$ reproduces the 
     \end{equation*}
     The other brackets follow similarly, except that we have to use the additional identity
     \begin{equation*}
-        L^0 \cdots L^{\alpha-1} \tilde L^{\alpha} \cdots \tilde L^{\ell-1} = \tilde L + \sum_{\rho=0}^{\alpha-1} a^\rho c^\rho,
+        L^{0\to\alpha} \tilde L^{\alpha\to\ell} = \tilde L + \sum_{\rho=0}^{\alpha-1} a^\rho c^\rho,
     \end{equation*}
     which can be proven by a similar telescopic argument as in the proof of lemma \ref{lemma:hypLOp}. All in all, we obtain
     \begin{align}
@@ -654,18 +663,18 @@ This section exploits the fact that the abelianized $K$-theoretic Coulomb branch
 
 The main tool for obtaining the classical hyperbolic spin RS model from the $K$-theoretic Coulomb branch algebra is the $L$-operator algebra introduced in \cite{arutyunov_spin_2026}.
 In this section 
-we quantize this algebra. To every arrow $\alpha \to \alpha+1$ in the necklace quiver, we associate two $L$-operators $L^{\alpha\pm}$, which are $N \times N$ matrices with coefficients
+we quantize this algebra. As in the classical case, we label the $L$-operators by the arrows of the necklace quiver, read in either direction. To every arrow $\alpha \to \alpha+1$ in the necklace quiver, we associate the two $L$-operators $L^{\alpha\to\alpha+1}$ and $L^{\alpha+1\leftarrow\alpha}$, which are $N \times N$ matrices with coefficients
 \begin{align}
-    L_{ij}^{\alpha+} &\coloneq \frac{q^{1/2}}{1-\mu^{\alpha\to\alpha+1} Q_i^{\alpha+1}/Q_j^\alpha} u_j^{\alpha+}, \label{eq:LpOp} \\
-    L_{ij}^{\alpha-} &\coloneq \frac{q^{-1/2}}{1-\mu^{\alpha+1\leftarrow\alpha} Q_i^\alpha/Q_j^{\alpha+1}} u_j^{\alpha+1,-}. \label{eq:LmOp}
+    L_{ij}^{\alpha\to\alpha+1} &\coloneq \frac{q^{-1/2}}{1-Q_i^\alpha/(\mu^{\alpha\to\alpha+1} Q_j^{\alpha+1})} u_j^{\alpha+1,-}, \label{eq:LmOp} \\
+    L_{ij}^{\alpha+1\leftarrow\alpha} &\coloneq \frac{q^{1/2}}{1-Q_i^{\alpha+1}/(\mu^{\alpha+1\leftarrow\alpha} Q_j^\alpha)} u_j^{\alpha+}, \label{eq:LpOp}
 \end{align}
-\todo{[TODO: Compare with the classical $L$-operators of section \ref{sec:hypEoms} (transposed index structure of $L^{\alpha+}$; at $q=1$, $L^{\alpha-}$ reduces to $-\tilde L^\alpha$ of section \ref{sec:hypEoms}; $\tilde L$ is $\mu Q^{-1} L Q$ classically and $\mu^{-1} Q L Q^{-1}$ here; $H^-[1]$ vs.\ $(1-t)\Tr L$). Reconcile conventions.]} 
+and we use the products $L^{\alpha\to\beta}$ and $L^{\beta\leftarrow\alpha}$ for $\alpha \leq \beta$ as in the classical case.
+\todo{[TODO: Compare with the classical $L$-operators of section \ref{sec:hypEoms} (at $q=1$, $L^{\alpha\to\alpha+1}$ reduces to $-\tilde L^{\alpha\to\alpha+1}$ of section \ref{sec:hypEoms}; $\tilde L$ is $\mu Q^{-1} L Q$ classically and $\mu^{-1} Q L Q^{-1}$ here; $H^-[1]$ vs.\ $(1-t)\Tr L$). Reconcile conventions.]} 
 In \cite{arutyunov_spin_2026} it was shown that 
-the Poisson brackets of the classical counterparts of these $L$-operators are quadratic in $L^{\alpha\pm}$ and can be written in terms of classical $r$-matrices. Assuming the operator ordering prescribed by equations \eqref{eq:LpOp} and \eqref{eq:LmOp}, we obtain the following commutation relations
-\begin{align}
-    R_{ab}^{\alpha+1,\beta+1}(q^{-1}) L_b^{\beta+} \bar R_{ab}^{\alpha+1,\beta}(q^{-1})^{-1} L_a^{\alpha+} &= L_a^{\alpha+} \bar R_{ba}^{\beta+1,\alpha}(q^{-1})^{-1} L_b^{\beta+} \underline R_{ab}^{\alpha\beta}(q^{-1}), \label{eq:oneSiteLpAlg} \\
-    R_{ab}^{\alpha\beta}(q) L_b^{\beta-} \bar R_{ab}^{\beta+1,\alpha}(q)^{-1} L_a^{\alpha-} &= L_a^{\alpha-} \bar R_{ba}^{\beta,\alpha+1}(q)^{-1} L_b^{\beta-} \underline R_{ab}^{\alpha+1,\beta+1}(q). \label{eq:oneSiteLmAlg}
-\end{align}
+the Poisson brackets of the classical counterparts of these $L$-operators are quadratic in the $L$-operators and can be written in terms of classical $r$-matrices. Let $A$ and $B$ be two arrows read in the same direction, let $\mathrm{l}(A)$ and $\mathrm{r}(A)$ denote the nodes on the left and on the right of $A$, and let $\epsilon = 1$ for arrows of the form $\alpha\to\alpha+1$ and $\epsilon = -1$ for arrows of the form $\alpha+1\leftarrow\alpha$. Assuming the operator ordering prescribed by equations \eqref{eq:LmOp} and \eqref{eq:LpOp}, we obtain the commutation relations
+\begin{equation}\label{eq:oneSiteLAlg}
+    R_{ab}^{\mathrm{l}(A)\mathrm{l}(B)}(q^\epsilon) L_b^B \bar R_{ab}^{\mathrm{r}(B)\mathrm{l}(A)}(q^\epsilon)^{-1} L_a^A = L_a^A \bar R_{ba}^{\mathrm{l}(B)\mathrm{r}(A)}(q^\epsilon)^{-1} L_b^B \underline R_{ab}^{\mathrm{r}(A)\mathrm{r}(B)}(q^\epsilon).
+\end{equation}
 These relations provide a quantization of the aforementioned Poisson brackets.
 Here, $a$ and $b$ denote auxiliary spaces and we introduce the following quantum $R$-matrices:
 \begin{align}\nonumber
@@ -770,9 +779,9 @@ These relations are shown diagrammatically in figure \ref{fig:Rmatrelations}.
 
 If we define the total $L$-operators to be
 \begin{align}
-    L^{\text{tot}+} \coloneq L^{\ell-1,+} \cdots L^{0,+}, \qquad L^{\text{tot}-} \coloneq L^{0-} \cdots L^{\ell-1,-},
+    L^{\text{tot}+} \coloneq L^{\ell\leftarrow0}, \qquad L^{\text{tot}-} \coloneq L^{0\to\ell},
 \end{align}
-the relations \eqref{eq:oneSiteLpAlg} and \eqref{eq:oneSiteLmAlg} together with equation \eqref{eq:dynamicalTwistRel} imply
+the relations \eqref{eq:oneSiteLAlg} together with equation \eqref{eq:dynamicalTwistRel} imply
 \begin{equation}\label{eq:totalAlg}
     R_{ab}^{00}(q^{\mp}) L_b^{\text{tot}\pm} \bar R_{ab}^{00}(q^{\mp})^{-1} L_a^{\text{tot}\pm} = L_a^{\text{tot}\pm} \bar R_{ba}^{00}(q^{\mp})^{-1} L_b^{\text{tot}\pm} \underline R_{ab}^{00}(q^{\mp}),
 \end{equation}
@@ -968,7 +977,7 @@ We now build a representation of the quantum loop algebra $U_q(\dot{\mathfrak{gl
 \end{align}
 satisfy the relations \eqref{eq:DJrel1}--\eqref{eq:DJrel2}. More generally, we can use the $L$-operator algebra to define the combinations
 \begin{align}
-    E^{\alpha,\beta} \coloneq u^{\beta+} L^{\beta-1,+} \cdots L^{\alpha+} e, \qquad F^{\alpha,\beta} \coloneq u^{\alpha-} L^{\alpha-} \cdots L^{\beta-1,-} e,
+    E^{\alpha,\beta} \coloneq u^{\beta+} L^{\beta\leftarrow\alpha} e, \qquad F^{\alpha,\beta} \coloneq u^{\alpha-} L^{\alpha\to\beta} e,
 \end{align}
 where we use the covector $u^{\alpha\pm} \coloneq (u_1^{\alpha\pm},\dots,u_N^{\alpha\pm})$ and the vector $e = (1,\dots,1)^t$. In terms of the 4d $\mathcal{N}=2$ necklace quiver gauge theory, these may be thought of as monopole operators with fundamental charge under the gauge nodes $\alpha$ to $\beta$, see \cite[\S 6.6.1]{bullimore_coulomb_2015}. From the integrable spin chain perspective, they may be thought of as the propagation of an excitation along the spin chain from site $\alpha$ to site $\beta$. Using the isomorphism between the Drinfeld--Jimbo and the RTT presentation \cite{finkelberg_shifted_2019}, we then find the zeroth and first modes of the generator matrices $T^\pm(u)$ to be of the form
 \begin{equation}
@@ -1005,18 +1014,18 @@ For the first few generalized Macdonald operators \eqref{eq:macdonald}, one can 
 
 Following the formulas for  the classical case elaborated in \cite{arutyunov_spin_2026}, the spin variables used by Krichever and Zabrodin \cite{krichever_spin_1995} are defined by the expressions
 \begin{equation}
-    a^\alpha \coloneq L^{0-} \cdots L^{\alpha-1,-} e, \qquad c^\alpha \coloneq u^{\alpha+1,-} \tilde L^{\alpha+1,-} \cdots \tilde L^{\ell-1,-}
+    a^\alpha \coloneq L^{0\to\alpha} e, \qquad c^\alpha \coloneq u^{\alpha+1,-} \tilde L^{\alpha+1\to\ell}
 \end{equation}
-for $\alpha = 0,\dots,\ell-1$, where we use the modified $L$-operator $\tilde L^{\alpha-} \coloneq (\mu^{\alpha\to\alpha+1})^{-1} Q^\alpha L^{\alpha-} (Q^{\alpha+1})^{-1}$, which satisfies the equation\footnote{This can be seen as the trigonometric analog of the quantum momentum map equations of the chainsaw quiver variety \cite[equation (34)]{finkelberg_quantization_2014}.}
+for $\alpha = 0,\dots,\ell-1$, where we use the modified $L$-operator $\tilde L^{\alpha\to\alpha+1} \coloneq (\mu^{\alpha\to\alpha+1})^{-1} Q^\alpha L^{\alpha\to\alpha+1} (Q^{\alpha+1})^{-1}$ and its products $\tilde L^{\alpha\to\beta}$, which satisfies the equation\footnote{This can be seen as the trigonometric analog of the quantum momentum map equations of the chainsaw quiver variety \cite[equation (34)]{finkelberg_quantization_2014}.}
 \begin{equation}
-    q^{1/2} L^{\alpha-} - q^{-1/2} \tilde L^{\alpha-} = e u^{\alpha+1,-}.
+    q^{1/2} L^{\alpha\to\alpha+1} - q^{-1/2} \tilde L^{\alpha\to\alpha+1} = e u^{\alpha+1,-}.
 \end{equation}
 The same telescopic argument as in \cite{arutyunov_spin_2026} yields a similar identity for the total $L$-operators
 \begin{equation}\label{eq:Ltot}
         \sum_{\alpha \in \Z_\ell} q^\alpha a^\alpha c^\alpha
         = q^{\ell-1/2} L^{\text{tot},-} - q^{-1/2} \tilde L^{\text{tot},-},
 \end{equation}
-with $\tilde L^{\text{tot}-} \coloneq \tilde L^{0,-} \cdots \tilde L^{\ell-1,-} = t^{-1} Q^0 L^{\text{tot}-} (Q^0)^{-1}$. We can solve equation \eqref{eq:Ltot} for the matrix coefficients, obtaining
+with $\tilde L^{\text{tot}-} \coloneq \tilde L^{0\to\ell} = t^{-1} Q^0 L^{\text{tot}-} (Q^0)^{-1}$. We can solve equation \eqref{eq:Ltot} for the matrix coefficients, obtaining
 \begin{equation}
     L_{ij}^{\text{tot}-} = \frac{q^{1/2-\ell}}{1- t^{-1} q^{1-\ell} Q_i^0/Q_j^0} \sum_{\alpha \in \Z_\ell} q^\alpha a_i^\alpha c_j^\alpha, \qquad \tilde L_{ij}^{\text{tot}-} = \frac{q^{1/2}}{t q^{\ell-1} Q_j^0/Q_i^0-1} \sum_{\alpha \in \Z_\ell} q^\alpha a_i^\alpha c_j^\alpha.
 \end{equation}
@@ -1040,7 +1049,7 @@ The commutation relations \eqref{eq:spinRel1}--\eqref{eq:spinRel2} show how the 
 \end{equation}
 with $R(u)$ the standard trigonometric $R$-matrix \eqref{eq:trigRMat} for $\mathfrak{gl}_{\ell-1}$. However, a similar formula for the physical spin covectors $a_i$ is not available, repeating the pattern remarked upon in remark \ref{rem:FZAlg} in the rational degeneration.
 
-We now finish the discussion of the quantization of the physical spin variables by giving their quantum equations of motion (the Heisenberg equations). This can be done simply by utilizing the commutation relations \eqref{eq:oneSiteLmAlg}. For example, we can compute
+We now finish the discussion of the quantization of the physical spin variables by giving their quantum equations of motion (the Heisenberg equations). This can be done simply by utilizing the commutation relations \eqref{eq:oneSiteLAlg}. For example, we can compute
 \begin{align}
     a^\alpha H^-[1] = \Tr_a a_b^\alpha L_a^{\text{tot}-} = q^{1/2} \Tr_a R_{ba}^{00}(q) L_a^{\text{tot}-} \bar R_{ba}^{00}(q)^{-1} a_b^\alpha,
 \end{align}
