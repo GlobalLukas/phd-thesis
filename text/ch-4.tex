@@ -91,9 +91,9 @@ Our goal is to exhibit ${}^\textup{ab} \mathfrak{C}$ as the Poisson algebra of t
     \begin{equation}
         L^{\alpha\to\beta} \coloneq L^{\alpha\to\alpha+1} \cdots L^{\beta-1\to\beta}, \qquad L^{\beta\leftarrow\alpha} \coloneq L^{\beta\leftarrow\beta-1} \cdots L^{\alpha+1\leftarrow\alpha},
     \end{equation}
-    and introduce the total $L$-operator
+    and introduce the total $L$-operators
     \begin{equation}\label{eq:totLRat}
-        L \coloneq L^{0\to\ell}.
+        L^{\textup{tot}+} \coloneq L^{\ell\leftarrow0}, \qquad L^{\textup{tot}-} \coloneq L^{0\to\ell}.
     \end{equation}
 \end{definition}
 
@@ -117,9 +117,9 @@ Our goal is to exhibit ${}^\textup{ab} \mathfrak{C}$ as the Poisson algebra of t
 \end{prop}
 
 \begin{corollary}
-    The total $L$-operator satisfies
+    The total $L$-operators satisfy
     \begin{equation}
-        \{ L_1, L_2 \} = r^0 L_1 L_2 - L_1 L_2 \underline r^0 + L_1 \bar r_{21}^0 L_2 - L_2 \bar r^0 L_1,
+        \{ L_1^{\textup{tot}\pm}, L_2^{\textup{tot}\pm} \} = \pm \big( r^0 L_1^{\textup{tot}\pm} L_2^{\textup{tot}\pm} - L_1^{\textup{tot}\pm} L_2^{\textup{tot}\pm} \underline r^0 + L_1^{\textup{tot}\pm} \bar r_{21}^0 L_2^{\textup{tot}\pm} - L_2^{\textup{tot}\pm} \bar r^0 L_1^{\textup{tot}\pm} \big),
     \end{equation}
     which reproduces the Poisson bracket of the Lax matrix from \cite{arutyunov_hamiltonian_1998}.
 \end{corollary}
@@ -133,18 +133,18 @@ Our goal is to exhibit ${}^\textup{ab} \mathfrak{C}$ as the Poisson algebra of t
 \end{proof}
 
 \begin{corollary}
-    The Hamiltonians $H[n] \coloneq \Tr L^n$ are mutually Poisson-commuting.
+    For each choice of sign, the Hamiltonians $H^\pm[n] \coloneq \Tr (L^{\textup{tot}\pm})^n$ are mutually Poisson-commuting.
 \end{corollary}
 
 \begin{prop}
-    The Hamiltonians $H[n]$ are central with respect to $\widehat{\mathfrak{sl}}_\ell$:
+    The Hamiltonians $H^-[n]$ are central with respect to $\widehat{\mathfrak{sl}}_\ell$:
     \begin{equation}
-        \{ H[n], E^\alpha \} = 0, \qquad \{ H[n], F^\alpha \} = 0, \qquad \{ H[n], H^\alpha \} = 0.
+        \{ H^-[n], E^\alpha \} = 0, \qquad \{ H^-[n], F^\alpha \} = 0, \qquad \{ H^-[n], H^\alpha \} = 0.
     \end{equation}
 \end{prop}
 
 \begin{proof}
-    Let us consider the bracket $\{ H[n],E^\alpha \}$ as an example. From the $L$-operator algebra, we derive the bracket
+    Let us consider the bracket $\{ H^-[n],E^\alpha \}$ as an example. From the $L$-operator algebra, we derive the bracket
     \begin{equation*}
         \begin{aligned}
             \{ L_1^{\alpha\to\alpha+1},u_2^{\beta+1,-} \}
@@ -155,10 +155,10 @@ Our goal is to exhibit ${}^\textup{ab} \mathfrak{C}$ as the Poisson algebra of t
     with $Z = \sum_{i=1}^N e_{ii} \otimes e_i^t$. Then
     \begin{equation*}
         \begin{aligned}
-            \{ H[n],E^\alpha \}
+            \{ H^-[n],E^\alpha \}
             ={}& \sum_{\mu=0}^{n\ell-1} \Tr_1 L_1^{0\to\mu} \{ L_1^{\mu\to\mu+1}, u_2^{\alpha,-} \} L_1^{\mu+1\to n\ell} e_2 \\
-            ={}& -\sum_{\mu=1}^{n\ell-1} \delta^{\mu\alpha} \Tr_1 L_1^{0\to\alpha} u_2^{\alpha,-} (\underline r^{\alpha} + \bar r^\alpha) L_1^{\alpha\to n\ell} e_2 - \delta^{\ell\alpha} \Tr_1 L_1^n u_2^{\alpha,-} (\underline r^{0}+\bar r^0) e_2 \\
-            & + \delta^{0,\alpha-1} \Tr_1 (L_1^n Z L_2^{\alpha-1\to\alpha}-Z  L_2^{\alpha-1\to\alpha} L_1^n) e_2 \\
+            ={}& -\sum_{\mu=1}^{n\ell-1} \delta^{\mu\alpha} \Tr_1 L_1^{0\to\alpha} u_2^{\alpha,-} (\underline r^{\alpha} + \bar r^\alpha) L_1^{\alpha\to n\ell} e_2 - \delta^{\ell\alpha} \Tr_1 (L_1^{\textup{tot}-})^n u_2^{\alpha,-} (\underline r^{0}+\bar r^0) e_2 \\
+            & + \delta^{0,\alpha-1} \Tr_1 ((L_1^{\textup{tot}-})^n Z L_2^{\alpha-1\to\alpha}-Z  L_2^{\alpha-1\to\alpha} (L_1^{\textup{tot}-})^n) e_2 \\
             ={}& 0,
         \end{aligned}
     \end{equation*}
@@ -167,7 +167,7 @@ Our goal is to exhibit ${}^\textup{ab} \mathfrak{C}$ as the Poisson algebra of t
 
 \subsection{Superintegrability}
 
-We have already seen that the Hamiltonians $H[n]$ Poisson-commute with the generators $E^\alpha,F^\alpha,H^\alpha$, which define a representation of the loop algebra $\widehat{\mathfrak{sl}}_\ell$. It turns out that this representation factors through a representation of the loop algebra $L(\mathfrak{gl}_\ell)$ with generators $J^{\alpha\beta}[n] \in {}^\textup{ab} \mathfrak{C}$, which can be expressed in terms of the $L$-operators. To see this, let
+We have already seen that the Hamiltonians $H^-[n]$ Poisson-commute with the generators $E^\alpha,F^\alpha,H^\alpha$, which define a representation of the loop algebra $\widehat{\mathfrak{sl}}_\ell$. It turns out that this representation factors through a representation of the loop algebra $L(\mathfrak{gl}_\ell)$ with generators $J^{\alpha\beta}[n] \in {}^\textup{ab} \mathfrak{C}$, which can be expressed in terms of the $L$-operators. To see this, let
 \begin{equation}
     V_{\alpha,\beta}^+ \coloneq -u^{\beta+} L^{\beta\leftarrow\alpha} e, \qquad
     V_{\alpha,\beta}^- \coloneq u^{\alpha-} L^{\alpha\to\beta} e,
@@ -203,7 +203,7 @@ for $n > 0$. The coefficients $J^{\alpha\beta}[n]$ assemble into an $\ell \times
 \end{remark}
 
 \begin{lemma}
-    We have $\Tr J[n] = \eta H[n]$.
+    For $n > 0$, we have $\Tr J[n] = \eta H^-[n]$ and $\Tr J[-n] = \eta H^+[n]$.
 \end{lemma}
 
 \begin{remark}
@@ -215,11 +215,11 @@ for $n > 0$. The coefficients $J^{\alpha\beta}[n]$ assemble into an $\ell \times
 \end{proof}
 
 \begin{remark}
-    From this, we see that the Hamiltonians $H[n]$ are in the center of the subalgebra of ${}^\textup{ab} \mathfrak{C}$ generated by $J^{\alpha\beta}[n]$ and are thus part of a larger Poisson-commutative subalgebra given by the $N\ell$ algebraically independent Hamiltonians
+    From this, we see that the Hamiltonians $H^\pm[n]$ are in the center of the subalgebra of ${}^\textup{ab} \mathfrak{C}$ generated by $J^{\alpha\beta}[n]$ and are thus part of a larger Poisson-commutative subalgebra given by the $N\ell$ algebraically independent Hamiltonians
     \begin{equation}
         J^{\alpha\alpha}[n], \qquad n=1,\dots,N, \quad \alpha=0,\dots,\ell-1.
     \end{equation}
-    Since $u_i^{\alpha+} u_i^{\alpha-}$ is a non-zero rational function of the $\varphi_i^\alpha$, the field of fractions of ${}^\textup{ab}\mathfrak{C}$ is the purely transcendental extension $\C(\varphi_i^\alpha, u_i^{\alpha+})$ of transcendence degree $2N\ell$, and the Poisson bracket is non-degenerate. Hence ${}^\textup{ab}\mathfrak{C}$ describes a phase space of dimension $2N\ell$, and the $N\ell$ Hamiltonians above make it integrable in the sense of the Liouville theorem. In fact, ${}^\textup{ab} \mathfrak{C}$ describes a \emph{superintegrable} model, since the central Hamiltonians $H[n]$ do not just commute among each other, but also commute with the loop algebra $L(\mathfrak{gl}_\ell)$.
+    Since $u_i^{\alpha+} u_i^{\alpha-}$ is a non-zero rational function of the $\varphi_i^\alpha$, the field of fractions of ${}^\textup{ab}\mathfrak{C}$ is the purely transcendental extension $\C(\varphi_i^\alpha, u_i^{\alpha+})$ of transcendence degree $2N\ell$, and the Poisson bracket is non-degenerate. Hence ${}^\textup{ab}\mathfrak{C}$ describes a phase space of dimension $2N\ell$, and the $N\ell$ Hamiltonians above make it integrable in the sense of the Liouville theorem. In fact, ${}^\textup{ab} \mathfrak{C}$ describes a \emph{superintegrable} model, since the central Hamiltonians $H^\pm[n]$ do not just commute among each other, but also commute with the loop algebra $L(\mathfrak{gl}_\ell)$.
 \end{remark}
 
 \subsection{Equations of motion}
@@ -233,7 +233,7 @@ for $\alpha=0,\dots,\ell-1$. Notice that $a^0 = e$, in other words, we have the 
 \begin{lemma}\label{lemma:ratLOp}
     The total $L$-operator can be written as
     \begin{equation}
-        L_{ij} = -\frac{\sum_{\rho \in \Z_\ell} a_i^\rho c_j^\rho}{\varphi_i^0-\varphi_j^0-\eta}.
+        L_{ij}^{\textup{tot}-} = -\frac{\sum_{\rho \in \Z_\ell} a_i^\rho c_j^\rho}{\varphi_i^0-\varphi_j^0-\eta}.
 \end{equation}
 \end{lemma}
 
@@ -245,27 +245,27 @@ With $M^\rho = \sum_{\sigma=0}^{\rho-1} m^{\sigma\to\sigma+1}$ as above, so that
         = \sum_{\rho=0}^{\ell-1} \sum_{k,l=1}^N L_{il}^{0\to\rho} u_k^{\rho+1,-} L_{kj}^{\rho+1\to\ell} \\
         ={}& \sum_{\rho=0}^{\ell-1} \sum_{k,l=1}^N L_{il}^{0\to\rho} L_{lk}^{\rho\to\rho+1} (\varphi_k^{\rho+1}+M^{\rho+1}-\varphi_l^{\rho}-M^\rho) L_{kj}^{\rho+1\to\ell} \\
         ={}& \sum_{\rho=0}^{\ell-1} \sum_{k=1}^N L_{ik}^{0\to\rho+1} L_{kj}^{\rho+1\to\ell} (\varphi_k^{\rho+1}+M^{\rho+1}) - \sum_{\rho=0}^{\ell-1} \sum_{l=1}^N L_{il}^{0\to\rho} L_{lj}^{\rho\to\ell} (\varphi_l^{\rho}+M^\rho) \\
-        ={}& L_{ij} (\varphi_j^0-\varphi_i^0+\eta),
+        ={}& L_{ij}^{\textup{tot}-} (\varphi_j^0-\varphi_i^0+\eta),
     \end{aligned}
 \end{equation*}
 which yields the result.
 \end{proof}
 
 \begin{theorem}
-    The time evolution under the Hamiltonian $H \coloneq \eta H[1]$ reproduces the equations of motion \eqref{eq:eoms} with the identification $x_i = \varphi_i^0$ and the rational potential $V(z) = \frac{1}{z}-\frac{1}{z-\eta}$.
+    The time evolution under the Hamiltonian $H \coloneq \eta H^-[1]$ reproduces the equations of motion \eqref{eq:eoms} with the identification $x_i = \varphi_i^0$ and the rational potential $V(z) = \frac{1}{z}-\frac{1}{z-\eta}$.
 \end{theorem}
 
 \begin{proof}
     Using the $L$-operator algebra, we find
     \begin{align*}
-        \dot x_i &= \{ H,\varphi_i^0 \} = -\eta L_{ii},
+        \dot x_i &= \{ H,\varphi_i^0 \} = -\eta L_{ii}^{\textup{tot}-},
         \\[7pt]
         \ddot x_i
-        &= \{ H, \{ H,\varphi_i^0 \} \} = \eta^2 \sum_{j(\neq i)} \frac{2}{\varphi_i^0-\varphi_j^0} L_{ij} L_{ji}, \\
+        &= \{ H, \{ H,\varphi_i^0 \} \} = \eta^2 \sum_{j(\neq i)} \frac{2}{\varphi_i^0-\varphi_j^0} L_{ij}^{\textup{tot}-} L_{ji}^{\textup{tot}-}, \\
         \dot a_i^\alpha
-        &= \{ H,a_i^\alpha \} = \eta \sum_{j(\neq i)} \frac{1}{\varphi_i^0-\varphi_j^0} (a_i^\alpha-a_j^\alpha) L_{ij}, \\
+        &= \{ H,a_i^\alpha \} = \eta \sum_{j(\neq i)} \frac{1}{\varphi_i^0-\varphi_j^0} (a_i^\alpha-a_j^\alpha) L_{ij}^{\textup{tot}-}, \\
         \dot c_i^\alpha
-        &= \{ H,c_i^\alpha \} = -\eta \sum_{j(\neq i)} \frac{1}{\varphi_i^0-\varphi_j^0} (c_i^\alpha L_{ij} + c_j^\alpha L_{ji}).
+        &= \{ H,c_i^\alpha \} = -\eta \sum_{j(\neq i)} \frac{1}{\varphi_i^0-\varphi_j^0} (c_i^\alpha L_{ij}^{\textup{tot}-} + c_j^\alpha L_{ji}^{\textup{tot}-}).
     \end{align*}
     We then use lemma \ref{lemma:ratLOp} and the identities
     \begin{align*}
@@ -283,9 +283,9 @@ which yields the result.
         \{ \varphi_i^0, a_j^\alpha \} ={}& 0, \qquad \{ \varphi_i^0,c_j^\alpha \} = \delta_{ij} c_j^\alpha, \\[8pt]
         \{ a_i^\alpha,a_j^\beta \} ={}& \frac{1-\delta_{ij}}{\varphi_i^0-\varphi_j^0} (a_j^\alpha-a_i^\alpha) (a_i^\beta-a_j^\beta),
         \\[4pt]
-        \{ a_i^\alpha,c_j^\beta \} ={}& \frac{1-\delta_{ij}}{\varphi_i^0-\varphi_j^0} (a_j^\alpha-a_i^\alpha) c_j^\beta - \delta^{0\beta} L_{ij} a_i^\alpha + \delta^{\alpha\beta} L_{ij},
+        \{ a_i^\alpha,c_j^\beta \} ={}& \frac{1-\delta_{ij}}{\varphi_i^0-\varphi_j^0} (a_j^\alpha-a_i^\alpha) c_j^\beta - \delta^{0\beta} L_{ij}^{\textup{tot}-} a_i^\alpha + \delta^{\alpha\beta} L_{ij}^{\textup{tot}-},
         \\[4pt]
-        \{ c_i^\alpha,c_j^\beta \} ={}& \frac{1-\delta_{ij}}{\varphi_i^0-\varphi_j^0} (c_i^\alpha c_j^\beta + c_j^\alpha c_i^\beta) - \delta^{0\alpha} L_{ji} c_j^\beta + \delta^{0\beta} L_{ij} c_i^\alpha.
+        \{ c_i^\alpha,c_j^\beta \} ={}& \frac{1-\delta_{ij}}{\varphi_i^0-\varphi_j^0} (c_i^\alpha c_j^\beta + c_j^\alpha c_i^\beta) - \delta^{0\alpha} L_{ji}^{\textup{tot}-} c_j^\beta + \delta^{0\beta} L_{ij}^{\textup{tot}-} c_i^\alpha.
     \end{align}
 \end{prop}
 
@@ -306,8 +306,8 @@ which yields the result.
     The other brackets follow similarly. In total, we arrive at
     \begin{align*}
         \{ a_1^\alpha,a_2^\beta \} ={}& r^0 a_1^\alpha a_2^\beta \\
-        \{ a_1^\alpha,c_2^\beta \} ={}& {-c_2^\beta} \bar r^0 a_1^\alpha - \delta^{0\beta} Z a_1^\alpha L_2 + \delta^{\alpha\beta} Z e_1 L_2 \\
-        \{ c_1^\alpha,c_2^\beta \} ={}& {-c_1^\alpha} c_2^\beta \underline r^0 + \delta^{0\beta} c_1^\alpha Z L_2 - \delta^{0\alpha} c_2^\beta Z_{21} L_1.
+        \{ a_1^\alpha,c_2^\beta \} ={}& {-c_2^\beta} \bar r^0 a_1^\alpha - \delta^{0\beta} Z a_1^\alpha L_2^{\textup{tot}-} + \delta^{\alpha\beta} Z e_1 L_2^{\textup{tot}-} \\
+        \{ c_1^\alpha,c_2^\beta \} ={}& {-c_1^\alpha} c_2^\beta \underline r^0 + \delta^{0\beta} c_1^\alpha Z L_2^{\textup{tot}-} - \delta^{0\alpha} c_2^\beta Z_{21} L_1^{\textup{tot}-}.
     \end{align*}
     where $Z = \sum_{i=1}^N e_{ii} \otimes e_i^t$. In components, these are the claimed Poisson brackets.
 \end{proof}
@@ -317,14 +317,14 @@ which yields the result.
 \end{remark}
 
 \begin{corollary}
-The rescaling $\hat a_i^\alpha \coloneq a_i^\alpha/\sum_\rho a_i^\rho, \hat c_i^\alpha \coloneq c_i^\alpha \sum_\rho a_i^\rho, \hat L_{ij} \coloneq \frac{\sum_\rho \hat a_i^\rho \hat c_j^\rho}{\varphi_i^0-\varphi_j^0-\eta}$ reproduces the Poisson brackets from \cite{arutyunov_hamiltonian_1998}:
+The rescaling $\hat a_i^\alpha \coloneq a_i^\alpha/\sum_\rho a_i^\rho, \hat c_i^\alpha \coloneq c_i^\alpha \sum_\rho a_i^\rho, \hat L_{ij}^{\textup{tot}-} \coloneq \frac{\sum_\rho \hat a_i^\rho \hat c_j^\rho}{\varphi_i^0-\varphi_j^0-\eta}$ reproduces the Poisson brackets from \cite{arutyunov_hamiltonian_1998}:
 \begin{align}
     \{ \varphi_i^0, \hat a_j^\alpha \} &= 0, \qquad \{ \varphi_i^0, \hat c_j^\alpha \} = \delta_{ij} \hat c_j^\alpha, \\[8pt]
     \{ \hat a_i^\alpha, \hat a_j^\beta \} &= \frac{1-\delta_{ij}}{\varphi_i^0-\varphi_j^0} (\hat a_j^\alpha-\hat a_i^\alpha) (\hat a_i^\beta-\hat a_j^\beta),
     \\[4pt]
-    \{ \hat a_i^\alpha, \hat c_j^\beta \} &= \frac{1-\delta_{ij}}{\varphi_i^0-\varphi_j^0} (\hat a_j^\alpha-\hat a_i^\alpha) \hat c_j^\beta + \hat a_i^\alpha \hat L_{ij} - \delta^{\alpha\beta} \hat L_{ij},
+    \{ \hat a_i^\alpha, \hat c_j^\beta \} &= \frac{1-\delta_{ij}}{\varphi_i^0-\varphi_j^0} (\hat a_j^\alpha-\hat a_i^\alpha) \hat c_j^\beta + \hat a_i^\alpha \hat L_{ij}^{\textup{tot}-} - \delta^{\alpha\beta} \hat L_{ij}^{\textup{tot}-},
     \\[4pt]
-    \{ \hat c_i^\alpha, \hat c_j^\beta \} &= \frac{1-\delta_{ij}}{\varphi_i^0-\varphi_j^0} (\hat c_i^\alpha \hat c_j^\beta + \hat c_j^\alpha \hat c_i^\beta) - \hat c_i^\alpha \hat L_{ij} + \hat c_j^\beta \hat L_{ji}.
+    \{ \hat c_i^\alpha, \hat c_j^\beta \} &= \frac{1-\delta_{ij}}{\varphi_i^0-\varphi_j^0} (\hat c_i^\alpha \hat c_j^\beta + \hat c_j^\alpha \hat c_i^\beta) - \hat c_i^\alpha \hat L_{ij}^{\textup{tot}-} + \hat c_j^\beta \hat L_{ji}^{\textup{tot}-}.
 \end{align}
 \end{corollary}
 
@@ -396,21 +396,22 @@ We then expand them according to
 As in the rational case, we can write down an algebra of $L$-operators:
 
 \begin{definition}
-    Introduce the one-site $L$-operators $L^{\alpha\to\alpha+1}$, which are $N \times N$-matrices with coefficients
+    Introduce the one-site $L$-operators $L^{\alpha\to\alpha+1}$ and $L^{\alpha+1\leftarrow\alpha}$, which are $N \times N$-matrices with coefficients
     \begin{equation}
-        L_{ij}^{\alpha\to\alpha+1} \coloneq \frac{u_j^{\alpha+1,-}}{1-\mu^{\alpha\to\alpha+1} Q_j^{\alpha+1}/Q_i^\alpha} \in {}^\textup{ab} \mathfrak{C}^K,
+        L_{ij}^{\alpha\to\alpha+1} \coloneq \frac{u_j^{\alpha+1,-}}{1-\mu^{\alpha\to\alpha+1} Q_j^{\alpha+1}/Q_i^\alpha}, \qquad
+        L_{ij}^{\alpha+1\leftarrow\alpha} \coloneq \frac{u_j^{\alpha+}}{1-\mu^{\alpha+1\leftarrow\alpha} Q_j^{\alpha}/Q_i^{\alpha+1}},
     \end{equation}
-    the products $L^{\alpha\to\beta} \coloneq L^{\alpha\to\alpha+1} \cdots L^{\beta-1\to\beta}$ for $\alpha \leq \beta$ as in the rational case, and the total $L$-operator
+    the products $L^{\alpha\to\beta}$ and $L^{\beta\leftarrow\alpha}$ for $\alpha \leq \beta$ as in the rational case, and the total $L$-operators
     \begin{equation}\label{eq:totLHyp}
-        L \coloneq L^{0\to\ell}.
+        L^{\textup{tot}+} \coloneq L^{\ell\leftarrow0}, \qquad L^{\textup{tot}-} \coloneq L^{0\to\ell}.
     \end{equation}
 \end{definition}
 
 \begin{prop}
-The $L$-operators satisfy the Poisson bracket
+The one-site $L$-operators satisfy the Poisson brackets
 \begin{align}\label{eq:Lops}
-    \{ L_1^{\alpha\to\alpha+1}, L_2^{\beta\to\beta+1} \} ={}& \delta^{\alpha\beta} r^\alpha L_1^{\alpha\to\alpha+1} L_2^{\beta\to\beta+1} - \delta^{\alpha\beta} L_1^{\alpha\to\alpha+1} L_2^{\beta\to\beta+1} \underline r^{\alpha+1} \\
-    &+ \delta^{\alpha+1,\beta} L_1^{\alpha\to\alpha+1} \bar r_{21}^\beta L_2^{\beta\to\beta+1} - \delta^{\alpha,\beta+1} L_2^{\beta\to\beta+1} \bar r^\alpha L_1^{\alpha\to\alpha+1}, \nonumber
+    \{ L_1^{\alpha\rightleftarrows\alpha\pm1}, L_2^{\beta\rightleftarrows\beta\pm1} \} = \pm ( &\delta^{\alpha\beta} r^\alpha L_1^{\alpha\rightleftarrows\alpha\pm1} L_2^{\beta\rightleftarrows\beta\pm1} - \delta^{\alpha\beta} L_1^{\alpha\rightleftarrows\alpha\pm1} L_2^{\beta\rightleftarrows\beta\pm1} \underline r^{\alpha\pm1} \\
+    &+ \delta^{\alpha\pm1,\beta} L_1^{\alpha\rightleftarrows\alpha\pm1} \bar r_{21}^\beta L_2^{\beta\rightleftarrows\beta\pm1} - \delta^{\alpha,\beta\pm1} L_2^{\beta\rightleftarrows\beta\pm1} \bar r^\alpha L_1^{\alpha\rightleftarrows\alpha\pm1} ), \nonumber
 \end{align}
 where we have used the matrices from \cite{arutyunov_quantum_2019}, except that $\bar r^\alpha$ is shifted by $-\tfrac{1}{2}$:
 \begin{align}\label{eq:hypMat}
@@ -431,9 +432,9 @@ where we have used the matrices from \cite{arutyunov_quantum_2019}, except that 
 \end{remark}
 
 \begin{corollary}
-    The total $L$-operator satisfies
+    The total $L$-operators satisfy
     \begin{equation}
-        \{ L_1, L_2 \} = r^0 L_1 L_2 - L_1 L_2 \underline r^0 + L_1 \bar r_{21}^0 L_2 - L_2 \bar r^0 L_1,
+        \{ L_1^{\textup{tot}\pm}, L_2^{\textup{tot}\pm} \} = \pm \big( r^0 L_1^{\textup{tot}\pm} L_2^{\textup{tot}\pm} - L_1^{\textup{tot}\pm} L_2^{\textup{tot}\pm} \underline r^0 + L_1^{\textup{tot}\pm} \bar r_{21}^0 L_2^{\textup{tot}\pm} - L_2^{\textup{tot}\pm} \bar r^0 L_1^{\textup{tot}\pm} \big),
     \end{equation}
     which reproduces the Poisson bracket of the Lax matrix from \cite{arutyunov_quantum_2019}.
 \end{corollary}
@@ -447,18 +448,18 @@ where we have used the matrices from \cite{arutyunov_quantum_2019}, except that 
 \end{proof}
 
 \begin{corollary}
-    The Hamiltonians $H[n] \coloneq \Tr L^n$ are mutually Poisson commuting.
+    For each choice of sign, the Hamiltonians $H^\pm[n] \coloneq \Tr (L^{\textup{tot}\pm})^n$ are mutually Poisson commuting.
 \end{corollary}
 
 \begin{prop}
-    The Hamiltonians $H[n]$ are central in the classical limit of the quantum affine algebra:
+    The Hamiltonians $H^-[n]$ are central in the classical limit of the quantum affine algebra:
     \begin{equation}
-        \{ H[n], E^\alpha \} = 0, \qquad \{ H[n], F^\alpha \} = 0, \qquad \{ H[n], K^\alpha \} = 0.
+        \{ H^-[n], E^\alpha \} = 0, \qquad \{ H^-[n], F^\alpha \} = 0, \qquad \{ H^-[n], K^\alpha \} = 0.
     \end{equation}
 \end{prop}
 
 \begin{proof}
-    Let us consider the bracket $\{ H[n],E^\alpha \}$ as an example. From the $L$-operator algebra, we derive the bracket
+    Let us consider the bracket $\{ H^-[n],E^\alpha \}$ as an example. From the $L$-operator algebra, we derive the bracket
     \begin{equation*}
         \begin{aligned}
             \{ L_1^{\alpha\to\alpha+1},u_2^{\beta+1,-} \}
@@ -469,21 +470,21 @@ where we have used the matrices from \cite{arutyunov_quantum_2019}, except that 
     with $Z = \sum_{i=1}^N e_{ii} \otimes e_i^t$ and the modified $L$-operators $\tilde L^{\alpha\to\alpha+1} \coloneq \mu^{\alpha\to\alpha+1} (Q^\alpha)^{-1} L^{\alpha\to\alpha+1} Q^{\alpha+1}$, where $Q^\alpha \coloneq \operatorname{diag}(Q_1^\alpha,\dots,Q_N^\alpha)$ (see also section \ref{sec:hypEoms}). Then
     \begin{equation*}
         \begin{aligned}
-            \{ H[n],E^\alpha \}
+            \{ H^-[n],E^\alpha \}
             ={}& \sum_{\mu=0}^{n\ell-1} \Tr_1 L_1^{0\to\mu} \{ L_1^{\mu\to\mu+1}, u_2^{\alpha,-} \} L_1^{\mu+1\to n\ell} e_2 \\
-            ={}& -\sum_{\mu=1}^{n\ell-1} \delta^{\mu\alpha} \Tr_1 L_1^{0\to\alpha} u_2^{\alpha,-} (\underline r^{\alpha} + \bar r^\alpha) L_1^{\alpha\to n\ell} e_2 - \delta^{\ell\alpha} \Tr_1 L_1^n u_2^{\alpha,-} (\underline r^{0}+\bar r^0) e_2 \\
-            &- \sum_{\mu=2}^{n\ell+1} \tfrac{1}{2} \delta^{\mu\alpha} \Tr_1 L_1^n u_2^{\alpha,-} e_2 + \delta^{0,\alpha-1} \Tr_1 (Z \tilde L_2^{\alpha-1\to\alpha} L_1^n-L_1^n Z \tilde L_2^{\alpha-1\to\alpha}) e_2 \\
+            ={}& -\sum_{\mu=1}^{n\ell-1} \delta^{\mu\alpha} \Tr_1 L_1^{0\to\alpha} u_2^{\alpha,-} (\underline r^{\alpha} + \bar r^\alpha) L_1^{\alpha\to n\ell} e_2 - \delta^{\ell\alpha} \Tr_1 (L_1^{\textup{tot}-})^n u_2^{\alpha,-} (\underline r^{0}+\bar r^0) e_2 \\
+            &- \sum_{\mu=2}^{n\ell+1} \tfrac{1}{2} \delta^{\mu\alpha} \Tr_1 (L_1^{\textup{tot}-})^n u_2^{\alpha,-} e_2 + \delta^{0,\alpha-1} \Tr_1 (Z \tilde L_2^{\alpha-1\to\alpha} (L_1^{\textup{tot}-})^n-(L_1^{\textup{tot}-})^n Z \tilde L_2^{\alpha-1\to\alpha}) e_2 \\
             ={}& 0,
         \end{aligned}
     \end{equation*}
     where we have used $(\underline r^\alpha + \bar r^\alpha) e_2 = -\tfrac{1}{2} e_2$.
 \end{proof}
 
-In analogy with the rational case, this suggests that the central Hamiltonians $H[n]$ together with the rest of the Bethe subalgebra of the classical limit of the quantum affine algebra define a superintegrable system with the $K$-theoretic Coulomb branch as its phase space. In the next section, we identify this superintegrable model with the hyperbolic spin Ruijsenaars--Schneider model.
+In analogy with the rational case, this suggests that the central Hamiltonians $H^-[n]$ together with the rest of the Bethe subalgebra of the classical limit of the quantum affine algebra define a superintegrable system with the $K$-theoretic Coulomb branch as its phase space. In the next section, we identify this superintegrable model with the hyperbolic spin Ruijsenaars--Schneider model.
 
 \subsection{Equations of motion}\label{sec:hypEoms}
 
-Let us study the equations of motion under the first Hamiltonian $H[1]$. To this end, we let $Q^\alpha \coloneq \operatorname{diag}(Q_1^\alpha,\dots,Q_N^\alpha)$ and $\tilde L^{\alpha\to\alpha+1} \coloneq \mu^{\alpha\to\alpha+1} (Q^\alpha)^{-1} L^{\alpha\to\alpha+1} Q^{\alpha+1}$, with products $\tilde L^{\alpha\to\beta}$ defined as for $L^{\alpha\to\beta}$. Then we define the spin vectors
+Let us study the equations of motion under the first Hamiltonian $H^-[1]$. To this end, we let $Q^\alpha \coloneq \operatorname{diag}(Q_1^\alpha,\dots,Q_N^\alpha)$ and $\tilde L^{\alpha\to\alpha+1} \coloneq \mu^{\alpha\to\alpha+1} (Q^\alpha)^{-1} L^{\alpha\to\alpha+1} Q^{\alpha+1}$, with products $\tilde L^{\alpha\to\beta}$ defined as for $L^{\alpha\to\beta}$. Then we define the spin vectors
 \begin{equation}
     a^\alpha \coloneq L^{0\to\alpha} e, \qquad c^\alpha \coloneq u^{\alpha+1,-} \tilde L^{\alpha+1\to\ell}.
 \end{equation}
@@ -492,7 +493,7 @@ for $\alpha=0,\dots,\ell-1$. Notice again that $a_i^0 = 1$ for $i=1,\dots,N$.
 \begin{lemma}\label{lemma:hypLOp}
     The total $L$-operator can be written as
     \begin{equation}
-    L_{ij} = \frac{\sum_{\rho=0}^{\ell-1} a_i^\rho c_j^\rho}{1-t Q_j^0/Q_i^0}.
+    L_{ij}^{\textup{tot}-} = \frac{\sum_{\rho=0}^{\ell-1} a_i^\rho c_j^\rho}{1-t Q_j^0/Q_i^0}.
 \end{equation}
 \end{lemma}
 
@@ -504,22 +505,22 @@ for $\alpha=0,\dots,\ell-1$. Notice again that $a_i^0 = 1$ for $i=1,\dots,N$.
             = \sum_{\rho=0}^{\ell-1} \sum_{k,l=1}^N L_{il}^{0\to\rho} u_k^{\rho+1,-} \frac{t Q_j^0}{T^{\rho+1} Q_k^{\rho+1}} L_{kj}^{\rho+1\to\ell} \\
             ={}& \sum_{\rho=0}^{\ell-1} \sum_{k,l=1}^N L_{il}^{0\to\rho} L_{lk}^{\rho\to\rho+1} \Big( \frac{t Q_j^0}{T^{\rho+1} Q_k^{\rho+1}}-\frac{t Q_j^0}{T^\rho Q_l^{\rho}} \Big) L_{kj}^{\rho+1\to\ell} \\
             ={}& \sum_{\rho=0}^{\ell-1} \sum_{k=1}^N L_{ik}^{0\to\rho+1} L_{kj}^{\rho+1\to\ell} \frac{t Q_j^0}{T^{\rho+1} Q_k^{\rho+1}} - \sum_{\rho=0}^{\ell-1} \sum_{l=1}^N L_{il}^{0\to\rho} L_{lj}^{\rho\to\ell} \frac{t Q_j^0}{T^\rho Q_l^{\rho}} \\
-            ={}& L_{ij} (1 - t Q_j^0/Q_i^0),
+            ={}& L_{ij}^{\textup{tot}-} (1 - t Q_j^0/Q_i^0),
         \end{aligned}
     \end{equation*}
     which yields the result.
 \end{proof}
 
 \begin{theorem}
-The time evolution under the Hamiltonian $H \coloneq (1-t) H[1]$ reproduces the equations of motion \eqref{eq:eoms} with the identification $Q_i^0 = \exp(x_i)$, $t = \exp(\eta)$, matching $\mu^{\alpha\to\alpha+1} = \exp(m^{\alpha\to\alpha+1})$, and the hyperbolic potential $V(z) = \tfrac{1}{2}\coth(\tfrac{z}{2})-\tfrac{1}{2}\coth(\tfrac{z-\eta}{2})$.
+The time evolution under the Hamiltonian $H \coloneq (1-t) H^-[1]$ reproduces the equations of motion \eqref{eq:eoms} with the identification $Q_i^0 = \exp(x_i)$, $t = \exp(\eta)$, matching $\mu^{\alpha\to\alpha+1} = \exp(m^{\alpha\to\alpha+1})$, and the hyperbolic potential $V(z) = \tfrac{1}{2}\coth(\tfrac{z}{2})-\tfrac{1}{2}\coth(\tfrac{z-\eta}{2})$.
 \end{theorem}
 
 \begin{proof}
     We use the $L$-operator algebra to derive the equations of motion
     \begin{align*}
-        \dot x_i &= \{ H,Q_i^0 \} / Q_i^0 = (t-1)L_{ii},
+        \dot x_i &= \{ H,Q_i^0 \} / Q_i^0 = (t-1)L_{ii}^{\textup{tot}-},
         \\[4pt]
-        \ddot x_i &= \{ H, \{ H,Q_i^0 \} / Q_i^0 \} = (t-1)^2 \sum_{j(\neq i)} L_{ij} L_{ji} \frac{Q_i^0+Q_j^0}{Q_i^0-Q_j^0}, \\
+        \ddot x_i &= \{ H, \{ H,Q_i^0 \} / Q_i^0 \} = (t-1)^2 \sum_{j(\neq i)} L_{ij}^{\textup{tot}-} L_{ji}^{\textup{tot}-} \frac{Q_i^0+Q_j^0}{Q_i^0-Q_j^0}, \\
         \dot a_i^\alpha &= \{ H,a_i^\alpha \} = (t-1)\sum_{j(\neq i)} (a_i^\alpha-a_j^\alpha) \frac{L_{ij}}{1-Q_i^0/Q_j^0}, \\
         \dot c_i^\alpha &= \{ H,c_i^\alpha \} = -(t-1)\sum_{j(\neq i)} \Big( c_i^\alpha \frac{L_{ij}}{1-Q_i^0/Q_j^0} - c_j^\alpha \frac{L_{ji}}{1-Q_j^0/Q_i^0} \Big).
     \end{align*}
@@ -540,15 +541,15 @@ The time evolution under the Hamiltonian $H \coloneq (1-t) H[1]$ reproduces the 
         \{ a_i^\alpha,a_j^\beta \} ={}& (1-\delta_{ij}) \bigg( \frac{a_i^\alpha (a_j^\beta-a_i^\beta)}{Q_i^0/Q_j^0-1} - \frac{a_j^\alpha (a_j^\beta-a_i^\beta)}{1-Q_j^0/Q_i^0} \bigg) - \delta^{\alpha < \beta} a_j^\alpha a_i^\beta \\
         &+ \tfrac{1}{2} (2\delta^{0=\alpha<\beta} + \delta^{\alpha>\beta>0} + \delta^{0 < \alpha < \beta}) a_i^\alpha a_j^\beta, \nonumber
         \\[4pt]
-        \{ a_i^\alpha,c_j^\beta \} ={}& (1-\delta_{ij}) \frac{(a_j^\alpha-a_i^\alpha) c_j^\beta}{1-Q_j^0/Q_i^0} - \delta^{\alpha\beta} \sum_{\rho=0}^{\alpha-1} a_i^\rho c_j^\rho + \delta^{0\beta} \tilde L_{ij} a_i^\alpha - \delta^{\alpha\beta} \tilde L_{ij} \\
+        \{ a_i^\alpha,c_j^\beta \} ={}& (1-\delta_{ij}) \frac{(a_j^\alpha-a_i^\alpha) c_j^\beta}{1-Q_j^0/Q_i^0} - \delta^{\alpha\beta} \sum_{\rho=0}^{\alpha-1} a_i^\rho c_j^\rho + \delta^{0\beta} \tilde L_{ij}^{\textup{tot}-} a_i^\alpha - \delta^{\alpha\beta} \tilde L_{ij}^{\textup{tot}-} \\
         &+ \tfrac{1}{2}(1 - \delta^{0=\alpha < \beta} + \delta^{\alpha > \beta=0}-\delta^{\alpha\beta}) a_i^\alpha c_j^\beta, \nonumber
         \\[4pt]
-        \{ c_i^\alpha,c_j^\beta \} ={}& (1-\delta_{ij}) \bigg( \frac{c_j^\alpha c_i^\beta}{Q_i^0/Q_j^0-1} + \frac{c_i^\alpha c_j^\beta}{1-Q_j^0/Q_i^0} \bigg) + \delta^{\alpha < \beta} c_j^\alpha c_i^\beta - \delta^{0\beta} c_i^\alpha \tilde L_{ij} + \delta^{0\alpha} c_j^\beta \tilde L_{ji} \\
+        \{ c_i^\alpha,c_j^\beta \} ={}& (1-\delta_{ij}) \bigg( \frac{c_j^\alpha c_i^\beta}{Q_i^0/Q_j^0-1} + \frac{c_i^\alpha c_j^\beta}{1-Q_j^0/Q_i^0} \bigg) + \delta^{\alpha < \beta} c_j^\alpha c_i^\beta - \delta^{0\beta} c_i^\alpha \tilde L_{ij}^{\textup{tot}-} + \delta^{0\alpha} c_j^\beta \tilde L_{ji}^{\textup{tot}-} \\
         &- \tfrac{1}{2} (2 \delta^{\alpha > \beta=0} + \delta^{\alpha > \beta > 0} + \delta^{0<\alpha<\beta}) c_i^\alpha c_j^\beta, \nonumber
     \end{align}
     where
     \begin{equation}
-        \tilde L_{ij} = \frac{\sum_{\rho=0}^{\ell-1} a_i^\rho c_j^\rho}{Q_i^0/(t Q_j^0)-1}.
+        \tilde L_{ij}^{\textup{tot}-} = \frac{\sum_{\rho=0}^{\ell-1} a_i^\rho c_j^\rho}{Q_i^0/(t Q_j^0)-1}.
     \end{equation}
 \end{prop}
 
@@ -568,17 +569,17 @@ The time evolution under the Hamiltonian $H \coloneq (1-t) H[1]$ reproduces the 
     \end{equation*}
     The other brackets follow similarly, except that we have to use the additional identity
     \begin{equation*}
-        L^{0\to\alpha} \tilde L^{\alpha\to\ell} = \tilde L + \sum_{\rho=0}^{\alpha-1} a^\rho c^\rho,
+        L^{0\to\alpha} \tilde L^{\alpha\to\ell} = \tilde L^{\textup{tot}-} + \sum_{\rho=0}^{\alpha-1} a^\rho c^\rho,
     \end{equation*}
     which can be proven by a similar telescopic argument as in the proof of lemma \ref{lemma:hypLOp}. All in all, we obtain
     \begin{align}
         \{ a_1^\alpha,a_2^\beta \} ={}& (r^0 - \delta_{\alpha<\beta} P) a_1^\alpha a_2^\beta + (\delta_{0=\alpha<\beta} + \tfrac{1}{2} \delta_{\alpha>\beta>0} + \tfrac{1}{2}\delta_{0<\alpha<\beta}) a_1^\alpha a_2^\beta,
         \\[6pt]
         \{ a_1^\alpha,c_2^\beta \} ={}& {-c_2^\beta} \bar r^0 a_1^\alpha - (\tfrac{1}{2} \delta^{\alpha\beta} + \tfrac{1}{2} \delta_{0=\alpha < \beta} - \tfrac{1}{2} \delta_{\alpha > \beta=0}) a_1^\alpha c_2^\beta - \delta^{\alpha\beta} \sum_{\rho=0}^{\alpha-1} a_1^\rho c_2^\rho \\
-        &+ \delta^{0\beta} Z a_1^\alpha \tilde L_2 - \delta^{\alpha\beta} Z e_1 \tilde L_2, \nonumber
+        &+ \delta^{0\beta} Z a_1^\alpha \tilde L_2^{\textup{tot}-} - \delta^{\alpha\beta} Z e_1 \tilde L_2^{\textup{tot}-}, \nonumber
         \\[6pt]
         \{ c_1^\alpha,c_2^\beta \} ={}& {-c_1^\alpha} c_2^\beta (\underline r^0 - \delta_{\alpha<\beta} P) - (\delta_{\alpha>\beta=0} + \tfrac{1}{2} \delta_{\alpha>\beta>0} + \tfrac{1}{2} \delta_{0<\alpha<\beta}) c_1^\alpha c_2^\beta \\
-        &- \delta^{0\beta} c_1^\alpha Z \tilde L_2 + \delta^{0\alpha} c_2^\beta Z_{21} \tilde L_1, \nonumber
+        &- \delta^{0\beta} c_1^\alpha Z \tilde L_2^{\textup{tot}-} + \delta^{0\alpha} c_2^\beta Z_{21} \tilde L_1^{\textup{tot}-}, \nonumber
     \end{align}
     where $Z = \sum_{i=1}^N e_{ii} \otimes e_i^t$ and $P = \sum_{ij} e_{ij} \otimes e_{ji}$. Writing this in components, we arrive at the claimed brackets.
 \end{proof}
@@ -591,18 +592,18 @@ The time evolution under the Hamiltonian $H \coloneq (1-t) H[1]$ reproduces the 
     \def\a{\alpha}
     \def\b{\beta}
     \def\sgn{\rm sgn}
-    The rescaling $\hat a_i^\alpha \coloneq a_i^\alpha/\sum_\rho a_i^\rho, \hat c_i^\alpha \coloneq c_i^\alpha \sum_\rho a_i^\rho, \hat{ \tilde{L}}_{ij} \coloneq \frac{\sum_\rho \hat a_i^\rho \hat c_j^\rho}{Q_i^0/(t Q_j^0)-1}$ reproduces the Poisson brackets from \cite{arutyunov_hyperbolic_2020, fairon_compatible_2026}:
+    The rescaling $\hat a_i^\alpha \coloneq a_i^\alpha/\sum_\rho a_i^\rho, \hat c_i^\alpha \coloneq c_i^\alpha \sum_\rho a_i^\rho, \hat{ \tilde{L}}_{ij}^{\textup{tot}-} \coloneq \frac{\sum_\rho \hat a_i^\rho \hat c_j^\rho}{Q_i^0/(t Q_j^0)-1}$ reproduces the Poisson brackets from \cite{arutyunov_hyperbolic_2020, fairon_compatible_2026}:
     \begin{align}
             \{ Q_i^0, \hat a_j^\alpha \} ={}& 0, \qquad \{ Q_i^0, \hat c_j^\alpha \} = \delta_{ij} Q_i^0 \hat c_j^\alpha, \nonumber \\[4pt]
             \{\hat{a}_i^{\a},\hat{a}_j^{\b} \}
             ={}&-(1-\delta_{ij})\frac{1}{2}\frac{Q_i^0+Q_j^0}{Q_i^0-Q_j^0}(\hat{a}_i^{\a}-\hat{a}_j^{\a})(\hat{a}_i^{\b}-\hat{a}_j^{\b})-\frac{\sgn(\beta-\a)}{2}\hat{a}_j^{\a}\hat{a}_i^{\b} \nonumber \\
             &-\sum_{\rho=0}^{\ell-1}\frac{\sgn(\a-\rho)}{2}\hat{a}_j^{\a}\hat{a}_j^{\b}\hat{a}_i^{\rho}+\sum_{\rho=0}^{\ell-1}\frac{\sgn(\b-\rho)}{2}\hat{a}_i^{\a}\hat{a}_i^{\b}\hat{a}_j^{\rho}
             -\sum_{\mu,\nu=0}^{\ell-1}\frac{\sgn(\mu-\nu)}{2}\hat{a}_i^{\mu}\hat{a}_j^{\nu} \hat{a}_i^{\a}\hat{a}_j^{\b}\, , \nonumber \\
-            \{\hat{a}_i^{\a},\hat{c}_j^{\b} \}={}&\hat{a}_i^{\a} \hat{ \tilde{L}}_{ij}-(1-\delta_{ij})\frac{1}{2}\frac{Q_i^0+Q_j^0}{Q_i^0-Q_j^0}(\hat{a}_i^{\a}-\hat{a}_j^{\a})\hat{c}_j^{\b}+\hat{a}_i^{\a}\sum_{\rho=0}^{\beta-1}\hat{a}_i^{\rho}\hat{c}_j^{\rho}+\frac{1}{2}\hat{a}_i^{\a}\hat{a}_i^{\b}\hat{c}_j^{\b} \nonumber \\
-            &-\delta_{\a\b}\bigg(\hat{ \tilde{L}}_{ij}+\frac{1}{2}\hat{a}_i^{\a}\hat{c}_j^{\b}+\sum_{\rho=0}^{\beta-1}\hat{a}_i^{\rho}\hat{c}_j^{\rho}\bigg)
+            \{\hat{a}_i^{\a},\hat{c}_j^{\b} \}={}&\hat{a}_i^{\a} \hat{ \tilde{L}}_{ij}^{\textup{tot}-}-(1-\delta_{ij})\frac{1}{2}\frac{Q_i^0+Q_j^0}{Q_i^0-Q_j^0}(\hat{a}_i^{\a}-\hat{a}_j^{\a})\hat{c}_j^{\b}+\hat{a}_i^{\a}\sum_{\rho=0}^{\beta-1}\hat{a}_i^{\rho}\hat{c}_j^{\rho}+\frac{1}{2}\hat{a}_i^{\a}\hat{a}_i^{\b}\hat{c}_j^{\b} \nonumber \\
+            &-\delta_{\a\b}\bigg(\hat{ \tilde{L}}_{ij}^{\textup{tot}-}+\frac{1}{2}\hat{a}_i^{\a}\hat{c}_j^{\b}+\sum_{\rho=0}^{\beta-1}\hat{a}_i^{\rho}\hat{c}_j^{\rho}\bigg)
             +\sum_{\rho=0}^{\ell-1}\frac{\sgn(\a-\rho)}{2}\hat{c}_{j}^{\b}\hat{a}_j^{\a}\hat{a}_i^{\rho}
             +\sum_{\mu,\nu=0}^{\ell-1}\frac{\sgn(\mu-\nu)}{2}\hat{a}_i^{\mu}\hat{a}_j^{\nu}\hat{a}_i^{\a}\hat{c}_j^{\b}\, , \nonumber \\
-            \{\hat{c}_i^{\a},\hat{c}_j^{\b} \}={}&\frac{1}{2}(1-\delta_{ij})\frac{Q_i^0+Q_j^0}{Q_i^0-Q_j^0}(\hat{c}_i^{\a}\hat{c}_j^{\b}+\hat{c}_j^{\a}\hat{c}_i^{\b})-\hat{c}_i^{\a} \hat{ \tilde{L}}_{ij}+\hat{c}_j^{\b} \hat{ \tilde{L}}_{ji}+\frac{\sgn(\b-\a)}{2}\hat{c}_j^{\a}\hat{c}_i^{\b} \nonumber \\
+            \{\hat{c}_i^{\a},\hat{c}_j^{\b} \}={}&\frac{1}{2}(1-\delta_{ij})\frac{Q_i^0+Q_j^0}{Q_i^0-Q_j^0}(\hat{c}_i^{\a}\hat{c}_j^{\b}+\hat{c}_j^{\a}\hat{c}_i^{\b})-\hat{c}_i^{\a} \hat{ \tilde{L}}_{ij}^{\textup{tot}-}+\hat{c}_j^{\b} \hat{ \tilde{L}}_{ji}^{\textup{tot}-}+\frac{\sgn(\b-\a)}{2}\hat{c}_j^{\a}\hat{c}_i^{\b} \nonumber \\
             &-\hat{c}_i^{\a}\sum_{\rho=0}^{\b-1}\hat{a}_i^{\rho}\hat{c}_j^{\rho}+\hat{c}_j^{\b}\sum_{\rho=0}^{\a-1}\hat{a}_j^{\rho}\hat{c}_i^{\rho}
             -\sum_{\mu,\nu=0}^{\ell-1}\frac{\sgn(\mu-\nu)}{2}\hat{a}_i^{\mu}\hat{a}_j^{\nu} \hat{c}_i^{\a}\hat{c}_j^{\b}+\frac{1}{2}\hat{a}_j^{\a}\hat{c}_i^{\a}\hat{c}_j^{\b}-\frac{1}{2}\hat{a}_i^{\b}\hat{c}_{i}^{\a}\hat{c}_j^{\b}\, .
     \end{align}
@@ -673,7 +674,7 @@ we quantize this algebra. As in the classical case, we label the $L$-operators b
     L_{ij}^{\alpha+1\leftarrow\alpha} &\coloneq \frac{q^{1/2}}{1-Q_i^{\alpha+1}/(\mu^{\alpha+1\leftarrow\alpha} Q_j^\alpha)} u_j^{\alpha+}, \label{eq:LpOp}
 \end{align}
 and we use the products $L^{\alpha\to\beta}$ and $L^{\beta\leftarrow\alpha}$ for $\alpha \leq \beta$ as in the classical case.
-\todo{[TODO: Compare with the classical $L$-operators of section \ref{sec:hypEoms} (at $q=1$, $L^{\alpha\to\alpha+1}$ reduces to $-\tilde L^{\alpha\to\alpha+1}$ of section \ref{sec:hypEoms}; $\tilde L$ is $\mu Q^{-1} L Q$ classically and $\mu^{-1} Q L Q^{-1}$ here; $H^-[1]$ vs.\ $(1-t)\Tr L$). Reconcile conventions.]} 
+\todo{[TODO: Compare with the classical $L$-operators of section \ref{sec:hypEoms} (at $q=1$, $L^{\alpha\to\alpha+1}$ reduces to $-\tilde L^{\alpha\to\alpha+1}$ of section \ref{sec:hypEoms}; $\tilde L$ is $\mu Q^{-1} L Q$ classically and $\mu^{-1} Q L Q^{-1}$ here; $H^-[1]$ vs.\ $(1-t)\Tr L^{\textup{tot}-}$). Reconcile conventions.]} 
 In \cite{arutyunov_spin_2026} it was shown that 
 the Poisson brackets of the classical counterparts of these $L$-operators are quadratic in the $L$-operators and can be written in terms of classical $r$-matrices. Assuming the operator ordering prescribed by equations \eqref{eq:LmOp} and \eqref{eq:LpOp}, and using the notation $\alpha \rightleftarrows \alpha\pm1$ of the classical case, we obtain the commutation relations
 \begin{equation}\label{eq:oneSiteLAlg}
@@ -786,11 +787,11 @@ These relations are shown diagrammatically in figure \ref{fig:Rmatrelations}.
 
 If we define the total $L$-operators to be
 \begin{align}
-    L^{\text{tot}+} \coloneq L^{\ell\leftarrow0}, \qquad L^{\text{tot}-} \coloneq L^{0\to\ell},
+    L^{\textup{tot}+} \coloneq L^{\ell\leftarrow0}, \qquad L^{\textup{tot}-} \coloneq L^{0\to\ell},
 \end{align}
 the relations \eqref{eq:oneSiteLAlg} together with equation \eqref{eq:dynamicalTwistRel} imply
 \begin{equation}\label{eq:totalAlg}
-    R_{12}^{00}(q^{\mp}) L_2^{\text{tot}\pm} \bar R_{12}^{00}(q^{\mp})^{-1} L_1^{\text{tot}\pm} = L_1^{\text{tot}\pm} \bar R_{21}^{00}(q^{\mp})^{-1} L_2^{\text{tot}\pm} \underline R_{12}^{00}(q^{\mp}),
+    R_{12}^{00}(q^{\mp}) L_2^{\textup{tot}\pm} \bar R_{12}^{00}(q^{\mp})^{-1} L_1^{\textup{tot}\pm} = L_1^{\textup{tot}\pm} \bar R_{21}^{00}(q^{\mp})^{-1} L_2^{\textup{tot}\pm} \underline R_{12}^{00}(q^{\mp}),
 \end{equation}
 which exactly reproduces the $L$-operator algebra of the spinless model found in \cite{arutyunov_quantum_2019}.
 
@@ -798,9 +799,9 @@ which exactly reproduces the $L$-operator algebra of the spinless model found in
 
 The commutation relations \eqref{eq:totalAlg} of the total $L$-operator coincide with those obtained in \cite{arutyunov_quantum_2019} for the $L$-operator of the spinless model. It follows that a family of commuting Hamiltonians is given by the same trace formula as in \emph{loc.\ cit.}:
 \begin{equation}\label{eq:traceFormula}
-    H^\pm[n] \coloneq \Tr_{12} P_{12}^{t_2} L_1^{\text{tot}\pm} (\bar R_{21}^{00}(q^{\mp})^{t_2} R_{12}^{00}(q^{\mp})^{t_2} L_1^{\text{tot}\pm})^{n-1},
+    H^\pm[n] \coloneq \Tr_{12} P_{12}^{t_2} L_1^{\textup{tot}\pm} (\bar R_{21}^{00}(q^{\mp})^{t_2} R_{12}^{00}(q^{\mp})^{t_2} L_1^{\textup{tot}\pm})^{n-1},
 \end{equation}
-where $P = \sum_{i,j=1}^N e_{ij} \otimes e_{ji}$ and the superscript $t_2$ denotes transposition in the auxiliary space $2$. In particular, we have $H^-[1] = \Tr L^{\text{tot}-}$, which coincides with the defining Hamiltonian of the hyperbolic spin RS model introduced in \cite{arutyunov_spin_2026} and generates at the classical level the equations of motion found by Krichever and Zabrodin \cite{krichever_spin_1995}. We remark that in terms of the 4d $\mathcal{N}=2$ necklace quiver gauge theory, the Hamiltonian $H^-[1]$ corresponds to the 't Hooft line which has charge $\square$ under all gauge nodes \cite{maruyoshi_wilsont_2021}.
+where $P = \sum_{i,j=1}^N e_{ij} \otimes e_{ji}$ and the superscript $t_2$ denotes transposition in the auxiliary space $2$. In particular, we have $H^-[1] = \Tr L^{\textup{tot}-}$, which coincides with the defining Hamiltonian of the hyperbolic spin RS model introduced in \cite{arutyunov_spin_2026} and generates at the classical level the equations of motion found by Krichever and Zabrodin \cite{krichever_spin_1995}. We remark that in terms of the 4d $\mathcal{N}=2$ necklace quiver gauge theory, the Hamiltonian $H^-[1]$ corresponds to the 't Hooft line which has charge $\square$ under all gauge nodes \cite{maruyoshi_wilsont_2021}.
 
 The Hamiltonians \eqref{eq:traceFormula} can be rewritten in terms of the generalized Macdonald operators
 \begin{equation}\label{eq:macdonald}
@@ -821,9 +822,9 @@ Specifically, we have the identification
 \end{equation}
 where we make use of the $q$-numbers $[n]_q = \sum_{k=0}^{n-1} q^k$. This suggests that $S^\pm[n]$ are the elementary symmetric counterparts of the power sums $H^\pm[n]$. Indeed, we find
 \begin{equation}\label{eq:spectralCurve}
-    : {\det(q^{\mp\ell/2} L^{\text{tot}\pm}+z)} : \, = \sum_{n=0}^N z^{N-n} S^\pm[n],
+    : {\det(q^{\mp\ell/2} L^{\textup{tot}\pm}+z)} : \, = \sum_{n=0}^N z^{N-n} S^\pm[n],
 \end{equation}
-where $::$ means that the $P_i^\alpha$ are normal ordered to the right of the $Q_i^\alpha$. Note that introducing a spectral parameter dependence in $L^{\text{tot}\pm}$ would turn equation \eqref{eq:spectralCurve} into the quantum spectral curve of the hyperbolic spin RS model. Figure~\ref{fig:paths} illustrates the sum-over-paths interpretation of the Hamiltonians $S^\pm[n]$.
+where $::$ means that the $P_i^\alpha$ are normal ordered to the right of the $Q_i^\alpha$. Note that introducing a spectral parameter dependence in $L^{\textup{tot}\pm}$ would turn equation \eqref{eq:spectralCurve} into the quantum spectral curve of the hyperbolic spin RS model. Figure~\ref{fig:paths} illustrates the sum-over-paths interpretation of the Hamiltonians $S^\pm[n]$.
 
 \begin{figure}[h]
     \centering
@@ -1030,11 +1031,11 @@ for $\alpha = 0,\dots,\ell-1$, where we use the modified $L$-operator $\tilde L^
 The same telescopic argument as in \cite{arutyunov_spin_2026} yields a similar identity for the total $L$-operators
 \begin{equation}\label{eq:Ltot}
         \sum_{\alpha \in \Z_\ell} q^\alpha a^\alpha c^\alpha
-        = q^{\ell-1/2} L^{\text{tot},-} - q^{-1/2} \tilde L^{\text{tot},-},
+        = q^{\ell-1/2} L^{\textup{tot}-} - q^{-1/2} \tilde L^{\textup{tot}-},
 \end{equation}
-with $\tilde L^{\text{tot}-} \coloneq \tilde L^{0\to\ell} = t^{-1} Q^0 L^{\text{tot}-} (Q^0)^{-1}$. We can solve equation \eqref{eq:Ltot} for the matrix coefficients, obtaining
+with $\tilde L^{\textup{tot}-} \coloneq \tilde L^{0\to\ell} = t^{-1} Q^0 L^{\textup{tot}-} (Q^0)^{-1}$. We can solve equation \eqref{eq:Ltot} for the matrix coefficients, obtaining
 \begin{equation}
-    L_{ij}^{\text{tot}-} = \frac{q^{1/2-\ell}}{1- t^{-1} q^{1-\ell} Q_i^0/Q_j^0} \sum_{\alpha \in \Z_\ell} q^\alpha a_i^\alpha c_j^\alpha, \qquad \tilde L_{ij}^{\text{tot}-} = \frac{q^{1/2}}{t q^{\ell-1} Q_j^0/Q_i^0-1} \sum_{\alpha \in \Z_\ell} q^\alpha a_i^\alpha c_j^\alpha.
+    L_{ij}^{\textup{tot}-} = \frac{q^{1/2-\ell}}{1- t^{-1} q^{1-\ell} Q_i^0/Q_j^0} \sum_{\alpha \in \Z_\ell} q^\alpha a_i^\alpha c_j^\alpha, \qquad \tilde L_{ij}^{\textup{tot}-} = \frac{q^{1/2}}{t q^{\ell-1} Q_j^0/Q_i^0-1} \sum_{\alpha \in \Z_\ell} q^\alpha a_i^\alpha c_j^\alpha.
 \end{equation}
 
 We now comment on the commutation relations of the \emph{physical} spin variables $a^\alpha$ and $c^\alpha$, meaning we restrict ourselves to spin states with index $\alpha \neq 0$. We obtain:
@@ -1043,7 +1044,7 @@ We now comment on the commutation relations of the \emph{physical} spin variable
     Q_i^0 c_j^\alpha &= q^{\delta_{ij}} c_j^\alpha Q_i^0, \\[6pt]
     a_1^\alpha a_2^\alpha &= R_{12}^{00}(q) a_2^\alpha a_1^\alpha, \\[6pt]
     a_1^\alpha a_2^\beta &= q^{1/2} R_{12}^{00}(q) a_2^\beta a_1^\alpha, \qquad (\alpha < \beta) \\[-2pt]
-    c_1^\alpha \bar R_{21}^{00}(q)^{-1} a_2^\alpha &= q^{-1/2} a_2^\alpha c_1^\alpha - q^{-\alpha} (1-q^{-1}) \bigg[ \Delta_{12} \tilde L_1^{\text{tot}-} + q^{1/2} \sum_{\rho=0}^{\alpha-1} q^\rho a_2^\rho c_1^\rho \bigg], \\[-3pt]
+    c_1^\alpha \bar R_{21}^{00}(q)^{-1} a_2^\alpha &= q^{-1/2} a_2^\alpha c_1^\alpha - q^{-\alpha} (1-q^{-1}) \bigg[ \Delta_{12} \tilde L_1^{\textup{tot}-} + q^{1/2} \sum_{\rho=0}^{\alpha-1} q^\rho a_2^\rho c_1^\rho \bigg], \\[-3pt]
     c_1^\alpha \bar R_{21}^{00}(q)^{-1} a_2^\beta &= a_2^\beta c_1^\alpha, \qquad (\alpha < \beta) \\[6pt]
     c_1^\alpha c_2^\alpha &= c_2^\alpha c_1^\alpha \underline R_{12}^{00}(q)^{-1}, \\[6pt]
     c_1^\alpha c_2^\beta &= q^{-1/2} c_2^\beta c_1^\alpha \underline R_{12}^{00}(q)^{-1}, \qquad (\alpha < \beta) \label{eq:spinRel2}
@@ -1058,13 +1059,13 @@ with $R(u)$ the standard trigonometric $R$-matrix \eqref{eq:trigRMat} for $\math
 
 We now finish the discussion of the quantization of the physical spin variables by giving their quantum equations of motion (the Heisenberg equations). This can be done simply by utilizing the commutation relations \eqref{eq:oneSiteLAlg}. For example, we can compute
 \begin{align}
-    a^\alpha H^-[1] = \Tr_1 a_2^\alpha L_1^{\text{tot}-} = q^{1/2} \Tr_1 R_{21}^{00}(q) L_1^{\text{tot}-} \bar R_{21}^{00}(q)^{-1} a_2^\alpha,
+    a^\alpha H^-[1] = \Tr_1 a_2^\alpha L_1^{\textup{tot}-} = q^{1/2} \Tr_1 R_{21}^{00}(q) L_1^{\textup{tot}-} \bar R_{21}^{00}(q)^{-1} a_2^\alpha,
 \end{align}
 where on the way we have used the identity $\underline R_{21}^{\beta\alpha}(q)^{-1} e_2 = q^{\delta^{\alpha\beta}/2} \bar R_{12}^{\alpha\beta}(q)^{-1} e_2$. Writing these identities in components, the Heisenberg equations become
 \begin{align}
-    \dot{Q}_i^0 = [H^-[1],Q_i^0] &= (q^{-1}-1) Q_i^0 L_{ii}^{\text{tot}-}, \label{eq:eoms1} \\[8pt]
-    \dot{a}_i^\alpha=  [H^-[1],a_i^\alpha] &= (q^{-1}-1) \sum_{j(\neq i)} L_{ij}^{\text{tot}-} (a_j^\alpha-a_i^\alpha) \frac{1}{1-Q_j^0/Q_i^0}, \\[-2pt]
-    \dot{c}_i^\alpha = [H^-[1],c_i^\alpha] &= (q^{-1}-1) \sum_{j(\neq i)} \bigg( \frac{1}{1-Q_j^0/Q_i^0} c_i^\alpha L_{ij}^{\text{tot}-} - \frac{1}{1-Q_i^0/Q_j^0} c_j^\alpha L_{ji}^{\text{tot}-} \bigg), \label{eq:eoms2}
+    \dot{Q}_i^0 = [H^-[1],Q_i^0] &= (q^{-1}-1) Q_i^0 L_{ii}^{\textup{tot}-}, \label{eq:eoms1} \\[8pt]
+    \dot{a}_i^\alpha=  [H^-[1],a_i^\alpha] &= (q^{-1}-1) \sum_{j(\neq i)} L_{ij}^{\textup{tot}-} (a_j^\alpha-a_i^\alpha) \frac{1}{1-Q_j^0/Q_i^0}, \\[-2pt]
+    \dot{c}_i^\alpha = [H^-[1],c_i^\alpha] &= (q^{-1}-1) \sum_{j(\neq i)} \bigg( \frac{1}{1-Q_j^0/Q_i^0} c_i^\alpha L_{ij}^{\textup{tot}-} - \frac{1}{1-Q_i^0/Q_j^0} c_j^\alpha L_{ji}^{\textup{tot}-} \bigg), \label{eq:eoms2}
 \end{align}
 which give the natural operator ordering for the operator form of the classical equations of motion by Krichever and Zabrodin \cite{krichever_spin_1995}.
 
