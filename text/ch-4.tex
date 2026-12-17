@@ -101,6 +101,14 @@ Our goal is to exhibit ${}^\textup{ab} \mathfrak{C}$ as the Poisson algebra of t
     Like the bifundamental masses $m^{\alpha\to\alpha+1}$ and $m^{\alpha+1\leftarrow\alpha} = -m^{\alpha\to\alpha+1}$, the $L$-operators are labeled by the arrows of the necklace quiver, read in either direction. The rows of an $L$-operator are labeled by the color indices of the node on the left of the arrow and its columns by those of the node on the right. In order to write formulas uniformly, we write $\alpha \rightleftarrows \alpha\pm1$ for the arrow $\alpha\to\alpha+1$ when the upper sign is chosen and for the arrow $\alpha\leftarrow\alpha-1$ when the lower sign is chosen.
 \end{remark}
 
+\begin{remark}\label{rem:ratLInv}
+    Let $P^\alpha \coloneq \operatorname{diag}(P_1^\alpha,\dots,P_N^\alpha)$ be the diagonal matrix of the shift variables $P_i^\alpha$ of the classical limit of the rational degeneration of the GKLO representation \eqref{eq:ell_GKLO_rep}. In this representation, the one-site $L$-operator $L^{\alpha\to\alpha+1}$ is invertible with inverse
+    \begin{equation}
+        (L^{\alpha\to\alpha+1})^{-1} = P^{\alpha+1} L^{\alpha+1\leftarrow\alpha} (P^\alpha)^{-1}.
+    \end{equation}
+    This follows from the inversion formula for the Cauchy matrix $\big[ 1/(\varphi_j^{\alpha+1}-\varphi_i^\alpha+m^{\alpha\to\alpha+1}) \big]_{ij}$ and is the classical limit of the rational degeneration of proposition \ref{prop:ellLInv}, in which the spectral parameter is sent to infinity.
+\end{remark}
+
 \begin{prop}
     The one-site $L$-operators satisfy the Poisson brackets
     \begin{align}
@@ -697,9 +705,9 @@ $R$-matrices found in \cite{arutyunov_quantum_2019} for the spinless case up to 
 \end{equation}
 and $\underline R^{\alpha\beta}(q)$ satisfies the dynamical Yang--Baxter equation
 \begin{equation}
-    \underline R_{12}^{\alpha\beta}(q) (P_2^\beta)^{-1} \underline R_{13}^{\alpha\gamma}(q) P_2^\beta \underline R_{23}^{\beta\gamma}(q) = (P_1^\alpha)^{-1} \underline R_{23}^{\beta\gamma}(q) P_1^\alpha \underline R_{13}^{\alpha\gamma}(q) (P_3^\gamma)^{-1} \underline R_{12}^{\alpha\beta}(q) P_3^\gamma,
+    \underline R_{12}^{\alpha\beta}(q) (P^\beta)_2^{-1} \underline R_{13}^{\alpha\gamma}(q) (P^\beta)_2 \underline R_{23}^{\beta\gamma}(q) = (P^\alpha)_1^{-1} \underline R_{23}^{\beta\gamma}(q) (P^\alpha)_1 \underline R_{13}^{\alpha\gamma}(q) (P^\gamma)_3^{-1} \underline R_{12}^{\alpha\beta}(q) (P^\gamma)_3,
 \end{equation}
-where the role of the dynamical parameters is played by the variables $Q_i^\alpha$. Finally, $\bar R^{\alpha\beta}(q)$ is the corresponding dynamical twist, i.e.
+where the role of the dynamical parameters is played by the variables $Q_i^\alpha$. Here $P^\alpha \coloneq \operatorname{diag}(P_1^\alpha,\dots,P_N^\alpha)$ denotes the diagonal matrix of $q$-shift operators, and $(P^\alpha)_k$ denotes $P^\alpha$ acting in the auxiliary space $k$. Finally, $\bar R^{\alpha\beta}(q)$ is the corresponding dynamical twist, i.e.
 \begin{equation}\label{eq:dynamicalTwistRel}
     \bar R^{\alpha\beta}(q) \underline R^{\alpha\beta}(q) = R^{\alpha\beta}(q) \bar R_{21}^{\alpha\beta}(q).
 \end{equation}
@@ -1276,6 +1284,18 @@ The $R$-matrix $\underline R^{\alpha\beta}(z;\hbar)$ is Felder's elliptic dynami
 \begin{remark}
     After rescaling the periods of the elliptic curve such that $\theta(z)$ degenerates to $2\sinh(\tfrac{z}{2})$, the limit $z \to +\infty$ yields $L^{\alpha\rightleftarrows\alpha\pm1}(z) \to q^{\pm1/2} L^{\alpha\rightleftarrows\alpha\pm1}$ with the hyperbolic $L$-operators \eqref{eq:LmOp} and \eqref{eq:LpOp}. In the limit $z,w \to +\infty$ with $w-z \to +\infty$, the $R$-matrices $R^{\alpha\beta}(z,w;\pm\hbar)$, $\bar R^{\alpha\beta}(z;\pm\hbar)$ and $\underline R^{\alpha\beta}(z-w;\pm\hbar)$ degenerate to the $R$-matrices $R^{\alpha\beta}(q^{\pm1})$, $\bar R^{\alpha\beta}(q^{\pm1})$ and $\underline R^{\alpha\beta}(q^{\pm1})$ of section \ref{sec:LOpAlgebra}, and the relations \eqref{eq:ellLOpAlg} degenerate to the relations \eqref{eq:oneSiteLAlg}.
 \end{remark}
+
+\begin{prop}\label{prop:ellLInv}
+    Let $P^\alpha \coloneq \operatorname{diag}(P_1^\alpha,\dots,P_N^\alpha)$ be the diagonal matrix of the $\hbar$-shift operators $P_i^\alpha = \exp(\hbar \frac{\partial}{\partial \varphi_i^\alpha})$ of the GKLO representation \eqref{eq:ell_GKLO_rep}. In this representation, the one-site $L$-operator $L^{\alpha\to\alpha+1}(z)$ is invertible, and its two-sided inverse is given by
+    \begin{equation}\label{eq:ellLInv}
+        L^{\alpha\to\alpha+1}(z)^{-1} = P^{\alpha+1} \, L^{\alpha+1\leftarrow\alpha}\big(z + N m^{\alpha\to\alpha+1} + \Delta^{\alpha\to\alpha+1}\big) \, (P^\alpha)^{-1},
+    \end{equation}
+    where $\Delta^{\alpha\to\alpha+1}$ in the argument is understood to stand to the left of all shift operators, so that the first argument of $\Phi$ in $L^{\alpha+1\leftarrow\alpha}$ becomes $z + N m^{\alpha\to\alpha+1}$.
+\end{prop}
+
+\begin{proof}
+    Moving all shift operators to the right, both products $L^{\alpha\to\alpha+1}(z) L^{\alpha\to\alpha+1}(z)^{-1}$ and $L^{\alpha\to\alpha+1}(z)^{-1} L^{\alpha\to\alpha+1}(z)$ become products of the elliptic Cauchy matrices $\big[ \Phi(\lambda, a_j-b_i) \big]_{ij}$ with diagonal matrices of functions. The claim then follows from the inversion formula for the elliptic Cauchy matrix.
+\end{proof}
 
 \section{Class $\mathcal{S}_k$ and the elliptic spin Ruijsenaars--Schneider model}
 
