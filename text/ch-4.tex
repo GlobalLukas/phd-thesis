@@ -106,7 +106,7 @@ Our goal is to exhibit ${}^\textup{ab} \mathfrak{C}$ as the Poisson algebra of t
     \begin{equation}
         (L^{\alpha\to\alpha+1})^{-1} = P^{\alpha+1} L^{\alpha+1\leftarrow\alpha} (P^\alpha)^{-1}.
     \end{equation}
-    This follows from the inversion formula for the Cauchy matrix $\big[ 1/(\varphi_j^{\alpha+1}-\varphi_i^\alpha+m^{\alpha\to\alpha+1}) \big]_{ij}$ and is the classical limit of the rational degeneration of proposition \ref{prop:ellLInv}, in which the spectral parameter is sent to infinity.
+    This follows from the inversion formula for the Cauchy matrix $\big[ 1/(\varphi_j^{\alpha+1}-\varphi_i^\alpha+m^{\alpha\to\alpha+1}) \big]_{ij}$.
 \end{remark}
 
 \begin{prop}
@@ -1298,13 +1298,13 @@ More generally, the transfer matrices belong to families of Hamiltonians $S^\pm[
 \begin{equation}\label{eq:ellQsc}
     : {\det(L^{\textup{tot}\pm}(z)+\zeta)} : \, = \sum_{n=0}^N \zeta^{N-n} S^\pm[n](z),
 \end{equation}
-where $::$ means that the $P_i^\alpha$ are normal ordered to the right of the $\varphi_i^\alpha$.
+where $::$ means that the $P_i^\alpha$ are normal ordered to the right of the $\varphi_i^\alpha$, and the inhomogeneities $\Delta^{\alpha\rightleftarrows\alpha\pm1}$ are understood to stand to the left of all shift operators.
 
 \begin{prop}
     The coefficients of the quantum spectral curve \eqref{eq:ellQsc} are given by
     \begin{equation}\label{eq:ellMacdonald}
         \begin{aligned}
-            S^\pm[n](z) ={}& \sum_{\substack{I_0,\dots,I_{\ell-1} \subseteq \{ 1,\dots,N \} \\ |I_\alpha|=n}} \prod_{\alpha \in \Z_\ell} \frac{\theta(z+\Sigma_{I,\pm}^\alpha)}{\theta(z+\Delta^{\alpha\rightleftarrows\alpha\mp1})} \prod_{\alpha \in \Z_\ell \setminus \{ 0 \}} \bigg( \frac{\theta(z+\Delta^{\alpha\rightleftarrows\alpha\mp1})}{\theta(z+\Delta^{\alpha\rightleftarrows\alpha\mp1}\pm\hbar)} \bigg)^n \\
+            S^\pm[n](z) ={}& \sum_{\substack{I_0,\dots,I_{\ell-1} \subseteq \{ 1,\dots,N \} \\ |I_\alpha|=n}} \prod_{\alpha \in \Z_\ell} \frac{\theta(z+\Sigma_{I,\pm}^\alpha)}{\theta(z+\Delta^{\alpha\rightleftarrows\alpha\mp1})} \\
             &\times \prod_{\alpha \in \Z_\ell} \frac{\prod_{i \in I_\alpha,k \notin I_{\alpha\pm1}} \theta(\varphi_i^\alpha-\varphi_k^{\alpha\pm1}-m^{\alpha\rightleftarrows\alpha\pm1})}{\prod_{i \in I_\alpha,k \notin I_\alpha} \theta(\varphi_i^\alpha-\varphi_k^\alpha)} \prod_{\alpha \in \Z_\ell} \prod_{i \in I_\alpha} (P_i^\alpha)^{\pm1},
         \end{aligned}
     \end{equation}
