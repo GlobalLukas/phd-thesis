@@ -674,12 +674,12 @@ In \cite{arutyunov_spin_2026} it was shown that
 the Poisson brackets of the classical counterparts of these $L$-operators are quadratic in the $L$-operators and can be written in terms of classical $r$-matrices. Assuming the operator ordering prescribed by equations \eqref{eq:LmOp} and \eqref{eq:LpOp}, and using the notation $\alpha \rightleftarrows \alpha\pm1$ of the classical case, we obtain the commutation relations
 \begin{equation}\label{eq:oneSiteLAlg}
     \begin{aligned}
-        &R_{ab}^{\alpha\beta}(q^{\pm1}) L_b^{\beta\rightleftarrows\beta\pm1} \bar R_{ab}^{\beta\pm1,\alpha}(q^{\pm1})^{-1} L_a^{\alpha\rightleftarrows\alpha\pm1} \\
-        &\qquad = L_a^{\alpha\rightleftarrows\alpha\pm1} \bar R_{ba}^{\beta,\alpha\pm1}(q^{\pm1})^{-1} L_b^{\beta\rightleftarrows\beta\pm1} \underline R_{ab}^{\alpha\pm1,\beta\pm1}(q^{\pm1}).
+        &R_{12}^{\alpha\beta}(q^{\pm1}) L_2^{\beta\rightleftarrows\beta\pm1} \bar R_{12}^{\beta\pm1,\alpha}(q^{\pm1})^{-1} L_1^{\alpha\rightleftarrows\alpha\pm1} \\
+        &\qquad = L_1^{\alpha\rightleftarrows\alpha\pm1} \bar R_{21}^{\beta,\alpha\pm1}(q^{\pm1})^{-1} L_2^{\beta\rightleftarrows\beta\pm1} \underline R_{12}^{\alpha\pm1,\beta\pm1}(q^{\pm1}).
     \end{aligned}
 \end{equation}
 These relations provide a quantization of the aforementioned Poisson brackets.
-Here, $a$ and $b$ denote auxiliary spaces and we introduce the following quantum $R$-matrices:
+Here, $1$ and $2$ label auxiliary spaces and we introduce the following quantum $R$-matrices:
 \begin{align}\nonumber
     R^{\alpha\beta}(q) \coloneq{}& 1 + \delta^{\alpha\beta} (1-q^{-1}) \times \\ & \Bigg[ \sum_{i \neq j} \bigg( \frac{1}{Q_i^\alpha/Q_j^\alpha-1} e_{ii} - \frac{1}{1-Q_j^\alpha/Q_i^\alpha} e_{ij} \bigg) \otimes (e_{jj}-e_{ji}) + X - X_{21} \Bigg], \\
     \bar R^{\alpha\beta}(q) \coloneq{}& 1 + \delta^{\alpha\beta} \bigg[ (q^{-1/2}-1) + \sum_{i \neq j} \frac{q^{1/2}-q^{-1/2}}{1 - q Q_j^\alpha/Q_i^\alpha} (e_{ii}-e_{ij}) \otimes e_{jj} + (q^{1/2}-q^{-1/2}) X \bigg], \\
@@ -688,11 +688,11 @@ Here, $a$ and $b$ denote auxiliary spaces and we introduce the following quantum
 with $X = \sum_{i,j=1}^N e_{ij} \otimes e_{jj}$. These $R$-matrices are identical to the evaluation at zero of the spectral parameter dependent 
 $R$-matrices found in \cite{arutyunov_quantum_2019} for the spinless case up to a prefactor for $\bar R^{\alpha\beta}(q)$. It should be noted that $R^{\alpha\beta}(q)$ satisfies the Yang--Baxter equation
 \begin{equation}
-    R_{ab}^{\alpha\beta}(q) R_{ac}^{\alpha\gamma}(q) R_{bc}^{\beta\gamma}(q) = R_{bc}^{\beta\gamma}(q) R_{ac}^{\alpha\gamma}(q) R_{ab}^{\alpha\beta}(q),
+    R_{12}^{\alpha\beta}(q) R_{13}^{\alpha\gamma}(q) R_{23}^{\beta\gamma}(q) = R_{23}^{\beta\gamma}(q) R_{13}^{\alpha\gamma}(q) R_{12}^{\alpha\beta}(q),
 \end{equation}
 and $\underline R^{\alpha\beta}(q)$ satisfies the dynamical Yang--Baxter equation
 \begin{equation}
-    \underline R_{ab}^{\alpha\beta}(q) (P_b^\beta)^{-1} \underline R_{ac}^{\alpha\gamma}(q) P_b^\beta \underline R_{bc}^{\beta\gamma}(q) = (P_a^\alpha)^{-1} \underline R_{bc}^{\beta\gamma}(q) P_a^\alpha \underline R_{ac}^{\alpha\gamma}(q) (P_c^\gamma)^{-1} \underline R_{ab}^{\alpha\beta}(q) P_c^\gamma,
+    \underline R_{12}^{\alpha\beta}(q) (P_2^\beta)^{-1} \underline R_{13}^{\alpha\gamma}(q) P_2^\beta \underline R_{23}^{\beta\gamma}(q) = (P_1^\alpha)^{-1} \underline R_{23}^{\beta\gamma}(q) P_1^\alpha \underline R_{13}^{\alpha\gamma}(q) (P_3^\gamma)^{-1} \underline R_{12}^{\alpha\beta}(q) P_3^\gamma,
 \end{equation}
 where the role of the dynamical parameters is played by the variables $Q_i^\alpha$. Finally, $\bar R^{\alpha\beta}(q)$ is the corresponding dynamical twist, i.e.
 \begin{equation}\label{eq:dynamicalTwistRel}
@@ -786,7 +786,7 @@ If we define the total $L$-operators to be
 \end{align}
 the relations \eqref{eq:oneSiteLAlg} together with equation \eqref{eq:dynamicalTwistRel} imply
 \begin{equation}\label{eq:totalAlg}
-    R_{ab}^{00}(q^{\mp}) L_b^{\text{tot}\pm} \bar R_{ab}^{00}(q^{\mp})^{-1} L_a^{\text{tot}\pm} = L_a^{\text{tot}\pm} \bar R_{ba}^{00}(q^{\mp})^{-1} L_b^{\text{tot}\pm} \underline R_{ab}^{00}(q^{\mp}),
+    R_{12}^{00}(q^{\mp}) L_2^{\text{tot}\pm} \bar R_{12}^{00}(q^{\mp})^{-1} L_1^{\text{tot}\pm} = L_1^{\text{tot}\pm} \bar R_{21}^{00}(q^{\mp})^{-1} L_2^{\text{tot}\pm} \underline R_{12}^{00}(q^{\mp}),
 \end{equation}
 which exactly reproduces the $L$-operator algebra of the spinless model found in \cite{arutyunov_quantum_2019}.
 
@@ -794,9 +794,9 @@ which exactly reproduces the $L$-operator algebra of the spinless model found in
 
 The commutation relations \eqref{eq:totalAlg} of the total $L$-operator coincide with those obtained in \cite{arutyunov_quantum_2019} for the $L$-operator of the spinless model. It follows that a family of commuting Hamiltonians is given by the same trace formula as in \emph{loc.\ cit.}:
 \begin{equation}\label{eq:traceFormula}
-    H^\pm[n] \coloneq \Tr_{ab} P_{ab}^{t_b} L_a^{\text{tot}\pm} (\bar R_{ba}^{00}(q^{\mp})^{t_b} R_{ab}^{00}(q^{\mp})^{t_b} L_a^{\text{tot}\pm})^{n-1},
+    H^\pm[n] \coloneq \Tr_{12} P_{12}^{t_2} L_1^{\text{tot}\pm} (\bar R_{21}^{00}(q^{\mp})^{t_2} R_{12}^{00}(q^{\mp})^{t_2} L_1^{\text{tot}\pm})^{n-1},
 \end{equation}
-where $P = \sum_{i,j=1}^N e_{ij} \otimes e_{ji}$ and the superscript $t_b$ denotes transposition in the auxiliary space $b$. In particular, we have $H^-[1] = \Tr L^{\text{tot}-}$, which coincides with the defining Hamiltonian of the hyperbolic spin RS model introduced in \cite{arutyunov_spin_2026} and generates at the classical level the equations of motion found by Krichever and Zabrodin \cite{krichever_spin_1995}. We remark that in terms of the 4d $\mathcal{N}=2$ necklace quiver gauge theory, the Hamiltonian $H^-[1]$ corresponds to the 't Hooft line which has charge $\square$ under all gauge nodes \cite{maruyoshi_wilsont_2021}.
+where $P = \sum_{i,j=1}^N e_{ij} \otimes e_{ji}$ and the superscript $t_2$ denotes transposition in the auxiliary space $2$. In particular, we have $H^-[1] = \Tr L^{\text{tot}-}$, which coincides with the defining Hamiltonian of the hyperbolic spin RS model introduced in \cite{arutyunov_spin_2026} and generates at the classical level the equations of motion found by Krichever and Zabrodin \cite{krichever_spin_1995}. We remark that in terms of the 4d $\mathcal{N}=2$ necklace quiver gauge theory, the Hamiltonian $H^-[1]$ corresponds to the 't Hooft line which has charge $\square$ under all gauge nodes \cite{maruyoshi_wilsont_2021}.
 
 The Hamiltonians \eqref{eq:traceFormula} can be rewritten in terms of the generalized Macdonald operators
 \begin{equation}\label{eq:macdonald}
@@ -960,8 +960,8 @@ which satisfy the additional requirements
 \end{equation}
 as well as the RTT relations
 \begin{align}\label{eq:RTT}
-    R^{ab}(u/v) T^\pm(u)^a T^\pm(v)^b &= T^\pm(v)^b T^\pm(u)^a R^{ab}(u/v), \\
-    R^{ab}(u/v) T^-(u)^a T^+(v)^b &= T^+(v)^b T^-(u)^a R^{ab}(u/v),
+    R_{12}(u/v) T_1^\pm(u) T_2^\pm(v) &= T_2^\pm(v) T_1^\pm(u) R_{12}(u/v), \\
+    R_{12}(u/v) T_1^-(u) T_2^+(v) &= T_2^+(v) T_1^-(u) R_{12}(u/v),
 \end{align}
 where we have used the standard unitary trigonometric $R$-matrix for $\mathfrak{gl}_\ell$:
 \begin{equation}\label{eq:trigRMat}
@@ -1037,12 +1037,12 @@ We now comment on the commutation relations of the \emph{physical} spin variable
 \begin{align}
     Q_i^0 a_j^\alpha &= a_j^\alpha Q_i^0, \label{eq:spinRel1} \\[6pt]
     Q_i^0 c_j^\alpha &= q^{\delta_{ij}} c_j^\alpha Q_i^0, \\[6pt]
-    a_a^\alpha a_b^\alpha &= R_{ab}^{00}(q) a_b^\alpha a_a^\alpha, \\[6pt]
-    a_a^\alpha a_b^\beta &= q^{1/2} R_{ab}^{00}(q) a_b^\beta a_a^\alpha, \qquad (\alpha < \beta) \\[-2pt]
-    c_a^\alpha \bar R_{ba}^{00}(q)^{-1} a_b^\alpha &= q^{-1/2} a_b^\alpha c_a^\alpha - q^{-\alpha} (1-q^{-1}) \bigg[ \Delta_{ab} \tilde L_a^{\text{tot}-} + q^{1/2} \sum_{\rho=0}^{\alpha-1} q^\rho a_b^\rho c_a^\rho \bigg], \\[-3pt]
-    c_a^\alpha \bar R_{ba}^{00}(q)^{-1} a_b^\beta &= a_b^\beta c_a^\alpha, \qquad (\alpha < \beta) \\[6pt]
-    c_a^\alpha c_b^\alpha &= c_b^\alpha c_a^\alpha \underline R_{ab}^{00}(q)^{-1}, \\[6pt]
-    c_a^\alpha c_b^\beta &= q^{-1/2} c_b^\beta c_a^\alpha \underline R_{ab}^{00}(q)^{-1}, \qquad (\alpha < \beta) \label{eq:spinRel2}
+    a_1^\alpha a_2^\alpha &= R_{12}^{00}(q) a_2^\alpha a_1^\alpha, \\[6pt]
+    a_1^\alpha a_2^\beta &= q^{1/2} R_{12}^{00}(q) a_2^\beta a_1^\alpha, \qquad (\alpha < \beta) \\[-2pt]
+    c_1^\alpha \bar R_{21}^{00}(q)^{-1} a_2^\alpha &= q^{-1/2} a_2^\alpha c_1^\alpha - q^{-\alpha} (1-q^{-1}) \bigg[ \Delta_{12} \tilde L_1^{\text{tot}-} + q^{1/2} \sum_{\rho=0}^{\alpha-1} q^\rho a_2^\rho c_1^\rho \bigg], \\[-3pt]
+    c_1^\alpha \bar R_{21}^{00}(q)^{-1} a_2^\beta &= a_2^\beta c_1^\alpha, \qquad (\alpha < \beta) \\[6pt]
+    c_1^\alpha c_2^\alpha &= c_2^\alpha c_1^\alpha \underline R_{12}^{00}(q)^{-1}, \\[6pt]
+    c_1^\alpha c_2^\beta &= q^{-1/2} c_2^\beta c_1^\alpha \underline R_{12}^{00}(q)^{-1}, \qquad (\alpha < \beta) \label{eq:spinRel2}
 \end{align}
 with $\Delta = \sum_{i=1}^N e_i^t \otimes e_i$.
 
@@ -1054,9 +1054,9 @@ with $R(u)$ the standard trigonometric $R$-matrix \eqref{eq:trigRMat} for $\math
 
 We now finish the discussion of the quantization of the physical spin variables by giving their quantum equations of motion (the Heisenberg equations). This can be done simply by utilizing the commutation relations \eqref{eq:oneSiteLAlg}. For example, we can compute
 \begin{align}
-    a^\alpha H^-[1] = \Tr_a a_b^\alpha L_a^{\text{tot}-} = q^{1/2} \Tr_a R_{ba}^{00}(q) L_a^{\text{tot}-} \bar R_{ba}^{00}(q)^{-1} a_b^\alpha,
+    a^\alpha H^-[1] = \Tr_1 a_2^\alpha L_1^{\text{tot}-} = q^{1/2} \Tr_1 R_{21}^{00}(q) L_1^{\text{tot}-} \bar R_{21}^{00}(q)^{-1} a_2^\alpha,
 \end{align}
-where on the way we have used the identity $\underline R_{ba}^{\beta\alpha}(q)^{-1} e_b = q^{\delta^{\alpha\beta}/2} \bar R_{ab}^{\alpha\beta}(q)^{-1} e_b$. Writing these identities in components, the Heisenberg equations become
+where on the way we have used the identity $\underline R_{21}^{\beta\alpha}(q)^{-1} e_2 = q^{\delta^{\alpha\beta}/2} \bar R_{12}^{\alpha\beta}(q)^{-1} e_2$. Writing these identities in components, the Heisenberg equations become
 \begin{align}
     \dot{Q}_i^0 = [H^-[1],Q_i^0] &= (q^{-1}-1) Q_i^0 L_{ii}^{\text{tot}-}, \label{eq:eoms1} \\[8pt]
     \dot{a}_i^\alpha=  [H^-[1],a_i^\alpha] &= (q^{-1}-1) \sum_{j(\neq i)} L_{ij}^{\text{tot}-} (a_j^\alpha-a_i^\alpha) \frac{1}{1-Q_j^0/Q_i^0}, \\[-2pt]
@@ -1257,11 +1257,11 @@ The $R$-matrix $\underline R^{\alpha\beta}(z;\hbar)$ is Felder's elliptic dynami
     Using the notation $\alpha \rightleftarrows \alpha\pm1$ of section \ref{sec:ratLOpAlg} and writing $\Delta_\pm^\alpha \coloneq \Delta^{\alpha\rightleftarrows\alpha\pm1}$, the one-site $L$-operators satisfy the commutation relations
     \begin{equation}\label{eq:ellLOpAlg}
         \begin{aligned}
-            &R_{ab}^{\alpha\beta}(z+\Delta_\pm^\alpha,w+\Delta_\pm^\beta;\pm\hbar) L_b^{\beta\rightleftarrows\beta\pm1}(w) \bar R_{ab}^{\beta\pm1,\alpha}(z+\Delta_\pm^\alpha;\pm\hbar)^{-1} L_a^{\alpha\rightleftarrows\alpha\pm1}(z) \\
-            &\qquad = L_a^{\alpha\rightleftarrows\alpha\pm1}(z) \bar R_{ba}^{\beta,\alpha\pm1}(w+\Delta_\pm^\beta;\pm\hbar)^{-1} L_b^{\beta\rightleftarrows\beta\pm1}(w) \underline R_{ab}^{\alpha\pm1,\beta\pm1}(z-w;\pm\hbar),
+            &R_{12}^{\alpha\beta}(z+\Delta_\pm^\alpha,w+\Delta_\pm^\beta;\pm\hbar) L_2^{\beta\rightleftarrows\beta\pm1}(w) \bar R_{12}^{\beta\pm1,\alpha}(z+\Delta_\pm^\alpha;\pm\hbar)^{-1} L_1^{\alpha\rightleftarrows\alpha\pm1}(z) \\
+            &\qquad = L_1^{\alpha\rightleftarrows\alpha\pm1}(z) \bar R_{21}^{\beta,\alpha\pm1}(w+\Delta_\pm^\beta;\pm\hbar)^{-1} L_2^{\beta\rightleftarrows\beta\pm1}(w) \underline R_{12}^{\alpha\pm1,\beta\pm1}(z-w;\pm\hbar),
         \end{aligned}
     \end{equation}
-    where $a$ and $b$ denote auxiliary spaces.
+    where $1$ and $2$ label auxiliary spaces.
 \end{prop}
 
 \begin{remark}
