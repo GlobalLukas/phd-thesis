@@ -32,7 +32,7 @@ as well as
 \begin{equation}
     h^\alpha(z) \coloneq \frac{\chi^{\alpha+1}(z-m^{\alpha\to\alpha+1}) \chi^{\alpha-1}(z+m^{\alpha-1\to\alpha})}{\chi^\alpha(z)^2} \in {}^\textup{ab} \mathfrak{C}\llbracket z^{-1} \rrbracket,
 \end{equation}
-and check that they satisfy the relations of the classical limit of the affine Yangian:
+and we check that they satisfy the relations of the classical limit of the affine Yangian:
 
 \begin{prop}
     The generating series $e^\alpha(z),f^\alpha(z),\chi^\alpha(z)$ define a representation of the classical limit of the $N$-truncated affine Yangian of $\mathfrak{gl}_\ell$ in the sense that $\chi^\alpha(z)$ is a polynomial of degree $N$ and the relations
@@ -206,7 +206,7 @@ From this, we see that the Hamiltonians $H[n]$ are in the center of the subalgeb
 \begin{equation}
     J^{\alpha\alpha}[n], \qquad n=1,\dots,N, \quad \alpha=0,\dots,\ell-1.
 \end{equation}
-Since ${}^\textup{ab} \mathfrak{C}$ has $2N\ell$ algebraically independent generators, we conclude that ${}^\textup{ab} \mathfrak{C}$ describes an integrable model in the sense of the Liouville theorem. In fact, ${}^\textup{ab} \mathfrak{C}$ describes a \emph{superintegrable} model, since the central Hamiltonians $H[n]$ do not just commute among each other, but also commute with the loop algebra $L(\mathfrak{gl}_\ell)$.
+Since $u_i^{\alpha+} u_i^{\alpha-}$ is a non-zero rational function of the $\varphi_i^\alpha$, the field of fractions of ${}^\textup{ab}\mathfrak{C}$ is the purely transcendental extension $\C(\varphi_i^\alpha, u_i^{\alpha+})$ of transcendence degree $2N\ell$, and the Poisson bracket is non-degenerate on it. Hence ${}^\textup{ab}\mathfrak{C}$ describes a phase space of dimension $2N\ell$, and the $N\ell$ Hamiltonians above make it integrable in the sense of the Liouville theorem. In fact, ${}^\textup{ab} \mathfrak{C}$ describes a \emph{superintegrable} model, since the central Hamiltonians $H[n]$ do not just commute among each other, but also commute with the loop algebra $L(\mathfrak{gl}_\ell)$.
 
 \subsection{Equations of motion}
 
@@ -214,7 +214,7 @@ In this section, we show that the superintegrable model defined by the Poisson a
 \begin{equation}
     a^\alpha \coloneq L^{0-} \cdots L^{\alpha-1,-} e, \qquad c^\alpha \coloneq u^{\alpha+1,-} L^{\alpha+1,-} \cdots L^{\ell-1,-},
 \end{equation}
-for $\alpha=0,\dots,\ell-1$. Notice that $a^0 = e$, in other words, we have the constraints $a_i^0 = 1$ for $i=1,\dots,N$. This should be contrasted with \cite{arutyunov_hamiltonian_1998,chalykh_hamiltonian_2020,arutyunov_hyperbolic_2020,fairon_compatible_2026}, where the spin vectors satisfy the alternative constraint $\sum_\rho a_i^\rho = 1$. However, they differ only by an overall rescaling of the spin variables.
+for $\alpha=0,\dots,\ell-1$. Notice that $a^0 = e$, in other words, we have the constraints $a_i^0 = 1$ for $i=1,\dots,N$. This should be contrasted with \cite{arutyunov_hamiltonian_1998,chalykh_hamiltonian_2020,arutyunov_hyperbolic_2020,fairon_compatible_2026}, where the spin vectors satisfy the alternative constraint $\sum_{\rho \in \Z_\ell} a_i^\rho = 1$. However, they differ only by an overall rescaling of the spin variables.
 
 \begin{lemma}\label{lemma:ratLOp}
     The total $L$-operator can be written as
@@ -317,72 +317,17 @@ The rescaling $\hat a_i^\alpha \coloneq a_i^\alpha/\sum_\rho a_i^\rho, \hat c_i^
 
 \section{Hyperbolic spin Ruijsenaars--Schneider model from 4d $\mathcal{N}=2$ gauge theory}
 
-\subsection{GKLO representation of the $K$-theoretic Coulomb branch}
-
-For the hyperbolic case, we proceed in essentially the same way, starting with the GKLO presentation of the $K$-theoretic Coulomb branch written down in \cite{finkelberg_shifted_2019,tsymbaliuk_difference_2023}. We will use essentially the same notation as in the rational case for this section, as no confusion should arise.
-
-\begin{definition}\label{def:hypDiffOps}
-    Let $\mathfrak{A}_{N,\ell}^K$ be the commutative algebra
-    \begin{equation}
-        \mathfrak{A}_{N,\ell}^K \coloneq \C((Q_i^\alpha)^{1/2})[(P_i^\alpha)^{\pm 1}],
-    \end{equation}
-    where the generators $Q_i^\alpha,P_i^\alpha$ have indices $i=1,\dots,N$ and $\alpha \in \Z_\ell$, and $\C((Q_i^\alpha)^{1/2})$ denotes the field of rational functions in the $(Q_i^\alpha)^{1/2}$.
-    We then make $\mathfrak{A}_{N,\ell}^K$ into a Poisson algebra via the doubly log-canonical Poisson bracket
-    \begin{equation}
-        \{ Q_i^\alpha,P_j^\beta \} = -\delta_{ij} \delta^{\alpha\beta} Q_i^\alpha P_j^\beta.
-    \end{equation}
-\end{definition}
-
-We use the multiplicative bifundamental masses $\mu^{\alpha\to\alpha+1} \coloneq \exp(m^{\alpha\to\alpha+1})$ with square roots $(\mu^{\alpha\to\alpha+1})^{1/2} \coloneq \exp(\tfrac{1}{2} m^{\alpha\to\alpha+1})$, write $\mu^{\beta\leftarrow\alpha} \coloneq (\mu^{\alpha\to\beta})^{-1}$, and set
+For the hyperbolic case, we proceed in essentially the same way, starting with the GKLO representation of the abelianized $K$-theoretic Coulomb branch algebra ${}^\textup{ab} \mathfrak{C}^K$. We will use essentially the same notation as in the rational case for this section, as no confusion should arise. We further set
 \begin{equation}
     t \coloneq \prod_{\alpha \in \Z_\ell} \mu^{\alpha\to\alpha+1}, \qquad \chi^\alpha(z) \coloneq \prod_{k=1}^N \big( (z/Q_k^\alpha)^{1/2}-(Q_k^\alpha/z)^{1/2} \big).
 \end{equation}
-
-\begin{prop}
-There exists an injective homomorphism $\psi^K\colon \mathfrak{C}_{N,\ell}^K \to \mathfrak{A}_{N,\ell}^K$ of Poisson algebras that sends
-    \begin{equation}
-        \begin{aligned}
-            \psi^K\colon \quad Q_i^\alpha \mapsto Q_i^\alpha, \qquad u_i^{\alpha+} &\mapsto P_i^\alpha \frac{\chi^{\alpha+1}(\mu^{\alpha+1\leftarrow\alpha} Q_i^\alpha)}{\prod_{j \neq i} ((Q_i^\alpha/Q_j^\alpha)^{1/2}-(Q_j^\alpha/Q_i^\alpha)^{1/2})}, \\
-            u_i^{\alpha-} &\mapsto (P_i^\alpha)^{-1} \frac{\chi^{\alpha-1}(\mu^{\alpha-1\to\alpha} Q_i^\alpha)}{\prod_{j \neq i} ((Q_i^\alpha/Q_j^\alpha)^{1/2}-(Q_j^\alpha/Q_i^\alpha)^{1/2})}.
-        \end{aligned}
-    \end{equation}
-\end{prop}
-
-\begin{remark}
-    We again use the existence of $\psi^K$ as a justification for writing $u_i^{\alpha\pm} \in \mathfrak{A}_{N,\ell}^K$ for the right-hand sides above as a shorthand.
-\end{remark}
-
-\begin{proof}
-    We compute the Poisson brackets inside $\mathfrak{A}_{N,\ell}^K$ for $\ell > 2$ to be
-    \begin{equation*}
-        \{ u_i^{\alpha\pm},u_j^{\beta\pm} \} = \mp(1-\delta_{ij}\delta^{\alpha\beta}) \kappa^{\alpha\beta} u_i^{\alpha\pm} u_j^{\beta\pm}
-        \begin{cases}
-            \frac{1}{2} \frac{Q_i^\alpha+\mu^{\alpha\to\beta} Q_j^\beta}{Q_i^\alpha-\mu^{\alpha\to\beta} Q_j^\beta}, & \beta = \alpha+1, \\
-            \frac{1}{2} \frac{Q_i^\alpha+\mu^{\alpha\leftarrow\beta} Q_j^\beta}{Q_i^\alpha-\mu^{\alpha\leftarrow\beta} Q_j^\beta}, & \alpha = \beta+1, \\
-            \frac{1}{2} \frac{Q_i^\alpha+Q_j^\beta}{Q_i^\alpha-Q_j^\beta}, & \text{otherwise},
-        \end{cases}
-    \end{equation*}
-    while for $\ell=2$, we get
-    \begin{equation*}
-        \{ u_i^{\alpha\pm},u_j^{\beta\pm} \} = \mp(1-\delta_{ij}\delta^{\alpha\beta})\kappa^{\alpha\beta} u_i^{\alpha\pm} u_j^{\beta\pm}
-        \begin{cases}
-            \frac{1}{4} \frac{Q_i^\alpha+\mu^{\alpha\to\beta} Q_j^\beta}{Q_i^\alpha-\mu^{\alpha\to\beta} Q_j^\beta} + \frac{1}{4} \frac{Q_i^\alpha+\mu^{\alpha\leftarrow\beta} Q_j^\beta}{Q_i^\alpha-\mu^{\alpha\leftarrow\beta} Q_j^\beta}, & \alpha \neq \beta, \\
-            \frac{1}{2} \frac{Q_i^\alpha+Q_j^\beta}{Q_i^\alpha-Q_j^\beta}, & \alpha = \beta,
-        \end{cases}
-    \end{equation*}
-    and for $\ell=1$, it is
-    \begin{equation*}
-        \{ u_i^{0\pm},u_j^{0\pm} \} = \mp(1-\delta_{ij})u_i^{0\pm} u_j^{0\pm} \bigg( \frac{Q_i^0+Q_j^0}{Q_i^0-Q_j^0} - \frac{1}{2} \frac{\mu^{0\to0} Q_i^0+Q_j^0}{\mu^{0\to0} Q_i^0-Q_j^0} - \frac{1}{2} \frac{Q_i^0+\mu^{0\to0} Q_j^0}{Q_i^0-\mu^{0\to0} Q_j^0} \bigg),
-    \end{equation*}
-    and the result follows.
-\end{proof}
 
 \subsection{Quantum toroidal algebra of $\mathfrak{gl}_\ell$}
 
 In the case of the $K$-theoretic Coulomb branch, the affine Yangian is replaced by the quantum toroidal algebra. To see this, we introduce the generating series
 \begin{equation}
-    e^\alpha(z) \coloneq \sum_{i=1}^N \frac{u_i^{\alpha-}}{1-Q_i^\alpha/z} \in \mathfrak{A}_{N,\ell}^K\llbracket z^{-1} \rrbracket, \qquad
-    f^\alpha(z) \coloneq \sum_{i=1}^N \frac{u_i^{\alpha+}}{1-Q_i^\alpha/z} \in \mathfrak{A}_{N,\ell}^K\llbracket z^{-1} \rrbracket,
+    e^\alpha(z) \coloneq \sum_{i=1}^N \frac{u_i^{\alpha-}}{1-Q_i^\alpha/z} \in {}^\textup{ab} \mathfrak{C}^K\llbracket z^{-1} \rrbracket, \qquad
+    f^\alpha(z) \coloneq \sum_{i=1}^N \frac{u_i^{\alpha+}}{1-Q_i^\alpha/z} \in {}^\textup{ab} \mathfrak{C}^K\llbracket z^{-1} \rrbracket,
 \end{equation}
 as well as
 \begin{equation}\label{eq:modKthGaugePoly}
@@ -394,7 +339,7 @@ We then expand them according to
 \end{equation}
 
 \begin{prop}
-    The generating series $e^\alpha(z),f^\alpha(z),\tilde \chi^\alpha(z),h^\alpha(z)$ define a representation of the classical limit of the $N$-truncated positive half of the quantum toroidal algebra of $\mathfrak{gl}_\ell$ in the sense that
+    The generating series $e^\alpha(z),f^\alpha(z),\tilde \chi^\alpha(z),h^\alpha(z)$ define a representation of the classical limit of the $N$-truncated positive half of the quantum toroidal algebra of $\mathfrak{gl}_\ell$ in the sense that \todo{TODO: Correct e-f relation}
     \begin{align}
         \{ k_r^\alpha, k_s^\beta \} &= 0,
         \\[8pt]
@@ -416,7 +361,9 @@ We then expand them according to
 \begin{corollary}
     The zero modes
     \begin{equation}
-        E^\alpha \coloneq e_0^\alpha = \sum_{i=1}^N u_i^{\alpha-}, \quad F^\alpha \coloneq -f_0^\alpha = -\sum_{i=1}^N u_i^{\alpha+}, \quad K^\alpha \coloneq k_0^{\alpha+} = (k_0^{\alpha-})^{-1} = \prod_{i=1}^N \frac{(\mu^{\alpha-1\to\alpha}/\mu^{\alpha\to\alpha+1})^{1/2} Q_i^\alpha}{(Q_i^{\alpha+1} Q_i^{\alpha-1})^{1/2}}
+        \begin{aligned}
+            E^\alpha \coloneq e_0^\alpha &= \sum_{i=1}^N u_i^{\alpha-}, \\ F^\alpha \coloneq -f_0^\alpha &= -\sum_{i=1}^N u_i^{\alpha+}, \\ K^\alpha \coloneq k_0^{\alpha+} &= (k_0^{\alpha-})^{-1} = \prod_{i=1}^N \frac{(\mu^{\alpha-1\to\alpha}/\mu^{\alpha\to\alpha+1})^{1/2} Q_i^\alpha}{(Q_i^{\alpha+1} Q_i^{\alpha-1})^{1/2}}
+        \end{aligned}
     \end{equation}
     define a representation of the classical limit of the quantum affine algebra in the sense that
     \begin{align}
@@ -435,9 +382,9 @@ We then expand them according to
 As in the rational case, we can write down an algebra of $L$-operators:
 
 \begin{definition}
-    Introduce the one-site $L$-operators
+    Introduce the one-site $L$-operators $L^\alpha$, which are $N \times N$-matrices with coefficients
     \begin{equation}
-        L_{ij}^\alpha \coloneq \frac{u_j^{\alpha+1,-}}{1-\mu^{\alpha\to\alpha+1} Q_j^{\alpha+1}/Q_i^\alpha} \in \mathfrak{A}_{N,\ell}^K
+        L_{ij}^\alpha \coloneq \frac{u_j^{\alpha+1,-}}{1-\mu^{\alpha\to\alpha+1} Q_j^{\alpha+1}/Q_i^\alpha} \in {}^\textup{ab} \mathfrak{C}^K
     \end{equation}
     as well as the total $L$-operator
     \begin{equation}\label{eq:totLHyp}
@@ -463,9 +410,9 @@ where we have used the matrices from \cite{arutyunov_quantum_2019}, except that 
 \begin{remark}
     The $r$-matrices $r^\alpha,\underline r^\alpha$ are not anti-symmetric, but satisfy
     \begin{equation}
-        r^\alpha + r_{21}^\alpha = C - 1, \qquad \underline r^\alpha + \underline r_{21}^\alpha = C - 1.
+        r^\alpha + r_{21}^\alpha = C - 1, \qquad \underline r^\alpha + \underline r_{21}^\alpha = C - 1,
     \end{equation}
-    with $C = \sum_{ij} e_{ij} \otimes e_{ji}$.
+    with $C = \sum_{i,j=1}^N e_{ij} \otimes e_{ji}$.
 \end{remark}
 
 \begin{corollary}
@@ -516,7 +463,7 @@ where we have used the matrices from \cite{arutyunov_quantum_2019}, except that 
     where we have used $(\underline r^\alpha + \bar r^\alpha) e_2 = -\tfrac{1}{2} e_2$.
 \end{proof}
 
-In analogy with the rational case, this suggests that the central Hamiltonians $H[n]$ together with the rest of the Bethe subalgebra of the classical limit of the quantum affine algebra define a superintegrable system with the $K$-theoretic Coulomb branch as its phase space. In the next section, we identify this superintegrable model with the hyperbolic spin RS model.
+In analogy with the rational case, this suggests that the central Hamiltonians $H[n]$ together with the rest of the Bethe subalgebra of the classical limit of the quantum affine algebra define a superintegrable system with the $K$-theoretic Coulomb branch as its phase space. In the next section, we identify this superintegrable model with the hyperbolic spin Ruijsenaars--Schneider model.
 
 \subsection{Equations of motion}\label{sec:hypEoms}
 
@@ -599,7 +546,6 @@ The time evolution under the Hamiltonian $H \coloneq (1-t) H[1]$ reproduces the 
             ={}& (r^0 - \delta_{0<\alpha<\beta} P + \tfrac{1}{2}\delta_{0<\alpha<\beta} + \tfrac{1}{2} \delta_{0<\beta<\alpha}) a_1^\alpha a_2^\beta
         \end{aligned}
     \end{equation*}
-\todo{[TODO: The last line of this computation disagrees with the statement for $\alpha=0$: since $a^0=e$, the bracket must vanish, which the statement satisfies but this line does not (difference $(1-P)(e \otimes a^\beta)$). Replace by the expression in the statement.]} 
     where we used the identities
     \begin{equation*}
         \underline r^\alpha e_1 e_2 = 0, \qquad (\underline r^\alpha + \bar r^\alpha) e_2 = -\tfrac{1}{2} e_2, \qquad (\underline r^\alpha - \bar r_{21}^\alpha - P) e_1 = -\tfrac{1}{2} e_1.
@@ -639,7 +585,7 @@ The time evolution under the Hamiltonian $H \coloneq (1-t) H[1]$ reproduces the 
             \{\hat{a}_i^{\a},\hat{c}_j^{\b} \}={}&\hat{a}_i^{\a} \hat{ \tilde{L}}_{ij}-(1-\delta_{ij})\frac{1}{2}\frac{Q_i^0+Q_j^0}{Q_i^0-Q_j^0}(\hat{a}_i^{\a}-\hat{a}_j^{\a})\hat{c}_j^{\b}+\hat{a}_i^{\a}\sum_{\rho=0}^{\beta-1}\hat{a}_i^{\rho}\hat{c}_j^{\rho}+\frac{1}{2}\hat{a}_i^{\a}\hat{a}_i^{\b}\hat{c}_j^{\b} \nonumber \\
             &-\delta_{\a\b}\bigg(\hat{ \tilde{L}}_{ij}+\frac{1}{2}\hat{a}_i^{\a}\hat{c}_j^{\b}+\sum_{\rho=0}^{\beta-1}\hat{a}_i^{\rho}\hat{c}_j^{\rho}\bigg)
             +\sum_{\rho=0}^{\ell-1}\frac{\sgn(\a-\rho)}{2}\hat{c}_{j}^{\b}\hat{a}_j^{\a}\hat{a}_i^{\rho}
-            +\sum_{\mu,\nu=0}^{\ell-1}\frac{\sgn(\mu-\nu)}{2}\hat{a}_i^{\mu}\hat{a}_j^{\nu}\hat{a}_i^{\a}\hat{c}_j^{\b}\, , \displaybreak \nonumber \\
+            +\sum_{\mu,\nu=0}^{\ell-1}\frac{\sgn(\mu-\nu)}{2}\hat{a}_i^{\mu}\hat{a}_j^{\nu}\hat{a}_i^{\a}\hat{c}_j^{\b}\, , \nonumber \\
             \{\hat{c}_i^{\a},\hat{c}_j^{\b} \}={}&\frac{1}{2}(1-\delta_{ij})\frac{Q_i^0+Q_j^0}{Q_i^0-Q_j^0}(\hat{c}_i^{\a}\hat{c}_j^{\b}+\hat{c}_j^{\a}\hat{c}_i^{\b})-\hat{c}_i^{\a} \hat{ \tilde{L}}_{ij}+\hat{c}_j^{\b} \hat{ \tilde{L}}_{ji}+\frac{\sgn(\b-\a)}{2}\hat{c}_j^{\a}\hat{c}_i^{\b} \nonumber \\
             &-\hat{c}_i^{\a}\sum_{\rho=0}^{\b-1}\hat{a}_i^{\rho}\hat{c}_j^{\rho}+\hat{c}_j^{\b}\sum_{\rho=0}^{\a-1}\hat{a}_j^{\rho}\hat{c}_i^{\rho}
             -\sum_{\mu,\nu=0}^{\ell-1}\frac{\sgn(\mu-\nu)}{2}\hat{a}_i^{\mu}\hat{a}_j^{\nu} \hat{c}_i^{\a}\hat{c}_j^{\b}+\frac{1}{2}\hat{a}_j^{\a}\hat{c}_i^{\a}\hat{c}_j^{\b}-\frac{1}{2}\hat{a}_i^{\b}\hat{c}_{i}^{\a}\hat{c}_j^{\b}\, .
@@ -665,12 +611,11 @@ We now present the Poisson brackets of the quantum current and collective spin v
 \begin{prop}
     \def\a{\alpha}
     \def\b{\beta}
-    \def\sgn{\rm sgn}
     The hyperbolic quantum current satisfies the Poisson bracket
     \begin{equation}
         \begin{aligned}
             \{&S_i^{\a\b},S_j^{\mu\nu}\}=(1-\delta_{ij})\frac{1}{2}\frac{Q^0_i+Q^0_j}{Q^0_i-Q^0_j}(S_i^{\mu\beta}S_j^{\a\nu}+S_i^{\a\nu}S_j^{\mu\beta})
-            +\frac{\sgn(\mu-\a)}{2}S_i^{\mu\b}S_j^{\a\nu}-\frac{\sgn(\nu-\b)}{2}S_i^{\a\nu}S_j^{\mu\b}
+            +\frac{\operatorname{sgn}(\mu-\a)}{2}S_i^{\mu\b}S_j^{\a\nu}-\frac{\operatorname{sgn}(\nu-\b)}{2}S_i^{\a\nu}S_j^{\mu\b}
             \\
             &
             -\delta^{\b\mu}\bigg(\tfrac{1}{2}S_i^{\a\b}S_j^{\mu\nu}+\sum_{\rho=0}^{\b-1}S_i^{\a\rho}S_j^{\rho\nu}+\frac{\sum_{\rho=0}^{\ell-1}S_i^{\a\rho}S_j^{\rho\nu}}{Q_i^0/(t Q_j^0)-1} \bigg) 
@@ -683,14 +628,15 @@ We now present the Poisson brackets of the quantum current and collective spin v
     \def\a{\alpha}
     \def\b{\beta}
     The collective spin variables satisfy the Poisson bracket
-    \begin{eqnarray}
+    \begin{equation}
         \begin{aligned}
             \{ f_{ij}, f_{kl} \}
-            &= (1-\delta_{ik})\bigg(\frac{(f_{kl}-f_{il})f_{ij}}{Q_i^0/Q_k^0-1}-\frac{(f_{kl}-f_{il})f_{kj}}{1-Q_k^0/Q_i^0}\bigg) + (1-\delta_{jl})\bigg(\frac{f_{il} f_{kj}}{Q_j^0/Q_l^0-1}+\frac{f_{ij}f_{kl}}{1-Q_l^0/Q_j^0}\bigg) \\
+            ={}& (1-\delta_{ik})\bigg(\frac{(f_{kl}-f_{il})f_{ij}}{Q_i^0/Q_k^0-1}-\frac{(f_{kl}-f_{il})f_{kj}}{1-Q_k^0/Q_i^0}\bigg) + (1-\delta_{jl})\bigg(\frac{f_{il} f_{kj}}{Q_j^0/Q_l^0-1}+\frac{f_{ij}f_{kl}}{1-Q_l^0/Q_j^0}\bigg) \\
             &- (1-\delta_{kj})\frac{f_{ij}(f_{jl}-f_{kl})}{1-Q_j^0/Q_k^0}+(1-\delta_{il})\frac{f_{kl}(f_{lj}-f_{ij})}{1-Q_l^0/Q_i^0} \\
-            &+ \frac{f_{ij} f_{il}}{Q_i^0/(t Q_l^0)-1} -\frac{f_{ij} f_{jl}}{Q_j^0/(t Q_l^0)-1} + \frac{f_{kl} f_{lj}}{Q_l^0/(t Q_j^0)-1} - \frac{f_{kl} f_{kj}}{Q_k^0/(t Q_j^0)-1} + \frac{f_{il} f_{kj}}{Q_k^0/(t Q_j^0)-1} - \frac{f_{kj} f_{il}}{Q_i^0/(t Q_l^0)-1}.
+            &+ \frac{f_{ij} f_{il}}{Q_i^0/(t Q_l^0)-1} -\frac{f_{ij} f_{jl}}{Q_j^0/(t Q_l^0)-1} + \frac{f_{kl} f_{lj}}{Q_l^0/(t Q_j^0)-1} \\
+            &- \frac{f_{kl} f_{kj}}{Q_k^0/(t Q_j^0)-1} + \frac{f_{il} f_{kj}}{Q_k^0/(t Q_j^0)-1} - \frac{f_{kj} f_{il}}{Q_i^0/(t Q_l^0)-1}.
         \end{aligned}
-    \end{eqnarray}
+    \end{equation}
 \end{prop}
 
 \begin{remark}
@@ -699,29 +645,7 @@ We now present the Poisson brackets of the quantum current and collective spin v
 
 \section{Quantization of the hyperbolic spin Ruijsenaars--Schneider model}
 
-\subsection{The $K$-theoretic Coulomb branch algebra}\label{sec:CBAlg}
-
-In this section, we construct generators of the abelianized quantized $K$-theoretic Coulomb branch algebra of the necklace quiver following \cite[remark 2.10]{tsymbaliuk_difference_2023}. The generators can be expressed in terms of the exponentiated vacuum expectation values of abelianized gauge multiplet scalars $Q_i^\alpha$, where $\alpha \in \Z_\ell$ labels a node of the quiver and $i = 1,\dots,N$ is a color index for the corresponding gauge group factor $U(N)_\alpha$, as well as the $q$-difference operators $P_i^\alpha$, which satisfy the commutation relations
-\begin{equation}
-    Q_i^\alpha Q_j^\beta = Q_j^\beta Q_i^\alpha, \qquad P_i^\alpha Q_j^\beta = q^{\delta_{ij} \delta^{\alpha\beta}} Q_j^\beta P_i^\alpha, \qquad P_i^\alpha P_j^\beta = P_j^\beta P_i^\alpha.
-\end{equation}
-The abelianized monopole operators of minuscule coweight/magnetic charge, which together with the exponentiated vacuum expectation values $Q_i^\alpha$ generate the abelianized quantized $K$-theoretic Coulomb branch algebra, can then be expressed in terms of the $q$-difference operators as 
-\begin{align}
-    u_i^{\alpha+} &\coloneq \prod_{k=1}^N \big(Q_k^\alpha/(\mu^{\alpha\to\alpha+1} Q_k^{\alpha+1})\big)^{1/2} \frac{\prod_{k=1}^N (1-\mu^{\alpha\to\alpha+1} Q_k^{\alpha+1}/Q_i^\alpha)}{\prod_{k(\neq i)} (1-Q_k^\alpha/Q_i^\alpha)} P_i^\alpha, \\
-    u_i^{\alpha-} &\coloneq \prod_{k=1}^N (\mu^{\alpha-1\to\alpha} Q_k^\alpha/Q_k^{\alpha-1})^{1/2} \frac{\prod_{k=1}^N (1-\mu^{\alpha\leftarrow\alpha-1} Q_k^{\alpha-1}/Q_i^\alpha)}{\prod_{k(\neq i)} (1-Q_k^\alpha/Q_i^\alpha)} (P_i^\alpha)^{-1}.
-\end{align}
-Here $\mu^{\alpha\to\alpha+1} = \exp(m^{\alpha\to\alpha+1})$ are the multiplicative masses of the bifundamental hypermultiplets introduced in chapter~\ref{chap:background}, and we set $t \coloneq \prod_{\alpha \in \Z_\ell} \mu^{\alpha\to\alpha+1}$. These operators coincide with the $K$-theoretic limit of the GKLO representation \eqref{eq:ell_GKLO_rep}, in which $\theta(z)$ is replaced by $2\sinh(\tfrac{z}{2})$. We now describe their commutation relations. To this end, we define the structure function
-\begin{equation}
-    g_\kappa^\pm(z) \coloneq \frac{q^{\mp\kappa/2} z - 1}{z - q^{\mp\kappa/2}}.
-\end{equation}
-Given $(i,\alpha) \neq (j,\beta)$, we then find
-\begin{align}
-    u_i^{\alpha\pm} u_j^{\beta\pm} &= g_{\kappa^{\alpha\beta}}^\pm\big((q^{-1/2} \mu^{\beta\leftarrow\alpha})^{\delta^{\alpha+1,\beta}} (q^{-1/2} \mu^{\alpha\leftarrow\beta})^{-\delta^{\alpha,\beta+1}} Q_{ij}^{\alpha\beta}\big) u_j^{\beta\pm} u_i^{\alpha\pm}, & (\ell > 2) \\
-    u_i^{\alpha\pm} u_j^{\beta\pm} &= g_{2}^\pm\big(Q_{ij}^{\alpha\beta}\big) u_j^{\beta\pm} u_i^{\alpha\pm}, & (\alpha = \beta,\ell = 2) \\
-    u_i^{\alpha\pm} u_j^{\beta\pm} &= g_{-1}^\pm\big(q^{-1/2}(\mu^{\alpha\to\alpha+1})^{-1} Q_{ij}^{\alpha\beta}\big) g_{-1}^\pm\big(q^{1/2}\mu^{\beta\to\beta+1} Q_{ij}^{\alpha\beta}\big) u_j^{\beta\pm} u_i^{\alpha\pm}, & (\alpha \neq \beta,\ell = 2) \\
-    u_i^{0\pm} u_j^{0\pm} &= g_{2}^\pm\big(Q_{ij}^{00}\big) g_{-1}^\pm\big(q^{-1/2}(\mu^{0\to1})^{-1} Q_{ij}^{00}\big) g_{-1}^\pm\big(q^{1/2}\mu^{0\to1} Q_{ij}^{00}\big) u_j^{0\pm} u_i^{0\pm}, & (\ell = 1)
-\end{align}
-where we have used the abbreviation $Q_{ij}^{\alpha\beta} \coloneq Q_i^\alpha/Q_j^\beta$ and $\kappa^{\alpha\beta} \coloneq 2\delta^{\alpha\beta} - \delta^{\alpha+1,\beta} - \delta^{\alpha,\beta+1}$ is the Cartan matrix of the necklace quiver.
+This section exploits the fact that the abelianized $K$-theoretic Coulomb branch algebra of the necklace quiver is the Poisson algebra of observables of the hyperbolic spin Ruijsenaars--Schneider model to quantize said model using the quantized abelianized $K$-theoretic Coulomb branch algebra. We begin by quantizing the $L$-operator algebra of the classical case.
 
 \subsection{The $L$-operator algebra}\label{sec:LOpAlgebra}
 
@@ -730,7 +654,7 @@ In this section
 we quantize this algebra. To every arrow $\alpha \to \alpha+1$ in the necklace quiver, we associate two $L$-operators $L^{\alpha\pm}$, which are $N \times N$ matrices with coefficients
 \begin{align}
     L_{ij}^{\alpha+} &\coloneq \frac{q^{1/2}}{1-\mu^{\alpha\to\alpha+1} Q_i^{\alpha+1}/Q_j^\alpha} u_j^{\alpha+}, \label{eq:LpOp} \\
-    L_{ij}^{\alpha-} &\coloneq \frac{q^{-1/2}}{1-(\mu^{\alpha\to\alpha+1})^{-1} Q_i^\alpha/Q_j^{\alpha+1}} u_j^{\alpha+1,-}. \label{eq:LmOp}
+    L_{ij}^{\alpha-} &\coloneq \frac{q^{-1/2}}{1-\mu^{\alpha+1\leftarrow\alpha} Q_i^\alpha/Q_j^{\alpha+1}} u_j^{\alpha+1,-}. \label{eq:LmOp}
 \end{align}
 \todo{[TODO: Compare with the classical $L$-operators of section \ref{sec:hypEoms} (transposed index structure of $L^{\alpha+}$; at $q=1$, $L^{\alpha-}$ reduces to $-\tilde L^\alpha$ of section \ref{sec:hypEoms}; $\tilde L$ is $\mu Q^{-1} L Q$ classically and $\mu^{-1} Q L Q^{-1}$ here; $H^-[1]$ vs.\ $(1-t)\Tr L$). Reconcile conventions.]} 
 In \cite{arutyunov_spin_2026} it was shown that 
@@ -1070,7 +994,7 @@ with $S_\ell$ the symmetric group on $\ell$ objects, to extract the first modes 
 \begin{align}\label{eq:qdet}
     \operatorname{qdet}^\pm[0] = t^{\mp N/2}, \qquad \operatorname{qdet}^\pm[1] = q^{\mp 1/2} (1-t^{\pm 1}) t^{\mp N/2} H^\pm[1].
 \end{align}
-It follows that the Bethe subalgebra of the horizontal quantum loop algebra $U_q(\dot{\mathfrak{gl}}_\ell)$ (which includes the quantum determinant) provides a large algebra of commuting Hamiltonians including the defining Hamiltonian $H^-[1]$. By a naive counting, the image of the Bethe subalgebra in the $N$-truncated quotient algebra $U_q^{(N)}(\dot{\mathfrak{gl}}_\ell)$ has $N\ell$ algebraically independent generators, which would provide enough commuting Hamiltonians for Liouville integrability\footnote{We thank J. Lamers and M. Vasilev for this insight.}, since the $K$-theoretic Coulomb branch algebra is generated by the $2N\ell$ algebraically independent generators $Q_i^\alpha$ and $P_i^\alpha$.
+It follows that the Bethe subalgebra of the horizontal quantum loop algebra $U_q(\dot{\mathfrak{gl}}_\ell)$ (which includes the quantum determinant) provides a large algebra of commuting Hamiltonians including the defining Hamiltonian $H^-[1]$. By a naive counting, the image of the Bethe subalgebra in the $N$-truncated quotient algebra $U_q^{(N)}(\dot{\mathfrak{gl}}_\ell)$ has $N\ell$ algebraically independent generators, which would provide enough commuting Hamiltonians for Liouville integrability\footnote{We thank J. Lamers and M. Vasilev for this insight.}.
 
 For the first few generalized Macdonald operators \eqref{eq:macdonald}, one can verify that they commute with the Drinfeld--Jimbo generators \eqref{eq:DJgen1}--\eqref{eq:DJgen2}. We therefore conjecture that the Hamiltonians $H^\pm[n]$ are central in the horizontal quantum loop algebra $U_q(\dot{\mathfrak{gl}}_\ell)$ and hence lie in the horizontal Heisenberg subalgebra defined in \cite{wen_wreath_2025}. The theory of \emph{loc.\ cit.}\ would suggest that eigenstates of the Hamiltonians can be given by wreath Macdonald polynomials.
 
@@ -1080,7 +1004,7 @@ Following the formulas for  the classical case elaborated in \cite{arutyunov_spi
 \begin{equation}
     a^\alpha \coloneq L^{0-} \cdots L^{\alpha-1,-} e, \qquad c^\alpha \coloneq u^{\alpha+1,-} \tilde L^{\alpha+1,-} \cdots \tilde L^{\ell-1,-}
 \end{equation}
-for $\alpha = 0,\dots,\ell-1$, where we use the modified $L$-operator $\tilde L^{\alpha-} \coloneq (\mu^{\alpha\to\alpha+1})^{-1} Q^\alpha L^{\alpha-} (Q^{\alpha+1})^{-1}$, which satisfies the equation\footnote{This can be seen as the trigonometric analog of the quantum moment map equations of the chainsaw quiver variety \cite[equation (34)]{finkelberg_quantization_2014}.}
+for $\alpha = 0,\dots,\ell-1$, where we use the modified $L$-operator $\tilde L^{\alpha-} \coloneq (\mu^{\alpha\to\alpha+1})^{-1} Q^\alpha L^{\alpha-} (Q^{\alpha+1})^{-1}$, which satisfies the equation\footnote{This can be seen as the trigonometric analog of the quantum momentum map equations of the chainsaw quiver variety \cite[equation (34)]{finkelberg_quantization_2014}.}
 \begin{equation}
     q^{1/2} L^{\alpha-} - q^{-1/2} \tilde L^{\alpha-} = e u^{\alpha+1,-}.
 \end{equation}

@@ -901,6 +901,14 @@ We now restrict our attention to quiver gauge theories whose quiver is an ADE qu
 	\end{align}
 \end{definition}
 
+\begin{remark}
+    The necklace quiver has the orientation-reversing automorphism $\alpha \mapsto -\alpha$ of $\Z_\ell$. This automorphism extends to the abelianized quantized Coulomb branch algebra ${}^\textup{ab} \mathfrak{C}_\hbar$ with
+    \begin{equation}
+        \varphi_i^\alpha \mapsto -\varphi_i^{-\alpha}, \qquad u_i^{\alpha\pm} \mapsto -u_i^{-\alpha\mp}, \qquad m^{\alpha\to\alpha+1} \mapsto m^{-\alpha-1 \to -\alpha}.
+    \end{equation}
+    This also holds for the $K$-theoretic and elliptic counterparts introduced in the next section.
+\end{remark}
+
 \subsection{$K$-theoretic and elliptic Coulomb branches}
 
 The BFN construction of Coulomb branches of 3d $\mathcal{N}=4$ gauge theories possesses natural hyperbolic and elliptic deformations. Namely, instead of taking the equivariant Borel--Moore homology of the BFN space $R_{G,V}$, we can take the equivariant $K$-theory $K_{\tilde G}(-)$, or the equivariant elliptic Borel--Moore homology $E_{\tilde G}(-)$\footnote{Equivariant elliptic Borel--Moore homology takes values in quasi-coherent sheaves over the underlying elliptic curve rather than modules.}.
@@ -1067,7 +1075,7 @@ Physically speaking, the hyperbolic and elliptic deformations describe the Coulo
         [Q_i^\alpha,Q_j^\beta] = 0, \quad u_i^{\alpha\pm} Q_j^\beta = q^{\pm\delta_{ij} \delta^{\alpha\beta}} Q_j^\beta u_i^{\alpha\pm}, \quad
         u_i^{\alpha\pm} u_j^{\beta\pm} = g_\textup{hyp}^{\alpha\beta}(Q_i^\alpha/Q_j^\beta)^{\mp1} u_j^{\beta\pm} u_i^{\alpha\pm},
     \end{equation}
-    together with the $u_i^{\alpha+} u_i^{\alpha-}$ relations. The relations between the $u_i^{\alpha-}$ reproduce \cite[remark 2.10]{tsymbaliuk_difference_2023}.
+    together with the $u_i^{\alpha+} u_i^{\alpha-}$ relations. As a consistency check, note that the relations between the $u_i^{\alpha-}$ reproduce \cite[remark 2.10]{tsymbaliuk_difference_2023}.
 \end{remark}
 
 \begin{remark}
@@ -1095,7 +1103,27 @@ The quantized elliptic Coulomb branch algebra of the necklace quiver has a diffe
 \end{prop}
 
 \begin{remark}
-    The relevance of the GKLO representation is explained as follows. Firstly, it may be used to make explicit checks of relations satisfied by elements of any of the Coulomb branch algebras. Secondly, it re-expresses elements of the Coulomb branch algebras in terms of the quantum Darboux variables $\varphi_i^\alpha$ and $P_i^\alpha$. And thirdly, writing $\rho\colon u_i^{\alpha\pm} \mapsto f_i^{\alpha\pm} (P_i^\alpha)^{\pm1}$, the divisors of $f_i^{\alpha\pm}$ match exactly what one would expect from the elliptic cohomology version of the localization formula for minuscule monopole operators \eqref{eq:localization_formula} of proposition \ref{prop:CB_GKLO}. In the $K$-theoretic limit, we can phrase this rigorously as the following
+    For completeness, we give the explicit commutation and Poisson relations between $\varphi_i^\alpha$, $Q_i^\alpha$ and $P_i^\alpha$:
+    \begin{equation}
+        [\varphi_i^\alpha,\varphi_j^\beta] = 0, \qquad [P_i^\alpha,\varphi_j^\beta] = \hbar \delta_{ij} \delta^{\alpha\beta} P_i^\alpha, \qquad [P_i^\alpha,P_j^\beta] = 0.
+    \end{equation}
+    In the $K$-theoretic case, this means
+    \begin{equation}
+        [Q_i^\alpha,Q_j^\beta] = 0, \qquad P_i^\alpha Q_j^\beta = q^{\delta_{ij} \delta^{\alpha\beta}} Q_j^\beta P_i^\alpha, \qquad [P_i^\alpha,P_j^\beta] = 0.
+    \end{equation}
+    Their respective classical limits are
+    \begin{equation}
+        \{ \varphi_i^\alpha,\varphi_j^\beta \} = 0, \qquad \{ P_i^\alpha,\varphi_j^\beta \} = \delta_{ij} \delta^{\alpha\beta} P_i^\alpha, \qquad \{ P_i^\alpha,P_j^\beta \} = 0,
+    \end{equation}
+    and, in the $K$-theoretic case,
+    \begin{equation}
+        \{ Q_i^\alpha,Q_j^\beta \} = 0, \qquad \{ P_i^\alpha,Q_j^\beta \} = \delta_{ij} \delta^{\alpha\beta} P_i^\alpha Q_j^\beta, \qquad \{ P_i^\alpha,P_j^\beta \} = 0.
+    \end{equation}
+    The variables $\varphi_i^\alpha = \log Q_i^\alpha$ and $\log P_i^\alpha$ are Darboux variables in this sense.
+\end{remark}
+
+\begin{remark}
+    The relevance of the GKLO representation is explained as follows. Firstly, it may be used to make explicit checks of relations satisfied by elements of any of the Coulomb branch algebras. Secondly, it re-expresses elements of the Coulomb branch algebras in terms of Darboux variables. And thirdly, writing $\rho\colon u_i^{\alpha\pm} \mapsto f_i^{\alpha\pm} (P_i^\alpha)^{\pm1}$, the divisors of $f_i^{\alpha\pm}$ match exactly what one would expect from the elliptic cohomology version of the localization formula for minuscule monopole operators \eqref{eq:localization_formula} of proposition \ref{prop:CB_GKLO}. In the $K$-theoretic limit, we can phrase this rigorously as the following
 \end{remark}
 
 \begin{prop}
@@ -1110,7 +1138,7 @@ The quantized elliptic Coulomb branch algebra of the necklace quiver has a diffe
             f \in \mathcal{R}^W \mapsto f, \quad [R_{G,V}^{\square_\alpha^\pm}] \mapsto \pm (-1)^{N_\alpha} \sum_{i=1}^{N_\alpha} u_i^{\alpha\pm}
         \end{aligned}
     \end{equation}
-    via the $K$-theoretic limit of the GKLO representation $\rho^\textup{ell}$ above, where $\square_\alpha^\pm$ denote the first fundamental and dual first fundamental coweights of the $\alpha$th factor $\mathrm{GL}_N$ of the complexified gauge group and $C^{\alpha\pm}$ is a non-zero constant.
+    via the $K$-theoretic limit of the GKLO representation $\rho^\textup{ell}$ above, where $\square_\alpha^\pm$ denote the first fundamental and dual first fundamental coweights of the $\alpha$th factor $\mathrm{GL}_N$ of the complexified gauge group.
 \end{prop}
 
 \begin{proof}
