@@ -127,7 +127,7 @@ Our goal is to exhibit ${}^\textup{ab} \mathfrak{C}$ as the Poisson algebra of t
 \begin{corollary}
     The total $L$-operators satisfy
     \begin{equation}
-        \{ L_1^{\textup{tot}\pm}, L_2^{\textup{tot}\pm} \} = \pm \big( r^0 L_1^{\textup{tot}\pm} L_2^{\textup{tot}\pm} - L_1^{\textup{tot}\pm} L_2^{\textup{tot}\pm} \underline r^0 + L_1^{\textup{tot}\pm} \bar r_{21}^0 L_2^{\textup{tot}\pm} - L_2^{\textup{tot}\pm} \bar r^0 L_1^{\textup{tot}\pm} \big),
+        \{ L_1^{\textup{tot}\pm}, L_2^{\textup{tot}\pm} \} = \mp \big( r^0 L_1^{\textup{tot}\pm} L_2^{\textup{tot}\pm} - L_1^{\textup{tot}\pm} L_2^{\textup{tot}\pm} \underline r^0 + L_1^{\textup{tot}\pm} \bar r_{21}^0 L_2^{\textup{tot}\pm} - L_2^{\textup{tot}\pm} \bar r^0 L_1^{\textup{tot}\pm} \big),
     \end{equation}
     which reproduces the Poisson bracket of the Lax matrix from \cite{arutyunov_hamiltonian_1998}.
 \end{corollary}
@@ -441,7 +441,7 @@ where we have used the matrices from \cite{arutyunov_quantum_2019}, except that 
 \begin{corollary}
     The total $L$-operators satisfy
     \begin{equation}
-        \{ L_1^{\textup{tot}\pm}, L_2^{\textup{tot}\pm} \} = \pm ( r^0 L_1^{\textup{tot}\pm} L_2^{\textup{tot}\pm} - L_1^{\textup{tot}\pm} L_2^{\textup{tot}\pm} \underline r^0 + L_1^{\textup{tot}\pm} \bar r_{21}^0 L_2^{\textup{tot}\pm} - L_2^{\textup{tot}\pm} \bar r^0 L_1^{\textup{tot}\pm} ),
+        \{ L_1^{\textup{tot}\pm}, L_2^{\textup{tot}\pm} \} = \mp ( r^0 L_1^{\textup{tot}\pm} L_2^{\textup{tot}\pm} - L_1^{\textup{tot}\pm} L_2^{\textup{tot}\pm} \underline r^0 + L_1^{\textup{tot}\pm} \bar r_{21}^0 L_2^{\textup{tot}\pm} - L_2^{\textup{tot}\pm} \bar r^0 L_1^{\textup{tot}\pm} ),
     \end{equation}
     which reproduces the Poisson bracket of the Lax matrix from \cite{arutyunov_quantum_2019}.
 \end{corollary}
@@ -1283,11 +1283,11 @@ If we define the total $L$-operators to be
 \begin{equation}
     L^{\textup{tot}+}(z) \coloneq L^{\ell\leftarrow0}(z), \qquad L^{\textup{tot}-}(z) \coloneq L^{0\to\ell}(z),
 \end{equation}
-repeated use of the relations \eqref{eq:ellLOpAlg} yields
+which are products of the one-site $L$-operators $L^{\alpha\leftrightarrows\alpha\mp1}(z)$, where we write $\alpha \leftrightarrows \alpha\mp1$ for the arrow $\alpha\leftarrow\alpha-1$ when the upper sign is chosen and for the arrow $\alpha\to\alpha+1$ when the lower sign is chosen, repeated use of the relations \eqref{eq:ellLOpAlg} yields
 \begin{equation}\label{eq:ellTotalAlg}
     \begin{aligned}
-        &R_{12}^{00}(z+\Delta^{0\rightleftarrows\pm1},w+\Delta^{0\rightleftarrows\pm1};\pm\hbar) L_2^{\textup{tot}\pm}(w) \bar R_{12}^{00}(z+\Delta^{0\rightleftarrows\pm1};\pm\hbar)^{-1} L_1^{\textup{tot}\pm}(z) \\
-        &\qquad = L_1^{\textup{tot}\pm}(z) \bar R_{21}^{00}(w+\Delta^{0\rightleftarrows\pm1};\pm\hbar)^{-1} L_2^{\textup{tot}\pm}(w) \underline R_{12}^{00}(z-w;\pm\hbar),
+        &R_{12}^{00}(z+\Delta^{0\leftrightarrows\mp1},w+\Delta^{0\leftrightarrows\mp1};\mp\hbar) L_2^{\textup{tot}\pm}(w) \bar R_{12}^{00}(z+\Delta^{0\leftrightarrows\mp1};\mp\hbar)^{-1} L_1^{\textup{tot}\pm}(z) \\
+        &\qquad = L_1^{\textup{tot}\pm}(z) \bar R_{21}^{00}(w+\Delta^{0\leftrightarrows\mp1};\mp\hbar)^{-1} L_2^{\textup{tot}\pm}(w) \underline R_{12}^{00}(z-w;\mp\hbar),
     \end{aligned}
 \end{equation}
 which implies that the transfer matrices commute for generic values of the spectral parameter:
@@ -1304,13 +1304,13 @@ where $::$ means that the $P_i^\alpha$ are normal ordered to the right of the $\
     The coefficients of the quantum spectral curve \eqref{eq:ellQsc} are given by
     \begin{equation}\label{eq:ellMacdonald}
         \begin{aligned}
-            S^\pm[n](z) ={}& \sum_{\substack{I_0,\dots,I_{\ell-1} \subseteq \{ 1,\dots,N \} \\ |I_\alpha|=n}} \prod_{\alpha \in \Z_\ell} \frac{\theta(z+\Sigma_{I,\pm}^\alpha)}{\theta(z+\Delta^{\alpha\rightleftarrows\alpha\mp1})} \\
-            &\times \prod_{\alpha \in \Z_\ell} \frac{\prod_{i \in I_\alpha,k \notin I_{\alpha\pm1}} \theta(\varphi_i^\alpha-\varphi_k^{\alpha\pm1}-m^{\alpha\rightleftarrows\alpha\pm1})}{\prod_{i \in I_\alpha,k \notin I_\alpha} \theta(\varphi_i^\alpha-\varphi_k^\alpha)} \prod_{\alpha \in \Z_\ell} \prod_{i \in I_\alpha} (P_i^\alpha)^{\pm1},
+            S^\pm[n](z) ={}& \sum_{\substack{I_0,\dots,I_{\ell-1} \subseteq \{ 1,\dots,N \} \\ |I_\alpha|=n}} \prod_{\alpha \in \Z_\ell} \frac{\theta(z+\Sigma_{I,\pm}^\alpha)}{\theta(z+\Delta^{\alpha\leftrightarrows\alpha\mp1})} \\
+            &\times \prod_{\alpha \in \Z_\ell} \frac{\prod_{i \in I_\alpha,k \notin I_{\alpha\pm1}} \theta(\varphi_i^\alpha-\varphi_k^{\alpha\pm1}+m^{\alpha\pm1\leftrightarrows\alpha})}{\prod_{i \in I_\alpha,k \notin I_\alpha} \theta(\varphi_i^\alpha-\varphi_k^\alpha)} \prod_{\alpha \in \Z_\ell} \prod_{i \in I_\alpha} (P_i^\alpha)^{\pm1},
         \end{aligned}
     \end{equation}
-    where $m^{\alpha\rightleftarrows\alpha+1} \coloneq m^{\alpha\to\alpha+1}$, $m^{\alpha\rightleftarrows\alpha-1} \coloneq m^{\alpha\leftarrow\alpha-1}$, and
+    where
     \begin{equation}
-        \Sigma_{I,\pm}^\alpha \coloneq -n m^{\alpha\rightleftarrows\alpha\pm1} - \sum_{i \notin I_\alpha} \varphi_i^\alpha + \sum_{i \notin I_{\alpha\pm1}} \varphi_i^{\alpha\pm1}.
+        \Sigma_{I,\pm}^\alpha \coloneq n m^{\alpha\pm1\leftrightarrows\alpha} - \sum_{i \notin I_\alpha} \varphi_i^\alpha + \sum_{i \notin I_{\alpha\pm1}} \varphi_i^{\alpha\pm1}.
     \end{equation}
 \end{prop}
 
