@@ -84,7 +84,8 @@ Our goal is to exhibit ${}^\textup{ab} \mathfrak{C}$ as the Poisson algebra of t
 \begin{definition}
     Introduce the one-site $L$-operators $L^{\alpha\pm}$, which are $N \times N$-matrices with coefficients
     \begin{equation}
-        L_{ij}^{\alpha\pm} \coloneq \frac{u_j^{\alpha+1,\pm}}{\varphi_j^{\alpha+1}-\varphi_i^\alpha+m^{\alpha\to\alpha+1}} \in {}^\textup{ab} \mathfrak{C},
+        L_{ij}^{\alpha-} \coloneq \frac{u_j^{\alpha+1,-}}{\varphi_j^{\alpha+1}-\varphi_i^\alpha+m^{\alpha\to\alpha+1}}, \qquad
+        L_{ij}^{\alpha+} \coloneq \frac{u_j^{\alpha+}}{\varphi_j^{\alpha}-\varphi_i^{\alpha+1}-m^{\alpha\to\alpha+1}}.
     \end{equation}
     as well as the total $L$-operator
     \begin{equation}\label{eq:totLRat}
@@ -94,9 +95,10 @@ Our goal is to exhibit ${}^\textup{ab} \mathfrak{C}$ as the Poisson algebra of t
 
 \begin{prop}
     The one-site $L$-operators satisfy the Poisson brackets
-    \begin{equation}
-        \{ L_1^{\alpha\pm}, L_2^{\beta\pm} \} = \mp(\delta^{\alpha\beta} r^\alpha L_1^{\alpha\pm} L_2^{\beta\pm} - \delta^{\alpha\beta} L_1^{\alpha\pm} L_2^{\beta\pm} \underline r^{\alpha+1} + \delta^{\alpha+1,\beta} L_1^{\alpha\pm} \bar r_{21}^\beta L_2^{\beta\pm} - \delta^{\alpha,\beta+1} L_2^{\beta\pm} \bar r^\alpha L_1^{\alpha\pm}),
-    \end{equation}
+    \begin{align}
+        \{ L_1^{\alpha-}, L_2^{\beta-} \} &= \delta^{\alpha\beta} r^\alpha L_1^{\alpha-} L_2^{\beta-} - \delta^{\alpha\beta} L_1^{\alpha-} L_2^{\beta-} \underline r^{\alpha+1} + \delta^{\alpha+1,\beta} L_1^{\alpha-} \bar r_{21}^\beta L_2^{\beta-} - \delta^{\alpha,\beta+1} L_2^{\beta-} \bar r^\alpha L_1^{\alpha-}, \\
+        \{ L_1^{\alpha+}, L_2^{\beta+} \} &= -\delta^{\alpha\beta} r^{\alpha+1} L_1^{\alpha+} L_2^{\beta+} + \delta^{\alpha\beta} L_1^{\alpha+} L_2^{\beta+} \underline r^{\alpha} - \delta^{\alpha,\beta+1} L_1^{\alpha+} \bar r_{21}^\alpha L_2^{\beta+} + \delta^{\alpha+1,\beta} L_2^{\beta+} \bar r^{\alpha+1} L_1^{\alpha+}.
+    \end{align}
     where we have used the matrices from \cite{arutyunov_quantum_1996}:
     \begin{align}\label{eq:ratMat}
         r^\alpha &\coloneq \sum_{i \neq j} \frac{1}{\varphi_i^\alpha-\varphi_j^\alpha} (e_{ii}-e_{ij}) \otimes (e_{jj} - e_{ji}), \\
@@ -158,7 +160,8 @@ Our goal is to exhibit ${}^\textup{ab} \mathfrak{C}$ as the Poisson algebra of t
 
 We have already seen that the Hamiltonians $H[n]$ Poisson-commute with the generators $E^\alpha,F^\alpha,H^\alpha$, which define a representation of the loop algebra $\widehat{\mathfrak{sl}}_\ell$. It turns out that this representation factors through a representation of the loop algebra $L(\mathfrak{gl}_\ell)$ with generators $J^{\alpha\beta}[n] \in {}^\textup{ab} \mathfrak{C}$, which can be expressed in terms of the $L$-operators. To see this, let
 \begin{equation}
-    V_{\alpha,\beta}^\pm \coloneq (\mp 1)^{\beta-\alpha+1} u^{\alpha\pm} L^{\alpha\pm} \cdots L^{\beta-1,\pm} e
+    V_{\alpha,\beta}^+ \coloneq -u^{\beta+} L^{\beta-1,+} \cdots L^{\alpha+} e, \qquad
+    V_{\alpha,\beta}^- \coloneq u^{\alpha-} L^{\alpha-} \cdots L^{\beta-1,-} e.
 \end{equation}
 with $u^{\alpha\pm} = (u_1^{\alpha\pm},\dots,u_N^{\alpha\pm})$ and $e = (1,\dots,1)^t$. Then we can define
 \begin{equation}
