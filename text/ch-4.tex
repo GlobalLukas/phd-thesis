@@ -77,11 +77,11 @@ and we check that they satisfy the relations of the classical limit of the affin
     \end{align}
 \end{corollary}
 
-\subsection{$L$-operator algebra}
+\subsection{$L$-operator algebra}\label{sec:ratLOpAlg}
 
 Our goal is to exhibit ${}^\textup{ab} \mathfrak{C}$ as the Poisson algebra of the rational spin RS model. To make such a connection, it is useful to have an $L$-operator algebra at our disposal.
 
-Like the bifundamental masses $m^{\alpha\to\alpha+1}$ and $m^{\alpha+1\leftarrow\alpha} = -m^{\alpha\to\alpha+1}$, the $L$-operators are labeled by the arrows of the necklace quiver, read in either direction. The rows of an $L$-operator are labeled by the color indices of the node on the left of the arrow and its columns by those of the node on the right.
+Like the bifundamental masses $m^{\alpha\to\alpha+1}$ and $m^{\alpha+1\leftarrow\alpha} = -m^{\alpha\to\alpha+1}$, the $L$-operators are labeled by the arrows of the necklace quiver, read in either direction. The rows of an $L$-operator are labeled by the color indices of the node on the left of the arrow and its columns by those of the node on the right. In order to write formulas uniformly, we write $\alpha \rightleftarrows \alpha\pm1$ for the arrow $\alpha\to\alpha+1$ when the upper sign is chosen and for the arrow $\alpha\leftarrow\alpha-1$ when the lower sign is chosen. In both cases, the node $\alpha$ is on the left and the node $\alpha\pm1$ is on the right.
 
 \begin{definition}
     Introduce the one-site $L$-operators $L^{\alpha\to\alpha+1}$ and $L^{\alpha+1\leftarrow\alpha}$, which are $N \times N$-matrices with coefficients
@@ -100,10 +100,10 @@ Like the bifundamental masses $m^{\alpha\to\alpha+1}$ and $m^{\alpha+1\leftarrow
 \end{definition}
 
 \begin{prop}
-    Let $A$ and $B$ be two arrows of the necklace quiver read in the same direction, \emph{i.e.}\ both of the form $\alpha\to\alpha+1$ or both of the form $\alpha+1\leftarrow\alpha$. Denote by $\mathrm{l}(A)$ and $\mathrm{r}(A)$ the nodes on the left and on the right of $A$, and let $\epsilon = 1$ for arrows of the form $\alpha\to\alpha+1$ and $\epsilon = -1$ for arrows of the form $\alpha+1\leftarrow\alpha$. Then the one-site $L$-operators satisfy the Poisson brackets
+    The one-site $L$-operators satisfy the Poisson brackets
     \begin{align}
-        \{ L_1^A, L_2^B \} = \epsilon \Big( &\delta^{\mathrm{l}(A)\mathrm{l}(B)} r^{\mathrm{l}(A)} L_1^A L_2^B - \delta^{\mathrm{r}(A)\mathrm{r}(B)} L_1^A L_2^B \underline r^{\mathrm{r}(A)} \nonumber \\
-        &+ \delta^{\mathrm{r}(A)\mathrm{l}(B)} L_1^A \bar r_{21}^{\mathrm{r}(A)} L_2^B - \delta^{\mathrm{l}(A)\mathrm{r}(B)} L_2^B \bar r^{\mathrm{l}(A)} L_1^A \Big),
+        \{ L_1^{\alpha\rightleftarrows\alpha\pm1}, L_2^{\beta\rightleftarrows\beta\pm1} \} = \pm \Big( &\delta^{\alpha\beta} r^\alpha L_1^{\alpha\rightleftarrows\alpha\pm1} L_2^{\beta\rightleftarrows\beta\pm1} - \delta^{\alpha\beta} L_1^{\alpha\rightleftarrows\alpha\pm1} L_2^{\beta\rightleftarrows\beta\pm1} \underline r^{\alpha\pm1} \nonumber \\
+        &+ \delta^{\alpha\pm1,\beta} L_1^{\alpha\rightleftarrows\alpha\pm1} \bar r_{21}^\beta L_2^{\beta\rightleftarrows\beta\pm1} - \delta^{\alpha,\beta\pm1} L_2^{\beta\rightleftarrows\beta\pm1} \bar r^\alpha L_1^{\alpha\rightleftarrows\alpha\pm1} \Big),
     \end{align}
     where we have used the matrices from \cite{arutyunov_quantum_1996}:
     \begin{align}\label{eq:ratMat}
@@ -671,9 +671,12 @@ we quantize this algebra. As in the classical case, we label the $L$-operators b
 and we use the products $L^{\alpha\to\beta}$ and $L^{\beta\leftarrow\alpha}$ for $\alpha \leq \beta$ as in the classical case.
 \todo{[TODO: Compare with the classical $L$-operators of section \ref{sec:hypEoms} (at $q=1$, $L^{\alpha\to\alpha+1}$ reduces to $-\tilde L^{\alpha\to\alpha+1}$ of section \ref{sec:hypEoms}; $\tilde L$ is $\mu Q^{-1} L Q$ classically and $\mu^{-1} Q L Q^{-1}$ here; $H^-[1]$ vs.\ $(1-t)\Tr L$). Reconcile conventions.]} 
 In \cite{arutyunov_spin_2026} it was shown that 
-the Poisson brackets of the classical counterparts of these $L$-operators are quadratic in the $L$-operators and can be written in terms of classical $r$-matrices. Let $A$ and $B$ be two arrows read in the same direction, let $\mathrm{l}(A)$ and $\mathrm{r}(A)$ denote the nodes on the left and on the right of $A$, and let $\epsilon = 1$ for arrows of the form $\alpha\to\alpha+1$ and $\epsilon = -1$ for arrows of the form $\alpha+1\leftarrow\alpha$. Assuming the operator ordering prescribed by equations \eqref{eq:LmOp} and \eqref{eq:LpOp}, we obtain the commutation relations
+the Poisson brackets of the classical counterparts of these $L$-operators are quadratic in the $L$-operators and can be written in terms of classical $r$-matrices. Assuming the operator ordering prescribed by equations \eqref{eq:LmOp} and \eqref{eq:LpOp}, and using the notation $\alpha \rightleftarrows \alpha\pm1$ of the classical case, we obtain the commutation relations
 \begin{equation}\label{eq:oneSiteLAlg}
-    R_{ab}^{\mathrm{l}(A)\mathrm{l}(B)}(q^\epsilon) L_b^B \bar R_{ab}^{\mathrm{r}(B)\mathrm{l}(A)}(q^\epsilon)^{-1} L_a^A = L_a^A \bar R_{ba}^{\mathrm{l}(B)\mathrm{r}(A)}(q^\epsilon)^{-1} L_b^B \underline R_{ab}^{\mathrm{r}(A)\mathrm{r}(B)}(q^\epsilon).
+    \begin{aligned}
+        &R_{ab}^{\alpha\beta}(q^{\pm1}) L_b^{\beta\rightleftarrows\beta\pm1} \bar R_{ab}^{\beta\pm1,\alpha}(q^{\pm1})^{-1} L_a^{\alpha\rightleftarrows\alpha\pm1} \\
+        &\qquad = L_a^{\alpha\rightleftarrows\alpha\pm1} \bar R_{ba}^{\beta,\alpha\pm1}(q^{\pm1})^{-1} L_b^{\beta\rightleftarrows\beta\pm1} \underline R_{ab}^{\alpha\pm1,\beta\pm1}(q^{\pm1}).
+    \end{aligned}
 \end{equation}
 These relations provide a quantization of the aforementioned Poisson brackets.
 Here, $a$ and $b$ denote auxiliary spaces and we introduce the following quantum $R$-matrices:
@@ -1251,11 +1254,11 @@ The $R$-matrix $\underline R^{\alpha\beta}(z;\hbar)$ is Felder's elliptic dynami
 \end{equation}
 
 \begin{prop}\label{prop:ellLOpAlg}
-    Let $A$ and $B$ be two arrows of the necklace quiver read in the same direction, denote by $\mathrm{l}(A)$ and $\mathrm{r}(A)$ the nodes on the left and on the right of $A$, and let $\epsilon = 1$ for arrows of the form $\alpha\to\alpha+1$ and $\epsilon = -1$ for arrows of the form $\alpha+1\leftarrow\alpha$. Then the one-site $L$-operators satisfy the commutation relations
+    Using the notation $\alpha \rightleftarrows \alpha\pm1$ of section \ref{sec:ratLOpAlg} and writing $\Delta_\pm^\alpha \coloneq \Delta^{\alpha\rightleftarrows\alpha\pm1}$, the one-site $L$-operators satisfy the commutation relations
     \begin{equation}\label{eq:ellLOpAlg}
         \begin{aligned}
-            &R_{ab}^{\mathrm{l}(A)\mathrm{l}(B)}(z+\Delta^A,w+\Delta^B;\epsilon\hbar) L_b^B(w) \bar R_{ab}^{\mathrm{r}(B)\mathrm{l}(A)}(z+\Delta^A;\epsilon\hbar)^{-1} L_a^A(z) \\
-            &\qquad = L_a^A(z) \bar R_{ba}^{\mathrm{l}(B)\mathrm{r}(A)}(w+\Delta^B;\epsilon\hbar)^{-1} L_b^B(w) \underline R_{ab}^{\mathrm{r}(A)\mathrm{r}(B)}(z-w;\epsilon\hbar),
+            &R_{ab}^{\alpha\beta}(z+\Delta_\pm^\alpha,w+\Delta_\pm^\beta;\pm\hbar) L_b^{\beta\rightleftarrows\beta\pm1}(w) \bar R_{ab}^{\beta\pm1,\alpha}(z+\Delta_\pm^\alpha;\pm\hbar)^{-1} L_a^{\alpha\rightleftarrows\alpha\pm1}(z) \\
+            &\qquad = L_a^{\alpha\rightleftarrows\alpha\pm1}(z) \bar R_{ba}^{\beta,\alpha\pm1}(w+\Delta_\pm^\beta;\pm\hbar)^{-1} L_b^{\beta\rightleftarrows\beta\pm1}(w) \underline R_{ab}^{\alpha\pm1,\beta\pm1}(z-w;\pm\hbar),
         \end{aligned}
     \end{equation}
     where $a$ and $b$ denote auxiliary spaces.
@@ -1266,7 +1269,7 @@ The $R$-matrix $\underline R^{\alpha\beta}(z;\hbar)$ is Felder's elliptic dynami
 \end{remark}
 
 \begin{remark}
-    After rescaling the periods of the elliptic curve such that $\theta(z)$ degenerates to $2\sinh(\tfrac{z}{2})$, the limit $z \to +\infty$ yields $L^A(z) \to q^{\epsilon/2} L^A$ with the hyperbolic $L$-operators \eqref{eq:LmOp} and \eqref{eq:LpOp}. In the limit $z,w \to +\infty$ with $w-z \to +\infty$, the $R$-matrices $R^{\alpha\beta}(z,w;\epsilon\hbar)$, $\bar R^{\alpha\beta}(z;\epsilon\hbar)$ and $\underline R^{\alpha\beta}(z-w;\epsilon\hbar)$ degenerate to the $R$-matrices $R^{\alpha\beta}(q^\epsilon)$, $\bar R^{\alpha\beta}(q^\epsilon)$ and $\underline R^{\alpha\beta}(q^\epsilon)$ of section \ref{sec:LOpAlgebra}, and the relations \eqref{eq:ellLOpAlg} degenerate to the relations \eqref{eq:oneSiteLAlg}.
+    After rescaling the periods of the elliptic curve such that $\theta(z)$ degenerates to $2\sinh(\tfrac{z}{2})$, the limit $z \to +\infty$ yields $L^{\alpha\rightleftarrows\alpha\pm1}(z) \to q^{\pm1/2} L^{\alpha\rightleftarrows\alpha\pm1}$ with the hyperbolic $L$-operators \eqref{eq:LmOp} and \eqref{eq:LpOp}. In the limit $z,w \to +\infty$ with $w-z \to +\infty$, the $R$-matrices $R^{\alpha\beta}(z,w;\pm\hbar)$, $\bar R^{\alpha\beta}(z;\pm\hbar)$ and $\underline R^{\alpha\beta}(z-w;\pm\hbar)$ degenerate to the $R$-matrices $R^{\alpha\beta}(q^{\pm1})$, $\bar R^{\alpha\beta}(q^{\pm1})$ and $\underline R^{\alpha\beta}(q^{\pm1})$ of section \ref{sec:LOpAlgebra}, and the relations \eqref{eq:ellLOpAlg} degenerate to the relations \eqref{eq:oneSiteLAlg}.
 \end{remark}
 
 \section{Class $\mathcal{S}_k$ and the elliptic spin Ruijsenaars--Schneider model}
