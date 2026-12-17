@@ -1221,6 +1221,54 @@ we find $\sigma_{\boldsymbol{\beta}}(\varphi_{\boldsymbol{\alpha}}(Q)) = \delta_
 
 \section{Elliptic spin Ruijsenaars--Schneider model from 5d $\mathcal{N}=1$ gauge theory}\label{sec:ellipticCB}
 
+\subsection{$L$-operator algebra}\label{sec:ellLOpAlg}
+
+In the elliptic case, the $L$-operators acquire a spectral parameter $z \in \C$. We use the odd theta function $\theta(z)$, the Kronecker function $\Phi(z,u)$ and their conventions from appendix \ref{app:ellipticFuncs}, including $\Phi(z,0) = \Phi(0,z) \coloneq E_1(z)$, and we work in the quantized elliptic Coulomb branch algebra with its GKLO representation \eqref{eq:ell_GKLO_rep}. As in the rational and hyperbolic cases, the $L$-operators are labeled by the arrows of the necklace quiver read in either direction, and their rows and columns are labeled by the color indices of the node on the left and on the right of the arrow, respectively. To every such arrow, we associate the \emph{dynamical inhomogeneity}
+\begin{equation}
+    \Delta^{\alpha\to\alpha+1} \coloneq \sum_{i=1}^N (\varphi_i^\alpha - \varphi_i^{\alpha+1}), \qquad \Delta^{\alpha+1\leftarrow\alpha} \coloneq -\Delta^{\alpha\to\alpha+1},
+\end{equation}
+\emph{i.e.}\ the sum of the $\varphi_i$ of the node on the left minus the sum of the $\varphi_i$ of the node on the right.
+
+\begin{definition}
+    The one-site $L$-operators $L^{\alpha\to\alpha+1}(z)$ and $L^{\alpha+1\leftarrow\alpha}(z)$ are the $N \times N$-matrices with coefficients
+    \begin{align}
+        L_{ij}^{\alpha\to\alpha+1}(z) &\coloneq \Phi(z+\Delta^{\alpha\to\alpha+1}, \varphi_j^{\alpha+1}-\varphi_i^\alpha+m^{\alpha\to\alpha+1}) \, u_j^{\alpha+1,-}, \label{eq:ellLmOp} \\
+        L_{ij}^{\alpha+1\leftarrow\alpha}(z) &\coloneq \Phi(z+\Delta^{\alpha+1\leftarrow\alpha}, \varphi_j^{\alpha}-\varphi_i^{\alpha+1}+m^{\alpha+1\leftarrow\alpha}) \, u_j^{\alpha+}. \label{eq:ellLpOp}
+    \end{align}
+    For integers $\alpha \leq \beta$, with node labels read modulo $\ell$, we write $L^{\alpha\to\beta}(z) \coloneq L^{\alpha\to\alpha+1}(z) \cdots L^{\beta-1\to\beta}(z)$ and $L^{\beta\leftarrow\alpha}(z) \coloneq L^{\beta\leftarrow\beta-1}(z) \cdots L^{\alpha+1\leftarrow\alpha}(z)$.
+\end{definition}
+
+The $L$-operator $L^{\alpha\to\alpha+1}(z)$ transports an excitation from the node $\alpha+1$ to the node $\alpha$, so that the monodromy matrix $L^{0\to\ell}(z)$ corresponds to transport around the necklace. In order to state the commutation relations of the $L$-operators, we introduce the following $R$-matrices depending on $\hbar$, which we set equal to the identity whenever $\alpha \neq \beta$:
+\begin{align}
+    R^{\alpha\alpha}(z,w;\hbar) \coloneq{}& \sum_{i,j=1}^N \frac{\Phi(\hbar,\varphi_i^\alpha-\varphi_j^\alpha)}{\Phi(w-z,\hbar)} e_{ii} \otimes e_{jj} + \sum_{i,j=1}^N \frac{\Phi(w-z,\varphi_i^\alpha-\varphi_j^\alpha)}{\Phi(w-z,\hbar)} e_{ij} \otimes e_{ji} \\
+    &- \sum_{i,j=1}^N \frac{\Phi(-z,\varphi_i^\alpha-\varphi_j^\alpha)}{\Phi(w-z,\hbar)} e_{ij} \otimes e_{jj} + \sum_{i,j=1}^N \frac{\Phi(-w-\hbar,\varphi_i^\alpha-\varphi_j^\alpha)}{\Phi(w-z,\hbar)} e_{jj} \otimes e_{ij}, \nonumber \\
+    \bar R^{\alpha\alpha}(z;\hbar) \coloneq{}& \sum_{i \neq j} \theta(\hbar) \Phi(\hbar,\varphi_i^\alpha-\varphi_j^\alpha-\hbar) e_{ii} \otimes e_{jj} - \sum_{i,j=1}^N \theta(\hbar) \Phi(-z,\varphi_i^\alpha-\varphi_j^\alpha-\hbar) e_{ij} \otimes e_{jj}, \\
+    \underline R^{\alpha\alpha}(z;\hbar) \coloneq{}& \sum_{i=1}^N e_{ii} \otimes e_{ii} + \sum_{i \neq j} \frac{\Phi(\hbar,\varphi_j^\alpha-\varphi_i^\alpha)}{\Phi(-z,\hbar)} e_{ii} \otimes e_{jj} - \sum_{i \neq j} \frac{\Phi(z,\varphi_j^\alpha-\varphi_i^\alpha)}{\Phi(-z,\hbar)} e_{ij} \otimes e_{ji}.
+\end{align}
+The $R$-matrix $\underline R^{\alpha\beta}(z;\hbar)$ is Felder's elliptic dynamical $R$-matrix \cite{felder_conformal_1994}, and $\bar R^{\alpha\beta}(z;\hbar)$ is a face-vertex type transformation relating it to $R^{\alpha\beta}(z,w;\hbar)$ via
+\begin{equation}
+    R^{\alpha\beta}(z,w;\hbar) = \bar R^{\alpha\beta}(z;\hbar) \underline R^{\alpha\beta}(z-w;\hbar) \bar R_{21}^{\beta\alpha}(w;\hbar)^{-1}.
+\end{equation}
+
+\begin{prop}\label{prop:ellLOpAlg}
+    Let $A$ and $B$ be two arrows of the necklace quiver read in the same direction, denote by $\mathrm{l}(A)$ and $\mathrm{r}(A)$ the nodes on the left and on the right of $A$, and let $\epsilon = 1$ for arrows of the form $\alpha\to\alpha+1$ and $\epsilon = -1$ for arrows of the form $\alpha+1\leftarrow\alpha$. Then the one-site $L$-operators satisfy the commutation relations
+    \begin{equation}\label{eq:ellLOpAlg}
+        \begin{aligned}
+            &R_{ab}^{\mathrm{l}(A)\mathrm{l}(B)}(z+\Delta^A,w+\Delta^B;\epsilon\hbar) L_b^B(w) \bar R_{ab}^{\mathrm{r}(B)\mathrm{l}(A)}(z+\Delta^A;\epsilon\hbar)^{-1} L_a^A(z) \\
+            &\qquad = L_a^A(z) \bar R_{ba}^{\mathrm{l}(B)\mathrm{r}(A)}(w+\Delta^B;\epsilon\hbar)^{-1} L_b^B(w) \underline R_{ab}^{\mathrm{r}(A)\mathrm{r}(B)}(z-w;\epsilon\hbar),
+        \end{aligned}
+    \end{equation}
+    where $a$ and $b$ denote auxiliary spaces.
+\end{prop}
+
+\begin{remark}
+    The relations for arrows of the form $\alpha+1\leftarrow\alpha$ follow from those for arrows of the form $\alpha\to\alpha+1$ by means of the reflection of remark \ref{rem:reflection}. Indeed, the reflection maps $L^{-\alpha-1\to-\alpha}(z)$ to $L^{\alpha+1\leftarrow\alpha}(-z)$, where the masses are relabeled as in remark \ref{rem:reflection}, and the $R$-matrices are invariant under the simultaneous sign flip of $z$, $w$, $\varphi_i^\alpha$ and $\hbar$, since $\theta$ is odd.
+\end{remark}
+
+\begin{remark}
+    After rescaling the periods of the elliptic curve such that $\theta(z)$ degenerates to $2\sinh(\tfrac{z}{2})$, the limit $z \to +\infty$ yields $L^A(z) \to q^{\epsilon/2} L^A$ with the hyperbolic $L$-operators \eqref{eq:LmOp} and \eqref{eq:LpOp}. In the limit $z,w \to +\infty$ with $w-z \to +\infty$, the $R$-matrices $R^{\alpha\beta}(z,w;\epsilon\hbar)$, $\bar R^{\alpha\beta}(z;\epsilon\hbar)$ and $\underline R^{\alpha\beta}(z-w;\epsilon\hbar)$ degenerate to the $R$-matrices $R^{\alpha\beta}(q^\epsilon)$, $\bar R^{\alpha\beta}(q^\epsilon)$ and $\underline R^{\alpha\beta}(q^\epsilon)$ of section \ref{sec:LOpAlgebra}, and the relations \eqref{eq:ellLOpAlg} degenerate to the relations \eqref{eq:oneSiteLAlg}.
+\end{remark}
+
 \section{Class $\mathcal{S}_k$ and the elliptic spin Ruijsenaars--Schneider model}
 
 \section{Brane construction}\label{sec:branes}
