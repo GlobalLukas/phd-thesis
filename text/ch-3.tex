@@ -1129,11 +1129,11 @@ The parameters $\{\Delta^\alpha \}_{\alpha \in \Z_\ell}$ are called \emph{inhomo
 \begin{equation}\label{eq:Loperator_specific_sol}
     \mathbf{L}_{ij}(z) = \gamma \sum_\alpha \Phi(z-\Delta^\alpha-\tfrac{\tau}{2}, x_{ij} - \eta) \mathbf{a}_i^\alpha \mathbf{c}_j^\alpha.
 \end{equation}
-Since $\Phi(-z,-u) = -\Phi(z,u)$, the substitution $z \mapsto \tfrac{\tau}{2}-z$ together with a rescaling yields the total $L$-operator of section~\ref{sec:ellipticCB}:
+The substitution $z \mapsto \tfrac{\tau}{2}-z$ together with a rescaling yields the total $L$-operator of section~\ref{sec:ellipticCB}:
 \begin{equation}\label{eq:LtotFromRed}
-    L_{ij}^{\textup{tot}+}(z) \coloneq -\gamma^{-1} \mathbf{L}_{ij}(\tfrac{\tau}{2}-z) = \sum_{\alpha \in \Z_\ell} \Phi(z+\Delta^\alpha, x_{ji}+\eta) \mathbf{a}_i^\alpha \mathbf{c}_j^\alpha,
+    L_{ij}^{\textup{tot}+}(z) \coloneq \gamma^{-1} \mathbf{L}_{ij}(\tfrac{\tau}{2}-z) = \sum_{\alpha \in \Z_\ell} \Phi(-z-\Delta^\alpha, x_{ij}-\eta) \mathbf{a}_i^\alpha \mathbf{c}_j^\alpha,
 \end{equation}
-in agreement with lemma~\ref{lemma:ellLOp}. In particular, $Q_j Q_i^{-1} \mathbf{L}_{ij}(w-\tfrac{\tau}{2}) = Q_i^{-1} \mathbf{L}_{ij}(w-\tfrac{\tau}{2}) Q_j = -L_{ij}^{\textup{tot}+}(-w)$ by the quasi-periodicity of $\Phi$.
+in agreement with lemma~\ref{lemma:ellLOp}. In particular, $Q_j Q_i^{-1} \mathbf{L}_{ij}(w-\tfrac{\tau}{2}) = Q_i^{-1} \mathbf{L}_{ij}(w-\tfrac{\tau}{2}) Q_j = L_{ij}^{\textup{tot}+}(-w)$ by the quasi-periodicity of $\Phi$.
 The rest of this section is dedicated to showing that $\pi$ is a map of Poisson algebras. To achieve this, it will turn out to be essential that the inhomogeneities be dynamical variables, in the sense that they have non-zero Poisson brackets.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -1263,7 +1263,7 @@ and applying the Leibniz rule and cyclic property of the trace, we obtain
 \end{equation}
 Here $\Tr_{12}$ denotes the trace over both auxiliary spaces. Thus the functions $H^+[n](z)$ form a Poisson-commutative family of Hamiltonians for all positive integers $n$ and arbitrary values of the spectral parameter $z$. The Ruijsenaars--Schneider Hamiltonian can then be identified with
 \begin{equation}
-H = \sum_{\alpha \in \Z_\ell} \operatorname{Res}_{z=-\Delta^\alpha} H^+[1](z).
+H = -\sum_{\alpha \in \Z_\ell} \operatorname{Res}_{z=-\Delta^\alpha} H^+[1](z).
 \end{equation}
 
 \todo{stopped here}
@@ -1310,7 +1310,7 @@ Similarly, we obtain the following Poisson brackets for the other oscillators at
 &\{\mathbf{a}_i^\alpha(u,z), \mathbf{c}_j^\beta(v,w)\}\bigl|_{u=v=\Delta^0}=\\
 &- \Phi(\Delta^0-z, x_{ji})   \mathbf{a}_j^\alpha(z) \mathbf{c}_j^\beta(w) + E_1(x_{ji}) \mathbf{a}_i^\alpha(z) \mathbf{c}_j^\beta(w)\\
 &+\mathbf{a}_i^\mu(z) \rho_-^{\mu \alpha, \beta \mu}(z-w) \mathbf{c}_j^\mu(w)-  \mathbf{a}_i^0 (z)\mathbf{a}_j^\alpha(\Delta^0,\Delta^0) \rho^{0 \alpha, \alpha 0}(z-\Delta^0) \mathbf{c}_j^\beta(w)\\
-&+\delta^{\alpha\beta} L_{ij}^{\textup{tot}+}(-w) \delta(z-w)-\delta^{0\beta} L_{ij}^{\textup{tot}+}(-w) \delta(\Delta^0-w)\mathbf{a}_i^\alpha(z)\\
+&-\delta^{\alpha\beta} L_{ij}^{\textup{tot}+}(-w) \delta(z-w)+\delta^{0\beta} L_{ij}^{\textup{tot}+}(-w) \delta(\Delta^0-w)\mathbf{a}_i^\alpha(z)\\
 &-\mathbf{a}_i^\mu(\Delta^0,\Delta^0) \rho_-^{\mu 0, \beta \nu}(\Delta^0-w) \mathbf{c}_j^\nu(w) \mathbf{a}_i^\alpha(z)\\
 &- \mathbf{a}_i^\alpha(z) \frac{d}{du} \mathbf{c}_j^\beta(u,w)\Bigl|_{u=\Delta^0} - \mathbf{c}_j^\beta(w) \frac{d}{du} \mathbf{a}_i^\alpha(u,z)\Bigl|_{u=\Delta^0}  \, ,
 \end{split}
@@ -1322,8 +1322,8 @@ Similarly, we obtain the following Poisson brackets for the other oscillators at
 &-\rho^{\alpha \mu, \beta \nu}(z-w)
 \mathbf{c}_i^\mu(z) \mathbf{c}_j^\nu(w)+\mathbf{c}_j^\beta(w)  \mathbf{a}_j^\mu(\Delta^0,\Delta^0) \rho_+^{\alpha \mu, \mu 0}(z-\Delta^0) \mathbf{c}_i^\mu(z)  \\
 &+\mathbf{c}_i^\alpha(z)  \mathbf{a}_i^\mu(\Delta^0,\Delta^0)  \rho_-^{\mu 0, \beta \mu}(\Delta^0-w) \mathbf{c}_j^\mu(w)\\
-&-\delta^{\alpha0}  \delta(z-\Delta^0)  \, \mathbf{c}_j^\beta(w) L_{ji}^{\textup{tot}+}(-z)\\
-&+\delta^{0\beta} \mathbf{c}_i^\alpha(z) L_{ij}^{\textup{tot}+}(-w) \delta(\Delta^0-w)\\
+&+\delta^{\alpha0}  \delta(z-\Delta^0)  \, \mathbf{c}_j^\beta(w) L_{ji}^{\textup{tot}+}(-z)\\
+&-\delta^{0\beta} \mathbf{c}_i^\alpha(z) L_{ij}^{\textup{tot}+}(-w) \delta(\Delta^0-w)\\
 &- \frac{d}{dv}\mathbf{c}_i^\alpha(v,z) \Bigl|_{v=\Delta^0} \mathbf{c}_j^\beta(w)+ \mathbf{c}_i^\alpha(\Delta^0,z) \frac{d}{dv}\mathbf{c}_j^\beta(v,w) \Bigl|_{v=\Delta^0}\,.
 \end{split}
 \end{equation}
@@ -1407,7 +1407,7 @@ The choice~\eqref{eq:D1_ab_comm_main} supplies the chain-rule contributions need
 &\{\mathbf{a}_i^\alpha(z), \mathbf{c}_j^\beta(w)\}=+\mathbf{a}_i^\mu(z) \rho_-^{\mu \alpha, \beta \mu}(z-w) \mathbf{c}_j^\mu(w)\\
 &- \Phi(\Delta^0-z, x_{ji})   \mathbf{a}_j^\alpha(z) \mathbf{c}_j^\beta(w) + E_1(x_{ji}) \mathbf{a}_i^\alpha(z) \mathbf{c}_j^\beta(w)\\
 &-  \mathbf{a}_i^0 (z)\mathbf{a}_j^\alpha(\Delta^0) \rho^{0 \alpha, \alpha 0}(z-\Delta^0) \mathbf{c}_j^\beta(w) -\mathbf{a}_i^\mu(\Delta^0) \rho_-^{\mu 0, \beta \nu}(\Delta^0-w) \mathbf{c}_j^\nu(w) \mathbf{a}_i^\alpha(z)\\
-&+\delta^{\alpha\beta} L_{ij}^{\textup{tot}+}(-w) \delta(z-w)-\delta^{0\beta} L_{ij}^{\textup{tot}+}(-w) \delta(\Delta^0-w)\mathbf{a}_i^\alpha(z)\\
+&-\delta^{\alpha\beta} L_{ij}^{\textup{tot}+}(-w) \delta(z-w)+\delta^{0\beta} L_{ij}^{\textup{tot}+}(-w) \delta(\Delta^0-w)\mathbf{a}_i^\alpha(z)\\
 &- \delta^{\beta0}  \frac{d}{du} \mathbf{a}_i^\alpha(u,z)\Bigl|_{u=\Delta^0} \mathbf{c}_j^\beta(\Delta^0 ,w) - \delta^{\alpha0} \mathbf{a}_i^\alpha(\Delta^0 ,z) \frac{d}{du} \mathbf{c}_j^\beta(u,w)\Bigl|_{u=\Delta^0}  \,,
 \end{split}
 \end{equation}
@@ -1418,7 +1418,7 @@ The choice~\eqref{eq:D1_ab_comm_main} supplies the chain-rule contributions need
 \mathbf{c}_i^\beta(z) \mathbf{c}_j^\alpha(w) \\
 &- \mathbf{c}_j^\alpha(z) \mathbf{c}_i^\beta(w)   \Phi(z-w, x_{ji})   - \mathbf{c}_i^\alpha(z) E_1(x_{ji})    \mathbf{c}_j^\beta(w) \\
 &+\mathbf{c}_j^\beta(w)  \mathbf{a}_j^\mu(\Delta^0) \rho_+^{\alpha \mu, \mu 0}(z-\Delta^0) \mathbf{c}_i^\mu(z)  -\mathbf{c}_i^\alpha(z)  \mathbf{a}_i^\mu(\Delta^0)  \rho_+^{\beta \mu, \mu 0}(w-\Delta^0) \mathbf{c}_j^\mu(w)\\
-&-\delta^{\alpha0}  \delta(z-\Delta^0)  \, \mathbf{c}_j^\beta(w) L_{ji}^{\textup{tot}+}(-z) +\delta^{0\beta} \mathbf{c}_i^\alpha(z) L_{ij}^{\textup{tot}+}(-w) \delta(\Delta^0-w)\\
+&+\delta^{\alpha0}  \delta(z-\Delta^0)  \, \mathbf{c}_j^\beta(w) L_{ji}^{\textup{tot}+}(-z) -\delta^{0\beta} \mathbf{c}_i^\alpha(z) L_{ij}^{\textup{tot}+}(-w) \delta(\Delta^0-w)\\
 &- \delta^{\beta0}\frac{d}{du}\mathbf{c}_i^\alpha(u,z) \Bigl|_{u=\Delta^0} \mathbf{c}_j^\beta(\Delta^0,w)+ \delta^{\alpha0} \mathbf{c}_i^\alpha(\Delta^0,z) \frac{d}{du}\mathbf{c}_j^\beta(u,w) \Bigl|_{u=\Delta^0} \,.
 \end{split}
 \end{equation}
@@ -1554,14 +1554,14 @@ the localized brackets for the invariant oscillators turn out to be
 \{ \mathbf{a}_i^\alpha, \mathbf{a}_j^\beta \} ={}&  (1+\delta^{\alpha\beta}) E_1(x_{ij})\,\mathbf{a}_i^\alpha \mathbf{a}_j^\beta - (1-\delta^{\alpha\beta})\Phi(\Delta^{\beta \alpha}, x_{ji})\,\mathbf{a}_j^\alpha \mathbf{a}_i^\beta  \\
 &+ \Phi(\Delta^{0\alpha}, x_{ji})\,\mathbf{a}_j^\alpha \mathbf{a}_j^\beta - \Phi(\Delta^{0\beta}, x_{ij}) \mathbf{a}_i^\alpha \mathbf{a}_i^\beta, \\
 \{\mathbf{c}_i^\alpha, \mathbf{c}_j^\beta\} ={}& (1+\delta^{\alpha\beta}) E_1(x_{ij})\,\mathbf{c}_i^\alpha \mathbf{c}_j^\beta  +(1-\delta^{\alpha\beta}) \Phi(\Delta^{\beta \alpha}, x_{ij})\,\mathbf{c}_j^\alpha \mathbf{c}_i^\beta \\
-&-\delta^{\alpha0} L_{ji}^{\textup{tot}+}(-\Delta^0) \mathbf{c}_j^\beta +\delta^{\beta0} L_{ij}^{\textup{tot}+}(-\Delta^0) \mathbf{c}_i^\alpha  , \\
+&+\delta^{\alpha0} L_{ji}^{\textup{tot}+}(-\Delta^0) \mathbf{c}_j^\beta -\delta^{\beta0} L_{ij}^{\textup{tot}+}(-\Delta^0) \mathbf{c}_i^\alpha  , \\
 \{ \mathbf{a}_i^\alpha, \mathbf{c}_j^\beta \} ={}& {-E_1(x_{ij})}\mathbf{a}_i^\alpha \mathbf{c}_j^\beta - \Phi(\Delta^{0\alpha}, x_{ji})\,\mathbf{a}_j^\alpha \mathbf{c}_j^\beta \\
-&+\delta^{\alpha\beta} L_{ij}^{\textup{tot}+}(-\Delta^\alpha) -\delta^{\beta0} L_{ij}^{\textup{tot}+}(-\Delta^0) \mathbf{a}_i^\alpha,
+&-\delta^{\alpha\beta} L_{ij}^{\textup{tot}+}(-\Delta^\alpha) +\delta^{\beta0} L_{ij}^{\textup{tot}+}(-\Delta^0) \mathbf{a}_i^\alpha,
 \end{split}
 \end{equation}
 where, with the convention $\Phi(0,u) \coloneq E_1(u)$,
 \begin{equation}
-    L_{ij}^{\textup{tot}+}(-\Delta^\alpha) = \sum_{\mu \neq \alpha} \Phi(\Delta^{\mu\alpha}, x_{ji}+\eta) \mathbf{a}_i^\mu \mathbf{c}_j^\mu + E_1(x_{ji}+\eta) \mathbf{a}_i^\alpha \mathbf{c}_j^\alpha
+    L_{ij}^{\textup{tot}+}(-\Delta^\alpha) = \sum_{\mu \neq \alpha} \Phi(\Delta^{\alpha\mu}, x_{ij}-\eta) \mathbf{a}_i^\mu \mathbf{c}_j^\mu + E_1(x_{ij}-\eta) \mathbf{a}_i^\alpha \mathbf{c}_j^\alpha
 \end{equation}
 is the regular part of $L_{ij}^{\textup{tot}+}(z)$ at its pole $z=-\Delta^\alpha$.
 As already remarked, the spin indices $\alpha, \beta$ are assumed to be different from zero in the $\mathbf{a}$ oscillators, since $\mathbf{a}_i^0=1$. The brackets above are then always well defined.
@@ -1588,7 +1588,7 @@ H=\sum_{i=1}^{N}\sum_{\alpha \in \Z_\ell}
 Using~\eqref{eq:LtotFromRed}, it can be expressed as a sum of residues of the Lax matrix:
 \begin{equation}
 H=
-\sum_{\alpha \in \Z_\ell}
+-\sum_{\alpha \in \Z_\ell}
 \operatorname{Res}_{z=-\Delta^\alpha}
 \Tr L^{\textup{tot}+}(z).
 \end{equation}
