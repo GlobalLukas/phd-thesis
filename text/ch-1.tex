@@ -347,13 +347,14 @@ Krichever and Zabrodin showed that the spin Ruijsenaars--Schneider model is an i
 \begin{equation}
 	\dot L(z) = [M(z),L(z)].
 \end{equation}
-Specifically, the Lax pair of Krichever and Zabrodin is given by
+Specifically, up to the substitution $z \mapsto -z$ and an overall sign of $L(z)$, the Lax pair of Krichever and Zabrodin is given by
 \begin{equation}
     \begin{aligned}
-		L(z) \coloneq{}& \sum_{i,j=1}^N \Phi(z,x_j-x_i+\eta) f_{ij} e_{ij}, \qquad \\
-        M(z) \coloneq{}& \sum_{i=1}^N E_1(z) f_{ii} e_{ii} + \sum_{i,j=1}^N V(x_i-x_j) f_{ij} e_{ii} + \sum_{i \neq j}^N \Phi(z,x_j-x_i) f_{ij} e_{ij}.
+		L(z) \coloneq{}& \sum_{i,j=1}^N \Phi(z,x_i-x_j-\eta) f_{ij} e_{ij}, \qquad \\
+        M(z) \coloneq{}& {-\sum_{i=1}^N} E_1(z) f_{ii} e_{ii} + \sum_{i,j=1}^N V(x_i-x_j) f_{ij} e_{ii} - \sum_{i \neq j}^N \Phi(z,x_i-x_j) f_{ij} e_{ij},
     \end{aligned}
 \end{equation}
+where $V(0) = E_1(\eta)$ by the convention $E_1(0) \coloneq 0$ of appendix~\ref{app:ellipticFuncs}. This normalization agrees with the homogeneous limit of the total $L$-operator of chapter~\ref{chap:spinRSCB}.
 Subsequently, Krichever constructed a symplectic form for the $\mathrm{M}_\ell$-invariant variables from the spectral data of the Lax matrix \cite{krichever_elliptic_1998}. However, it was not immediately obvious how to reexpress this symplectic form in terms of the natural variables $x_i,a_i^\alpha,c_i^\alpha$, except in the spinless case $\ell=1$. In the case $N=2$, \cite{soloviev_hamiltonian_2008} wrote down a symplectic form for the variables
 \begin{equation}
 	x_1, x_2, f_{11}, f_{22},
@@ -395,13 +396,13 @@ where we used the momentum map equation for the last equality. The Hamiltonians 
 
 At this point, it was natural to conjecture that the $N$-truncated Yangian and loop algebra combine into a larger algebra which is the $N$-truncated loop Yangian $LY(\mathfrak{gl}_\ell)$. This conjecture was also motivated by the construction of other spin generalizations of Ruijsenaars--Schneider Hamiltonians from the quantum toroidal algebra \cite{lamers_spinruijsenaars_2022}, whose rational degeneration is the loop Yangian. Through many conversations, it became known to the author that truncated shifted Yangians are examples of Coulomb branches of three-dimensional quantum field theories with $\mathcal{N}=4$ supersymmetry. The natural continuation of the search for a Poisson structure of the elliptic spin Ruijsenaars--Schneider model thus was to have a closer look at Coulomb branches.
 
-The paper \cite{bullimore_coulomb_2015} offered very concrete insight into the Poisson structures defined by Coulomb branches. In particular, section 6 included a description of the momentum map of the enhanced topological symmetry $\mathfrak{sl}_\ell$ acting on the Coulomb branch of linear quiver gauge theories. Importantly, the $(\alpha,\beta)$-coefficients of the momentum map were expressed as sums of the form
+The paper \cite{bullimore_coulomb_2015} offered very concrete insight into the Poisson structures defined by Coulomb branches. In particular, section 6 included a description of the momentum map of the enhanced topological symmetry $\mathfrak{sl}_\ell$ acting on the Coulomb branch of linear quiver gauge theories. Importantly, the $(\alpha,\beta)$-coefficients of the momentum map were expressed, up to signs, as sums of the form
 \begin{equation}
 	\sum_{i^\alpha, i^{\alpha+1}, \dots, i^\beta} \frac{u_{i^\alpha}^\alpha \cdots u_{i^\beta}^\beta}{(\varphi_{i^{\alpha+1}}^{\alpha+1}-\varphi_{i^\alpha}^\alpha) \cdots (\varphi_{i^\beta}^{\beta}-\varphi_{i^{\beta-1}}^{\beta-1})}
 \end{equation}
 that could be written as matrix products of $L$-operators of the form
 \begin{equation}
-	L^{\alpha\to\alpha+1} = \sum_{i,j=1}^N \frac{u_j^{\alpha+1}}{\varphi_j^{\alpha+1} - \varphi_i^\alpha} e_{ij},
+	L^{\alpha\to\alpha+1} = \sum_{i,j=1}^N \frac{u_j^{\alpha+1}}{\varphi_i^\alpha - \varphi_j^{\alpha+1}} e_{ij},
 \end{equation}
 resembling the Lax matrix of the (spinless) Ruijsenaars--Schneider model. Comparing these formulas to the ideas of \cite{nakajima_cherkis_2025} made it clear that such a construction should also be possible in the case of the necklace quiver. Constructed correctly, the momentum map for the necklace quiver then takes values in the loop algebra $L(\mathfrak{gl}_\ell)$, and the trace of the first mode should give the defining Hamiltonian $H^+[1]$ of the rational spin Ruijsenaars--Schneider model as in equation \eqref{eq:HamFromCurrent}. From the knowledge of the Hamiltonian $H^+[1]$ and the identification $x_i = \varphi_i^0$, we may compute $f_{ii}$ from the equations of motion \eqref{eq:eoms}, which inspires an ansatz for the spin (co)vector variables $a_i^\alpha$ and $c_i^\alpha$. Again using the equations of motion as a check, this ansatz finally yielded the correct identification of variables between the Coulomb branch variables and the variables of the rational spin Ruijsenaars--Schneider model.
 
