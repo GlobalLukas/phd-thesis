@@ -420,13 +420,13 @@ The one-site $L$-operators satisfy the Poisson brackets
     \{ L_1^{\alpha\rightleftarrows\alpha\pm1}, L_2^{\beta\rightleftarrows\beta\pm1} \} = \pm ( &\delta^{\alpha\beta} r^\alpha L_1^{\alpha\rightleftarrows\alpha\pm1} L_2^{\beta\rightleftarrows\beta\pm1} - \delta^{\alpha\beta} L_1^{\alpha\rightleftarrows\alpha\pm1} L_2^{\beta\rightleftarrows\beta\pm1} \underline r^{\alpha\pm1} \\
     &+ \delta^{\alpha\pm1,\beta} L_1^{\alpha\rightleftarrows\alpha\pm1} \bar r_{21}^\beta L_2^{\beta\rightleftarrows\beta\pm1} - \delta^{\alpha,\beta\pm1} L_2^{\beta\rightleftarrows\beta\pm1} \bar r^\alpha L_1^{\alpha\rightleftarrows\alpha\pm1} ), \nonumber
 \end{align}
-where we have used the matrices from \cite{arutyunov_quantum_2019}, except that $\bar r^\alpha$ is shifted by $-\tfrac{1}{2}$ and that $r^\alpha$ and $\bar r^\alpha$ are modified by terms involving $X \coloneq \sum_{i,j=1}^N e_{ij} \otimes e_{jj}$:
+where we use the following $r$-matrices, which differ from those of \cite{arutyunov_quantum_2019} by constant terms:
 \begin{align}\label{eq:hypMat}
-    r^\alpha &\coloneq \sum_{i \neq j} \Big( \frac{1}{Q_i^\alpha/Q_j^\alpha-1} e_{ii} - \frac{1}{1-Q_j^\alpha/Q_i^\alpha} e_{ij} \Big) \otimes (e_{jj} - e_{ji}) + X - X_{21},
+    r^\alpha &\coloneq \sum_{i \neq j} \frac{1}{Q_i^\alpha-Q_j^\alpha} (e_{ii}-e_{ij}) \otimes (Q_j^\alpha e_{jj} - Q_i^\alpha e_{ji}),
     \\
-    \bar r^\alpha &\coloneq \sum_{i \neq j} \frac{1}{1-Q_j^\alpha/Q_i^\alpha} (e_{ii}-e_{ij}) \otimes e_{jj} - \frac{1}{2} + X,
+    \bar r^\alpha &\coloneq \frac{1}{2} + \sum_{i \neq j} \frac{Q_j^\alpha}{Q_i^\alpha-Q_j^\alpha} (e_{ii}-e_{ij}) \otimes e_{jj},
     \\[4pt]
-    \underline r^\alpha &\coloneq \sum_{i \neq j} \frac{1}{1-Q_j^\alpha/Q_i^\alpha} (e_{ij} \otimes e_{ji} - e_{ii} \otimes e_{jj}).
+    \underline r^\alpha &\coloneq \sum_{i \neq j} \frac{Q_i^\alpha}{Q_i^\alpha-Q_j^\alpha} (e_{ij} \otimes e_{ji} - e_{ii} \otimes e_{jj})
 \end{align}
 \end{prop}
 
@@ -688,12 +688,11 @@ In \cite{arutyunov_spin_2026} it was shown that  the Poisson brackets of the cla
 \end{equation}
 These relations provide a quantization of the aforementioned Poisson brackets.
 Here, $1$ and $2$ label auxiliary spaces and we introduce the following quantum $R$-matrices:
-\begin{align}\nonumber
-    R^{\alpha\beta}(q) \coloneq{}& 1 + \delta^{\alpha\beta} (1-q^{-1}) \times \\ & \Bigg[ \sum_{i \neq j} \bigg( \frac{1}{Q_i^\alpha/Q_j^\alpha-1} e_{ii} - \frac{1}{1-Q_j^\alpha/Q_i^\alpha} e_{ij} \bigg) \otimes (e_{jj}-e_{ji}) + X - X_{21} \Bigg], \\
-    \bar R^{\alpha\beta}(q) \coloneq{}& 1 + \delta^{\alpha\beta} \bigg[ (q^{-1/2}-1) + \sum_{i \neq j} \frac{q^{1/2}-q^{-1/2}}{1 - q Q_j^\alpha/Q_i^\alpha} (e_{ii}-e_{ij}) \otimes e_{jj} + (q^{1/2}-q^{-1/2}) X \bigg], \\
-    \underline R^{\alpha\beta}(q) \coloneq{}& 1 + \delta^{\alpha\beta} (1-q^{-1}) \sum_{i \neq j} \frac{1}{1-Q_j^\alpha/Q_i^\alpha} (e_{ij} \otimes e_{ji} - e_{ii} \otimes e_{jj}),
+\begin{align}
+    R^{\alpha\beta}(q) \coloneq{}& 1 + \delta^{\alpha\beta} (1-q^{-1}) r^\alpha, \qquad \underline R^{\alpha\beta}(q) \coloneq 1 + \delta^{\alpha\beta} (1-q^{-1}) \underline r^\alpha, \\
+    \bar R^{\alpha\alpha}(q) \coloneq{}& q^{1/2} \bigg( \sum_{i=1}^N e_{ii} \otimes e_{ii} + \sum_{i \neq j} \frac{(Q_i^\alpha-Q_j^\alpha) e_{ii} - (q-1) Q_j^\alpha e_{ij}}{Q_i^\alpha - q Q_j^\alpha} \otimes e_{jj} \bigg),
 \end{align}
-with $X = \sum_{i,j=1}^N e_{ij} \otimes e_{jj}$. For $q = e^\hbar$, they satisfy $R^{\alpha\alpha}(q) = 1 + \hbar r^\alpha + O(\hbar^2)$, $\bar R^{\alpha\alpha}(q) = 1 + \hbar \bar r^\alpha + O(\hbar^2)$ and $\underline R^{\alpha\alpha}(q) = 1 + \hbar \underline r^\alpha + O(\hbar^2)$ with the classical $r$-matrices \eqref{eq:hypMat}, so that the classical limit of the $L$-operators \eqref{eq:LmOp}, \eqref{eq:LpOp} and their commutation relations \eqref{eq:oneSiteLAlg} are the $L$-operators and Poisson brackets \eqref{eq:Lops} of the classical case. These $R$-matrices are identical to the evaluation at zero of the spectral parameter dependent 
+with the classical $r$-matrices \eqref{eq:hypMat} and $\bar R^{\alpha\beta}(q) \coloneq 1$ for $\alpha \neq \beta$. For $q = e^\hbar$, we also have $\bar R^{\alpha\alpha}(q) = 1 + \hbar \bar r^\alpha + O(\hbar^2)$, so that the classical limit of the $L$-operators \eqref{eq:LmOp}, \eqref{eq:LpOp} and their commutation relations \eqref{eq:oneSiteLAlg} are the $L$-operators and Poisson brackets \eqref{eq:Lops} of the classical case. These $R$-matrices are identical to the evaluation at zero of the spectral parameter dependent 
 $R$-matrices found in \cite{arutyunov_quantum_2019} for the spinless case up to a prefactor for $\bar R^{\alpha\beta}(q)$. It should be noted that $R^{\alpha\beta}(q)$ satisfies the Yang--Baxter equation
 \begin{equation}
     R_{12}^{\alpha\beta}(q) R_{13}^{\alpha\gamma}(q) R_{23}^{\beta\gamma}(q) = R_{23}^{\beta\gamma}(q) R_{13}^{\alpha\gamma}(q) R_{12}^{\alpha\beta}(q),
@@ -974,8 +973,8 @@ as well as the RTT relations
 where we have used the standard unitary trigonometric $R$-matrix for $\mathfrak{gl}_\ell$:
 \begin{equation}\label{eq:trigRMat}
     \begin{aligned}
-        R(u) ={}& \frac{q^{1/2}-q^{-1/2} u}{q^{-1/2}-q^{1/2} u} \sum_\alpha e^{\alpha\alpha} \otimes e^{\alpha\alpha} + \frac{1-u}{q^{-1/2}-q^{1/2} u} \sum_{\alpha\neq\beta} e^{\alpha\alpha} \otimes e^{\beta\beta} \\
-        &+ \frac{q^{1/2}-q^{-1/2}}{q^{-1/2}-q^{1/2} u} \sum_{\alpha>\beta} e^{\alpha\beta} \otimes e^{\beta\alpha} + \frac{q^{1/2} u-q^{-1/2} u}{q^{-1/2}-q^{1/2} u} \sum_{\alpha<\beta} e^{\alpha\beta} \otimes e^{\beta\alpha}.
+        R(u) ={}& \frac{1}{q^{-1/2}-q^{1/2} u} \bigg( (q^{1/2}-q^{-1/2} u) \sum_\alpha e^{\alpha\alpha} \otimes e^{\alpha\alpha} + (1-u) \sum_{\alpha\neq\beta} e^{\alpha\alpha} \otimes e^{\beta\beta} \\
+        &+ (q^{1/2}-q^{-1/2}) \Big( \sum_{\alpha>\beta} e^{\alpha\beta} \otimes e^{\beta\alpha} + u \sum_{\alpha<\beta} e^{\alpha\beta} \otimes e^{\beta\alpha} \Big) \bigg).
     \end{aligned}
 \end{equation}
 The isomorphism between the Drinfeld--Jimbo and the RTT presentation is explicitly given in \cite{finkelberg_shifted_2019} for the case of $U_q(\mathfrak{gl}_\ell)$ and has a natural generalization for the case of the quantum loop algebra $U_q(\dot{\mathfrak{gl}}_\ell)$.
@@ -1250,11 +1249,11 @@ In the elliptic case, the $L$-operators acquire a spectral parameter $z \in \C$.
 
 The $L$-operator $L^{\alpha\to\alpha+1}(z)$ transports an excitation from the node $\alpha+1$ to the node $\alpha$, so that the monodromy matrix $L^{0\to\ell}(z)$ corresponds to transport around the necklace. In order to state the commutation relations of the $L$-operators, we introduce the following $R$-matrices depending on $\hbar$, which we set equal to the identity whenever $\alpha \neq \beta$:
 \begin{align}
-    R^{\alpha\alpha}(z,w;\hbar) \coloneq{}& \sum_{i,j=1}^N \frac{\Phi(\hbar,\varphi_i^\alpha-\varphi_j^\alpha)}{\Phi(w-z,\hbar)} e_{ii} \otimes e_{jj} + \sum_{i,j=1}^N \frac{\Phi(w-z,\varphi_i^\alpha-\varphi_j^\alpha)}{\Phi(w-z,\hbar)} e_{ij} \otimes e_{ji} \\
-    &- \sum_{i,j=1}^N \frac{\Phi(-z,\varphi_i^\alpha-\varphi_j^\alpha)}{\Phi(w-z,\hbar)} e_{ij} \otimes e_{jj} + \sum_{i,j=1}^N \frac{\Phi(-w-\hbar,\varphi_i^\alpha-\varphi_j^\alpha)}{\Phi(w-z,\hbar)} e_{jj} \otimes e_{ij}, \nonumber \\
-    \bar R^{\alpha\alpha}(z;\hbar) \coloneq{}& \sum_{i \neq j} \theta(\hbar) \Phi(\hbar,\varphi_i^\alpha-\varphi_j^\alpha-\hbar) e_{ii} \otimes e_{jj} - \sum_{i,j=1}^N \theta(\hbar) \Phi(-z,\varphi_i^\alpha-\varphi_j^\alpha-\hbar) e_{ij} \otimes e_{jj}, \\
-    \underline R^{\alpha\alpha}(z;\hbar) \coloneq{}& \sum_{i=1}^N e_{ii} \otimes e_{ii} + \sum_{i \neq j} \frac{\Phi(\hbar,\varphi_j^\alpha-\varphi_i^\alpha)}{\Phi(-z,\hbar)} e_{ii} \otimes e_{jj} - \sum_{i \neq j} \frac{\Phi(z,\varphi_j^\alpha-\varphi_i^\alpha)}{\Phi(-z,\hbar)} e_{ij} \otimes e_{ji}.
+    R^{\alpha\alpha}(z,w;\hbar) \coloneq{}& \frac{1}{\Phi(w-z,\hbar)} \sum_{i,j=1}^N \big( \Phi(\hbar,\varphi_{ij}^\alpha) e_{ii} \otimes e_{jj} + \Phi(w-z,\varphi_{ij}^\alpha) e_{ij} \otimes e_{ji} \\ &\hspace{4em} - \Phi(-z,\varphi_{ij}^\alpha) e_{ij} \otimes e_{jj} + \Phi(-w-\hbar,\varphi_{ij}^\alpha) e_{jj} \otimes e_{ij} \big), \nonumber \\
+    \bar R^{\alpha\alpha}(z;\hbar) \coloneq{}& \theta(\hbar) \Big( \sum_{i \neq j} \Phi(\hbar,\varphi_{ij}^\alpha-\hbar) e_{ii} \otimes e_{jj} - \sum_{i,j=1}^N \Phi(-z,\varphi_{ij}^\alpha-\hbar) e_{ij} \otimes e_{jj} \Big), \\
+    \underline R^{\alpha\alpha}(z;\hbar) \coloneq{}& \sum_{i=1}^N e_{ii} \otimes e_{ii} + \frac{1}{\Phi(-z,\hbar)} \sum_{i \neq j} \big( \Phi(\hbar,\varphi_{ji}^\alpha) e_{ii} \otimes e_{jj} - \Phi(z,\varphi_{ji}^\alpha) e_{ij} \otimes e_{ji} \big),
 \end{align}
+where $\varphi_{ij}^\alpha \coloneq \varphi_i^\alpha-\varphi_j^\alpha$ and $\Phi(z,0) = E_1(z)$ as in appendix~\ref{app:ellipticFuncs}.
 The $R$-matrix $\underline R^{\alpha\beta}(z;\hbar)$ is Felder's elliptic dynamical $R$-matrix \cite{felder_conformal_1994}, and $\bar R^{\alpha\beta}(z;\hbar)$ is a face-vertex type transformation relating it to $R^{\alpha\beta}(z,w;\hbar)$ via
 \begin{equation}
     R^{\alpha\beta}(z,w;\hbar) = \bar R^{\alpha\beta}(z;\hbar) \underline R^{\alpha\beta}(z-w;\hbar) \bar R_{21}^{\beta\alpha}(w;\hbar)^{-1}.

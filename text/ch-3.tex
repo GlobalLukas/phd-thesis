@@ -413,7 +413,7 @@ may equivalently be written as
 \begin{equation}\label{eq:exchangeRel}
 C^1(z_1) C^2(z_2) = \hat R^{12}(z_1-z_2) C^2(z_2) C^1(z_1),
 \end{equation}
-where $\hat R^{12}(z) = \frac{z}{z+\hbar} + \frac{\hbar}{z+\hbar} P^{12}$ is Yang's unitary $R$-matrix acting in spin space $\C^\ell \otimes \C^\ell$. The upper indices in equation \eqref{eq:exchangeRel} denote auxiliary spin spaces.
+where $\hat R^{12}(z) = \frac{z+\hbar P^{12}}{z+\hbar}$ is Yang's unitary $R$-matrix acting in spin space $\C^\ell \otimes \C^\ell$. The upper indices in equation \eqref{eq:exchangeRel} denote auxiliary spin spaces.
 \end{prop}
 
 \begin{remark}\label{rem:FZAlg}
@@ -706,7 +706,7 @@ The generator matrices $T(z)$ and $\bar{T}(z)$ satisfy the relations
 \bar{T}^1(z_1) \bar{T}^2(z_2) \hat R^{12}(z_1-z_2) &= \hat R^{12}(z_1-z_2) \bar{T}^2(z_2) \bar{T}^1(z_1) \\
 \bar{T}^1(z_1) \hat R^{21}(z_2-z_1-\eta) T^2(z_2) &= T^2(z_2) \hat R^{21}(z_2-z_1-\eta) \bar{T}^1(z_1).
 \end{align}
-with $\bar{T}(z-\eta) = T(z)^{-1}$ and $\hat R^{12}(z) = \frac{z}{z+\hbar} + \frac{\hbar}{z+\hbar} P^{12}$.
+with $\bar{T}(z-\eta) = T(z)^{-1}$ and $\hat R^{12}(z) = \frac{z+\hbar P^{12}}{z+\hbar}$.
 \end{theorem}
 
 Having established the loop algebra and Yangian relations, we my now determine their cross relation via the commutator between the Yangian and the quantum current:
@@ -1234,10 +1234,10 @@ Importantly, the bracket above can be reformulated with the help of $r$-matrices
 with the $r$-matrices
 \begin{equation}
     \begin{aligned}
-        r^\textup{ell}(z,w) \coloneq{}& \sum_{i,j=1}^N (E_1(x_{ij})-E_1(w-z)) e_{ii} \otimes e_{jj} + \sum_{i,j=1}^N \Phi(w-z,x_{ij}) e_{ij} \otimes e_{ji} \\
+        r^\textup{ell}(z,w) \coloneq{}& {-E_1(w-z)} + \sum_{i,j=1}^N E_1(x_{ij}) e_{ii} \otimes e_{jj} + \sum_{i,j=1}^N \Phi(w-z,x_{ij}) e_{ij} \otimes e_{ji} \\
         &- \sum_{i,j=1}^N \Phi(-z,x_{ij}) e_{ij} \otimes e_{jj} + \sum_{i,j=1}^N \Phi(-w,x_{ij}) e_{jj} \otimes e_{ij}, \\
         \bar r^\textup{ell}(z) \coloneq{}& \sum_{i,j=1}^N E_1(x_{ij}) e_{ii} \otimes e_{jj} - \sum_{i,j=1}^N \Phi(-z,x_{ij}) e_{ij} \otimes e_{jj}, \\
-        \underline r^\textup{ell}(z) \coloneq{}& \sum_{i \neq j} (E_1(x_{ji})+E_1(z)) e_{ii} \otimes e_{jj} - \sum_{i \neq j} \Phi(z,x_{ji}) e_{ij} \otimes e_{ji},
+        \underline r^\textup{ell}(z) \coloneq{}& \sum_{i \neq j} \big( (E_1(x_{ji})+E_1(z)) e_{ii} \otimes e_{jj} - \Phi(z,x_{ji}) e_{ij} \otimes e_{ji} \big),
     \end{aligned}
 \end{equation}
 where $\Phi(z,0) \coloneq E_1(z)$ and $E_1(0) \coloneq 0$. These are the classical limits of the $R$-matrices of section~\ref{sec:ellLOpAlg}, $R^{00}(z,w;\hbar) = 1 + \hbar r^\textup{ell}(z,w) + O(\hbar^2)$, $\bar R^{00}(z;\hbar) = 1 + \hbar \bar r^\textup{ell}(z) + O(\hbar^2)$ and $\underline R^{00}(z;\hbar) = 1 + \hbar \underline r^\textup{ell}(z) + O(\hbar^2)$ with $\varphi_i^0 = x_i$, so that \eqref{eq:Poiss_bracket_inv_L_magic_limit} is the classical limit of \eqref{eq:ellTotalAlg}.
