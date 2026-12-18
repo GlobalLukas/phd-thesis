@@ -691,7 +691,7 @@ Matriculation No.: \@matriculationno \par %
 %    ibidtracker=false
 %]{biblatex-chicago}%
 
-\usepackage[backend=biber,style=alphabetic,maxcitenames=99, maxbibnames=99, giveninits=true]{biblatex}
+\usepackage[backend=biber,style=alphabetic,maxcitenames=99, maxbibnames=99, maxalphanames=4, giveninits=true]{biblatex}
 
 % do not print the access date "(Visited on ...)"
 \DeclareSourcemap{
