@@ -26,7 +26,7 @@ where $\kappa^{\alpha\beta}$ is the Cartan matrix of the affine Lie algebra $\wi
 
 We start by exhibiting the affine Yangian structure of the abelianized Coulomb branch algebra ${}^\textup{ab} \mathfrak{C}$. To this end, define the generating series
 \begin{equation}
-    e^\alpha(z) \coloneq \sum_{i=1}^N \frac{u_i^{\alpha-}}{z-\varphi_i^\alpha} \in {}^\textup{ab} \mathfrak{C}\llbracket z^{-1} \rrbracket, \qquad f^\alpha(z) \coloneq \sum_{i=1}^N \frac{u_i^{\alpha+}}{z-\varphi_i^\alpha} \in {}^\textup{ab} \mathfrak{C}\llbracket z^{-1} \rrbracket,
+    e^\alpha(z) \coloneq -\sum_{i=1}^N \frac{u_i^{\alpha+}}{z-\varphi_i^\alpha} \in {}^\textup{ab} \mathfrak{C}\llbracket z^{-1} \rrbracket, \qquad f^\alpha(z) \coloneq \sum_{i=1}^N \frac{u_i^{\alpha-}}{z-\varphi_i^\alpha} \in {}^\textup{ab} \mathfrak{C}\llbracket z^{-1} \rrbracket,
 \end{equation}
 as well as
 \begin{equation}
@@ -41,9 +41,9 @@ and we check that they satisfy the relations of the classical limit of the affin
         \{ e^\alpha(z),f^\beta(w) \}
         &= \delta^{\alpha\beta} \frac{h^\alpha(z)-h^\beta(w)}{z-w}, \\
         \{ \chi^\alpha(z),e^\beta(w) \}
-        &= \delta^{\alpha\beta} \chi^\alpha(z) \frac{e^\beta(z)-e^\beta(w)}{z-w}, \\
+        &= -\delta^{\alpha\beta} \chi^\alpha(z) \frac{e^\beta(z)-e^\beta(w)}{z-w}, \\
         \{ \chi^\alpha(z),f^\beta(w) \}
-        &= -\delta^{\alpha\beta} \chi^\alpha(z) \frac{f^\beta(z)-f^\beta(w)}{z-w}
+        &= \delta^{\alpha\beta} \chi^\alpha(z) \frac{f^\beta(z)-f^\beta(w)}{z-w}
     \end{align}
     are satisfied.
 \end{prop}
@@ -59,11 +59,11 @@ and we check that they satisfy the relations of the classical limit of the affin
 \begin{corollary}
     The zero modes
     \begin{equation}
-        E^\alpha \coloneq \frac{1}{2\pi\I} \oint_\infty e^\alpha(z) dz = \sum_{i=1}^N u_i^{\alpha-}, \qquad F^\alpha \coloneq -\frac{1}{2\pi\I} \oint_\infty f^\alpha(z) dz = -\sum_{i=1}^N u_i^{\alpha+},
+        E^\alpha \coloneq \frac{1}{2\pi\I} \oint_\infty e^\alpha(z) dz = -\sum_{i=1}^N u_i^{\alpha+}, \qquad F^\alpha \coloneq \frac{1}{2\pi\I} \oint_\infty f^\alpha(z) dz = \sum_{i=1}^N u_i^{\alpha-},
     \end{equation}
     and
     \begin{equation}
-        H^\alpha \coloneq \frac{1}{2\pi\I} \oint_\infty h^\alpha(z) dz = \sum_{i=1}^N (2\varphi_i^\alpha - \varphi_i^{\alpha+1} - \varphi_i^{\alpha-1} - m^{\alpha\to\alpha+1} + m^{\alpha-1\to\alpha}),
+        H^\alpha \coloneq -\frac{1}{2\pi\I} \oint_\infty h^\alpha(z) dz = \sum_{i=1}^N (\varphi_i^{\alpha+1} + \varphi_i^{\alpha-1} - 2\varphi_i^\alpha + m^{\alpha\to\alpha+1} - m^{\alpha-1\to\alpha}),
     \end{equation}
     define a representation of $\widehat{\mathfrak{sl}}_\ell$ in the sense that
     \begin{align}
@@ -152,7 +152,7 @@ Our goal is to exhibit ${}^\textup{ab} \mathfrak{C}$ as the Poisson algebra of t
 \end{prop}
 
 \begin{proof}
-    Let us consider the bracket $\{ H^+[n],E^\alpha \}$ as an example. From the $L$-operator algebra, we derive the bracket
+    Let us consider the bracket $\{ H^+[n],F^\alpha \}$ as an example. From the $L$-operator algebra, we derive the bracket
     \begin{equation*}
         \begin{aligned}
             \{ L_1^{\alpha\to\alpha+1},u_2^{\beta+1,-} \}
@@ -163,7 +163,7 @@ Our goal is to exhibit ${}^\textup{ab} \mathfrak{C}$ as the Poisson algebra of t
     with $Z = \sum_{i=1}^N e_{ii} \otimes e_i^t$. Then
     \begin{equation*}
         \begin{aligned}
-            \{ H^+[n],E^\alpha \}
+            \{ H^+[n],F^\alpha \}
             ={}& \sum_{\mu=0}^{n\ell-1} \Tr_1 L_1^{0\to\mu} \{ L_1^{\mu\to\mu+1}, u_2^{\alpha,-} \} L_1^{\mu+1\to n\ell} e_2 \\
             ={}& -\sum_{\mu=1}^{n\ell-1} \delta^{\mu\alpha} \Tr_1 L_1^{0\to\alpha} u_2^{\alpha,-} (\underline r^{\alpha} + \bar r^\alpha) L_1^{\alpha\to n\ell} e_2 - \delta^{\ell\alpha} \Tr_1 (L_1^{\textup{tot}+})^n u_2^{\alpha,-} (\underline r^{0}+\bar r^0) e_2 \\
             & + \delta^{0,\alpha-1} \Tr_1 ((L_1^{\textup{tot}+})^n Z L_2^{\alpha-1\to\alpha}-Z  L_2^{\alpha-1\to\alpha} (L_1^{\textup{tot}+})^n) e_2 \\
@@ -184,21 +184,21 @@ with $u^{\alpha\pm} = (u_1^{\alpha\pm},\dots,u_N^{\alpha\pm})$ and $e = (1,\dots
 \begin{equation}
     J^{\alpha\beta}[0] \coloneq
     \begin{cases}
-        E^{\beta,\alpha-1}, & \alpha > \beta \\
+        E^{\alpha,\beta-1}, & \alpha < \beta \\
         \sum_{i=1}^N (\varphi_i^\alpha - \varphi_i^{\alpha-1} + m^{\alpha-1\to\alpha}), & \alpha = \beta \\
-        F^{\alpha,\beta-1}, & \alpha < \beta
+        F^{\beta,\alpha-1}, & \alpha > \beta
     \end{cases},
 \end{equation}
 as well as
 \begin{equation}
-    J^{\alpha\beta}[-n] \coloneq E^{\beta,\alpha+n\ell-1}, \qquad J^{\alpha\beta}[n] \coloneq F^{\alpha,\beta+n\ell-1}.
+    J^{\alpha\beta}[-n] \coloneq E^{\alpha,\beta+n\ell-1}, \qquad J^{\alpha\beta}[n] \coloneq F^{\beta,\alpha+n\ell-1}.
 \end{equation}
 for $n > 0$. The coefficients $J^{\alpha\beta}[n]$ assemble into an $\ell \times \ell$ matrix $J[n]$.
 
 \begin{prop}
     The generators $J^{\alpha\beta}[n]$ define a representation of the loop algebra $L(\mathfrak{gl}_\ell)$:
     \begin{equation}
-        \{ J^{\alpha\beta}[n],J^{\mu\nu}[m] \} = \delta^{\mu\beta} J^{\alpha\nu}[n+m] - \delta^{\alpha\nu} J^{\mu\beta}[n+m].
+        \{ J^{\alpha\beta}[n],J^{\mu\nu}[m] \} = \delta^{\alpha\nu} J^{\mu\beta}[n+m] - \delta^{\mu\beta} J^{\alpha\nu}[n+m].
 \end{equation}
 \end{prop}
 
@@ -207,7 +207,7 @@ for $n > 0$. The coefficients $J^{\alpha\beta}[n]$ assemble into an $\ell \times
 \end{remark}
 
 \begin{remark}
-    The loop algebra generators $J[n] = c g^n a$ of chapters \ref{chap:intro} and \ref{chap:spinRSRed} satisfy $\{ J^{\alpha\beta}[n],J^{\mu\nu}[m] \} = \delta^{\alpha\nu} J^{\mu\beta}[n+m] - \delta^{\mu\beta} J^{\alpha\nu}[n+m]$, which differs from the bracket above by an overall sign. The two conventions are related by $J[n] \mapsto -J[n]$, or equivalently by transposition $J^{\alpha\beta}[n] \mapsto J^{\beta\alpha}[n]$.
+    This is the same bracket as for the loop algebra generators $J[n] = c g^n a$ of chapters \ref{chap:intro} and \ref{chap:spinRSRed}.
 \end{remark}
 
 \begin{lemma}
@@ -347,8 +347,8 @@ For the hyperbolic case, we proceed in essentially the same way, starting with t
 
 In the case of the $K$-theoretic Coulomb branch, the affine Yangian is replaced by the quantum toroidal algebra. To see this, we introduce the generating series
 \begin{equation}
-    e^\alpha(z) \coloneq \sum_{i=1}^N \frac{u_i^{\alpha-}}{1-Q_i^\alpha/z} \in {}^\textup{ab} \mathfrak{C}^K\llbracket z^{-1} \rrbracket, \qquad
-    f^\alpha(z) \coloneq \sum_{i=1}^N \frac{u_i^{\alpha+}}{1-Q_i^\alpha/z} \in {}^\textup{ab} \mathfrak{C}^K\llbracket z^{-1} \rrbracket,
+    e^\alpha(z) \coloneq -\sum_{i=1}^N \frac{u_i^{\alpha+}}{1-Q_i^\alpha/z} \in {}^\textup{ab} \mathfrak{C}^K\llbracket z^{-1} \rrbracket, \qquad
+    f^\alpha(z) \coloneq \sum_{i=1}^N \frac{u_i^{\alpha-}}{1-Q_i^\alpha/z} \in {}^\textup{ab} \mathfrak{C}^K\llbracket z^{-1} \rrbracket,
 \end{equation}
 as well as
 \begin{equation}\label{eq:modKthGaugePoly}
@@ -368,10 +368,10 @@ We then expand them according to
         &= -\delta^{\alpha\beta} (k_{r+s}^{\alpha+} - k_{r+s}^{\alpha-}),
         \\[2pt]
         \{ \tilde \chi^\alpha(z),e^\beta(w) \}
-        &= \delta^{\alpha\beta} \tilde \chi^\alpha(z) \frac{e^\beta(z)-e^\beta(w)}{z/w-1},
+        &= -\delta^{\alpha\beta} \tilde \chi^\alpha(z) \frac{e^\beta(z)-e^\beta(w)}{z/w-1},
         \\[2pt]
         \{ \tilde \chi^\alpha(z),f^\beta(w) \}
-        &= -\delta^{\alpha\beta} \tilde \chi^\alpha(z) \frac{f^\beta(z)-f^\beta(w)}{z/w-1}.
+        &= \delta^{\alpha\beta} \tilde \chi^\alpha(z) \frac{f^\beta(z)-f^\beta(w)}{z/w-1}.
     \end{align}
 \end{prop}
 
@@ -383,7 +383,7 @@ We then expand them according to
     The zero modes
     \begin{equation}
         \begin{aligned}
-            E^\alpha \coloneq e_0^\alpha &= \sum_{i=1}^N u_i^{\alpha-}, \\ F^\alpha \coloneq -f_0^\alpha &= -\sum_{i=1}^N u_i^{\alpha+}, \\ K^\alpha \coloneq k_0^{\alpha+} &= (k_0^{\alpha-})^{-1} = \prod_{i=1}^N \frac{(\mu^{\alpha-1\to\alpha}/\mu^{\alpha\to\alpha+1})^{1/2} Q_i^\alpha}{(Q_i^{\alpha+1} Q_i^{\alpha-1})^{1/2}}
+            E^\alpha \coloneq e_0^\alpha &= -\sum_{i=1}^N u_i^{\alpha+}, \\ F^\alpha \coloneq f_0^\alpha &= \sum_{i=1}^N u_i^{\alpha-}, \\ K^\alpha \coloneq k_0^{\alpha-} &= (k_0^{\alpha+})^{-1} = \prod_{i=1}^N \frac{(\mu^{\alpha\to\alpha+1}/\mu^{\alpha-1\to\alpha})^{1/2} (Q_i^{\alpha+1} Q_i^{\alpha-1})^{1/2}}{Q_i^\alpha}
         \end{aligned}
     \end{equation}
     define a representation of the classical limit of the quantum affine algebra in the sense that
@@ -466,7 +466,7 @@ where we use the following $r$-matrices, which differ from those of \cite{arutyu
 \end{prop}
 
 \begin{proof}
-    Let us consider the bracket $\{ H^+[n],E^\alpha \}$ as an example. From the $L$-operator algebra, we derive the bracket
+    Let us consider the bracket $\{ H^+[n],F^\alpha \}$ as an example. From the $L$-operator algebra, we derive the bracket
     \begin{equation*}
         \begin{aligned}
             \{ L_1^{\alpha\to\alpha+1},u_2^{\beta+1,-} \}
@@ -478,14 +478,14 @@ where we use the following $r$-matrices, which differ from those of \cite{arutyu
     with $P = \sum_{i,j=1}^N e_{ij} \otimes e_{ji}$, $Z = \sum_{i=1}^N e_{ii} \otimes e_i^t$ and the modified $L$-operators $\tilde L^{\alpha\to\alpha+1} \coloneq (\mu^{\alpha\to\alpha+1})^{-1} Q^\alpha L^{\alpha\to\alpha+1} (Q^{\alpha+1})^{-1}$, where $Q^\alpha \coloneq \operatorname{diag}(Q_1^\alpha,\dots,Q_N^\alpha)$ (see also section \ref{sec:hypEoms}). They satisfy $L^{\alpha\to\alpha+1} - \tilde L^{\alpha\to\alpha+1} = e u^{\alpha+1,-}$. Then, with all node labels read modulo $\ell$,
     \begin{equation*}
         \begin{aligned}
-            \{ H^+[n],E^\alpha \}
+            \{ H^+[n],F^\alpha \}
             ={}& \sum_{\mu=0}^{n\ell-1} \Tr_1 L_1^{0\to\mu} \{ L_1^{\mu\to\mu+1}, u_2^{\alpha,-} \} L_1^{\mu+1\to n\ell} e_2 \\
             ={}& -\sum_{\mu=0}^{n\ell-1} \delta^{\mu\alpha} \Tr_1 L_1^{0\to\mu} u_2^{\alpha,-} (\underline r^{\alpha} - P + \bar r^\alpha + \tfrac{1}{2}) L_1^{\mu\to n\ell} e_2 \\
-            &+ \sum_{\mu=0}^{n\ell-1} \delta^{\mu+1,\alpha} \Tr_1 L_1^{0\to\mu} Z (\tilde L_2^{\alpha-1\to\alpha} - L_2^{\alpha-1\to\alpha}) L_1^{\mu\to n\ell} e_2 + n \Tr_1 (L_1^{\textup{tot}+})^n E^\alpha \\
+            &+ \sum_{\mu=0}^{n\ell-1} \delta^{\mu+1,\alpha} \Tr_1 L_1^{0\to\mu} Z (\tilde L_2^{\alpha-1\to\alpha} - L_2^{\alpha-1\to\alpha}) L_1^{\mu\to n\ell} e_2 + n \Tr_1 (L_1^{\textup{tot}+})^n F^\alpha \\
             ={}& 0,
         \end{aligned}
     \end{equation*}
-    where we have used $u_2^{\alpha,-} (\underline r^\alpha - P + \bar r^\alpha + \tfrac{1}{2}) e_2 = 0$ and $Z (\tilde L_2^{\alpha-1\to\alpha} - L_2^{\alpha-1\to\alpha}) e_2 = -u_2^{\alpha,-} e_2 = -E^\alpha$.
+    where we have used $u_2^{\alpha,-} (\underline r^\alpha - P + \bar r^\alpha + \tfrac{1}{2}) e_2 = 0$ and $Z (\tilde L_2^{\alpha-1\to\alpha} - L_2^{\alpha-1\to\alpha}) e_2 = -u_2^{\alpha,-} e_2 = -F^\alpha$.
 \end{proof}
 
 In analogy with the rational case, this suggests that the central Hamiltonians $H^\pm[n]$ together with the rest of the Bethe subalgebra of the classical limit of the quantum affine algebra define a superintegrable system with the $K$-theoretic Coulomb branch as its phase space. In the next section, we identify this superintegrable model with the hyperbolic spin Ruijsenaars--Schneider model.
