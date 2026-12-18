@@ -835,7 +835,7 @@ We now restrict our attention to quiver gauge theories whose quiver is an ADE qu
 	\end{equation}
     as well as
     \begin{equation}
-        u_i^{\alpha+} u_i^{\alpha-} = \frac{\prod_{\alpha^-\to\alpha} \prod_{k=1}^N (\varphi_i^\alpha - \varphi_k^{\alpha^-} + m^{\alpha^-\to\alpha}) \prod_{\alpha\to\alpha^+} \prod_{k=1}^N (\varphi_i^\alpha - \varphi_k^{\alpha^+} - m^{\alpha\to\alpha^+})}{\prod_{k(\neq i)} (\varphi_i^\alpha - \varphi_k^\alpha)^2},
+        u_i^{\alpha+} u_i^{\alpha-} = -\frac{\prod_{\alpha^-\to\alpha} \prod_{k=1}^N (\varphi_i^\alpha - \varphi_k^{\alpha^-} + m^{\alpha^-\to\alpha}) \prod_{\alpha\to\alpha^+} \prod_{k=1}^N (\varphi_i^\alpha - \varphi_k^{\alpha^+} - m^{\alpha\to\alpha^+})}{\prod_{k(\neq i)} (\varphi_i^\alpha - \varphi_k^\alpha)^2},
     \end{equation}
 	where the rational structure function $G_\textup{rat}^{\alpha\beta}(z)$ decomposes according to the adjacency of the nodes $\alpha$ and $\beta$ as $G_\textup{rat}^{\alpha\beta}(z) = G_\textup{rat}^{\alpha \to \beta}(z) + G_\textup{rat}^{\alpha = \beta}(z) + G_\textup{rat}^{\alpha \leftarrow \beta}(z)$, with
 	\begin{align}
@@ -875,8 +875,8 @@ We now restrict our attention to quiver gauge theories whose quiver is an ADE qu
     as well as\footnote{In the case where the quiver has a 1-cycle, which happens for our necklace quiver when $\ell=1$, the numerators of the $u_i^{\alpha\pm} u_i^{\alpha\mp}$-relations have a different shift of $\hbar$, \emph{cf.}~the explicit GKLO representation of section \ref{sec:GKLO}.}
     \begin{equation}
         \begin{aligned}
-            u_i^{\alpha+} u_i^{\alpha-} &= \frac{\prod_{\alpha^-\to\alpha} \prod_{k=1}^N (\varphi_i^\alpha - \varphi_k^{\alpha^-} + m^{\alpha^-\to\alpha} + \hbar) \prod_{\alpha\to\alpha^+} \prod_{k=1}^N (\varphi_i^\alpha - \varphi_k^{\alpha^+} - m^{\alpha\to\alpha^+})}{\prod_{k(\neq i)} (\varphi_i^\alpha - \varphi_k^\alpha + \hbar)(\varphi_i^\alpha - \varphi_k^\alpha)}, \\
-            u_i^{\alpha-} u_i^{\alpha+} &= \frac{\prod_{\alpha^-\to\alpha} \prod_{k=1}^N (\varphi_i^\alpha - \varphi_k^{\alpha^-} + m^{\alpha^-\to\alpha}) \prod_{\alpha\to\alpha^+} \prod_{k=1}^N (\varphi_i^\alpha - \varphi_k^{\alpha^+} - m^{\alpha\to\alpha^+} - \hbar)}{\prod_{k(\neq i)} (\varphi_i^\alpha - \varphi_k^\alpha)(\varphi_i^\alpha - \varphi_k^\alpha - \hbar)},
+            u_i^{\alpha+} u_i^{\alpha-} &= -\frac{\prod_{\alpha^-\to\alpha} \prod_{k=1}^N (\varphi_i^\alpha - \varphi_k^{\alpha^-} + m^{\alpha^-\to\alpha} + \hbar) \prod_{\alpha\to\alpha^+} \prod_{k=1}^N (\varphi_i^\alpha - \varphi_k^{\alpha^+} - m^{\alpha\to\alpha^+})}{\prod_{k(\neq i)} (\varphi_i^\alpha - \varphi_k^\alpha + \hbar)(\varphi_i^\alpha - \varphi_k^\alpha)}, \\
+            u_i^{\alpha-} u_i^{\alpha+} &= -\frac{\prod_{\alpha^-\to\alpha} \prod_{k=1}^N (\varphi_i^\alpha - \varphi_k^{\alpha^-} + m^{\alpha^-\to\alpha}) \prod_{\alpha\to\alpha^+} \prod_{k=1}^N (\varphi_i^\alpha - \varphi_k^{\alpha^+} - m^{\alpha\to\alpha^+} - \hbar)}{\prod_{k(\neq i)} (\varphi_i^\alpha - \varphi_k^\alpha)(\varphi_i^\alpha - \varphi_k^\alpha - \hbar)},
         \end{aligned}
     \end{equation}
     where the rational quantum structure function $g_\textup{rat}^{\alpha\beta}(z)$ decomposes according to the adjacency of the nodes $\alpha$ and $\beta$ as $g_\textup{rat}^{\alpha\beta}(z) = g_\textup{rat}^{\alpha \to \beta}(z) g_\textup{rat}^{\alpha = \beta}(z) g_\textup{rat}^{\alpha \leftarrow \beta}(z)$, with
@@ -904,7 +904,7 @@ We now restrict our attention to quiver gauge theories whose quiver is an ADE qu
 \begin{remark}\label{rem:reflection}
     The necklace quiver has the orientation-reversing reflection automorphism $\alpha \mapsto -\alpha$ of $\Z_\ell$. This automorphism extends to the abelianized quantized Coulomb branch algebra ${}^\textup{ab} \mathfrak{C}_\hbar$ with
     \begin{equation}
-        \varphi_i^\alpha \mapsto -\varphi_i^{-\alpha}, \qquad u_i^{\alpha\pm} \mapsto -u_i^{-\alpha\mp}, \qquad m^{\alpha\to\alpha+1} \mapsto m^{-\alpha-1 \to -\alpha}.
+        \varphi_i^\alpha \mapsto -\varphi_i^{-\alpha}, \qquad u_i^{\alpha\pm} \mapsto u_i^{-\alpha\mp}, \qquad m^{\alpha\to\alpha+1} \mapsto m^{-\alpha-1 \to -\alpha}.
     \end{equation}
     This also holds for the $K$-theoretic and elliptic counterparts introduced in the next section.
 \end{remark}
@@ -1096,7 +1096,7 @@ The quantized elliptic Coulomb branch algebra of the necklace quiver has a diffe
         \begin{aligned}
             \rho^\textup{ell} \colon {}^\textup{ab} \mathfrak{C}_\hbar^\textup{ell} &\to \mathcal{D}, \qquad f \in \mathcal{R} \mapsto f, \\
             u_i^{\alpha+} &\mapsto \frac{\prod_{k=1}^N \theta(\varphi_i^\alpha-\varphi_k^{\alpha+1}-m^{\alpha \to \alpha+1})}{\prod_{k(\neq i)} \theta(\varphi_i^\alpha - \varphi_k^\alpha)} P_i^\alpha, \\
-            u_i^{\alpha-} &\mapsto \frac{\prod_{k=1}^N \theta(\varphi_i^\alpha-\varphi_k^{\alpha-1}+m^{\alpha-1 \to \alpha})}{\prod_{k(\neq i)} \theta(\varphi_i^\alpha - \varphi_k^\alpha)} (P_i^\alpha)^{-1},
+            u_i^{\alpha-} &\mapsto -\frac{\prod_{k=1}^N \theta(\varphi_i^\alpha-\varphi_k^{\alpha-1}+m^{\alpha-1 \to \alpha})}{\prod_{k(\neq i)} \theta(\varphi_i^\alpha - \varphi_k^\alpha)} (P_i^\alpha)^{-1},
         \end{aligned}
     \end{equation}
     is an injective algebra homomorphism.
@@ -1135,7 +1135,7 @@ The quantized elliptic Coulomb branch algebra of the necklace quiver has a diffe
     \begin{equation}
         \begin{aligned}
             \mathfrak{C}_{\hbar, \textup{loc}}^K &\to {}^\textup{ab}\mathfrak{C}_\hbar^K, \quad
-            f \in \mathcal{R}^W \mapsto f, \quad [R_{G,V}^{\square_\alpha^\pm}] \mapsto \pm (-1)^{N_\alpha} \sum_{i=1}^{N_\alpha} u_i^{\alpha\pm}
+            f \in \mathcal{R}^W \mapsto f, \quad [R_{G,V}^{\square_\alpha^\pm}] \mapsto (-1)^{N_\alpha} \sum_{i=1}^{N_\alpha} u_i^{\alpha\pm}
         \end{aligned}
     \end{equation}
     via the $K$-theoretic limit of the GKLO representation $\rho^\textup{ell}$ above, where $\square_\alpha^\pm$ denote the first fundamental and dual first fundamental coweights of the $\alpha$th factor $\mathrm{GL}_N$ of the complexified gauge group.
