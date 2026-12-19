@@ -1256,7 +1256,7 @@ In the elliptic case, the $L$-operators acquire a spectral parameter $z \in \C$.
 The $L$-operator $L^{\alpha\to\alpha+1}(z)$ transports an excitation from the node $\alpha+1$ to the node $\alpha$, so that the monodromy matrix $L^{0\to\ell}(z)$ corresponds to transport around the necklace. In order to state the commutation relations of the $L$-operators, we introduce the $R$-matrices $R^{\alpha\beta}(z,w;\hbar)$, $\bar R^{\alpha\beta}(z;\hbar)$, and $\underline R^{\alpha\beta}(z;\hbar)$, which we set equal to the identity whenever $\alpha \neq \beta$ and otherwise are given by
 \begin{align}
     R^{\alpha\alpha}(z,w;\hbar) \coloneq{}& \sum_{i,j=1}^N \bigg( \frac{\Phi(\hbar,\varphi_i^\alpha-\varphi_j^\alpha)}{\Phi(z-w,\hbar)} e_{ii} \otimes e_{jj} + \frac{\Phi(z-w,\varphi_i^\alpha-\varphi_j^\alpha)}{\Phi(z-w,\hbar)} e_{ij} \otimes e_{ji} \\ &\hspace{4em} - \frac{\Phi(z,\varphi_i^\alpha-\varphi_j^\alpha)}{\Phi(z-w,\hbar)} e_{ij} \otimes e_{jj} + \frac{\Phi(w-\hbar,\varphi_i^\alpha-\varphi_j^\alpha)}{\Phi(z-w,\hbar)} e_{jj} \otimes e_{ij} \bigg), \nonumber \\
-    \bar R^{\alpha\alpha}(z;\hbar) \coloneq{}& \sum_{i \neq j} \theta(\hbar) \Phi(\hbar,\varphi_{ij}^\alpha-\hbar) e_{ii} \otimes e_{jj} - \sum_{i,j=1}^N \theta(\hbar) \Phi(z,\varphi_{ij}^\alpha-\hbar) e_{ij} \otimes e_{jj}, \\
+    \bar R^{\alpha\alpha}(z;\hbar) \coloneq{}& \sum_{i \neq j} \theta(\hbar) \Phi(\hbar,\varphi_i^\alpha-\varphi_j^\alpha-\hbar) e_{ii} \otimes e_{jj} - \sum_{i,j=1}^N \theta(\hbar) \Phi(z,\varphi_i^\alpha-\varphi_j^\alpha-\hbar) e_{ij} \otimes e_{jj}, \\
     \underline R^{\alpha\alpha}(z;\hbar) \coloneq{}& \sum_{i=1}^N e_{ii} \otimes e_{ii} + \sum_{i \neq j} \bigg( \frac{\Phi(\hbar,\varphi_j^\alpha - \varphi_i^\alpha)}{\Phi(z,\hbar)} e_{ii} \otimes e_{jj} + \frac{\Phi(z,\varphi_i^\alpha-\varphi_j^\alpha)}{\Phi(z,\hbar)} e_{ij} \otimes e_{ji} \bigg),
 \end{align}
 where $\Phi(z,0) = E_1(z)$ as in appendix~\ref{app:ellipticFuncs}. The $R$-matrix $\underline R^{\alpha\beta}(z;\hbar)$ is Felder's elliptic dynamical $R$-matrix \cite{felder_conformal_1994}, and $\bar R^{\alpha\beta}(z;\hbar)$ is a face-vertex type transformation relating it to $R^{\alpha\beta}(z,w;\hbar)$ via
@@ -1322,7 +1322,7 @@ where $::$ means that the $P_i^\alpha$ are understood to stand to the right of t
 
 \subsection{Equations of motion}\label{sec:ellEoms}
 
-We henceforth pass to the classical limit $\hbar \to 0$ and consider the resulting Poisson algebra. We furthermore abbreviate $\Delta^\alpha \coloneq \Delta^{\alpha\to\alpha+1}$ and $\Delta^{\alpha\beta} \coloneq \Delta^\alpha - \Delta^\beta$, and we let $\eta \coloneq \sum_{\alpha \in \Z_\ell} m^{\alpha\to\alpha+1}$. Introduce
+We henceforth pass to the classical limit $\hbar \to 0$ and consider the resulting Poisson algebra. We furthermore abbreviate $\Delta^\alpha \coloneq \Delta^{\alpha\to\alpha+1}$ and let $\eta \coloneq \sum_{\alpha \in \Z_\ell} m^{\alpha\to\alpha+1}$. Introduce
 \begin{equation}
     x_i \coloneq \varphi_i^0, \qquad a^\alpha \coloneq L^{0\to\alpha}(\Delta^\alpha) e, \qquad c^\alpha \coloneq u^{\alpha+1,-} L^{\alpha+1\to\ell}(\Delta^\alpha),
 \end{equation}
@@ -1346,9 +1346,9 @@ for $\alpha = 0,\dots,\ell-1$. Note again that $a^0 = e$. We further write $f_{i
             \dot x_i
             ={}& -\sum_{\rho \in \Z_\ell} f_{ii}^\rho, \\
             \dot a_i^\alpha
-            ={}& \sum_{j=1}^N \sum_{\rho\in \Z_\ell} (V(\Delta^{0\rho},x_i - x_j) f_{ij}^\rho a_i^\alpha - V(\Delta^{\alpha\rho},x_i - x_j) f_{ij}^\rho a_j^\alpha), \\
+            ={}& \sum_{j=1}^N \sum_{\rho\in \Z_\ell} (V(\Delta^0-\Delta^\rho,x_i - x_j) f_{ij}^\rho a_i^\alpha - V(\Delta^\alpha-\Delta^\rho,x_i - x_j) f_{ij}^\rho a_j^\alpha), \\
             \dot c_i^\alpha
-            ={}& \sum_{j=1}^N \sum_{\rho\in \Z_\ell} (V(\Delta^{\alpha\rho},x_j - x_i) f_{ji}^\rho c_j^\alpha - V(\Delta^{0\rho},x_i - x_j) f_{ij}^\rho c_i^\alpha),
+            ={}& \sum_{j=1}^N \sum_{\rho\in \Z_\ell} (V(\Delta^\alpha-\Delta^\rho,x_j - x_i) f_{ji}^\rho c_j^\alpha - V(\Delta^0-\Delta^\rho,x_i - x_j) f_{ij}^\rho c_i^\alpha),
         \end{aligned}
     \end{equation}
     with the potential $V(z,w) \coloneq \Phi(z,w) - \Phi(z,w-\eta)$.
@@ -1366,7 +1366,7 @@ for $\alpha = 0,\dots,\ell-1$. Note again that $a^0 = e$. We further write $f_{i
     where
     \begin{equation}
         \begin{aligned}
-            M(z) ={}& {-\sum_{i=1}^N} \sum_{\alpha \in \Z_\ell} E_1(z-\Delta^\alpha) f_{ii}^\alpha e_{ii} + \sum_{i,j=1}^N \sum_{\alpha \in \Z_\ell} V(\Delta^{0\alpha},x_i - x_j) f_{ij}^\alpha e_{ii} \\
+            M(z) ={}& {-\sum_{i=1}^N} \sum_{\alpha \in \Z_\ell} E_1(z-\Delta^\alpha) f_{ii}^\alpha e_{ii} + \sum_{i,j=1}^N \sum_{\alpha \in \Z_\ell} V(\Delta^0-\Delta^\alpha,x_i - x_j) f_{ij}^\alpha e_{ii} \\
             &- \sum_{i \neq j} \sum_{\alpha \in \Z_\ell} \Phi(z-\Delta^\alpha,x_i - x_j) f_{ij}^\alpha e_{ij}.
         \end{aligned}
     \end{equation}
@@ -1379,11 +1379,11 @@ for $\alpha = 0,\dots,\ell-1$. Note again that $a^0 = e$. We further write $f_{i
     \begin{align}
         \{ x_i,x_j \} ={}& 0, \qquad \{ x_i,a_j^\alpha \} = 0, \qquad \{ x_i,c_j^\alpha \} = \delta_{ij} c_j^\alpha, \\[4pt]
         \{ a_i^\alpha,a_j^\beta \}
-        ={}& E_1(x_i - x_j) a_i^\alpha a_j^\beta - \Phi(\Delta^{\beta\alpha},x_j - x_i) a_j^\alpha a_i^\beta + \Phi(\Delta^{0\alpha},x_j - x_i) a_j^\alpha a_j^\beta - \Phi(\Delta^{0\beta},x_i - x_j) a_i^\alpha a_i^\beta, \\[4pt]
+        ={}& E_1(x_i - x_j) a_i^\alpha a_j^\beta - \Phi(\Delta^\beta-\Delta^\alpha,x_j - x_i) a_j^\alpha a_i^\beta \nonumber \\ &+ \Phi(\Delta^0-\Delta^\alpha,x_j - x_i) a_j^\alpha a_j^\beta - \Phi(\Delta^0-\Delta^\beta,x_i - x_j) a_i^\alpha a_i^\beta, \\[4pt]
         \{ a_i^\alpha,c_j^\beta \}
-        ={}& {-E_1(x_i - x_j)} a_i^\alpha c_j^\beta - \Phi(\Delta^{0\alpha},x_j - x_i) a_j^\alpha c_j^\beta - \delta^{\alpha\beta} L_{ij}^{\textup{tot}+}(\Delta^\alpha) + \delta^{0\beta} L_{ij}^{\textup{tot}+}(\Delta^0) a_i^\alpha, \\[4pt]
+        ={}& {-E_1(x_i - x_j)} a_i^\alpha c_j^\beta - \Phi(\Delta^0-\Delta^\alpha,x_j - x_i) a_j^\alpha c_j^\beta \nonumber \\ &- \delta^{\alpha\beta} L_{ij}^{\textup{tot}+}(\Delta^\alpha) + \delta^{0\beta} L_{ij}^{\textup{tot}+}(\Delta^0) a_i^\alpha, \\[4pt]
         \{ c_i^\alpha,c_j^\beta \}
-        ={}& E_1(x_i - x_j) c_i^\alpha c_j^\beta + \Phi(\Delta^{\beta\alpha},x_i - x_j) c_j^\alpha c_i^\beta + \delta^{\alpha0} L_{ji}^{\textup{tot}+}(\Delta^0) c_j^\beta - \delta^{0\beta} L_{ij}^{\textup{tot}+}(\Delta^0) c_i^\alpha, \\[4pt]
+        ={}& E_1(x_i - x_j) c_i^\alpha c_j^\beta + \Phi(\Delta^\beta-\Delta^\alpha,x_i - x_j) c_j^\alpha c_i^\beta \nonumber \\ &+ \delta^{\alpha0} L_{ji}^{\textup{tot}+}(\Delta^0) c_j^\beta - \delta^{0\beta} L_{ij}^{\textup{tot}+}(\Delta^0) c_i^\alpha, \\[4pt]
         \{ \Delta^\alpha,x_i \} ={}& 0, \qquad \{ \Delta^\alpha,a_i^\beta \} = \delta^{\alpha\beta} a_i^\beta, \qquad \{ \Delta^\alpha,c_i^\beta \} = -\delta^{\alpha\beta} c_i^\beta, \qquad (\alpha \in \Z_\ell \setminus \{ 0 \}).
     \end{align}
 \end{prop}
@@ -1402,8 +1402,10 @@ Here $L_{ij}^{\textup{tot}+}(\Delta^\alpha)$ denotes the regular part of $L_{ij}
     \begin{equation}\label{eq:ellInvBracket}
         \begin{aligned}
             \{ f_{ij}^\alpha, f_{kl}^\beta \}
-            ={}& (E_1(x_{ik})+E_1(x_{jl})-E_1(x_{il})-E_1(x_{jk})) f_{ij}^\alpha f_{kl}^\beta + (\Phi(\Delta^{\beta\alpha},x_{jl}) f_{il}^\alpha f_{kj}^\beta - \Phi(\Delta^{\beta\alpha},x_{ki}) f_{kj}^\alpha f_{il}^\beta) \\
-            &+ (\Phi(\Delta^{0\alpha},x_{ki}) f_{kj}^\alpha - \Phi(\Delta^{0\alpha},x_{li}) f_{lj}^\alpha) f_{kl}^\beta + f_{ij}^\alpha (\Phi(\Delta^{0\beta},x_{jk}) f_{jl}^\beta - \Phi(\Delta^{0\beta},x_{ik}) f_{il}^\beta) \\
+            ={}& (E_1(x_i-x_k)+E_1(x_j-x_l)-E_1(x_i-x_l)-E_1(x_j-x_k)) f_{ij}^\alpha f_{kl}^\beta \\
+            &+ \Phi(\Delta^\beta-\Delta^\alpha,x_j-x_l) f_{il}^\alpha f_{kj}^\beta - \Phi(\Delta^\beta-\Delta^\alpha,x_k-x_i) f_{kj}^\alpha f_{il}^\beta \\
+            &+ (\Phi(\Delta^0-\Delta^\alpha,x_k-x_i) f_{kj}^\alpha - \Phi(\Delta^0-\Delta^\alpha,x_l-x_i) f_{lj}^\alpha) f_{kl}^\beta \\
+            &+ f_{ij}^\alpha (\Phi(\Delta^0-\Delta^\beta,x_j-x_k) f_{jl}^\beta - \Phi(\Delta^0-\Delta^\beta,x_i-x_k) f_{il}^\beta) \\
             &- \delta^{\alpha\beta} (L_{il}^{\textup{tot}+}(\Delta^\alpha) f_{kj}^\alpha - L_{kj}^{\textup{tot}+}(\Delta^\alpha) f_{il}^\alpha) - \delta^{\alpha0} (L_{kj}^{\textup{tot}+}(\Delta^0)-L_{lj}^{\textup{tot}+}(\Delta^0)) f_{kl}^\beta \\
             &- \delta^{0\beta} f_{ij}^\alpha (L_{jl}^{\textup{tot}+}(\Delta^0)-L_{il}^{\textup{tot}+}(\Delta^0)).
         \end{aligned}
@@ -1417,10 +1419,13 @@ Here $L_{ij}^{\textup{tot}+}(\Delta^\alpha)$ denotes the regular part of $L_{ij}
         \begin{equation}
             \begin{aligned}
                 \{ f_{ij},f_{kl} \}
-                ={}& (E_1(x_{ik})+E_1(x_{jl})-E_1(x_{il})-E_1(x_{jk})) f_{ij} f_{kl} + (E_1(x_{jl}) f_{il} f_{kj} - E_1(x_{ki}) f_{kj} f_{il}) \\
-                &+ (E_1(x_{ki}) f_{kj} - E_1(x_{li}) f_{lj}) f_{kl} + f_{ij} (E_1(x_{jk}) f_{jl} - E_1(x_{ik}) f_{il}) \\
-                &+ (E_1(\eta+x_{li}) f_{il} f_{kj} - E_1(\eta+x_{jk}) f_{kj} f_{il}) + (E_1(\eta+x_{jk}) f_{kj}-E_1(\eta+x_{jl}) f_{lj}) f_{kl} \\
-                &+ f_{ij} (E_1(\eta+x_{lj}) f_{jl}-E_1(\eta+x_{li}) f_{il}).
+                ={}& (E_1(x_i-x_k)+E_1(x_j-x_l)-E_1(x_i-x_l)-E_1(x_j-x_k)) f_{ij} f_{kl} \\
+                &+ E_1(x_j-x_l) f_{il} f_{kj} - E_1(x_k-x_i) f_{kj} f_{il} \\
+                &+ (E_1(x_k-x_i) f_{kj} - E_1(x_l-x_i) f_{lj}) f_{kl} \\
+                &+ f_{ij} (E_1(x_j-x_k) f_{jl} - E_1(x_i-x_k) f_{il}) \\
+                &+ E_1(\eta+x_l-x_i) f_{il} f_{kj} - E_1(\eta+x_j-x_k) f_{kj} f_{il} \\
+                &+ (E_1(\eta+x_j-x_k) f_{kj}-E_1(\eta+x_j-x_l) f_{lj}) f_{kl} \\
+                &+ f_{ij} (E_1(\eta+x_l-x_j) f_{jl}-E_1(\eta+x_l-x_i) f_{il}).
             \end{aligned}
         \end{equation}
         However, this bracket does not satisfy the Jacobi identity, although its trigonometric and rational limits do.
