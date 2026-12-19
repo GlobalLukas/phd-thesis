@@ -869,7 +869,7 @@ This section covers the content of the paper \cite{arutyunov_elliptic_2026-1}\fo
 \begin{equation}
     (\mathfrak{D} \otimes \mathfrak{S}) \hred L\mathrm{GL}_N,
 \end{equation}
-where $\mathfrak{D}$ is the Poisson algebra of the affine Heisenberg double \cite{arutyunov_elliptic_1997-1} and $\mathfrak{S}$ is the Poisson algebra of a suitable affine oscillator manifold, reproduces the same Poisson algebra as the one coming from the elliptic Coulomb branch of the necklace quiver described in section~\ref{sec:ellipticCB}, based on the chronologically earlier paper \cite{arutyunov_elliptic_2026}. Concretely, let $\mathfrak{A}^\textup{ell}$ denote the Poisson algebra of observables of the elliptic spin Ruijsenaars--Schneider model as presented in section~\ref{sec:ellipticCB}. We show that there exists a map of Poisson algebras
+where $\mathfrak{D}$ is the Poisson algebra of the affine Heisenberg double \cite{arutyunov_elliptic_1997-1} and $\mathfrak{S}$ is the Poisson algebra of a suitable affine oscillator manifold, reproduces the same Poisson algebra as the one coming from the elliptic Coulomb branch of the necklace quiver described in section~\ref{sec:ellipticCB}, based on the chronologically earlier paper \cite{arutyunov_elliptic_2026}. Concretely, let $\mathfrak{A}^\textup{ell}$ denote the Poisson algebra of observables of the elliptic spin Ruijsenaars--Schneider model as presented in section~\ref{sec:ellipticCB}. We show that there exists a map of Poisson algebras, defined through an Abel-regularized localization of the spin variables in section~\ref{sec:finite_dim},
 \begin{equation}
     \pi \colon (\mathfrak{D} \otimes \mathfrak{S}) \hred L\mathrm{GL}_N \to \mathfrak{A}^\textup{ell}.
 \end{equation}
@@ -1012,7 +1012,16 @@ so that $\int_{-1/2}^{+1/2} dw \, \delta(z-w) f(w) = f(z)$. Similarly, the princ
     \end{aligned}
     \end{equation}
     where $\operatorname{p.v.}$ denotes the principal value, together with $\rho_\pm(z) \coloneq \rho(z) \pm \pi\I \delta(z) C^s$ for $\rho = \hat\rho$ or $\rho = \check\rho$, where $C^s = \sum_{\alpha,\beta \in \Z_\ell} e_{\alpha\beta} \otimes e_{\beta\alpha}$.
+
+    Furthermore, $\mathfrak{S}$ contains the \emph{inhomogeneities} $\Delta^\alpha$ for $\alpha \in \Z_\ell$, together with $D^\alpha = e^{2\pi\I\Delta^\alpha}$ and their inverses, as additional generators with the Poisson brackets
+    \begin{equation}\label{eq:Delta_osc_br}
+        \{ \Delta^\alpha, a^\beta(z) \} = \delta^{\alpha\beta} a^\beta(z), \qquad \{ \Delta^\alpha, c^\beta(z) \} = -\delta^{\alpha\beta} c^\beta(z), \qquad \{ \Delta^\alpha, \Delta^\beta \} = 0.
+    \end{equation}
 \end{definition}
+
+\begin{remark}
+    The inhomogeneities $\Delta^\alpha$ generate the action of the maximal torus of $\mathrm{GL}_\ell$ rescaling the spin index of $a(z)$ and $c(z)$. Every term of~\eqref{eq:starting_osc_br} preserves the corresponding weights, since $C^\textup{rec}$, $C^s$ and the matrices $\hat\rho(z)$ and $\check\rho(z)$ are invariant under this torus. Hence $\{ \Delta^\alpha, - \}$ is a Poisson derivation and~\eqref{eq:Delta_osc_br} is compatible with the Jacobi identity. Since $\{ \Delta^\alpha, a(z) c(z) \} = 0$, the inhomogeneities Poisson-commute with the momentum map $\omega(z)$ below, and they are invariant under the action of $L\mathrm{GL}_N$. They therefore descend to the Poisson reduction.
+\end{remark}
 
 \begin{prop}
     The Poisson algebra $\mathfrak{S}$ may be equipped with a Poisson action of $L\mathrm{GL}_N$ using the momentum map
@@ -1136,7 +1145,7 @@ which then satisfy
 
 \subsubsection{Finite dimensional representations for the oscillator algebra} \label{sec:finite_dim_osc_alg}
 
-While we have found a general solution to the momentum map equation, the reduced phase space still carries spectral-parameter-dependent spin variables $\mathbf{a}(z)$ and $\mathbf{c}(z)$ whose Fourier modes provide infinitely many a priori independent dynamical variables. In contrast, the spin Ruijsenaars--Schneider models introduced by Krichever and Zabrodin in~\cite{krichever_spin_1995} have a finite number of degrees of freedom ($2N\ell$ to be exact). The precise relation may be stated via the map
+While we have found a general solution to the momentum map equation, the reduced phase space still carries spectral-parameter-dependent spin variables $\mathbf{a}(z)$ and $\mathbf{c}(z)$ whose Fourier modes provide infinitely many a priori independent dynamical variables. In contrast, the spin Ruijsenaars--Schneider models introduced by Krichever and Zabrodin in~\cite{krichever_spin_1995} have a finite number of degrees of freedom ($2N\ell$ to be exact). On generators, the precise relation is given by the map
 \begin{equation}
     \begin{aligned}
         \pi \colon (\mathfrak{D} \otimes \mathfrak{S}) \hred L\mathrm{GL}_N &\to \mathfrak{A}^\textup{ell} \\
@@ -1150,7 +1159,7 @@ The parameters $\{\Delta^\alpha \}_{\alpha \in \Z_\ell}$ are called \emph{inhomo
     L_{ij}^{\textup{tot}+}(z) = \mathbf{L}_{ij}(z) = \sum_{\alpha \in \Z_\ell} \Phi(z-\Delta^\alpha, x_i-x_j - \eta) \mathbf{a}_i^\alpha \mathbf{c}_j^\alpha,
 \end{equation}
 in agreement with lemma~\ref{lemma:ellLOp}.
-The rest of this section is dedicated to showing that $\pi$ is a map of Poisson algebras. To achieve this, it will turn out to be essential that the inhomogeneities be dynamical variables, in the sense that they have non-zero Poisson brackets.
+The products of distributions arising when this assignment is inserted into Poisson brackets are made precise by the Abel-regularized localization of section~\ref{sec:finite_dim}, where we show that $\pi$ is a map of Poisson algebras in this sense. It is essential that the inhomogeneities be dynamical variables, with the Poisson brackets~\eqref{eq:Delta_osc_br}.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection{Poisson brackets of invariants}
@@ -1396,7 +1405,7 @@ The normalization $\mathbf{a}_i^0(\Delta^0)=1$ requires
 \begin{equation}
 \{\Delta^0,\mathbf{a}_i^0(\Delta^0) \}=0.
 \end{equation}
-This condition constrains the bracket at the evaluation point; its extension to arbitrary values of the remaining loop coordinate must also be specified. We choose the multiplicative action
+This condition is automatically satisfied. Indeed, $t(u)$ is defined by $t(u) e = T^{-1}(u) a^0(u)$, so that by~\eqref{eq:Delta_osc_br} it carries torus weight $\delta^{\alpha0}$ under $\{ \Delta^\alpha, - \}$, while $T(z)$, $L(z)$ and $Q$ carry weight zero. By the definitions~\eqref{eq:a_inv_spin} and~\eqref{eq:b_inv_spin}, the invariant spin variables therefore satisfy $\{ \Delta^\alpha, \mathbf{a}_i^\beta(z) \} = (\delta^{\alpha\beta}-\delta^{\alpha0}) \mathbf{a}_i^\beta(z)$ and $\{ \Delta^\alpha, \mathbf{c}_i^\beta(z) \} = -(\delta^{\alpha\beta}-\delta^{\alpha0}) \mathbf{c}_i^\beta(z)$. For $\alpha = 0$ this is the multiplicative action
 \begin{equation}
 \label{eq:D1_ab_comm_main}
 \{\Delta^0,\mathbf{a}_i^\alpha(z) \}
@@ -1405,11 +1414,11 @@ This condition constrains the bracket at the evaluation point; its extension to 
 \{\Delta^0,\mathbf{c}_i^\alpha(z) \}
 =(1-\delta^{\alpha0})\mathbf{c}_i^\alpha(z).
 \end{equation}
-This choice respects the normalization and leaves each product
+It respects the normalization and leaves each product
 $\mathbf{a}_i^\alpha(z)\mathbf{c}_j^\alpha(z)$ invariant under the action of $\Delta^0$. 
 Due to this fact, the $\mathbf{L}$-$\mathbf{L}$ bracket, which is already closed on the $\mathbf{L}$ operators alone (see eq.~\eqref{eq:LL_bracket_main}), remains unchanged and additional unwanted derivatives are not produced in that bracket.
 
-The choice~\eqref{eq:D1_ab_comm_main} supplies the chain-rule contributions needed to cancel the derivative terms when both spin indices differ from $0$. In particular, we obtain
+The brackets~\eqref{eq:D1_ab_comm_main} supply the chain-rule contributions needed to cancel the derivative terms when both spin indices differ from $0$. In particular, we obtain
 \begin{equation}
 \label{eq:aa_main_xD1_dyn}
 \begin{split}
@@ -1450,122 +1459,98 @@ A complete computation of the collinear limit $u=v=\Delta^0$ and derivation of f
 \subsection{Finite dimensional realization of the invariant oscillators}
 \label{sec:finite_dim}
 
-Following Appendix~\todo{[TODO: missing appendix \texttt{app:fin\_dim\_with\_imp} of the paper]}, in this section we provide a finite-dimensional realization of oscillator brackets~\eqref{eq:aa_main_xD1_dyn}, \eqref{eq:ab_main_xD1_dyn} and~\eqref{eq:bb_main_xD1_dyn}. The finite-dimensional realization involves additional choices beyond the solution of the momentum map constraint: a localization ansatz for the invariant oscillators and prescriptions for their singular products. We adopt the regularization described below and in Appendix~\todo{[TODO: missing appendix \texttt{app:fin\_dim\_with\_imp} of the paper]}. Within this realization, cancellation of derivative terms imposes nontrivial Poisson brackets between the localization points and the spin variables. As already mentioned, such a finite-dimensional realization is provided by the following representation of the $\mathbf{c}$ oscillators
-\begin{equation}
-\label{eq:b_representation}
-\mathbf{c}_i^\alpha(z) \coloneq \mathbf{c}_i^\alpha \delta_\epsilon(z-\Delta^\alpha) \,,
-\end{equation}
-and by localising the $\mathbf{a}$ oscillators as follows
-\begin{equation}
-\mathbf{a}_i^\alpha \coloneq \mathbf{a}_i^\alpha(\Delta^\alpha) \,.
-\end{equation}
-The parameters $\{\Delta^\alpha\}_{\alpha \in \Z_\ell}$ are the inhomogeneities previously introduced in Section~\ref{sec:finite_dim_osc_alg} to solve the momentum map. The function $\delta_\epsilon$ in~\eqref{eq:b_representation} is given by:
-\begin{equation}
-\label{eq:reg_Dirac_Delta_main}
-\delta_\epsilon(z)= \frac{\sinh \epsilon}{\cosh \epsilon - \cos(2\pi z)} \,,
-\end{equation}
-and in the limit $\epsilon \to 0$ becomes a Dirac delta function of period $1$. The importance of keeping the regulator $\epsilon$ in~\eqref{eq:reg_Dirac_Delta_main} comes from the fact that certain terms on the RHS of~\eqref{eq:ab_main_xD1_dyn} and~\eqref{eq:bb_main_xD1_dyn} are singular in the limit $\epsilon \to 0$. 
-We should then expand the bracket in an $\epsilon$ expansion, show that at the order $1/\epsilon$ all terms that are separately singular sum to zero, and only at the end send $\epsilon \to 0$. A detailed computation of this mechanism is explained in Appendix~\todo{[TODO: missing appendix \texttt{app:fin\_dim\_with\_imp} of the paper]}. 
-Here, we only provide the main steps of the derivation. In particular, we will show that such a localization procedure is possible only if we assume that $\rho(z)= \check{\rho}(z)$, while it fails for $\rho(z)= \hat{\rho}(z)$.
-The explicit expressions for these matrices are given in definition~\ref{def:affOsc}.
+In this section, we make precise the localization $\mathbf{c}^\alpha(z) \mapsto \mathbf{c}^\alpha \delta(z-\Delta^\alpha)$ of the invariant oscillators at the inhomogeneities and show that it reproduces the Poisson brackets of proposition~\ref{prop:ellSpinPoisson}. Inserting the localization directly into~\eqref{eq:aa_main_xD1_dyn}, \eqref{eq:ab_main_xD1_dyn} and~\eqref{eq:bb_main_xD1_dyn} produces products of distributions at coincident points, such as $\operatorname{p.v.} \pi\cot(\pi(z-w)) \, \delta(z-\Delta^\alpha) \delta(w-\Delta^\alpha)$, which are not defined. We therefore split each localization point into a pair of points off the circle and remove the splitting at the end. In terms of formal Fourier series, this amounts to Abel summation.
 
+\subsubsection{Abel-regularized localization}
 
-\subsubsection{Complete removal of the loop parameters}
+Let $t$ be a formal parameter. The \emph{Abel-regularized Dirac delta function} is
+\begin{equation}\label{eq:abel_delta}
+    \delta_t(z-\Delta) \coloneq \sum_{n \in \Z} t^{|n|} \lambda^n D^{-n} = \frac{1}{1-t\lambda/D} - \frac{1}{1-\lambda/(tD)} = \frac{1-t^2}{(1-t\lambda/D)(1-tD/\lambda)},
+\end{equation}
+where $D = e^{2\pi\I\Delta}$ and the rational function is expanded in the annulus $t|D| < |\lambda| < |D|/t$. It replaces the pole of the formal delta function at $\lambda = D$ by the two poles $\lambda = tD$ and $\lambda = D/t$, and it tends to $\delta(z-\Delta)$ coefficientwise as $t \to 1$. Pairing a formal series $f(z)$ with $\delta_t(z-\Delta)$ gives the Abel mean
+\begin{equation}
+    \int^{+1/2}_{-1/2} dz \, \delta_t(z-\Delta) f(z) = \sum_{n \in \Z} t^{|n|} f_n D^n,
+\end{equation}
+which tends to the value $f(\Delta)$ whenever the latter is defined. We denote by $\mathcal{O}_1 \subseteq \C(t)$ the local ring of rational functions regular at $t = 1$, and by $\operatorname{ev}_1 \colon \mathcal{O}_1 \to \C$ the evaluation at $t = 1$, which is a homomorphism of rings.
 
-Now we show how it is possible to localize the brackets of the spin oscillators at the inhomogeneity points. Performing such a procedure for all the brackets is quite long, and here we only consider a particular instance of the $\mathbf{c}$-$\mathbf{c}$ bracket. In particular, we focus on the case $\alpha, \beta \ne 0$.
-In such a situation, the last two lines in~\eqref{eq:bb_main_xD1_dyn} vanish.
-Moreover, both $\hat{\rho}_+^{\alpha \mu, \mu 0}(z-\Delta^0)$ and $\check{\rho}_+^{\alpha \mu, \mu 0}(z-\Delta^0)$ are proportional to $\delta^{\alpha0}$ (and similarly $\rho_+^{\beta \mu, \mu 0}(w-\Delta^0)$, with either $\rho=\hat{\rho}$ or $\rho=\check{\rho}$, is proportional to $\delta^{\beta0}$). Due to this fact, the third line in~\eqref{eq:bb_main_xD1_dyn} also cancels, and for $\alpha, \beta \ne 0$, we can write 
-\begin{equation}
-\label{eq:beforeexpansion_bb_Diraceps}
-\begin{split}
-&\{\mathbf{c}_i^\alpha(z),\mathbf{c}_j^\beta(w)\} =-\rho^{\alpha \beta, \beta \alpha}(z-w)
-\mathbf{c}_i^\beta(z) \mathbf{c}_j^\alpha(w) \\
-&- \mathbf{c}_j^\alpha(z) \mathbf{c}_i^\beta(w)   \Phi(z-w, x_j-x_i)   - \mathbf{c}_i^\alpha(z) E_1(x_j-x_i)    \mathbf{c}_j^\beta(w) \,.
-\end{split}
-\end{equation}
-Since we assume $\Delta^\alpha$ and $\Delta^\beta$ to be dynamical, when we replace the representation~\eqref{eq:b_representation} into the bracket above, we need to take into account that
-\begin{equation}
-\label{eq:expansion_bb_Diraceps}
-\begin{split}
-&\{\mathbf{c}_i^\alpha(z),\mathbf{c}_j^\beta(w)\}=\\
-&+\{\mathbf{c}_i^\alpha,\mathbf{c}_j^\beta\} \delta_\epsilon(z-\Delta^\alpha) \delta_\epsilon(w-\Delta^\beta)+\{\Delta^\alpha,\Delta^\beta\} \mathbf{c}_i^\alpha \mathbf{c}_j^\beta \delta'_\epsilon(z-\Delta^\alpha) \delta'_\epsilon(w-\Delta^\beta)\\
-&-\{\Delta^\alpha ,\mathbf{c}_j^\beta\} \mathbf{c}_i^\alpha \delta'_\epsilon(z-\Delta^\alpha) \delta_\epsilon(w-\Delta^\beta)+\{\Delta^\beta ,\mathbf{c}_i^\alpha\} \mathbf{c}_j^\beta \delta_\epsilon(z-\Delta^\alpha) \delta'_\epsilon(w-\Delta^\beta)
-\end{split}
-\end{equation}
-Combining~\eqref{eq:beforeexpansion_bb_Diraceps} and~\eqref{eq:expansion_bb_Diraceps} we see that
-\begin{equation}
-\label{eq:afterexpansion_bb_Diracepsn}
-\begin{split}
-&\{\mathbf{c}_i^\alpha,\mathbf{c}_j^\beta\} \delta_\epsilon(z-\Delta^\alpha) \delta_\epsilon(w-\Delta^\beta)=-\rho^{\alpha \beta, \beta \alpha}(z-w)
-\mathbf{c}_i^\beta \mathbf{c}_j^\alpha\delta_\epsilon(z-\Delta^\beta) \delta_\epsilon(w-\Delta^\alpha) \\
-&+\Bigl(- \mathbf{c}_j^\alpha \mathbf{c}_i^\beta   \Phi(z-w, x_j-x_i)    - \mathbf{c}_i^\alpha E_1(x_j-x_i)    \mathbf{c}_j^\beta \Bigr) \delta_\epsilon(z-\Delta^\alpha) \delta_\epsilon(w-\Delta^\beta) \\
-&-\{\Delta^\alpha,\Delta^\beta\} \mathbf{c}_i^\alpha \mathbf{c}_j^\beta \delta'_\epsilon(z-\Delta^\alpha) \delta'_\epsilon(w-\Delta^\beta)\\
-&+\{\Delta^\alpha ,\mathbf{c}_j^\beta\} \mathbf{c}_i^\alpha \delta'_\epsilon(z-\Delta^\alpha) \delta_\epsilon(w-\Delta^\beta)-\{\Delta^\beta ,\mathbf{c}_i^\alpha\} \mathbf{c}_j^\beta \delta_\epsilon(z-\Delta^\alpha) \delta'_\epsilon(w-\Delta^\beta)
-\end{split}
-\end{equation}
-The Derivative of the regularized Dirac delta function might look suspicious, and it might seem tempting to assume $\Delta^\alpha$ and $\Delta^\beta$ commute trivially with the oscillators.
-However, this is not the case, and in a moment we will explain why.
+\begin{definition}
+    The \emph{regularized localization} $\pi_t$ is the homomorphism of commutative algebras defined on the generators of $(\mathfrak{D} \otimes \mathfrak{S}) \hred L\mathrm{GL}_N$ by
+    \begin{equation}
+        x_i \mapsto x_i, \qquad \Delta^\alpha \mapsto \Delta^\alpha, \qquad \mathbf{a}_i^\alpha(z) \mapsto \mathbf{a}_i^\alpha, \qquad \mathbf{c}_i^\alpha(z) \mapsto \mathbf{c}_i^\alpha \delta_t(z-\Delta^\alpha),
+    \end{equation}
+    with values in $\mathfrak{A}^\textup{ell}$ extended by $t$ and completed in the spectral parameters. Here $\mathfrak{A}^\textup{ell}$ is localized at the differences $D^\alpha - D^\beta$ for $\alpha \neq \beta$, i.e.\ the inhomogeneities are pairwise distinct.
+\end{definition}
 
-Let us first evaluate the expression above for $\alpha \ne \beta$ (and both different from $0$, as already specified).
-In this case, all functions on the RHS of~\eqref{eq:afterexpansion_bb_Diracepsn} are well defined and we can take the limit $\epsilon \to 0$ smoothly, getting
+Since $\pi_t$ maps $\mathbf{a}_i^0(z)$ to the constant $\mathbf{a}_i^0 = 1$, it maps the derivative
 \begin{equation}
-\label{eq:afterexpansion_bb_Diraceps}
-\begin{split}
-&\{\mathbf{c}_i^\alpha,\mathbf{c}_j^\beta\}_{\alpha \ne \beta} \delta(z-\Delta^\alpha) \delta(w-\Delta^\beta)=-\rho^{\alpha \beta, \beta \alpha}(\Delta^\beta-\Delta^\alpha)
-\mathbf{c}_i^\beta \mathbf{c}_j^\alpha\delta(z-\Delta^\beta) \delta(w-\Delta^\alpha) \\
-&+\Bigl(- \mathbf{c}_j^\alpha \mathbf{c}_i^\beta   \Phi(\Delta^\alpha-\Delta^\beta, x_j-x_i)    - \mathbf{c}_i^\alpha E_1(x_j-x_i)    \mathbf{c}_j^\beta \Bigr) \delta(z-\Delta^\alpha) \delta(w-\Delta^\beta) \\
-&-\{\Delta^\alpha,\Delta^\beta\}_{\alpha \ne \beta} \mathbf{c}_i^\alpha \mathbf{c}_j^\beta \delta'(z-\Delta^\alpha) \delta'(w-\Delta^\beta)\\
-&+\{\Delta^\alpha ,\mathbf{c}_j^\beta\}_{\alpha \ne \beta} \mathbf{c}_i^\alpha \delta'(z-\Delta^\alpha) \delta(w-\Delta^\beta)-\{\Delta^\beta ,\mathbf{c}_i^\alpha\}_{\alpha \ne \beta} \mathbf{c}_j^\beta \delta(z-\Delta^\alpha) \delta'(w-\Delta^\beta) \,,
-\end{split}
+    \tau_i \coloneq \partial_u \log t_i(u) \big|_{u=\Delta^0} = \partial_z \mathbf{a}_i^0(\Delta^0,z) \big|_{z=\Delta^0}
 \end{equation}
-We start by noting that the matrix element $\rho^{\alpha \beta, \beta \alpha}$ exchanges the inhomogeneities inside the Dirac delta function. On the LHS of~\eqref{eq:afterexpansion_bb_Diraceps} we have indeed
-$\delta(z-\Delta^\alpha) \delta(w-\Delta^\beta)$, while the $\rho$ matrix comes multiplied by $\delta(z-\Delta^\beta) \delta(w-\Delta^\alpha)$. The only possibility for the equality above to be satisfied is then $\rho^{\alpha \beta, \beta \alpha}(\Delta^\beta-\Delta^\alpha)=0$, for $\alpha \ne \beta$. From the definitions of $\hat\rho$ and $\check\rho$ in definition~\ref{def:affOsc} we immediately see that such a condition is verified by $\check{\rho}$ and not by $\hat{\rho}$. The reduction to a finite number of degrees of freedom in the presence of inhomogeneities then requires the matrix $\check{\rho}$. From~\eqref{eq:afterexpansion_bb_Diraceps}, we are then forced to set
-\begin{equation}\{\Delta^\alpha,\Delta^\beta\}_{\alpha \ne \beta}=\{\Delta^\alpha ,\mathbf{c}_j^\beta\}_{\alpha \ne \beta}=0\,,
-\end{equation}
-and we get
+to zero. Hence the terms of~\eqref{eq:aa_main_xD1_dyn}, \eqref{eq:ab_main_xD1_dyn} and~\eqref{eq:bb_main_xD1_dyn} containing derivatives with respect to $u$ are mapped to zero. The elements whose images are the finite spin variables are the modes of $\mathbf{c}_i^\alpha(z)$ and the Abel evaluations
 \begin{equation}
-\label{eq:bb_aneb_noDir}
-\{\mathbf{c}_i^\alpha,\mathbf{c}_j^\beta\}_{0 \ne \alpha \ne \beta \ne 0} = \Phi(\Delta^\beta-\Delta^\alpha, x_i-x_j)\, \mathbf{c}_j^\alpha \mathbf{c}_i^\beta + E_1(x_i-x_j)\, \mathbf{c}_i^\alpha \mathbf{c}_j^\beta \,.
+    \mathbf{a}_{i,t}^\alpha \coloneq \int^{+1/2}_{-1/2} dz \, \delta_t(z-\Delta^\alpha) \mathbf{a}_i^\alpha(z), \qquad \pi_t(\mathbf{a}_{i,t}^\alpha) = \mathbf{a}_i^\alpha.
 \end{equation}
+These are elements of the (completed) reduced algebra, because the inhomogeneities are generators of $\mathfrak{S}$.
 
-Now we consider the case $\alpha=\beta$, for which the bracket~\eqref{eq:afterexpansion_bb_Diracepsn} becomes
-\begin{equation}
-\label{eq:bb_with_Dir_alphaeqbeta}
-\begin{split}
-&\{\mathbf{c}_i^\alpha,\mathbf{c}_j^\alpha\} \delta_\epsilon(z-\Delta^\alpha) \delta_\epsilon(w-\Delta^\alpha)= \\
-&+\mathbf{c}_i^\alpha \mathbf{c}_j^\alpha\Bigl(-\check{\rho}^{\alpha \alpha, \alpha \alpha}(z-w)-    \Phi(z-w, x_j-x_i)    -  E_1(x_j-x_i)     \Bigr) \delta_\epsilon(z-\Delta^\alpha) \delta_\epsilon(w-\Delta^\alpha) \\
-&+\{\Delta^\alpha ,\mathbf{c}_j^\alpha\} \mathbf{c}_i^\alpha \delta'_\epsilon(z-\Delta^\alpha) \delta_\epsilon(w-\Delta^\alpha)-\{\Delta^\alpha ,\mathbf{c}_i^\alpha\} \mathbf{c}_j^\alpha \delta_\epsilon(z-\Delta^\alpha) \delta'_\epsilon(w-\Delta^\alpha)
-\end{split}
-\end{equation}
-In such a situation, the matrix $\check{\rho}$ plays the important role of generating derivatives of Dirac delta functions
-in the bracket. Taking both $\Phi(z-w, x_j-x_i)$ and  $\check{\rho}$ in the principal value prescription, we obtain the following result in the $\epsilon \to 0$ limit:
-\begin{equation}
-\begin{split}
-&\lim_{\epsilon \to 0^+} \, \Bigl(-\check{\rho}^{\alpha \alpha, \alpha \alpha}(z-w)-    \Phi(z-w, x_j-x_i)     \Bigr) \delta_\epsilon(z-\Delta^\alpha) \delta_\epsilon(w-\Delta^\alpha) = \\
-&-  
-  E_1(x_j-x_i)    \delta(z-\Delta^\alpha)\delta(w-\Delta^\alpha)+ \left(\delta'(z-\Delta^\alpha) \delta(w-\Delta^\alpha) - \delta(z-\Delta^\alpha) \delta'(w-\Delta^\alpha) \right) \,.
-\end{split}
-\end{equation}
-Without the $\rho$ matrix, the second term on the RHS of the expression above would have had a $1/2$ coefficient.
-We invite the reader to look at Appendix~\todo{[TODO: missing appendix \texttt{app:bb\_bracket\_finite} of the paper]} for a more detailed derivation of the limit.
-From such a limit, we notice that all the derivatives of the Dirac delta functions disappear from~\eqref{eq:bb_with_Dir_alphaeqbeta} if we impose
-\begin{equation}
-\{\Delta^\alpha, \mathbf{c}_j^\alpha \}_{\alpha \ne 0} = -\mathbf{c}_j^\alpha \,.
-\end{equation}
-Then by matching the coefficients of the Dirac delta functions on the LHS and RHS of~\eqref{eq:bb_with_Dir_alphaeqbeta} we obtain
-\begin{equation}
-\label{eq:bb_with_Dir_alphaeqbeta2}
-\{\mathbf{c}_i^\alpha,\mathbf{c}_j^\alpha\}_{\alpha \ne 0} = 
-2 E_1(x_i-x_j)\, \mathbf{c}_i^\alpha \mathbf{c}_j^\alpha      
-\end{equation}
+\begin{remark}
+    In~\eqref{eq:ab_main_xD1_dyn} and~\eqref{eq:bb_main_xD1_dyn}, the operator $L^{\textup{tot}+}(w)$ has to be understood as the boundary value from above, $L^{\textup{tot}+}(w+\I 0) = \gamma Q^{-1} \mathbf{L}(w-\tau) Q$, which is the form in which the $L$-operator enters the definition~\eqref{eq:b_inv_spin} of $\mathbf{c}$. By the momentum map equation, it differs from $\mathbf{L}(w) = L^{\textup{tot}+}(w-\I 0)$ by $2\pi\I \mathbf{a}(w) \mathbf{c}(w)$. With the boundary value from below, the images under $\pi_t$ of the $\mathbf{a}$-$\mathbf{c}$ and $\mathbf{c}$-$\mathbf{c}$ brackets acquire poles at $t = 1$ that do not cancel.
+\end{remark}
 
-Similar results can be obtained for the remaining oscillator brackets and for the cases $\alpha=0$ or $\beta=0$. A complete treatment is reported in Appendix~\todo{[TODO: missing appendix \texttt{app:fin\_dim\_with\_imp} of the paper]}. In the following subsection we summarise the obtained results for the different brackets and index choices.
+\begin{lemma}\label{lemma:abel_sums}
+    \begin{enumerate}[label=(\roman*)]
+        \item If $D^\alpha \neq D^\beta$, then $\delta_t(\Delta^\alpha-\Delta^\beta) \in \mathcal{O}_1$ and $\operatorname{ev}_1 \delta_t(\Delta^\alpha-\Delta^\beta) = 0$.
+        \item For all $n,m \in \Z$, the sum $\sum_{k \in \Z} \operatorname{sgn}(k) t^{|n-k|+|m+k|}$ is a polynomial in $t$ whose value at $t = 1$ is $n-m$. Consequently,
+        \begin{equation}
+            \begin{aligned}
+                &\operatorname{ev}_1 \Big( \operatorname{p.v.} \pi\cot(\pi(z-w)) \, \delta_t(z-\Delta) \delta_t(w-\Delta) \Big) \\
+                &\qquad = -\frac{1}{2} \big( \delta'(z-\Delta) \delta(w-\Delta) - \delta(z-\Delta) \delta'(w-\Delta) \big),
+            \end{aligned}
+        \end{equation}
+        coefficientwise in $\lambda$ and $\mu$, where $\operatorname{p.v.} \pi\cot(\pi z) = \pi\I \sum_{n \geq 1} (\lambda^{-n}-\lambda^n)$.
+    \end{enumerate}
+\end{lemma}
 
+\begin{proof}
+    Part (i) follows from the rational form~\eqref{eq:abel_delta}, whose numerator vanishes at $t = 1$ while the denominator does not. For part (ii), the two geometric tails of the sum cancel up to finitely many terms, and the value at $t = 1$ follows by counting. The coefficient of $\lambda^n \mu^m$ of the product is $-\pi\I \sum_k \operatorname{sgn}(k) t^{|n-k|+|m+k|} D^{-n-m}$, whose value at $t = 1$ is $\pi\I (m-n) D^{-n-m}$, which is the coefficient of the right-hand side.
+\end{proof}
+
+\begin{theorem}\label{thm:abel_localization}
+    Let $F$ and $G$ be any of the generators $\Delta^\alpha$, the modes of $\mathbf{c}_i^\alpha(z)$, and the Abel evaluations $\mathbf{a}_{i,t}^\alpha$, with their Poisson brackets in $(\mathfrak{D} \otimes \mathfrak{S}) \hred L\mathrm{GL}_N$ given by~\eqref{eq:aa_main_xD1_dyn}, \eqref{eq:ab_main_xD1_dyn} and~\eqref{eq:bb_main_xD1_dyn} and by the torus weights $\{ \Delta^\alpha, \mathbf{a}_i^\beta(z) \} = (\delta^{\alpha\beta}-\delta^{\alpha0}) \mathbf{a}_i^\beta(z)$ and $\{ \Delta^\alpha, \mathbf{c}_i^\beta(z) \} = -(\delta^{\alpha\beta}-\delta^{\alpha0}) \mathbf{c}_i^\beta(z)$, and with the kernels in the principal value prescription. Then the coefficients of $\pi_t(\{ F,G \})$ and of $\{ \pi_t(F), \pi_t(G) \}$ lie in $\mathcal{O}_1 \otimes \mathfrak{A}^\textup{ell}$, and
+    \begin{equation}
+        \operatorname{ev}_1 \pi_t(\{ F,G \}) = \operatorname{ev}_1 \{ \pi_t(F), \pi_t(G) \},
+    \end{equation}
+    where the right-hand side is computed with the Poisson brackets~\eqref{eq:oscillator_final_inhom} and~\eqref{eq:Delta_a_b_br} below, which coincide with those of proposition~\ref{prop:ellSpinPoisson}. Consequently, $\pi \coloneq \operatorname{ev}_1 \circ \pi_t$ intertwines the Poisson brackets of these generators, and hence, since $\pi_t$ is a homomorphism of algebras, of all polynomials in them.
+\end{theorem}
+
+The proof consists of a coefficientwise computation, of which we present a representative case. All kernels evaluated at distinct localization points are regular, and products of regularized delta functions at distinct points vanish at $t = 1$ by lemma~\ref{lemma:abel_sums}~(i). Products at coincident points produce, by lemma~\ref{lemma:abel_sums}~(ii), derivatives of delta functions. These match the terms of $\{ \pi_t(F), \pi_t(G) \}$ coming from the dependence of $\delta_t(z-\Delta^\alpha)$ on the dynamical inhomogeneities. Poles at $t = 1$, arising for instance from $\delta_t(0) = \frac{1+t}{1-t}$ at the gauge point $\Delta^0$, cancel between the terms.
+
+As an example, consider the $\mathbf{c}$-$\mathbf{c}$ bracket~\eqref{eq:bb_main_xD1_dyn} for $\alpha,\beta \neq 0$. For $\alpha \neq \beta$, the term containing $\check\rho^{\alpha\beta,\beta\alpha}(z-w) = \pi\I \operatorname{sgn}_{\beta\alpha} \delta(z-w)$ is mapped by $\pi_t$ to a multiple of $\delta(z-w) \delta_t(z-\Delta^\beta) \delta_t(w-\Delta^\alpha)$, which vanishes at $t = 1$ by lemma~\ref{lemma:abel_sums}~(i). With $\hat\rho$ instead of $\check\rho$, this term would be proportional to $\cot(\pi(\Delta^\beta-\Delta^\alpha)) \delta(z-\Delta^\beta) \delta(w-\Delta^\alpha)$, whose support does not match that of the left-hand side, so that the localization requires $\rho = \check\rho$. The remaining terms give $\operatorname{ev}_1 \pi_t(\{ \mathbf{c}_i^\alpha(z), \mathbf{c}_j^\beta(w) \}) = (\Phi(\Delta^\beta-\Delta^\alpha, x_i-x_j) \mathbf{c}_j^\alpha \mathbf{c}_i^\beta + E_1(x_i-x_j) \mathbf{c}_i^\alpha \mathbf{c}_j^\beta) \delta(z-\Delta^\alpha) \delta(w-\Delta^\beta)$. Since $\{ \Delta^\alpha, \mathbf{c}_j^\beta \} = 0$ for $\alpha \neq \beta$, the right-hand side $\operatorname{ev}_1 \{ \mathbf{c}_i^\alpha \delta_t(z-\Delta^\alpha), \mathbf{c}_j^\beta \delta_t(w-\Delta^\beta) \}$ equals $\{ \mathbf{c}_i^\alpha, \mathbf{c}_j^\beta \} \delta(z-\Delta^\alpha) \delta(w-\Delta^\beta)$, in agreement with~\eqref{eq:oscillator_final_inhom}.
+
+For $\alpha = \beta \neq 0$, we write $\Phi(z,u) = \pi\cot(\pi z) + E_1(u) + R(z,u)$ with $R(z,u)$ regular at $z = 0$ and $R(0,u) = 0$. The singular part of~\eqref{eq:bb_main_xD1_dyn} is $-2 \operatorname{p.v.} \pi\cot(\pi(z-w)) \mathbf{c}_i^\alpha(z) \mathbf{c}_j^\alpha(w)$, and by lemma~\ref{lemma:abel_sums}~(ii) we obtain
+\begin{equation}
+    \begin{aligned}
+        \operatorname{ev}_1 \pi_t(\{ \mathbf{c}_i^\alpha(z), \mathbf{c}_j^\alpha(w) \}) ={}& \mathbf{c}_i^\alpha \mathbf{c}_j^\alpha \big( \delta'(z-\Delta^\alpha) \delta(w-\Delta^\alpha) - \delta(z-\Delta^\alpha) \delta'(w-\Delta^\alpha) \big) \\
+        &+ 2 E_1(x_i-x_j) \mathbf{c}_i^\alpha \mathbf{c}_j^\alpha \delta(z-\Delta^\alpha) \delta(w-\Delta^\alpha).
+    \end{aligned}
+\end{equation}
+On the other hand, $\{ \Delta^\alpha, \mathbf{c}_j^\alpha \} = -\mathbf{c}_j^\alpha$ gives $\{ \delta(z-\Delta^\alpha), \mathbf{c}_j^\alpha \} = \delta'(z-\Delta^\alpha) \mathbf{c}_j^\alpha$, so that
+\begin{equation}
+    \begin{aligned}
+        &\operatorname{ev}_1 \{ \mathbf{c}_i^\alpha \delta_t(z-\Delta^\alpha), \mathbf{c}_j^\alpha \delta_t(w-\Delta^\alpha) \} \\
+        &\qquad = \{ \mathbf{c}_i^\alpha, \mathbf{c}_j^\alpha \} \delta(z-\Delta^\alpha) \delta(w-\Delta^\alpha) \\
+        &\qquad\phantom{=}+ \mathbf{c}_i^\alpha \mathbf{c}_j^\alpha \big( \delta'(z-\Delta^\alpha) \delta(w-\Delta^\alpha) - \delta(z-\Delta^\alpha) \delta'(w-\Delta^\alpha) \big).
+    \end{aligned}
+\end{equation}
+The derivatives of delta functions agree, and comparing the remaining terms yields $\{ \mathbf{c}_i^\alpha, \mathbf{c}_j^\alpha \} = 2 E_1(x_i-x_j) \mathbf{c}_i^\alpha \mathbf{c}_j^\alpha$, in agreement with~\eqref{eq:oscillator_final_inhom}.
+
+The remaining cases, including the spin index $0$ at the gauge point $\Delta^0$, are treated in the same way. We have verified theorem~\ref{thm:abel_localization} numerically for $N = 2$ and $\ell = 3$, for all spin indices, particle indices and several Fourier modes, by evaluating the coefficients at $t = e^{-\epsilon}$ and letting $\epsilon \to 0$.
+
+\begin{remark}
+    The Abel regularization is a choice: other ways of splitting the localization point lead to different derivatives of delta functions in the individual brackets of $\mathbf{a}$ and $\mathbf{c}$. For the torus-invariant products $f_{ij}^\alpha(z) = \mathbf{a}_i^\alpha(z) \mathbf{c}_j^\alpha(z)$, however, the singular terms of the source brackets cancel among themselves, and the localization $f_{ij}^\alpha(z) \mapsto \mathbf{a}_i^\alpha \mathbf{c}_j^\alpha \delta(z-\Delta^\alpha)$ intertwines their Poisson brackets independently of the choice of regularization. We have checked this numerically for Abel, Gaussian and one-sided regularizations. In particular, this applies to the $L$-operator $\mathbf{L}(z) = \int dw \, \Phi(z-w-\I 0, x_i-x_j-\eta) \sum_\alpha f_{ij}^\alpha(w)$.
+\end{remark}
 
 \subsubsection{Summary of the results}
 
-After using the representation~\eqref{eq:b_representation}, evaluating the $\mathbf{a}$ oscillators at the inhomogeneities and taking the $\epsilon \to 0^+$ limit, 
-the localized brackets for the invariant oscillators turn out to be 
+Applying $\pi = \operatorname{ev}_1 \circ \pi_t$, the localized brackets for the invariant oscillators turn out to be 
 \begin{equation}
 \label{eq:oscillator_final_inhom}
 \begin{split}
@@ -1584,8 +1569,7 @@ where, with the convention $\Phi(0,u) \coloneq E_1(u)$,
 is the regular part of $L_{ij}^{\textup{tot}+}(z)$ at its pole $z=\Delta^\alpha$.
 As already remarked, the spin indices $\alpha, \beta$ are assumed to be different from zero in the $\mathbf{a}$ oscillators, since $\mathbf{a}_i^0=1$. The brackets above are then always well defined.
 
-The inhomogeneities are dynamical, pairwise distinct modulo $1$,
-and solve
+The inhomogeneities are dynamical and pairwise distinct modulo $1$, and by~\eqref{eq:Delta_osc_br} and~\eqref{eq:D1_ab_comm_main} they satisfy
 \begin{equation}
 \label{eq:Delta_a_b_br}
    \{ \Delta^\alpha, \mathbf{a}_i^\beta \} = (\delta^{\alpha\beta}-\delta^{\alpha0}) \mathbf{a}_i^\beta, \qquad \{ \Delta^\alpha, \mathbf{c}_i^\beta \} = -(\delta^{\alpha\beta}-\delta^{\alpha0}) \mathbf{c}_i^\beta \,, \qquad \{ \Delta^\alpha, \Delta^\beta \}=0 \,.
