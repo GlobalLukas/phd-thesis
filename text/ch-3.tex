@@ -900,7 +900,7 @@ In this subsection, we introduce the Poisson algebras on which we perform our Po
 
 Throughout this section, we use the algebraic language of formal Fourier series instead of functions and distributions on a circle. We write
 \begin{equation}
-    \lambda \coloneq e^{2\pi\I z}, \qquad p \coloneq e^{2\pi\I\tau}, \qquad X_i \coloneq e^{2\pi\I x_i}, \qquad D^\alpha \coloneq e^{2\pi\I\Delta^\alpha},
+    \lambda \coloneq e^{2\pi\I z}, \qquad p \coloneq e^{2\pi\I\tau}, \qquad Q_i \coloneq e^{2\pi\I x_i}, \qquad D^\alpha \coloneq e^{2\pi\I\Delta^\alpha},
 \end{equation}
 and $\mu \coloneq e^{2\pi\I w}$ for a second spectral parameter $w$. A function $f(z)$ on the circle $z \in [-\tfrac{1}{2},\tfrac{1}{2}]$ with $\pm\tfrac{1}{2}$ identified stands for a formal Fourier series $f(z) = \sum_{n \in \Z} f_n \lambda^n$, whose coefficients $f_n$ lie in the relevant algebra, extended by the formal variable $p^{1/2}$. Shifts by multiples of $\tfrac{\tau}{2}$, integration over the circle, and the Dirac delta function are defined by
 \begin{equation}
@@ -1061,10 +1061,10 @@ holds. Explicitly, it reads
 \end{equation}
 On the generic locus, i.e.\ after localizing at suitable non-degeneracy conditions on the spectrum of $A(z)$, we can parametrize $A(z)$ and $B(z)$ as follows
 \begin{equation}\label{eq:D_mathcalL_parameterization}
-    A(z) = T(z-\tfrac{\tau}{2}) X T^{-1}(z+\tfrac{\tau}{2}), \qquad
+    A(z) = T(z-\tfrac{\tau}{2}) Q T^{-1}(z+\tfrac{\tau}{2}), \qquad
     B(z) = T(z-\tfrac{\tau}{2}) L(z) T^{-1}(z-\tfrac{\tau}{2}),
 \end{equation}
-with $X = \operatorname{diag}(X_1,\dots,X_N)$ a constant diagonal matrix, where $X_i = e^{2\pi\I x_i}$. There is a residual gauge symmetry of the parametrization~\eqref{eq:D_mathcalL_parameterization} where we multiply $T(z)$ by a constant invertible diagonal from the right. After choosing an ordering of the eigenvalues of $X$, we may impose the mirabolic normalization
+with $Q = \operatorname{diag}(Q_1,\dots,Q_N)$ a constant diagonal matrix. There is a residual gauge symmetry of the parametrization~\eqref{eq:D_mathcalL_parameterization} where we multiply $T(z)$ by a constant invertible diagonal from the right. After choosing an ordering of the eigenvalues of $Q$, we may impose the mirabolic normalization
 \begin{equation}\label{eq:app_mirabolic_condition_T}
     T(0) e = e, \qquad e =
     \begin{pmatrix}
@@ -1090,18 +1090,18 @@ Therefore, the $\mathbf{L}$-operator
 \end{equation}
 is an invariant under the Poisson action. In terms of the invariant~\eqref{eq:full_inv_L}, the momentum map equation becomes
 \begin{equation}\label{eq:D_mathcalL_parameterization2}
-    \mathbf{L}(u,z+\tfrac{\tau}{2}) - \gamma X^{-1} \mathbf{L}(u,z-\tfrac{\tau}{2}) X = 2\pi\I\gamma t^{-1}(u) T^{-1}(z) a(z) c(z) T(z) X^{-1} L(z-\tfrac{\tau}{2}) X t(u).
+    \mathbf{L}(u,z+\tfrac{\tau}{2}) - \gamma Q^{-1} \mathbf{L}(u,z-\tfrac{\tau}{2}) Q = 2\pi\I\gamma t^{-1}(u) T^{-1}(z) a(z) c(z) T(z) Q^{-1} L(z-\tfrac{\tau}{2}) Q t(u).
 \end{equation}
 We now define the invariant spin variables by
 \begin{align}
     \label{eq:a_inv_spin}
     \mathbf{a}(u,z) &\coloneq t^{-1}(u) T^{-1}(z) a(z) \\
     \label{eq:b_inv_spin}
-    \mathbf{c}(u,z) &\coloneq c(z) T(z) X^{-1} L(z-\tfrac{\tau}{2}) X t(u).
+    \mathbf{c}(u,z) &\coloneq c(z) T(z) Q^{-1} L(z-\tfrac{\tau}{2}) Q t(u).
 \end{align}
 Note that this implies $\mathbf{a}_i^0(u,u) = 1$. Plugging these definitions into the momentum map equation~\eqref{eq:D_mathcalL_parameterization2}, we obtain
 \begin{equation}
-    \mathbf{L}(u,z+\tfrac{\tau}{2}) - \gamma X^{-1} \mathbf{L}(u,z-\tfrac{\tau}{2}) X = 2\pi\I\gamma \mathbf{a}(u,z) \mathbf{c}(u,z)
+    \mathbf{L}(u,z+\tfrac{\tau}{2}) - \gamma Q^{-1} \mathbf{L}(u,z-\tfrac{\tau}{2}) Q = 2\pi\I\gamma \mathbf{a}(u,z) \mathbf{c}(u,z)
 \end{equation}
 To solve this equation, let $\gamma \coloneq e^{2\pi\I \eta}$. The components of the momentum map equation can then be written as
 \begin{equation}\label{eq:mom_map_constr_L_comp}
@@ -1113,11 +1113,11 @@ where we have introduced
 \end{equation}
 To solve the momentum map equation~\eqref{eq:mom_map_constr_L_comp}, we expand $\mathbf{L}_{ij}(u,z) = \sum_{n \in \Z} \mathbf{L}_{ij,n}(u) \lambda^n$ and $f_{ij}(u,z) = \sum_{n \in \Z} f_{ij,n}(u) \lambda^n$ in Fourier modes, for which it becomes
 \begin{equation}
-    \big( p^{n/2} - \gamma X_j X_i^{-1} p^{-n/2} \big) \mathbf{L}_{ij,n}(u) = 2\pi\I\gamma f_{ij,n}(u), \qquad n \in \Z.
+    \big( p^{n/2} - \gamma Q_j Q_i^{-1} p^{-n/2} \big) \mathbf{L}_{ij,n}(u) = 2\pi\I\gamma f_{ij,n}(u), \qquad n \in \Z.
 \end{equation}
-On the generic locus where $\gamma X_j X_i^{-1} \notin p^\Z$, i.e.\ $x_i - x_j - \eta \notin \Z + \tau\Z$, all prefactors are invertible and the solution is unique. The resulting Green's function is the classical Fourier expansion of the Kronecker elliptic function~\eqref{eq:kronecker},
+On the generic locus where $\gamma Q_j Q_i^{-1} \notin p^\Z$, i.e.\ $x_i - x_j - \eta \notin \Z + \tau\Z$, all prefactors are invertible and the solution is unique. The resulting Green's function is the classical Fourier expansion of the Kronecker elliptic function~\eqref{eq:kronecker},
 \begin{equation}\label{eq:eq_for_Green_fun}
-    \Phi(z-\tfrac{\tau}{2}, x_i-x_j-\eta) = 2\pi\I \sum_{n \in \Z} \frac{\lambda^n}{p^{n/2} - \gamma X_j X_i^{-1} p^{-n/2}},
+    \Phi(z-\tfrac{\tau}{2}, x_i-x_j-\eta) = 2\pi\I \sum_{n \in \Z} \frac{\lambda^n}{p^{n/2} - \gamma Q_j Q_i^{-1} p^{-n/2}},
 \end{equation}
 whose coefficients tend to zero $p$-adically as $n \to \pm\infty$. The unique solution to the momentum map equation is thus
 \begin{equation}\label{eq:Loperator_general_sol}
@@ -1153,7 +1153,7 @@ The shift $z \mapsto z+\tfrac{\tau}{2}$ together with a rescaling yields the tot
 \begin{equation}\label{eq:LtotFromRed}
     L_{ij}^{\textup{tot}+}(z) \coloneq \gamma^{-1} \mathbf{L}_{ij}(z+\tfrac{\tau}{2}) = \sum_{\alpha \in \Z_\ell} \Phi(z-\Delta^\alpha, x_i-x_j-\eta) \mathbf{a}_i^\alpha \mathbf{c}_j^\alpha,
 \end{equation}
-in agreement with lemma~\ref{lemma:ellLOp}. In particular, $X_j X_i^{-1} \mathbf{L}_{ij}(w-\tfrac{\tau}{2}) = X_i^{-1} \mathbf{L}_{ij}(w-\tfrac{\tau}{2}) X_j = L_{ij}^{\textup{tot}+}(w)$ by the quasi-periodicity of $\Phi$.
+in agreement with lemma~\ref{lemma:ellLOp}. In particular, $Q_j Q_i^{-1} \mathbf{L}_{ij}(w-\tfrac{\tau}{2}) = Q_i^{-1} \mathbf{L}_{ij}(w-\tfrac{\tau}{2}) Q_j = L_{ij}^{\textup{tot}+}(w)$ by the quasi-periodicity of $\Phi$.
 The rest of this section is dedicated to showing that $\pi$ is a map of Poisson algebras. To achieve this, it will turn out to be essential that the inhomogeneities be dynamical variables, in the sense that they have non-zero Poisson brackets.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -1172,24 +1172,24 @@ In this section, we aim to find the Poisson bracket
 \end{equation}
 To obtain this Poisson bracket, we need to evaluate the variation $\delta T/\delta A$. Let us take the variation of the first equation in~\eqref{eq:D_mathcalL_parameterization}. Defining 
 \begin{equation}
-    U(z) = T^{-1}(z) \delta T(z), \qquad Y(z) = T^{-1}(z-\tfrac{\tau}{2}) \delta A(z) T(z+\tfrac{\tau}{2}),
+    X(z) = T^{-1}(z) \delta T(z), \qquad Y(z) = T^{-1}(z-\tfrac{\tau}{2}) \delta A(z) T(z+\tfrac{\tau}{2}),
 \end{equation}
 we obtain
 \begin{equation}\label{eq:variation_dTD_dA_new}
-    Y_{ij}(z) = U_{ij}(z-\tfrac{\tau}{2}) X_j - X_i U_{ij}(z+\tfrac{\tau}{2}) +\delta_{ij} \delta X_{i}.
+    Y_{ij}(z) = X_{ij}(z-\tfrac{\tau}{2}) Q_j - Q_i X_{ij}(z+\tfrac{\tau}{2}) +\delta_{ij} \delta Q_{i}.
 \end{equation}
 Integrating both sides of this equation over the circle, we obtain
 \begin{equation}
-    \delta X_i = \int^{+1/2}_{-1/2} dz Y_{ii}(z).
+    \delta Q_i = \int^{+1/2}_{-1/2} dz Y_{ii}(z).
 \end{equation}
 Using the quasi-periodicity of the Kronecker elliptic function (see appendix~\ref{app:ellipticFuncs}) one can show that a solution to~\eqref{eq:variation_dTD_dA_new} is given by
 \begin{equation}
-    U_{ij}(z) = \alpha_{i} \delta_{ij} - \int^{+1/2}_{-1/2}\frac{dw}{2\pi\I} \frac{1}{X_i} \Phi(z-w-\tfrac{\tau}{2}, x_i-x_j) Y_{ij}(w).
+    X_{ij}(z) = \alpha_{i} \delta_{ij} - \int^{+1/2}_{-1/2}\frac{dw}{2\pi\I} \frac{1}{Q_i} \Phi(z-w-\tfrac{\tau}{2}, x_i-x_j) Y_{ij}(w).
 \end{equation}
 The constant coefficients $\{\alpha_i\}^N_{i=1}$ are fixed by demanding~\eqref{eq:app_mirabolic_condition_T}, from which we obtain
 \begin{equation}
 \begin{aligned}
-U_{ij}(z) = \frac{1}{2 \pi \I } \int^{+1/2}_{-1/2} \frac{dw}{X_i} \bigg( &\delta_{ij} \sum^N_{k=1} \, \Phi(-w-\tfrac{\tau}{2}, x_i-x_k) Y_{ik}(w) \\
+X_{ij}(z) = \frac{1}{2 \pi \I } \int^{+1/2}_{-1/2} \frac{dw}{Q_i} \bigg( &\delta_{ij} \sum^N_{k=1} \, \Phi(-w-\tfrac{\tau}{2}, x_i-x_k) Y_{ik}(w) \\
 &- \Phi(z-w-\tfrac{\tau}{2}, x_i-x_j) Y_{ij}(w) \bigg) \,.
 \end{aligned}
 \end{equation}
