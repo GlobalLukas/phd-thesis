@@ -222,20 +222,20 @@ of (a certain stable locus of) $T^* V$ by the complexified gauge group $G$. The 
 
 \subsection{Poisson reduction}
 
-Suppose we are handed a Poisson algebra $(\mathfrak{A},\{ -,- \})$, for example the algebra of regular functions on an affine Poisson variety, which we interpret as the algebra of observables of a classical system on which some symmetries act. Following \cite{semenovtianshansky_dressing_1985,alekseev_symplectic_1994}, the action of the symmetry may be formalized by the notion of Poisson--Lie groups:
+Suppose we are handed a Poisson algebra $\mathfrak{A}$, which we interpret as the algebra of observables of a classical system on which some symmetries act. Following \cite{semenovtianshansky_dressing_1985,alekseev_symplectic_1994}, the action of the symmetry may be formalized by the notion of Poisson--Lie groups. All algebraic groups are assumed to be affine and complex, and are in particular smooth by Cartier's theorem.
 
 \begin{definition}
 	\begin{enumerate}[label=(\roman*)]
-		\item A \emph{Poisson--Lie group} $(G,\{ -,- \}_G)$ is an affine algebraic group $G$ whose algebra of regular functions $\mathcal{O}(G)$ carries a Poisson bracket $\{ -,- \}_G$ such that the coproduct $\Delta\colon \mathcal{O}(G) \to \mathcal{O}(G) \otimes \mathcal{O}(G)$ dual to the multiplication is a homomorphism of Poisson algebras, where $\mathcal{O}(G) \otimes \mathcal{O}(G)$ carries the tensor product Poisson bracket. In other words, $\mathcal{O}(G)$ is a commutative \emph{Poisson Hopf algebra}.
+		\item A \emph{Poisson--Lie group} $(G,\{ -,- \}_G)$ is an algebraic group $G$ whose algebra of regular functions $\mathcal{O}(G)$ carries a Poisson bracket $\{ -,- \}_G$ such that the coproduct $\Delta\colon \mathcal{O}(G) \to \mathcal{O}(G) \otimes \mathcal{O}(G)$ dual to the multiplication is a homomorphism of Poisson algebras, where $\mathcal{O}(G) \otimes \mathcal{O}(G)$ carries the tensor product Poisson bracket.
 		\item Any Poisson--Lie group $(G,\{ -,- \}_G)$ defines a \emph{Lie bialgebra} $(\mathfrak{g},\delta)$, where $\mathfrak{g}$ is the Lie algebra of $G$ and $\delta\colon \mathfrak{g} \to \mathfrak{g} \wedge \mathfrak{g}$ is a 1-cocycle called the \emph{cobracket} defined by the differential of the bivector $\{-,-\}_G$ at the identity, equipping $\mathfrak{g}^*$ with the structure of a Lie algebra.
-		\item A connected algebraic group $G^*$ with Lie algebra $\mathfrak{g}^*$, equipped with the Poisson bracket integrating the Lie bialgebra structure on $\mathfrak{g}^*$ dual to $(\mathfrak{g},\delta)$, is called a \emph{dual Poisson--Lie group}.
+		\item The connected algebraic group $G^*$ with Lie algebra $\mathfrak{g}^*$, equipped with the Poisson bracket integrating the Lie bialgebra structure on $\mathfrak{g}^*$ dual to $(\mathfrak{g},\delta)$, is called the \emph{dual Poisson--Lie group}.
 	\end{enumerate}
 \end{definition}
 
 \begin{example}\label{ex:PoissonLieGroup}
 	\begin{enumerate}[label=(\roman*)]
-		\item \label{ex:trivPoissonLieGroup} Every Lie group $G$ becomes a Poisson--Lie group by endowing it with the trivial Poisson bracket $\{ -,- \}_G = 0$. Its dual Poisson--Lie group $G^*$ is the abelian Lie group that comes from exponentiating the abelian group structure on $\mathfrak{g}^*$, meaning $\exp\colon (\mathfrak{g}^*,+) \to (G^*,\cdot)$ is an isomorphism of Lie groups.
-		\item Let $G$ be a Lie group with Lie algebra $\mathfrak{g}$. Given an element $r \in \mathfrak{g} \wedge \mathfrak{g}$ satisfying the modified classical Yang--Baxter equation
+		\item \label{ex:trivPoissonLieGroup} Every algebraic group $G$ becomes a Poisson--Lie group by endowing it with the trivial Poisson bracket $\{ -,- \}_G = 0$. Its dual Poisson--Lie group $G^*$ is the abelian algebraic group that comes from exponentiating the abelian group structure on $\mathfrak{g}^*$, meaning $\exp\colon (\mathfrak{g}^*,+) \to (G^*,\cdot)$ is an isomorphism of Lie groups.
+		\item Let $G$ be an algebraic group with Lie algebra $\mathfrak{g}$. Given an element $r \in \mathfrak{g} \wedge \mathfrak{g}$ satisfying the modified classical Yang--Baxter equation
 		\begin{equation}
 			[r_{12},r_{13}] + [r_{13},r_{23}] + [r_{12},r_{23}] + [s_{12},s_{13}] + [s_{13},s_{23}] + [s_{12},s_{23}] = 0,
 		\end{equation}
@@ -270,7 +270,7 @@ Suppose we are handed a Poisson algebra $(\mathfrak{A},\{ -,- \})$, for example 
 		where $r$ standing to the left or the right indicates that it acts by the infinitesimal action coming from left or right translation on the group.
 		\item \label{ex:GL}Take $G = \mathrm{GL}_N$ and $\mathfrak{g} = \mathfrak{gl}_N$ and let
 		\begin{equation}
-			r = \sum_{i,j=1}^N \operatorname{sign}(i-j) e_{ij} \otimes e_{ji}, \qquad s = \sum_{i,j=1}^N e_{ij} \otimes e_{ji}.
+			r = \sum_{i,j=1}^N \operatorname{sgn}(i-j) e_{ij} \otimes e_{ji}, \qquad s = \sum_{i,j=1}^N e_{ij} \otimes e_{ji}.
 		\end{equation}
 		Then $r$ and $s$ together satisfy the modified classical Yang--Baxter equation. Under the identification $\mathfrak{gl}_N^* \cong \mathfrak{gl}_N$ coming from the trace pairing, we see that $\bar \iota$ becomes the projection onto the upper and lower triangular Borel subalgebras $\mathfrak{b}_\pm$ (sharing the diagonal equally), which integrate to the upper and lower triangular Borel subgroups $B_\pm$ of $\mathrm{GL}_N$. The factorization property becomes the Gauss decomposition of the form
 		\begin{equation}
@@ -289,24 +289,21 @@ Suppose we are handed a Poisson algebra $(\mathfrak{A},\{ -,- \})$, for example 
 			\langle \{\mathcal{M},f\} \star \mathcal{M}^{-1}, \xi \rangle = \rho(\xi) f, \qquad f \in \mathfrak{A}, \, \xi \in \mathfrak{g},
 		\end{equation}
 		where $\mathcal{M}$ denotes the image under $\mu$ of the matrix of coordinate functions of $G^*$ in a faithful representation. Importantly, this definition makes use of the modified product $-\star-$ in the dual Poisson--Lie group $G^*$. In coordinate-free terms, \eqref{eq:momentumMap} states that $\rho(\xi) f = \sum_k \mu(a_k) \{\mu(h_k),f\}$ whenever $\theta_\xi = \sum_k a_k \, dh_k$, with $a_k, h_k \in \mathcal{O}(G^*)$, is the right-invariant $1$-form on $G^*$ whose value at the identity is $\xi \in \mathfrak{g} \cong (\mathfrak{g}^*)^*$.
-		\item Let $I \subseteq \mathcal{O}(G^*)$ be a Poisson ideal, for example the vanishing ideal of the closure of a symplectic leaf of $G^*$. The \emph{Poisson reduction} of a Hamiltonian Poisson--Lie action with momentum map $\mu\colon \mathcal{O}(G^*) \to \mathfrak{A}$ is
+		\item Let $I \subseteq \mathcal{O}(G^*)$ be a Poisson ideal. The \emph{Poisson reduction} of a Hamiltonian Poisson--Lie action with momentum map $\mu\colon \mathcal{O}(G^*) \to \mathfrak{A}$ is
 		\begin{equation}
-			\mathfrak{A} \hred G \coloneq (\mathfrak{A}/\mathfrak{A} \cdot \mu(I))^\mathfrak{g} \coloneq \{ f + \mathfrak{A} \cdot \mu(I) \mid \rho(\xi) f \in \mathfrak{A} \cdot \mu(I) \text{ for all } \xi \in \mathfrak{g} \}
+			\mathfrak{A} \hred G \coloneq (\mathfrak{A}/\mathfrak{A} \cdot \mu(I))^\mathfrak{g}.
 		\end{equation}
-		with the Poisson bracket $\{ f + \mathfrak{A} \cdot \mu(I), g + \mathfrak{A} \cdot \mu(I) \} \coloneq \{ f,g \} + \mathfrak{A} \cdot \mu(I)$.
 	\end{enumerate}
 \end{definition}
 
-Geometrically, if $\mathfrak{A} = \mathcal{O}(M)$ for a Poisson variety $M$ and $I$ is the vanishing ideal of a symplectic leaf $C$ of $G^*$, then, under suitable regularity assumptions, $\mathfrak{A} \hred G$ is the algebra of $G$-invariant functions on $\mathcal{M}^{-1}(C)$, i.e.\ the algebra of functions on the quotient $\mathcal{M}^{-1}(C)/G$ considered in \cite{lu_momentum_1991}. In this thesis, we will only need the case where $C$ is a single point fixed by the dressing action, so that $I$ is the kernel of a character $\chi\colon \mathcal{O}(G^*) \to \C$ with $\chi(\{h,h'\}) = 0$ for all $h,h' \in \mathcal{O}(G^*)$.
-
 \begin{prop}
-	The Poisson reduction $\mathfrak{A} \hred G$ is a well-defined Poisson algebra.
+	Suppose that $I$ is the kernel of a character $\chi\colon \mathcal{O}(G^*) \to \C$ that vanishes on all Poisson brackets. Then the Poisson reduction $\mathfrak{A} \hred G$ is a well-defined Poisson algebra.
 \end{prop}
 
 \begin{proof}
-	Since $G^*$ is an algebraic group, the module of K\"ahler differentials $\Omega^1(G^*)$ is free over $\mathcal{O}(G^*)$ with basis given by the right-invariant forms $\theta_\xi$ for $\xi$ running through a basis of $\mathfrak{g}$. Writing $dh = \sum_\xi c_\xi \theta_\xi$ with $c_\xi \in \mathcal{O}(G^*)$, the momentum map condition gives $\{\mu(h),f\} = \sum_\xi \mu(c_\xi) \rho(\xi) f$ for all $h \in \mathcal{O}(G^*)$. Hence $f + \mathfrak{A} \cdot \mu(I) \in \mathfrak{A} \hred G$ if and only if
+	Since $G^*$ is a smooth algebraic group, the module of K\"ahler differentials $\Omega^1(G^*)$ is free over $\mathcal{O}(G^*)$ with basis given by the right-invariant forms $\theta_\xi$ for $\xi$ running through a basis of $\mathfrak{g}$. Writing $dh = \sum_\xi c_\xi \theta_\xi$ with $c_\xi \in \mathcal{O}(G^*)$, the momentum map condition gives $\{\mu(h),f\} = \sum_\xi \mu(c_\xi) \rho(\xi) f$ for all $h \in \mathcal{O}(G^*)$. Hence $f + \mathfrak{A} \cdot \mu(I) \in \mathfrak{A} \hred G$ if and only if
 	\begin{equation}
-		\{ \mu(h), f \} \in \mathfrak{A} \cdot \mu(I) \qquad \text{for all } h \in \mathcal{O}(G^*).
+		\{ \mu(h), f \} \in \mathfrak{A} \cdot \mu(I).
 	\end{equation}
 	This condition does not depend on the representative $f$: for $a \in \mathfrak{A}$ and $h' \in I$ we have $\{\mu(h),a\mu(h')\} = \{\mu(h),a\} \mu(h') + a \mu(\{h,h'\})$, which lies in $\mathfrak{A} \cdot \mu(I)$ because $I$ is a Poisson ideal and $\mu$ is a homomorphism of Poisson algebras. Next, if $f$ satisfies the condition, then $\{ f, a\mu(h') \} = \{ f,a \} \mu(h') + a \{ f,\mu(h') \} \in \mathfrak{A} \cdot \mu(I)$, so the bracket on $\mathfrak{A} \hred G$ does not depend on the choice of representatives. Finally, if $f$ and $g$ satisfy the condition, then so does $\{f,g\}$, since by the Jacobi identity
 	\begin{equation}
