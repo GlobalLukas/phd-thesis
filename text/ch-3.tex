@@ -871,7 +871,7 @@ This section covers the content of the paper \cite{arutyunov_elliptic_2026-1}\fo
 \end{equation}
 where $\widehat{D}$ is the affine Heisenberg double \cite{arutyunov_elliptic_1997-1} and $\widehat{\Sigma}$ is a suitable affine oscillator manifold, reproduces the same Poisson algebra as the one coming from the elliptic Coulomb branch of the necklace quiver described in section~\ref{sec:ellipticCB}, based on the chronologically earlier paper \cite{arutyunov_elliptic_2026}. Concretely, let $\mathfrak{A}^\textup{ell}$ denote the Poisson algebra of observables of the elliptic spin Ruijsenaars--Schneider model as presented in section~\ref{sec:ellipticCB}. We show that there exists a map of Poisson algebras
 \begin{equation}
-    \pi \colon C^\infty((\widehat{D} \times \widehat{\Sigma}) \hred L\mathrm{GL}_N) \to \mathfrak{A}^\textup{ell}.
+    \pi \colon \mathcal{O}(\widehat{D} \times \widehat{\Sigma}) \hred L\mathrm{GL}_N \to \mathfrak{A}^\textup{ell}.
 \end{equation}
 
 The agreement of the Poisson brackets between the Poisson reduction discussed here and that of the elliptic Coulomb branch discussed in section~\ref{sec:ellipticCB} admits a gauge-theoretic interpretation in terms of the brane construction laid out in section~\ref{sec:branes}. Specifically, the agreement relates two moduli spaces associated with two theories: The (elliptic) Coulomb branch of the 5d $\mathcal N=1$ necklace quiver gauge theory on $\mathbb R^3\times T^2$, with $\ell$ nodes of rank $N$, and the degree zero $\eta$-twisted subspace of the phase space of four-dimensional $\mathrm{PGL}_N$-Chern--Simons theory on $\mathbb R \times S^1\times E$, with $\ell$ line defects extended along $\mathbb R$ and sitting at locations $\{ \Delta^\alpha \}_{\alpha\in\Z_\ell} \subseteq E$. Here $E$ is the elliptic curve with modular parameter $\tau$.
@@ -894,12 +894,24 @@ The moduli space of multiplicative Higgs bundles was identified in \cite{elliott
 
 \subsection{Affine Heisenberg double and oscillator manifolds}\label{sec:AffineHD_osc}
 
-In this subsection, we introduce the Poisson manifolds on which we perform our Poisson reduction. These are the affine Heisenberg double $\widehat{D}$ and the oscillator manifold $\widehat{\Sigma}$, which carry a Poisson action by the loop group $L\mathrm{GL}_N$.
+In this subsection, we introduce the Poisson algebras on which we perform our Poisson reduction. These are the algebras of functions on the affine Heisenberg double $\widehat{D}$ and on the oscillator manifold $\widehat{\Sigma}$, which carry a Poisson action by the loop group $L\mathrm{GL}_N$.
+
+\subsubsection{Conventions}
+
+Throughout this section, we use the algebraic language of formal Fourier series instead of functions and distributions on a circle. We write
+\begin{equation}
+    \lambda \coloneq e^{2\pi\I z}, \qquad p \coloneq e^{2\pi\I\tau}, \qquad X_i \coloneq e^{2\pi\I x_i}, \qquad D^\alpha \coloneq e^{2\pi\I\Delta^\alpha},
+\end{equation}
+and $\mu \coloneq e^{2\pi\I w}$ for a second spectral parameter $w$. A function $f(z)$ on the circle $z \in [-\tfrac{1}{2},\tfrac{1}{2}]$ with $\pm\tfrac{1}{2}$ identified stands for a formal Fourier series $f(z) = \sum_{n \in \Z} f_n \lambda^n$, whose coefficients $f_n$ lie in the relevant algebra, extended by the formal variable $p^{1/2}$. Shifts by multiples of $\tfrac{\tau}{2}$, integration over the circle, and the Dirac delta function are defined by
+\begin{equation}
+    f(z+\tfrac{k\tau}{2}) \coloneq \sum_{n \in \Z} p^{kn/2} f_n \lambda^n, \qquad \int_{-1/2}^{+1/2} dz \, f(z) \coloneq f_0, \qquad \delta(z-w) \coloneq \sum_{n \in \Z} \lambda^n \mu^{-n},
+\end{equation}
+so that $\int_{-1/2}^{+1/2} dw \, \delta(z-w) f(w) = f(z)$. Similarly, the principal value of $\pi\cot(\pi z)$ is the formal series $\operatorname{p.v.} \pi \cot(\pi z) \coloneq \pi\I \sum_{n \geq 1} (\lambda^{-n} - \lambda^n)$. The loop group $L\mathrm{GL}_N \coloneq \mathrm{GL}_N(\C[\lambda^{\pm 1}])$ is the group of polynomial loops, and the matrix-valued generating series $A(z)$, $B(z)$, $a(z)$, $c(z)$ introduced below are polynomial loops as well, so that the Poisson brackets of their Fourier modes are well-defined. The solutions of the momentum map equation constructed below are formal series whose coefficients decay in the $p$-adic topology, so that all products of formal series in this section are convergent sums. We do not make the relevant completions explicit.
 
 \subsubsection{Affine Heisenberg double}
 
 \begin{definition}
-    The \emph{affine Heisenberg double} $\widehat{D}$ is the (infinite-dimensional Fréchet) Poisson manifold whose coordinates are the Fourier modes of two $\mathrm{GL}_N$-valued functions $A(z)$ and $B(z)$ on the circle parametrized by $z\in [-\tfrac12, \tfrac12]$ with $\pm\tfrac{1}{2}$ identified, meaning $A(z)$ and $B(z)$ are periodic. Their Poisson algebra is given by
+    The \emph{affine Heisenberg double} $\widehat{D} \coloneq L\mathrm{GL}_N \times L\mathrm{GL}_N$ is the space of pairs of polynomial loops $A(z)$ and $B(z)$ in $\mathrm{GL}_N$. Its algebra of functions $\mathcal{O}(\widehat{D})$ is generated by the Fourier modes of $A^{\pm 1}(z)$ and $B^{\pm 1}(z)$ and carries the Poisson bracket
     \begin{equation}\label{eq:affineHD}
         \begin{aligned}
             \{ A_1(z), A_2(w) \}
@@ -927,12 +939,12 @@ In this subsection, we introduce the Poisson manifolds on which we perform our P
     \begin{equation}
         \tilde r(z)=r+\pi \cot(\pi z) C, \qquad r = \pi\I \sum_{i,j=1}^N \operatorname{sgn}_{ji} e_{ij} \otimes e_{ji}, \qquad C = \sum_{i,j=1}^N e_{ij} \otimes e_{ji},
     \end{equation}
-    below and above the real line, respectively. Here $\operatorname{sgn}_{ji}$ denotes the sign of $j-i$. We also write $r(z) \coloneq \frac{1}{2}(r_+(z)+r_-(z))$, so that $r_\pm(z) = r(z) \pm \pi\I \delta(z) C$.
+    below and above the real line, respectively, i.e.\ $r_\pm(z) = r \pm \pi\I \big( 1 + 2 \sum_{n \geq 1} \lambda^{\mp n} \big) C$. Here $\operatorname{sgn}_{ji}$ denotes the sign of $j-i$. We also write $r(z) \coloneq \frac{1}{2}(r_+(z)+r_-(z))$, so that $r_\pm(z) = r(z) \pm \pi\I \delta(z) C$.
 \end{definition}
 
 \begin{remark}
     \begin{enumerate}[label=(\roman*)]
-        \item Many statements in this section are formulated in terms of distributions. The algebraically minded reader may think instead in terms of the formal Fourier series defined by these distributions.
+        \item As explained in the conventions above, all statements involving distributions, such as the Dirac delta function and principal values, are identities of formal Fourier series.
         \item The modular parameter $\tau$ plays the role of the central charge in the sense developed in \cite{reshetikhin_central_1990}.
         \item Restricting the left-hand side of \eqref{eq:affineHD} to zero modes and setting to zero all non-zero modes on the right-hand side yields the Poisson structure of the finite-dimensional Heisenberg double used in \cite{arutyunov_hyperbolic_2020}. From a physical point of view, restricting to zero modes corresponds to the Kaluza--Klein reduction.
     \end{enumerate}
@@ -983,7 +995,7 @@ In this subsection, we introduce the Poisson manifolds on which we perform our P
 \label{sec:affine_osc_manifold}
 
 \begin{definition}\label{def:affOsc}
-    The \emph{affine oscillator manifold} $\widehat{\Sigma}$ is the (infinite-dimensional Fréchet) Poisson manifold whose coordinates are the Fourier modes of two matrix-valued functions $a(z)$ and $c(z)$ (respectively $N \times \ell$ and $\ell \times N$ matrices) with components $a_i^\alpha$ and $c_i^\alpha$, where $i=1,\ldots, N$ and $\alpha \in \Z_\ell$. We equip $\widehat{\Sigma}$ with the Poisson bracket
+    The \emph{affine oscillator manifold} $\widehat{\Sigma}$ is the space of pairs of matrix-valued polynomial loops $a(z)$ and $c(z)$ (respectively $N \times \ell$ and $\ell \times N$ matrices) with components $a_i^\alpha$ and $c_i^\alpha$, where $i=1,\ldots, N$ and $\alpha \in \Z_\ell$. We equip its algebra of functions $\mathcal{O}(\widehat{\Sigma})$, generated by the Fourier modes of $a(z)$ and $c(z)$, with the Poisson bracket
     \begin{equation}\label{eq:starting_osc_br}
     \begin{aligned}
     \{a_1(z),a_2(w)\}&=r_\pm(z-w)a_1(z)a_2(w)-a_1(z)a_2(w)\rho_\pm(z-w), \\
@@ -1024,7 +1036,7 @@ In this subsection, we introduce the Poisson manifolds on which we perform our P
 \end{prop}
 
 \begin{remark}
-    After imposing the momentum map equation of the Poisson reduction of the product manifold $\widehat{D} \times \widehat{\Sigma}$, it turns out that the Poisson action of $L\mathrm{GL}_N$ reduces to the simple action
+    After imposing the momentum map equation of the Poisson reduction of $\widehat{D} \times \widehat{\Sigma}$, it turns out that the Poisson action of $L\mathrm{GL}_N$ reduces to the simple action
     \begin{equation}
         a(z) \mapsto h(z) a(z) \qquad c(z) \mapsto c(z) h^{-1}(z).
     \end{equation}
@@ -1033,26 +1045,26 @@ In this subsection, we introduce the Poisson manifolds on which we perform our P
 
 \subsubsection{Solving the momentum map equation}
 
-Recall from section~\ref{sec:HamRed} that the momentum maps take values in the dual Poisson--Lie group $G^*$, which in the present case is given by $\mathrm{GL}_N$ equipped with the Semenov-Tian-Shansky bracket and the $\star$-multiplication defined in equation \eqref{eq:starMult}. Following \cite{flaschka_convexity_1996}, the momentum map for the Poisson action on the product manifold $\widehat{D} \times \widehat{\Sigma}$ is given by the $\star$-product
+Recall from section~\ref{sec:HamRed} that a momentum map is a homomorphism of Poisson algebras out of the algebra of functions on the dual Poisson--Lie group $G^*$, which in the present case is modeled by loops in $\mathrm{GL}_N$ equipped with the Semenov-Tian-Shansky bracket and the $\star$-multiplication defined in equation \eqref{eq:starMult}. We describe a momentum map by the image $\mathcal{M}(z)$ of the matrix of coordinate functions. Following \cite{flaschka_convexity_1996}, the momentum map for the Poisson action on $\mathcal{O}(\widehat{D} \times \widehat{\Sigma})$ is given by the $\star$-product
 \begin{equation}
     \mathcal{M}(z) \coloneq M(z) \star N(z),
 \end{equation}
 where $M(z)$ is the momentum map of the affine Heisenberg double $\widehat{D}$ and $N(z)$ is the inverse of the momentum map $\omega(z)$ of the affine oscillator manifold with respect to the $\star$-product. Here, we take the inverse of $\omega(z)$ to compensate for the opposite sign in equation \eqref{eq:Pois_br_mom_map}.
 
-The momentum map equation of the Poisson reduction of $\widehat{D} \times \widehat{\Sigma}$ at level $\gamma$ is then
+We perform the Poisson reduction with respect to the Poisson ideal $I$ generated by the Fourier modes of the entries of $\mathcal{M}(z) - \gamma$ for a constant $\gamma \in \C^\times$. This is the vanishing ideal of the point $\gamma \cdot 1$, which is a one-point symplectic leaf because the Semenov-Tian-Shansky bracket~\eqref{eq:STSbracket} vanishes at multiples of the identity. In the quotient by $\mathcal{O}(\widehat{D} \times \widehat{\Sigma}) \cdot \mu(I)$, the momentum map equation
 \begin{equation}
     \mathcal{M}(z) = \gamma \qquad \Leftrightarrow \qquad M(z) = \gamma \omega(z).
 \end{equation}
-Explicitly, the momentum map equation becomes
+holds. Explicitly, it reads
 \begin{equation}\label{eq:mom_map1eq}
     B(z+\tfrac{\tau}{2}) A^{-1}(z-\tfrac{\tau}{2}) B^{-1}(z-\tfrac{\tau}{2}) A(z-\tfrac{\tau}{2}) = \gamma (1 + 2\pi\I a(z) c(z)).
 \end{equation}
-On the generic locus of the phase space, we can parameterise $A(z)$ and $B(z)$ as follows
+On the generic locus, i.e.\ after localizing at suitable non-degeneracy conditions on the spectrum of $A(z)$, we can parametrize $A(z)$ and $B(z)$ as follows
 \begin{equation}\label{eq:D_mathcalL_parameterization}
-    A(z) = T(z-\tfrac{\tau}{2}) Q T^{-1}(z+\tfrac{\tau}{2}), \qquad
+    A(z) = T(z-\tfrac{\tau}{2}) X T^{-1}(z+\tfrac{\tau}{2}), \qquad
     B(z) = T(z-\tfrac{\tau}{2}) L(z) T^{-1}(z-\tfrac{\tau}{2}),
 \end{equation}
-with $Q$ a constant diagonal matrix. There is a residual gauge symmetry of the parametrization~\eqref{eq:D_mathcalL_parameterization} where we multiply $T(z)$ by a constant invertible diagonal from the right. After choosing an ordering of the eigenvalues of $Q$, we may impose the mirabolic normalization
+with $X = \operatorname{diag}(X_1,\dots,X_N)$ a constant diagonal matrix, where $X_i = e^{2\pi\I x_i}$. There is a residual gauge symmetry of the parametrization~\eqref{eq:D_mathcalL_parameterization} where we multiply $T(z)$ by a constant invertible diagonal from the right. After choosing an ordering of the eigenvalues of $X$, we may impose the mirabolic normalization
 \begin{equation}\label{eq:app_mirabolic_condition_T}
     T(0) e = e, \qquad e =
     \begin{pmatrix}
@@ -1078,20 +1090,20 @@ Therefore, the $\mathbf{L}$-operator
 \end{equation}
 is an invariant under the Poisson action. In terms of the invariant~\eqref{eq:full_inv_L}, the momentum map equation becomes
 \begin{equation}\label{eq:D_mathcalL_parameterization2}
-    \mathbf{L}(u,z+\tfrac{\tau}{2}) - \gamma Q^{-1} \mathbf{L}(u,z-\tfrac{\tau}{2}) Q = 2\pi\I\gamma t^{-1}(u) T^{-1}(z) a(z) c(z) T(z) Q^{-1} L(z-\tfrac{\tau}{2}) Q t(u).
+    \mathbf{L}(u,z+\tfrac{\tau}{2}) - \gamma X^{-1} \mathbf{L}(u,z-\tfrac{\tau}{2}) X = 2\pi\I\gamma t^{-1}(u) T^{-1}(z) a(z) c(z) T(z) X^{-1} L(z-\tfrac{\tau}{2}) X t(u).
 \end{equation}
 We now define the invariant spin variables by
 \begin{align}
     \label{eq:a_inv_spin}
     \mathbf{a}(u,z) &\coloneq t^{-1}(u) T^{-1}(z) a(z) \\
     \label{eq:b_inv_spin}
-    \mathbf{c}(u,z) &\coloneq c(z) T(z) Q^{-1} L(z-\tfrac{\tau}{2}) Q t(u).
+    \mathbf{c}(u,z) &\coloneq c(z) T(z) X^{-1} L(z-\tfrac{\tau}{2}) X t(u).
 \end{align}
 Note that this implies $\mathbf{a}_i^0(u,u) = 1$. Plugging these definitions into the momentum map equation~\eqref{eq:D_mathcalL_parameterization2}, we obtain
 \begin{equation}
-    \mathbf{L}(u,z+\tfrac{\tau}{2}) - \gamma Q^{-1} \mathbf{L}(u,z-\tfrac{\tau}{2}) Q = 2\pi\I\gamma \mathbf{a}(u,z) \mathbf{c}(u,z)
+    \mathbf{L}(u,z+\tfrac{\tau}{2}) - \gamma X^{-1} \mathbf{L}(u,z-\tfrac{\tau}{2}) X = 2\pi\I\gamma \mathbf{a}(u,z) \mathbf{c}(u,z)
 \end{equation}
-To solve this equation, let $Q_i \coloneq e^{2\pi\I x_i}$ and $\gamma \coloneq e^{2\pi\I \eta}$. The components of the momentum map equation can then be written as
+To solve this equation, let $\gamma \coloneq e^{2\pi\I \eta}$. The components of the momentum map equation can then be written as
 \begin{equation}\label{eq:mom_map_constr_L_comp}
     \mathbf{L}_{ij}(u,z+\tfrac{\tau}{2}) - e^{-2\pi\I (x_i-x_j - \eta)} \mathbf{L}_{ij}(u, z-\tfrac{\tau}{2}) = 2\pi\I\gamma f_{ij}(u,z),
 \end{equation}
@@ -1099,14 +1111,19 @@ where we have introduced
 \begin{equation}
     f_{ij}(u,z) \coloneq \sum_{\rho \in \Z_\ell} \mathbf{a}_i^\rho(u,z) \mathbf{c}_j^\rho(u,z).
 \end{equation}
-To solve the momentum map equation~\eqref{eq:mom_map_constr_L_comp} we notice that the Kronecker elliptic function~\eqref{eq:kronecker} satisfies the following distributional identity:
+To solve the momentum map equation~\eqref{eq:mom_map_constr_L_comp}, we expand $\mathbf{L}_{ij}(u,z) = \sum_{n \in \Z} \mathbf{L}_{ij,n}(u) \lambda^n$ and $f_{ij}(u,z) = \sum_{n \in \Z} f_{ij,n}(u) \lambda^n$ in Fourier modes, for which it becomes
+\begin{equation}
+    \big( p^{n/2} - \gamma X_j X_i^{-1} p^{-n/2} \big) \mathbf{L}_{ij,n}(u) = 2\pi\I\gamma f_{ij,n}(u), \qquad n \in \Z.
+\end{equation}
+On the generic locus where $\gamma X_j X_i^{-1} \notin p^\Z$, i.e.\ $x_i - x_j - \eta \notin \Z + \tau\Z$, all prefactors are invertible and the solution is unique. The resulting Green's function is the classical Fourier expansion of the Kronecker elliptic function~\eqref{eq:kronecker},
 \begin{equation}\label{eq:eq_for_Green_fun}
-    \Phi(z-\I 0, x_i-x_j - \eta) - \Phi(z-\tau+\I 0, x_i-x_j - \eta) e^{-2\pi\I (x_i-x_j - \eta)} = 2\pi\I\delta(z).
+    \Phi(z-\tfrac{\tau}{2}, x_i-x_j-\eta) = 2\pi\I \sum_{n \in \Z} \frac{\lambda^n}{p^{n/2} - \gamma X_j X_i^{-1} p^{-n/2}},
 \end{equation}
-The general solution to the momentum map equation is thus
+whose coefficients tend to zero $p$-adically as $n \to \pm\infty$. The unique solution to the momentum map equation is thus
 \begin{equation}\label{eq:Loperator_general_sol}
-    \mathbf{L}_{ij}(u,z) = \gamma \int^{+1/2}_{-1/2} dw \Phi(z-w-\tfrac{\tau}{2}, x_i-x_j - \eta) f_{ij}(u, w).
+    \mathbf{L}_{ij}(u,z) = \gamma \int^{+1/2}_{-1/2} dw \Phi(z-w-\tfrac{\tau}{2}, x_i-x_j - \eta) f_{ij}(u, w),
 \end{equation}
+where the integral extracts the constant term in $\mu = e^{2\pi\I w}$.
 In the case where we evaluate the first argument of the invariant functions at a common point $u=\Delta^0$, we abbreviate the invariants as follows
 \begin{equation}
 \label{eq:gauge_a}
@@ -1122,13 +1139,13 @@ which then satisfy
 While we have found a general solution to the momentum map equation, the reduced phase space still carries spectral-parameter-dependent spin variables $\mathbf{a}(z)$ and $\mathbf{c}(z)$ whose Fourier modes provide infinitely many a priori independent dynamical variables. In contrast, the spin Ruijsenaars--Schneider models introduced by Krichever and Zabrodin in~\cite{krichever_spin_1995} have a finite number of degrees of freedom ($2N\ell$ to be exact). The precise relation may be stated via the map
 \begin{equation}
     \begin{aligned}
-        \pi \colon C^\infty((\widehat{D} \times \widehat{\Sigma}) \hred L\mathrm{GL}_N) &\to \mathfrak{A}^\textup{ell} \\
+        \pi \colon \mathcal{O}(\widehat{D} \times \widehat{\Sigma}) \hred L\mathrm{GL}_N &\to \mathfrak{A}^\textup{ell} \\
         x_i &\mapsto x_i, \\
-        \mathbf{c}_i^\alpha(z) &\mapsto \mathbf{c}_i^\alpha \delta(z-\Delta^\alpha), \\
+        \mathbf{c}_i^\alpha(z) &\mapsto \mathbf{c}_i^\alpha \delta(z-\Delta^\alpha) = \mathbf{c}_i^\alpha \sum_{n \in \Z} \lambda^n (D^\alpha)^{-n}, \\
         \mathbf{a}_i^\alpha(z) &\mapsto \mathbf{a}_i^\alpha.
     \end{aligned}
 \end{equation}
-The parameters $\{\Delta^\alpha \}_{\alpha \in \Z_\ell}$ are called \emph{inhomogeneities}. Imposing this representation on the solution to the momentum map~\eqref{eq:Loperator_general_sol2} yields
+The parameters $\{\Delta^\alpha \}_{\alpha \in \Z_\ell}$ are called \emph{inhomogeneities}. Imposing this representation on the solution to the momentum map~\eqref{eq:Loperator_general_sol2} and using~\eqref{eq:eq_for_Green_fun} with $\lambda$ replaced by $\lambda/D^\alpha$ yields
 \begin{equation}\label{eq:Loperator_specific_sol}
     \mathbf{L}_{ij}(z) = \gamma \sum_\alpha \Phi(z-\Delta^\alpha-\tfrac{\tau}{2}, x_i-x_j - \eta) \mathbf{a}_i^\alpha \mathbf{c}_j^\alpha.
 \end{equation}
@@ -1136,7 +1153,7 @@ The shift $z \mapsto z+\tfrac{\tau}{2}$ together with a rescaling yields the tot
 \begin{equation}\label{eq:LtotFromRed}
     L_{ij}^{\textup{tot}+}(z) \coloneq \gamma^{-1} \mathbf{L}_{ij}(z+\tfrac{\tau}{2}) = \sum_{\alpha \in \Z_\ell} \Phi(z-\Delta^\alpha, x_i-x_j-\eta) \mathbf{a}_i^\alpha \mathbf{c}_j^\alpha,
 \end{equation}
-in agreement with lemma~\ref{lemma:ellLOp}. In particular, $Q_j Q_i^{-1} \mathbf{L}_{ij}(w-\tfrac{\tau}{2}) = Q_i^{-1} \mathbf{L}_{ij}(w-\tfrac{\tau}{2}) Q_j = L_{ij}^{\textup{tot}+}(w)$ by the quasi-periodicity of $\Phi$.
+in agreement with lemma~\ref{lemma:ellLOp}. In particular, $X_j X_i^{-1} \mathbf{L}_{ij}(w-\tfrac{\tau}{2}) = X_i^{-1} \mathbf{L}_{ij}(w-\tfrac{\tau}{2}) X_j = L_{ij}^{\textup{tot}+}(w)$ by the quasi-periodicity of $\Phi$.
 The rest of this section is dedicated to showing that $\pi$ is a map of Poisson algebras. To achieve this, it will turn out to be essential that the inhomogeneities be dynamical variables, in the sense that they have non-zero Poisson brackets.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -1155,24 +1172,24 @@ In this section, we aim to find the Poisson bracket
 \end{equation}
 To obtain this Poisson bracket, we need to evaluate the variation $\delta T/\delta A$. Let us take the variation of the first equation in~\eqref{eq:D_mathcalL_parameterization}. Defining 
 \begin{equation}
-    X(z) = T^{-1}(z) \delta T(z), \qquad Y(z) = T^{-1}(z-\tfrac{\tau}{2}) \delta A(z) T(z+\tfrac{\tau}{2}),
+    U(z) = T^{-1}(z) \delta T(z), \qquad Y(z) = T^{-1}(z-\tfrac{\tau}{2}) \delta A(z) T(z+\tfrac{\tau}{2}),
 \end{equation}
 we obtain
 \begin{equation}\label{eq:variation_dTD_dA_new}
-    Y_{ij}(z) = X_{ij}(z-\tfrac{\tau}{2}) Q_j - Q_i X_{ij}(z+\tfrac{\tau}{2}) +\delta_{ij} \delta Q_{i}.
+    Y_{ij}(z) = U_{ij}(z-\tfrac{\tau}{2}) X_j - X_i U_{ij}(z+\tfrac{\tau}{2}) +\delta_{ij} \delta X_{i}.
 \end{equation}
 Integrating both sides of this equation over the circle, we obtain
 \begin{equation}
-    \delta Q_i = \int^{+1/2}_{-1/2} dz Y_{ii}(z).
+    \delta X_i = \int^{+1/2}_{-1/2} dz Y_{ii}(z).
 \end{equation}
 Using the quasi-periodicity of the Kronecker elliptic function (see appendix~\ref{app:ellipticFuncs}) one can show that a solution to~\eqref{eq:variation_dTD_dA_new} is given by
 \begin{equation}
-    X_{ij}(z) = \alpha_{i} \delta_{ij} - \int^{+1/2}_{-1/2}\frac{dw}{2\pi\I} \frac{1}{Q_i} \Phi(z-w-\tfrac{\tau}{2}, x_i-x_j) Y_{ij}(w).
+    U_{ij}(z) = \alpha_{i} \delta_{ij} - \int^{+1/2}_{-1/2}\frac{dw}{2\pi\I} \frac{1}{X_i} \Phi(z-w-\tfrac{\tau}{2}, x_i-x_j) Y_{ij}(w).
 \end{equation}
 The constant coefficients $\{\alpha_i\}^N_{i=1}$ are fixed by demanding~\eqref{eq:app_mirabolic_condition_T}, from which we obtain
 \begin{equation}
 \begin{aligned}
-X_{ij}(z) = \frac{1}{2 \pi \I } \int^{+1/2}_{-1/2} \frac{dw}{Q_i} \bigg( &\delta_{ij} \sum^N_{k=1} \, \Phi(-w-\tfrac{\tau}{2}, x_i-x_k) Y_{ik}(w) \\
+U_{ij}(z) = \frac{1}{2 \pi \I } \int^{+1/2}_{-1/2} \frac{dw}{X_i} \bigg( &\delta_{ij} \sum^N_{k=1} \, \Phi(-w-\tfrac{\tau}{2}, x_i-x_k) Y_{ik}(w) \\
 &- \Phi(z-w-\tfrac{\tau}{2}, x_i-x_j) Y_{ij}(w) \bigg) \,.
 \end{aligned}
 \end{equation}
