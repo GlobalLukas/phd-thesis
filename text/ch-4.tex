@@ -79,7 +79,7 @@ and we check that they satisfy the relations of the classical limit of the affin
 
 \subsection{$L$-operator algebra}\label{sec:ratLOpAlg}
 
-Our goal is to exhibit ${}^\textup{ab} \mathfrak{C}$ as the Poisson algebra of the rational spin RS model. To make such a connection, it is useful to have an $L$-operator algebra at our disposal.
+Our goal is to exhibit ${}^\textup{ab} \mathfrak{C}$ as the Poisson algebra of the rational spin Ruijsenaars--Schneider model. To make such a connection, it is useful to have an $L$-operator algebra at our disposal.
 
 \begin{definition}
     Introduce the one-site $L$-operators $L^{\alpha\to\alpha+1}$ and $L^{\alpha+1\leftarrow\alpha}$, which are $N \times N$-matrices with coefficients
@@ -106,7 +106,7 @@ Our goal is to exhibit ${}^\textup{ab} \mathfrak{C}$ as the Poisson algebra of t
     \begin{equation}
         (L^{\alpha\to\alpha+1})^{-1} = P^{\alpha+1} L^{\alpha+1\leftarrow\alpha} (P^\alpha)^{-1}.
     \end{equation}
-    This follows from the inversion formula for the Cauchy matrix $\big[ 1/(\varphi_i^\alpha-\varphi_j^{\alpha+1}-m^{\alpha\to\alpha+1}) \big]_{ij}$.
+    This follows from the inversion formula for the Cauchy matrix $( 1/(\varphi_i^\alpha-\varphi_j^{\alpha+1}-m^{\alpha\to\alpha+1}) )_{ij}$.
 \end{remark}
 
 \begin{prop}
@@ -127,7 +127,7 @@ Our goal is to exhibit ${}^\textup{ab} \mathfrak{C}$ as the Poisson algebra of t
 \begin{corollary}
     The total $L$-operators satisfy
     \begin{equation}
-        \{ L_1^{\textup{tot}\pm}, L_2^{\textup{tot}\pm} \} = \pm \big( r^0 L_1^{\textup{tot}\pm} L_2^{\textup{tot}\pm} - L_1^{\textup{tot}\pm} L_2^{\textup{tot}\pm} \underline r^0 + L_1^{\textup{tot}\pm} \bar r_{21}^0 L_2^{\textup{tot}\pm} - L_2^{\textup{tot}\pm} \bar r^0 L_1^{\textup{tot}\pm} \big),
+        \{ L_1^{\textup{tot}\pm}, L_2^{\textup{tot}\pm} \} = \pm ( r^0 L_1^{\textup{tot}\pm} L_2^{\textup{tot}\pm} - L_1^{\textup{tot}\pm} L_2^{\textup{tot}\pm} \underline r^0 + L_1^{\textup{tot}\pm} \bar r_{21}^0 L_2^{\textup{tot}\pm} - L_2^{\textup{tot}\pm} \bar r^0 L_1^{\textup{tot}\pm} ),
     \end{equation}
     which reproduces the Poisson bracket of the Lax matrix from \cite{arutyunov_hamiltonian_1998}.
 \end{corollary}
@@ -321,7 +321,7 @@ which yields the result.
 \end{proof}
 
 \begin{remark}
-    Due to the constraint $a_i^0 = 1$, the ``physical'' spin degrees of freedom of the rational spin RS model are actually restricted to $a^\alpha,c^\alpha$ for $\alpha > 0$. We note that they form a quadratic Poisson algebra.
+    Due to the constraint $a_i^0 = 1$, the ``physical'' spin degrees of freedom of the rational spin Ruijsenaars--Schneider model are actually restricted to $a^\alpha,c^\alpha$ for $\alpha > 0$. We note that they form a quadratic Poisson algebra.
 \end{remark}
 
 \begin{corollary}
@@ -424,14 +424,14 @@ where we use the following $r$-matrices, which differ from those of \cite{arutyu
 \begin{align}\label{eq:hypMat}
     r^\alpha &\coloneq \sum_{i \neq j} \frac{1}{Q_i^\alpha-Q_j^\alpha} (e_{ii}-e_{ij}) \otimes (Q_j^\alpha e_{jj} - Q_i^\alpha e_{ji}),
     \\
-    \bar r^\alpha &\coloneq \frac{1}{2} + \sum_{i \neq j} \frac{Q_j^\alpha}{Q_i^\alpha-Q_j^\alpha} (e_{ii}-e_{ij}) \otimes e_{jj},
+    \bar r^\alpha &\coloneq \sum_{i \neq j} \frac{Q_j^\alpha}{Q_i^\alpha-Q_j^\alpha} (e_{ii}-e_{ij}) \otimes e_{jj} + \frac{1}{2},
     \\[4pt]
     \underline r^\alpha &\coloneq \sum_{i \neq j} \frac{Q_i^\alpha}{Q_i^\alpha-Q_j^\alpha} (e_{ij} \otimes e_{ji} - e_{ii} \otimes e_{jj})
 \end{align}
 \end{prop}
 
 \begin{remark}
-    The $r$-matrices $r^\alpha,\underline r^\alpha$ are not anti-symmetric, but satisfy
+    The $r$-matrices $r^\alpha$ and $\underline r^\alpha$ are not antisymmetric, but satisfy
     \begin{equation}
         r^\alpha + r_{21}^\alpha = C - 1, \qquad \underline r^\alpha + \underline r_{21}^\alpha = C - 1,
     \end{equation}
@@ -455,7 +455,7 @@ where we use the following $r$-matrices, which differ from those of \cite{arutyu
 \end{proof}
 
 \begin{corollary}
-    For each choice of sign, the Hamiltonians $H^\pm[n] \coloneq \Tr (L^{\textup{tot}\pm})^n$ are mutually Poisson commuting.
+    The Hamiltonians $H^\pm[n] \coloneq \Tr (L^{\textup{tot}\pm})^n$ are mutually Poisson commuting.
 \end{corollary}
 
 \begin{prop}
@@ -554,7 +554,7 @@ The time evolution under the Hamiltonian $H \coloneq (t^{-1}-1) H^+[1]$ reproduc
         \{ c_i^\alpha,c_j^\beta \} ={}& \tfrac{1}{2} (1-\delta_{ij}) \frac{Q_i^0+Q_j^0}{Q_i^0-Q_j^0} (c_i^\alpha c_j^\beta + c_j^\alpha c_i^\beta) + \tfrac{1}{2} \operatorname{sgn}(\alpha-\beta) c_j^\alpha c_i^\beta + \tfrac{1}{2} (\delta^{0\beta}-\delta^{0\alpha}) c_i^\alpha c_j^\beta \\
         &- \delta^{0\beta} c_i^\alpha \tilde L_{ij}^{\textup{tot}+} + \delta^{0\alpha} c_j^\beta \tilde L_{ji}^{\textup{tot}+}, \nonumber
     \end{align}
-    for $\alpha,\beta \neq 0$ in the bracket of $a$ with $a$ and $\alpha \neq 0$ in the bracket of $a$ with $c$ (recall $a^0 = e$), where $\operatorname{sgn}(0) \coloneq 0$ and
+    where the bracket of $a^0 = e$ is understood to be zero and
     \begin{equation}
         \tilde L_{ij}^{\textup{tot}+} = \frac{\sum_{\rho\in\Z_\ell} a_i^\rho c_j^\rho}{1-t Q_j^0/Q_i^0}.
     \end{equation}
@@ -591,27 +591,34 @@ The time evolution under the Hamiltonian $H \coloneq (t^{-1}-1) H^+[1]$ reproduc
 \end{proof}
 
 \begin{remark}
-    We again have the constraint $a_i^0 = 1$, which restricts the ``physical'' spin degrees of freedom of the hyperbolic spin RS model to $a^\alpha,c^\alpha$ for $\alpha > 0$ and notice that they form a quadratic Poisson algebra.
+    We again have the constraint $a_i^0 = 1$, which restricts the ``physical'' spin degrees of freedom of the hyperbolic spin Ruijsenaars--Schneider model to $a^\alpha,c^\alpha$ for $\alpha > 0$ and notice that their Poisson brackets are quadratic.
 \end{remark}
 
 \begin{corollary}
     \def\a{\alpha}
     \def\b{\beta}
-    \def\sgn{\rm sgn}
-    The rescaling and relabeling $\hat a_i^{\ell-1-\alpha} \coloneq a_i^\alpha/\sum_\rho a_i^\rho, \hat c_i^{\ell-1-\alpha} \coloneq c_i^\alpha \sum_\rho a_i^\rho, \hat{ \tilde{L}}_{ij}^{\textup{tot}+} \coloneq \frac{\sum_{\rho \in \Z_\ell} \hat a_i^\rho \hat c_j^\rho}{Q_i^0/(t Q_j^0)-1}$ reproduces the Poisson brackets from \cite{arutyunov_hyperbolic_2020, fairon_compatible_2026}:
+    The rescaling and relabeling
+    \begin{equation}
+        \begin{aligned}
+            \hat a_i^{\ell-1-\alpha} \coloneq \frac{a_i^\alpha}{\sum_{\rho \in \Z_\ell} a_i^\rho}, \qquad
+            \hat c_i^{\ell-1-\alpha} \coloneq c_i^\alpha \sum_{\rho \in \Z_\ell} a_i^\rho, \qquad
+            \hat{ \tilde{L}}_{ij}^{\textup{tot}+} \coloneq \frac{\sum_{\rho \in \Z_\ell} \hat a_i^\rho \hat c_j^\rho}{Q_i^0/(t Q_j^0)-1}
+        \end{aligned}
+    \end{equation}
+    reproduces the Poisson brackets from \cite{arutyunov_hyperbolic_2020, fairon_compatible_2026}:
     \begin{align}
             \{ Q_i^0, \hat a_j^\alpha \} ={}& 0, \qquad \{ Q_i^0, \hat c_j^\alpha \} = \delta_{ij} Q_i^0 \hat c_j^\alpha, \nonumber \\[4pt]
             \{\hat{a}_i^{\a},\hat{a}_j^{\b} \}
-            ={}&-(1-\delta_{ij})\frac{1}{2}\frac{Q_i^0+Q_j^0}{Q_i^0-Q_j^0}(\hat{a}_i^{\a}-\hat{a}_j^{\a})(\hat{a}_i^{\b}-\hat{a}_j^{\b})-\frac{\sgn(\beta-\a)}{2}\hat{a}_j^{\a}\hat{a}_i^{\b} \nonumber \\
-            &-\sum_{\rho=0}^{\ell-1}\frac{\sgn(\a-\rho)}{2}\hat{a}_j^{\a}\hat{a}_j^{\b}\hat{a}_i^{\rho}+\sum_{\rho=0}^{\ell-1}\frac{\sgn(\b-\rho)}{2}\hat{a}_i^{\a}\hat{a}_i^{\b}\hat{a}_j^{\rho}
-            -\sum_{\mu,\nu=0}^{\ell-1}\frac{\sgn(\mu-\nu)}{2}\hat{a}_i^{\mu}\hat{a}_j^{\nu} \hat{a}_i^{\a}\hat{a}_j^{\b}\, , \nonumber \\
+            ={}&-(1-\delta_{ij})\frac{1}{2}\frac{Q_i^0+Q_j^0}{Q_i^0-Q_j^0}(\hat{a}_i^{\a}-\hat{a}_j^{\a})(\hat{a}_i^{\b}-\hat{a}_j^{\b})-\frac{\operatorname{sgn}(\beta-\a)}{2}\hat{a}_j^{\a}\hat{a}_i^{\b} \nonumber \\
+            &-\sum_{\rho=0}^{\ell-1}\frac{\operatorname{sgn}(\a-\rho)}{2}\hat{a}_j^{\a}\hat{a}_j^{\b}\hat{a}_i^{\rho}+\sum_{\rho=0}^{\ell-1}\frac{\operatorname{sgn}(\b-\rho)}{2}\hat{a}_i^{\a}\hat{a}_i^{\b}\hat{a}_j^{\rho}
+            -\sum_{\mu,\nu=0}^{\ell-1}\frac{\operatorname{sgn}(\mu-\nu)}{2}\hat{a}_i^{\mu}\hat{a}_j^{\nu} \hat{a}_i^{\a}\hat{a}_j^{\b}\, , \nonumber \\
             \{\hat{a}_i^{\a},\hat{c}_j^{\b} \}={}&\hat{a}_i^{\a} \hat{ \tilde{L}}_{ij}^{\textup{tot}+}-(1-\delta_{ij})\frac{1}{2}\frac{Q_i^0+Q_j^0}{Q_i^0-Q_j^0}(\hat{a}_i^{\a}-\hat{a}_j^{\a})\hat{c}_j^{\b}+\hat{a}_i^{\a}\sum_{\rho=0}^{\beta-1}\hat{a}_i^{\rho}\hat{c}_j^{\rho}+\frac{1}{2}\hat{a}_i^{\a}\hat{a}_i^{\b}\hat{c}_j^{\b} \nonumber \\
             &-\delta_{\a\b}\bigg(\hat{ \tilde{L}}_{ij}^{\textup{tot}+}+\frac{1}{2}\hat{a}_i^{\a}\hat{c}_j^{\b}+\sum_{\rho=0}^{\beta-1}\hat{a}_i^{\rho}\hat{c}_j^{\rho}\bigg)
-            +\sum_{\rho=0}^{\ell-1}\frac{\sgn(\a-\rho)}{2}\hat{c}_{j}^{\b}\hat{a}_j^{\a}\hat{a}_i^{\rho}
-            +\sum_{\mu,\nu=0}^{\ell-1}\frac{\sgn(\mu-\nu)}{2}\hat{a}_i^{\mu}\hat{a}_j^{\nu}\hat{a}_i^{\a}\hat{c}_j^{\b}\, , \nonumber \\
-            \{\hat{c}_i^{\a},\hat{c}_j^{\b} \}={}&\frac{1}{2}(1-\delta_{ij})\frac{Q_i^0+Q_j^0}{Q_i^0-Q_j^0}(\hat{c}_i^{\a}\hat{c}_j^{\b}+\hat{c}_j^{\a}\hat{c}_i^{\b})-\hat{c}_i^{\a} \hat{ \tilde{L}}_{ij}^{\textup{tot}+}+\hat{c}_j^{\b} \hat{ \tilde{L}}_{ji}^{\textup{tot}+}+\frac{\sgn(\b-\a)}{2}\hat{c}_j^{\a}\hat{c}_i^{\b} \nonumber \\
+            +\sum_{\rho=0}^{\ell-1}\frac{\operatorname{sgn}(\a-\rho)}{2}\hat{c}_{j}^{\b}\hat{a}_j^{\a}\hat{a}_i^{\rho}
+            +\sum_{\mu,\nu=0}^{\ell-1}\frac{\operatorname{sgn}(\mu-\nu)}{2}\hat{a}_i^{\mu}\hat{a}_j^{\nu}\hat{a}_i^{\a}\hat{c}_j^{\b}\, , \nonumber \\
+            \{\hat{c}_i^{\a},\hat{c}_j^{\b} \}={}&\frac{1}{2}(1-\delta_{ij})\frac{Q_i^0+Q_j^0}{Q_i^0-Q_j^0}(\hat{c}_i^{\a}\hat{c}_j^{\b}+\hat{c}_j^{\a}\hat{c}_i^{\b})-\hat{c}_i^{\a} \hat{ \tilde{L}}_{ij}^{\textup{tot}+}+\hat{c}_j^{\b} \hat{ \tilde{L}}_{ji}^{\textup{tot}+}+\frac{\operatorname{sgn}(\b-\a)}{2}\hat{c}_j^{\a}\hat{c}_i^{\b} \nonumber \\
             &-\hat{c}_i^{\a}\sum_{\rho=0}^{\b-1}\hat{a}_i^{\rho}\hat{c}_j^{\rho}+\hat{c}_j^{\b}\sum_{\rho=0}^{\a-1}\hat{a}_j^{\rho}\hat{c}_i^{\rho}
-            -\sum_{\mu,\nu=0}^{\ell-1}\frac{\sgn(\mu-\nu)}{2}\hat{a}_i^{\mu}\hat{a}_j^{\nu} \hat{c}_i^{\a}\hat{c}_j^{\b}+\frac{1}{2}\hat{a}_j^{\a}\hat{c}_i^{\a}\hat{c}_j^{\b}-\frac{1}{2}\hat{a}_i^{\b}\hat{c}_{i}^{\a}\hat{c}_j^{\b}\, .
+            -\sum_{\mu,\nu=0}^{\ell-1}\frac{\operatorname{sgn}(\mu-\nu)}{2}\hat{a}_i^{\mu}\hat{a}_j^{\nu} \hat{c}_i^{\a}\hat{c}_j^{\b}+\frac{1}{2}\hat{a}_j^{\a}\hat{c}_i^{\a}\hat{c}_j^{\b}-\frac{1}{2}\hat{a}_i^{\b}\hat{c}_{i}^{\a}\hat{c}_j^{\b}\, .
     \end{align}
 \end{corollary}
 
@@ -625,7 +632,7 @@ In this section, we give supplementary Poisson brackets of certain variables int
 \begin{equation}
     S_i^{\alpha\beta} \coloneq c_i^\alpha a_i^\beta, \qquad f_{ij} \coloneq \sum_{\rho\in\Z_\ell} a_i^\rho c_j^\rho.
 \end{equation}
-The variables $S_i^{\alpha\beta}$ were dubbed \emph{quantum current} in \cite{arutyunov_quantized_2026} due to the form of their quantum commutation relations, which are similar to the commutation relations of the quantum current defined in \cite{reshetikhin_central_1990}. The variables $f_{ij}$ are the \emph{collective spin variables}. They Poisson-commute with $Q_i^0$ according to
+The variables $S_i^{\alpha\beta}$ were dubbed \emph{quantum current} in subsection~\ref{subsection:quantumCurrent} \cite{arutyunov_quantized_2026} due to the form of their quantum commutation relations, which are similar to the commutation relations of the quantum current defined in \cite{reshetikhin_central_1990}. The variables $f_{ij}$ are the \emph{collective spin variables}. They Poisson-commute with $Q_i^0$ according to
 \begin{eqnarray}
     \{ Q_i^0,S_j^{\alpha\beta} \} = \delta_{ij} Q_i^0 S_j^{\alpha\beta}, \qquad \{ Q_i^0,f_{jk} \} = \delta_{ik} Q_i^0 f_{jk}.
 \end{eqnarray}
@@ -670,11 +677,9 @@ We now present the Poisson brackets of the quantum current and collective spin v
 
 This section exploits the fact that the abelianized $K$-theoretic Coulomb branch algebra of the necklace quiver is the Poisson algebra of observables of the hyperbolic spin Ruijsenaars--Schneider model to quantize said model using the quantized abelianized $K$-theoretic Coulomb branch algebra. We begin by quantizing the $L$-operator algebra of the classical case.
 
-\subsection{The $L$-operator algebra}\label{sec:LOpAlgebra}
+\subsection{$L$-operator algebra}\label{sec:LOpAlgebra}
 
-The main tool for obtaining the classical hyperbolic spin RS model from the $K$-theoretic Coulomb branch algebra is the $L$-operator algebra introduced in \cite{arutyunov_spin_2026}.
-In this section 
-we quantize this algebra. As in the classical case, we label the $L$-operators by the arrows of the necklace quiver, read in either direction. To every arrow $\alpha \to \alpha+1$ in the necklace quiver, we associate the two $L$-operators $L^{\alpha\to\alpha+1}$ and $L^{\alpha+1\leftarrow\alpha}$, which are $N \times N$ matrices with coefficients
+The main tool for obtaining the classical hyperbolic spin Ruijsenaars--Schneider model from the $K$-theoretic Coulomb branch algebra is the $L$-operator algebra introduced in the preceding section. In this section we quantize this algebra. As in the classical case, we label the $L$-operators by the arrows of the necklace quiver. To every arrow $\alpha \to \alpha+1$ in the necklace quiver, we associate the two $L$-operators $L^{\alpha\to\alpha+1}$ and $L^{\alpha+1\leftarrow\alpha}$, which are $N \times N$ matrices with coefficients
 \begin{align}
     L_{ij}^{\alpha\to\alpha+1} &\coloneq \frac{q^{-1/2}}{Q_i^\alpha/(\mu^{\alpha\to\alpha+1} Q_j^{\alpha+1})-1} u_j^{\alpha+1,-}, \label{eq:LmOp} \\
     L_{ij}^{\alpha+1\leftarrow\alpha} &\coloneq \frac{q^{1/2}}{1-Q_i^{\alpha+1}/(\mu^{\alpha+1\leftarrow\alpha} Q_j^\alpha)} u_j^{\alpha+}, \label{eq:LpOp}
@@ -803,7 +808,7 @@ The commutation relations \eqref{eq:totalAlg} of the total $L$-operator coincide
 \begin{equation}\label{eq:traceFormula}
     H^\pm[n] \coloneq \Tr_{12} P_{12}^{t_2} L_1^{\textup{tot}\pm} (\bar R_{21}^{00}(q^{\pm})^{t_2} R_{12}^{00}(q^{\pm})^{t_2} L_1^{\textup{tot}\pm})^{n-1},
 \end{equation}
-where $P = \sum_{i,j=1}^N e_{ij} \otimes e_{ji}$ and the superscript $t_2$ denotes transposition in the auxiliary space $2$. In particular, we have $H^+[1] = \Tr L^{\textup{tot}+}$, which coincides with the defining Hamiltonian of the hyperbolic spin RS model introduced in \cite{arutyunov_spin_2026} and generates at the classical level the equations of motion found by Krichever and Zabrodin \cite{krichever_spin_1995}. We remark that in terms of the 4d $\mathcal{N}=2$ necklace quiver gauge theory, the Hamiltonian $H^+[1]$ corresponds to the 't Hooft line which has charge $\square$ under all gauge nodes \cite{maruyoshi_wilsont_2021}.
+where $P = \sum_{i,j=1}^N e_{ij} \otimes e_{ji}$ and the superscript $t_2$ denotes transposition in the auxiliary space $2$. In particular, we have $H^+[1] = \Tr L^{\textup{tot}+}$, which coincides with the defining Hamiltonian of the hyperbolic spin Ruijsenaars--Schneider model introduced in \cite{arutyunov_spin_2026} and generates at the classical level the equations of motion found by Krichever and Zabrodin \cite{krichever_spin_1995}. We remark that in terms of the 4d $\mathcal{N}=2$ necklace quiver gauge theory, the Hamiltonian $H^+[1]$ corresponds to the 't Hooft line which has charge $\square$ under all gauge nodes \cite{maruyoshi_wilsont_2021}.
 
 The Hamiltonians \eqref{eq:traceFormula} can be rewritten in terms of the generalized Macdonald operators
 \begin{equation}\label{eq:macdonald}
@@ -826,7 +831,7 @@ where we make use of the $q$-numbers $[n]_q = \sum_{k=0}^{n-1} q^k$. This sugges
 \begin{equation}\label{eq:spectralCurve}
     : {\det(q^{\pm\ell/2} L^{\textup{tot}\pm}+z)} : \, = \sum_{n=0}^N z^{N-n} S^\pm[n],
 \end{equation}
-where $::$ means that the $P_i^\alpha$ are normal ordered to the right of the $Q_i^\alpha$. Note that introducing a spectral parameter dependence in $L^{\textup{tot}\pm}$ would turn equation \eqref{eq:spectralCurve} into the quantum spectral curve of the hyperbolic spin RS model. Figure~\ref{fig:paths} illustrates the sum-over-paths interpretation of the Hamiltonians $S^\pm[n]$.
+where $::$ means that the $P_i^\alpha$ are understood to stand to the right of the $Q_i^\alpha$. Note that introducing a spectral parameter dependence in $L^{\textup{tot}\pm}$ would turn equation \eqref{eq:spectralCurve} into the quantum spectral curve of the hyperbolic spin Ruijsenaars--Schneider model. Figure~\ref{fig:paths} illustrates the sum-over-paths interpretation of the Hamiltonians $S^\pm[n]$.
 
 \begin{figure}[h]
     \centering
@@ -925,7 +930,7 @@ and the boost generator $\mathbf{B}$ more generally satisfies
 \begin{equation}
     [H^\pm[n],\mathbf{B}] = \pm n \log(q) H^\pm[n], \qquad [S^\pm[n],\mathbf{B}] = \pm n \log(q) S^\pm[n].
 \end{equation}
-This repeats the known pattern of the spinless trigonometric RS model.
+This repeats the known pattern of the spinless trigonometric Ruijsenaars--Schneider model.
 
 \subsection{Quantum loop algebra}\label{sec:quantumLoopAlg}
 
@@ -973,8 +978,8 @@ as well as the RTT relations
 where we have used the standard unitary trigonometric $R$-matrix for $\mathfrak{gl}_\ell$:
 \begin{equation}\label{eq:trigRMat}
     \begin{aligned}
-        R(u) ={}& \frac{1}{q^{-1/2}-q^{1/2} u} \bigg( (q^{1/2}-q^{-1/2} u) \sum_\alpha e^{\alpha\alpha} \otimes e^{\alpha\alpha} + (1-u) \sum_{\alpha\neq\beta} e^{\alpha\alpha} \otimes e^{\beta\beta} \\
-        &+ (q^{1/2}-q^{-1/2}) \Big( \sum_{\alpha>\beta} e^{\alpha\beta} \otimes e^{\beta\alpha} + u \sum_{\alpha<\beta} e^{\alpha\beta} \otimes e^{\beta\alpha} \Big) \bigg).
+        R(u) ={}& \frac{q-u}{1-qu} \sum_\alpha e^{\alpha\alpha} \otimes e^{\alpha\alpha} + \frac{q^{1/2}(1-u)}{1-qu} \sum_{\alpha\neq\beta} e^{\alpha\alpha} \otimes e^{\beta\beta} \\
+        &+ \frac{q-1}{1-qu} \sum_{\alpha>\beta} e^{\alpha\beta} \otimes e^{\beta\alpha} + \frac{(q-1)u}{1-qu} \sum_{\alpha<\beta} e^{\alpha\beta} \otimes e^{\beta\alpha}.
     \end{aligned}
 \end{equation}
 The isomorphism between the Drinfeld--Jimbo and the RTT presentation is explicitly given in \cite{finkelberg_shifted_2019} for the case of $U_q(\mathfrak{gl}_\ell)$ and has a natural generalization for the case of the quantum loop algebra $U_q(\dot{\mathfrak{gl}}_\ell)$. Compared to \emph{loc.\ cit.}, we use the transposed generator matrices, which is why $R_{12}(v/u)$ instead of $R_{12}(u/v)$ appears in \eqref{eq:RTT} and $T^+[0]$ is lower triangular.
@@ -1056,7 +1061,7 @@ with $\Delta = \sum_{i=1}^N e_i^t \otimes e_i$.
 
 The commutation relations \eqref{eq:spinRel1}--\eqref{eq:spinRel2} show how the spin variables commute given definite spin states $\alpha,\beta$. Physically, however, it makes more intuitive sense to ask how the spin variables of two given particles $i,j$ interchange. This question indeed has a nice answer in the case of the physical spin vectors $c_i$, where we observe a simple exchange relation:
 \begin{equation}\label{eq:spinExchange}
-    c_i^a c_i^b = R^{ab}(-1) c_i^b c_i^a, \qquad c_i^a c_j^b = R^{ab}(Q_j^0/Q_i^0) c_j^b c_i^a, \qquad (i \neq j)
+    c_i^1 c_i^2 = R^{12}(-1) c_i^2 c_i^1, \qquad c_i^1 c_j^2 = R^{12}(Q_j^0/Q_i^0) c_j^2 c_i^1, \qquad (i \neq j)
 \end{equation}
 with $R(u)$ the standard trigonometric $R$-matrix \eqref{eq:trigRMat} for $\mathfrak{gl}_{\ell-1}$. However, a similar formula for the physical spin covectors $a_i$ is not available, repeating the pattern remarked upon in remark \ref{rem:FZAlg} in the rational degeneration.
 
@@ -1227,7 +1232,7 @@ we find $\sigma_{\boldsymbol{\beta}}(\varphi_{\boldsymbol{\alpha}}(Q)) = \delta_
     \begin{equation}
         \check R_{12}(z) = F(z^{-1})^{-1} P_{12} F(z).
     \end{equation}
-    This Drinfeld twist therefore turns the particle exchange operators $s_{ij} P_{ij}$ into the particle exchange operators $s_{ij} \check R_{ij}(X_j/X_i)$. We conjecture that our Hamiltonians $S_\textup{red}^\pm[n]$ acting on the physical state space reproduce the spin Macdonald operators of \cite{cherednik_induced_1994,uglov_trigonometric_1995,lamers_spinruijsenaars_2022} after this twist.
+    This Drinfeld twist therefore turns the particle exchange operators $s_{ij} P_{ij}$ into the particle exchange operators $s_{ij} \check R_{ij}(X_j/X_i)$. We conjecture that our Hamiltonians $S_\textup{red}^\pm[n]$ acting on the physical state space reproduce the spin Macdonald operators of \cite{cherednik_induced_1994,uglov_trigonometric_1995,lamers_spinruijsenaars_2022} after this twist. The conjecture holds in the cases $N=2$ and $\ell=1,2,3,4$.
 \end{remark}
 
 \section{Elliptic spin Ruijsenaars--Schneider model from 5d $\mathcal{N}=1$ gauge theory}\label{sec:ellipticCB}
@@ -1248,14 +1253,13 @@ In the elliptic case, the $L$-operators acquire a spectral parameter $z \in \C$.
     For integers $\alpha \leq \beta$, with node labels read modulo $\ell$, we write $L^{\alpha\to\beta}(z) \coloneq L^{\alpha\to\alpha+1}(z) \cdots L^{\beta-1\to\beta}(z)$ and $L^{\beta\leftarrow\alpha}(z) \coloneq L^{\beta\leftarrow\beta-1}(z) \cdots L^{\alpha+1\leftarrow\alpha}(z)$.
 \end{definition}
 
-The $L$-operator $L^{\alpha\to\alpha+1}(z)$ transports an excitation from the node $\alpha+1$ to the node $\alpha$, so that the monodromy matrix $L^{0\to\ell}(z)$ corresponds to transport around the necklace. In order to state the commutation relations of the $L$-operators, we introduce the following $R$-matrices depending on $\hbar$, which we set equal to the identity whenever $\alpha \neq \beta$:
+The $L$-operator $L^{\alpha\to\alpha+1}(z)$ transports an excitation from the node $\alpha+1$ to the node $\alpha$, so that the monodromy matrix $L^{0\to\ell}(z)$ corresponds to transport around the necklace. In order to state the commutation relations of the $L$-operators, we introduce the $R$-matrices $R^{\alpha\beta}(z,w;\hbar)$, $\bar R^{\alpha\beta}(z;\hbar)$, and $\underline R^{\alpha\beta}(z;\hbar)$, which we set equal to the identity whenever $\alpha \neq \beta$ and otherwise are given by
 \begin{align}
-    R^{\alpha\alpha}(z,w;\hbar) \coloneq{}& \frac{1}{\Phi(z-w,\hbar)} \sum_{i,j=1}^N \big( \Phi(\hbar,\varphi_{ij}^\alpha) e_{ii} \otimes e_{jj} + \Phi(z-w,\varphi_{ij}^\alpha) e_{ij} \otimes e_{ji} \\ &\hspace{4em} - \Phi(z,\varphi_{ij}^\alpha) e_{ij} \otimes e_{jj} + \Phi(w-\hbar,\varphi_{ij}^\alpha) e_{jj} \otimes e_{ij} \big), \nonumber \\
-    \bar R^{\alpha\alpha}(z;\hbar) \coloneq{}& \theta(\hbar) \Big( \sum_{i \neq j} \Phi(\hbar,\varphi_{ij}^\alpha-\hbar) e_{ii} \otimes e_{jj} - \sum_{i,j=1}^N \Phi(z,\varphi_{ij}^\alpha-\hbar) e_{ij} \otimes e_{jj} \Big), \\
-    \underline R^{\alpha\alpha}(z;\hbar) \coloneq{}& \sum_{i=1}^N e_{ii} \otimes e_{ii} + \frac{1}{\Phi(z,\hbar)} \sum_{i \neq j} \big( \Phi(\hbar,\varphi_{ji}^\alpha) e_{ii} \otimes e_{jj} + \Phi(z,\varphi_{ij}^\alpha) e_{ij} \otimes e_{ji} \big),
+    R^{\alpha\alpha}(z,w;\hbar) \coloneq{}& \sum_{i,j=1}^N \bigg( \frac{\Phi(\hbar,\varphi_i^\alpha-\varphi_j^\alpha)}{\Phi(z-w,\hbar)} e_{ii} \otimes e_{jj} + \frac{\Phi(z-w,\varphi_i^\alpha-\varphi_j^\alpha)}{\Phi(z-w,\hbar)} e_{ij} \otimes e_{ji} \\ &\hspace{4em} - \frac{\Phi(z,\varphi_i^\alpha-\varphi_j^\alpha)}{\Phi(z-w,\hbar)} e_{ij} \otimes e_{jj} + \frac{\Phi(w-\hbar,\varphi_i^\alpha-\varphi_j^\alpha)}{\Phi(z-w,\hbar)} e_{jj} \otimes e_{ij} \bigg), \nonumber \\
+    \bar R^{\alpha\alpha}(z;\hbar) \coloneq{}& \sum_{i \neq j} \theta(\hbar) \Phi(\hbar,\varphi_{ij}^\alpha-\hbar) e_{ii} \otimes e_{jj} - \sum_{i,j=1}^N \theta(\hbar) \Phi(z,\varphi_{ij}^\alpha-\hbar) e_{ij} \otimes e_{jj}, \\
+    \underline R^{\alpha\alpha}(z;\hbar) \coloneq{}& \sum_{i=1}^N e_{ii} \otimes e_{ii} + \sum_{i \neq j} \bigg( \frac{\Phi(\hbar,\varphi_j^\alpha - \varphi_i^\alpha)}{\Phi(z,\hbar)} e_{ii} \otimes e_{jj} + \frac{\Phi(z,\varphi_i^\alpha-\varphi_j^\alpha)}{\Phi(z,\hbar)} e_{ij} \otimes e_{ji} \bigg),
 \end{align}
-where $\varphi_{ij}^\alpha \coloneq \varphi_i^\alpha-\varphi_j^\alpha$ and $\Phi(z,0) = E_1(z)$ as in appendix~\ref{app:ellipticFuncs}.
-The $R$-matrix $\underline R^{\alpha\beta}(z;\hbar)$ is Felder's elliptic dynamical $R$-matrix \cite{felder_conformal_1994}, and $\bar R^{\alpha\beta}(z;\hbar)$ is a face-vertex type transformation relating it to $R^{\alpha\beta}(z,w;\hbar)$ via
+where $\Phi(z,0) = E_1(z)$ as in appendix~\ref{app:ellipticFuncs}. The $R$-matrix $\underline R^{\alpha\beta}(z;\hbar)$ is Felder's elliptic dynamical $R$-matrix \cite{felder_conformal_1994}, and $\bar R^{\alpha\beta}(z;\hbar)$ is a face-vertex type transformation relating it to $R^{\alpha\beta}(z,w;\hbar)$ via
 \begin{equation}
     R^{\alpha\beta}(z,w;\hbar) = \bar R^{\alpha\beta}(z;\hbar) \underline R^{\alpha\beta}(z-w;\hbar) \bar R_{21}^{\beta\alpha}(w;\hbar)^{-1}.
 \end{equation}
@@ -1296,14 +1300,14 @@ More generally, the transfer matrices belong to families of Hamiltonians $S^\pm[
 \begin{equation}\label{eq:ellQsc}
     : {\det(L^{\textup{tot}\pm}(z)+\zeta)} : \, = \sum_{n=0}^N \zeta^{N-n} S^\pm[n](z),
 \end{equation}
-where $::$ means that the $P_i^\alpha$ are normal ordered to the right of the $\varphi_i^\alpha$, and the inhomogeneities $\Delta^{\alpha\rightleftarrows\alpha\pm1}$ are understood to stand to the left of all shift operators.
+where $::$ means that the $P_i^\alpha$ are understood to stand to the right of the $\varphi_i^\alpha$.
 
 \begin{prop}
     The coefficients of the quantum spectral curve \eqref{eq:ellQsc} are given by
     \begin{equation}\label{eq:ellMacdonald}
         \begin{aligned}
-            S^\pm[n](z) ={}& \sum_{\substack{I_0,\dots,I_{\ell-1} \subseteq \{ 1,\dots,N \} \\ |I_\alpha|=n}} \prod_{\alpha \in \Z_\ell} \frac{\theta(z-\Sigma_{I,\pm}^\alpha)}{\theta(z-\Delta^{\alpha\rightleftarrows\alpha\pm1})} \\
-            &\times \prod_{\alpha \in \Z_\ell} \frac{\prod_{i \in I_\alpha,k \notin I_{\alpha\mp1}} \theta(\varphi_i^\alpha-\varphi_k^{\alpha\mp1}+m^{\alpha\mp1\rightleftarrows\alpha})}{\prod_{i \in I_\alpha,k \notin I_\alpha} \theta(\varphi_i^\alpha-\varphi_k^\alpha)} \prod_{\alpha \in \Z_\ell} \prod_{i \in I_\alpha} (P_i^\alpha)^{\mp1},
+            S^\pm[n](z) ={} \sum_{\substack{I_0,\dots,I_{\ell-1} \subseteq \{ 1,\dots,N \} \\ |I_\alpha|=n}} &\prod_{\alpha \in \Z_\ell} \frac{\theta(z-\Sigma_{I,\pm}^\alpha)}{\theta(z-\Delta^{\alpha\rightleftarrows\alpha\pm1})} \\
+            \times &\prod_{\alpha \in \Z_\ell} \frac{\prod_{i \in I_\alpha,k \notin I_{\alpha\mp1}} \theta(\varphi_i^\alpha-\varphi_k^{\alpha\mp1}+m^{\alpha\mp1\rightleftarrows\alpha})}{\prod_{i \in I_\alpha,k \notin I_\alpha} \theta(\varphi_i^\alpha-\varphi_k^\alpha)} \prod_{\alpha \in \Z_\ell} \prod_{i \in I_\alpha} (P_i^\alpha)^{\mp1},
         \end{aligned}
     \end{equation}
     where
@@ -1313,21 +1317,21 @@ where $::$ means that the $P_i^\alpha$ are normal ordered to the right of the $\
 \end{prop}
 
 \begin{remark}
-    For $\ell=1$, $S^\pm[n](z)$ reduces to the Hamiltonians of the elliptic spinless RS model.
+    In the spinless case $\ell=1$, the Hamiltonians $S^\pm[n](z)$ indeed reduce to the known Hamiltonians of the elliptic spinless Ruijsenaars--Schneider model.
 \end{remark}
 
 \subsection{Equations of motion}\label{sec:ellEoms}
 
-In this section, we abbreviate $\Delta^\alpha \coloneq \Delta^{\alpha\to\alpha+1}$ and $\Delta^{\alpha\beta} \coloneq \Delta^\alpha - \Delta^\beta$, and we let $\eta \coloneq \sum_{\alpha \in \Z_\ell} m^{\alpha\to\alpha+1}$. Passing to the classical limit, we introduce
+We henceforth pass to the classical limit $\hbar \to 0$ and consider the resulting Poisson algebra. We furthermore abbreviate $\Delta^\alpha \coloneq \Delta^{\alpha\to\alpha+1}$ and $\Delta^{\alpha\beta} \coloneq \Delta^\alpha - \Delta^\beta$, and we let $\eta \coloneq \sum_{\alpha \in \Z_\ell} m^{\alpha\to\alpha+1}$. Introduce
 \begin{equation}
-    x_i \coloneq \varphi_i^0, \qquad a_i^\alpha \coloneq e_i^t L^{0\to\alpha}(\Delta^\alpha) e, \qquad c_i^\alpha \coloneq u^{\alpha+1,-} L^{\alpha+1\to\ell}(\Delta^\alpha) e_i,
+    x_i \coloneq \varphi_i^0, \qquad a^\alpha \coloneq L^{0\to\alpha}(\Delta^\alpha) e, \qquad c^\alpha \coloneq u^{\alpha+1,-} L^{\alpha+1\to\ell}(\Delta^\alpha),
 \end{equation}
-for $\alpha = 0,\dots,\ell-1$, where $e_i$ denotes the $i$th standard basis vector and $e \coloneq (1,\dots,1)^t$. Note that $a_i^0 = 1$. We further write $f_{ij}^\alpha \coloneq a_i^\alpha c_j^\alpha$ and $x_{ij} \coloneq x_i - x_j$.
+for $\alpha = 0,\dots,\ell-1$. Note again that $a^0 = e$. We further write $f_{ij}^\alpha \coloneq a_i^\alpha c_j^\alpha$.
 
 \begin{lemma}\label{lemma:ellLOp}
     The total $L$-operator can be written as
     \begin{equation}
-        L_{ij}^{\textup{tot}+}(z) = \sum_{\alpha \in \Z_\ell} \Phi(z-\Delta^\alpha,x_{ij}-\eta) f_{ij}^\alpha.
+        L_{ij}^{\textup{tot}+}(z) = \sum_{\alpha \in \Z_\ell} \Phi(z-\Delta^\alpha,x_i - x_j - \eta) f_{ij}^\alpha.
     \end{equation}
 \end{lemma}
 
@@ -1342,9 +1346,9 @@ for $\alpha = 0,\dots,\ell-1$, where $e_i$ denotes the $i$th standard basis vect
             \dot x_i
             ={}& -\sum_{\rho \in \Z_\ell} f_{ii}^\rho, \\
             \dot a_i^\alpha
-            ={}& \sum_{j=1}^N \sum_{\rho\in \Z_\ell} (V(\Delta^{0\rho},x_{ij}) f_{ij}^\rho a_i^\alpha - V(\Delta^{\alpha\rho},x_{ij}) f_{ij}^\rho a_j^\alpha), \\
+            ={}& \sum_{j=1}^N \sum_{\rho\in \Z_\ell} (V(\Delta^{0\rho},x_i - x_j) f_{ij}^\rho a_i^\alpha - V(\Delta^{\alpha\rho},x_i - x_j) f_{ij}^\rho a_j^\alpha), \\
             \dot c_i^\alpha
-            ={}& \sum_{j=1}^N \sum_{\rho\in \Z_\ell} (V(\Delta^{\alpha\rho},x_{ji}) f_{ji}^\rho c_j^\alpha - V(\Delta^{0\rho},x_{ij}) f_{ij}^\rho c_i^\alpha),
+            ={}& \sum_{j=1}^N \sum_{\rho\in \Z_\ell} (V(\Delta^{\alpha\rho},x_j - x_i) f_{ji}^\rho c_j^\alpha - V(\Delta^{0\rho},x_i - x_j) f_{ij}^\rho c_i^\alpha),
         \end{aligned}
     \end{equation}
     with the potential $V(z,w) \coloneq \Phi(z,w) - \Phi(z,w-\eta)$.
@@ -1362,8 +1366,8 @@ for $\alpha = 0,\dots,\ell-1$, where $e_i$ denotes the $i$th standard basis vect
     where
     \begin{equation}
         \begin{aligned}
-            M(z) ={}& {-\sum_{i=1}^N} \sum_{\alpha \in \Z_\ell} E_1(z-\Delta^\alpha) f_{ii}^\alpha e_{ii} + \sum_{i,j=1}^N \sum_{\alpha \in \Z_\ell} V(\Delta^{0\alpha},x_{ij}) f_{ij}^\alpha e_{ii} \\
-            &- \sum_{i \neq j} \sum_{\alpha \in \Z_\ell} \Phi(z-\Delta^\alpha,x_{ij}) f_{ij}^\alpha e_{ij}.
+            M(z) ={}& {-\sum_{i=1}^N} \sum_{\alpha \in \Z_\ell} E_1(z-\Delta^\alpha) f_{ii}^\alpha e_{ii} + \sum_{i,j=1}^N \sum_{\alpha \in \Z_\ell} V(\Delta^{0\alpha},x_i - x_j) f_{ij}^\alpha e_{ii} \\
+            &- \sum_{i \neq j} \sum_{\alpha \in \Z_\ell} \Phi(z-\Delta^\alpha,x_i - x_j) f_{ij}^\alpha e_{ij}.
         \end{aligned}
     \end{equation}
 \end{prop}
@@ -1375,17 +1379,22 @@ for $\alpha = 0,\dots,\ell-1$, where $e_i$ denotes the $i$th standard basis vect
     \begin{align}
         \{ x_i,x_j \} ={}& 0, \qquad \{ x_i,a_j^\alpha \} = 0, \qquad \{ x_i,c_j^\alpha \} = \delta_{ij} c_j^\alpha, \\[4pt]
         \{ a_i^\alpha,a_j^\beta \}
-        ={}& E_1(x_{ij}) a_i^\alpha a_j^\beta - \Phi(\Delta^{\beta\alpha},x_{ji}) a_j^\alpha a_i^\beta + \Phi(\Delta^{0\alpha},x_{ji}) a_j^\alpha a_j^\beta - \Phi(\Delta^{0\beta},x_{ij}) a_i^\alpha a_i^\beta, \\[4pt]
+        ={}& E_1(x_i - x_j) a_i^\alpha a_j^\beta - \Phi(\Delta^{\beta\alpha},x_j - x_i) a_j^\alpha a_i^\beta + \Phi(\Delta^{0\alpha},x_j - x_i) a_j^\alpha a_j^\beta - \Phi(\Delta^{0\beta},x_i - x_j) a_i^\alpha a_i^\beta, \\[4pt]
         \{ a_i^\alpha,c_j^\beta \}
-        ={}& {-E_1(x_{ij})} a_i^\alpha c_j^\beta - \Phi(\Delta^{0\alpha},x_{ji}) a_j^\alpha c_j^\beta - \delta^{\alpha\beta} L_{ij}^{\textup{tot}+}(\Delta^\alpha) + \delta^{0\beta} L_{ij}^{\textup{tot}+}(\Delta^0) a_i^\alpha, \\[4pt]
+        ={}& {-E_1(x_i - x_j)} a_i^\alpha c_j^\beta - \Phi(\Delta^{0\alpha},x_j - x_i) a_j^\alpha c_j^\beta - \delta^{\alpha\beta} L_{ij}^{\textup{tot}+}(\Delta^\alpha) + \delta^{0\beta} L_{ij}^{\textup{tot}+}(\Delta^0) a_i^\alpha, \\[4pt]
         \{ c_i^\alpha,c_j^\beta \}
-        ={}& E_1(x_{ij}) c_i^\alpha c_j^\beta + \Phi(\Delta^{\beta\alpha},x_{ij}) c_j^\alpha c_i^\beta + \delta^{\alpha0} L_{ji}^{\textup{tot}+}(\Delta^0) c_j^\beta - \delta^{0\beta} L_{ij}^{\textup{tot}+}(\Delta^0) c_i^\alpha, \\[4pt]
+        ={}& E_1(x_i - x_j) c_i^\alpha c_j^\beta + \Phi(\Delta^{\beta\alpha},x_i - x_j) c_j^\alpha c_i^\beta + \delta^{\alpha0} L_{ji}^{\textup{tot}+}(\Delta^0) c_j^\beta - \delta^{0\beta} L_{ij}^{\textup{tot}+}(\Delta^0) c_i^\alpha, \\[4pt]
         \{ \Delta^\alpha,x_i \} ={}& 0, \qquad \{ \Delta^\alpha,a_i^\beta \} = \delta^{\alpha\beta} a_i^\beta, \qquad \{ \Delta^\alpha,c_i^\beta \} = -\delta^{\alpha\beta} c_i^\beta, \qquad (\alpha \in \Z_\ell \setminus \{ 0 \}).
     \end{align}
-\end{prop}Here $L_{ij}^{\textup{tot}+}(\Delta^\alpha)$ denotes the regular part of $L_{ij}^{\textup{tot}+}(z)$ at its pole $z=\Delta^\alpha$, which is given by lemma~\ref{lemma:ellLOp} with the convention $\Phi(0,u) = E_1(u)$ of appendix~\ref{app:ellipticFuncs}.
+\end{prop}
+Here $L_{ij}^{\textup{tot}+}(\Delta^\alpha)$ denotes the regular part of $L_{ij}^{\textup{tot}+}(z)$ at its pole $z = \Delta^\alpha$, which is given by lemma~\ref{lemma:ellLOp} with the convention $\Phi(0,u) = E_1(u)$ of appendix~\ref{app:ellipticFuncs}.
 
 \begin{remark}
-    This Poisson bracket is antisymmetric and satisfies the Jacobi identity independently of the representation in terms of the Coulomb branch variables upon imposing the constraints $a_i^0 = 1$ and $\Delta^0 = -\sum_{\alpha \in \Z_\ell \setminus \{ 0 \}} \Delta^\alpha$, leaving $2 N \ell + (\ell-1)$ independent generators. For $N,\ell \leq 3$, the Poisson bivector has rank $2N \ell$, and thus the Poisson bracket possesses $\ell-1$ Casimirs.
+    This Poisson bracket is antisymmetric and satisfies the Jacobi identity independently of the representation in terms of the Coulomb branch variables upon imposing the constraints $a_i^0 = 1$ and $\Delta^0 = -\sum_{\alpha \in \Z_\ell \setminus \{ 0 \}} \Delta^\alpha$, leaving $2 N \ell + (\ell-1)$ independent generators. For $N,\ell \leq 3$, the Poisson bivector has rank $2N \ell$, and thus the Poisson bracket possesses $\ell - 1$ Casimirs.
+\end{remark}
+
+\begin{remark}
+    The inhomogeneities $\Delta^\alpha$ form the momentum map for an action of the maximal torus of the Lie algebra $\mathfrak{sl}_\ell$ rotating the spin indices. The invariants under this momentum map are given by $x_i$ together with $f_{ij}^\alpha$. The combination $f_{ij} \coloneq \sum_{\alpha \in \Z_\ell} f_{ij}^\alpha$ is invariant under the full action of $\mathfrak{sl}_\ell$.
 \end{remark}
 
 \begin{prop}
@@ -1402,20 +1411,20 @@ for $\alpha = 0,\dots,\ell-1$, where $e_i$ denotes the $i$th standard basis vect
 \end{prop}
 
 \begin{prop}
-    In the homogeneous limit $\Delta^\alpha \to 0$, the full invariants $f_{ij} \coloneq \sum_{\alpha \in \Z_\ell} f_{ij}^\alpha$ satisfy
-    \begin{equation}\label{eq:ellFfBracket}
-        \begin{aligned}
-            \{ f_{ij},f_{kl} \}
-            ={}& (E_1(x_{ik})+E_1(x_{jl})-E_1(x_{il})-E_1(x_{jk})) f_{ij} f_{kl} + (E_1(x_{jl}) f_{il} f_{kj} - E_1(x_{ki}) f_{kj} f_{il}) \\
-            &+ (E_1(x_{ki}) f_{kj} - E_1(x_{li}) f_{lj}) f_{kl} + f_{ij} (E_1(x_{jk}) f_{jl} - E_1(x_{ik}) f_{il}) \\
-            &+ (E_1(\eta+x_{li}) f_{il} f_{kj} - E_1(\eta+x_{jk}) f_{kj} f_{il}) + (E_1(\eta+x_{jk}) f_{kj}-E_1(\eta+x_{jl}) f_{lj}) f_{kl} \\
-            &+ f_{ij} (E_1(\eta+x_{lj}) f_{jl}-E_1(\eta+x_{li}) f_{il}).
-        \end{aligned}
-    \end{equation}
+    \begin{enumerate}[label=(\roman*)]
+        \item For generic inhomogeneities, the $\mathfrak{sl}_\ell$-invariants $x_i$ and $f_{ij}$ do not form a closed Poisson subalgebra, generating terms of the form $f_{ij}^\alpha$.
+        \item In the homogeneous limit $\Delta^\alpha \to 0$, the generated terms of the form $f_{ij}^\alpha$ vanish. Concretely, we obtain
+        \begin{equation}
+            \begin{aligned}
+                \{ f_{ij},f_{kl} \}
+                ={}& (E_1(x_{ik})+E_1(x_{jl})-E_1(x_{il})-E_1(x_{jk})) f_{ij} f_{kl} + (E_1(x_{jl}) f_{il} f_{kj} - E_1(x_{ki}) f_{kj} f_{il}) \\
+                &+ (E_1(x_{ki}) f_{kj} - E_1(x_{li}) f_{lj}) f_{kl} + f_{ij} (E_1(x_{jk}) f_{jl} - E_1(x_{ik}) f_{il}) \\
+                &+ (E_1(\eta+x_{li}) f_{il} f_{kj} - E_1(\eta+x_{jk}) f_{kj} f_{il}) + (E_1(\eta+x_{jk}) f_{kj}-E_1(\eta+x_{jl}) f_{lj}) f_{kl} \\
+                &+ f_{ij} (E_1(\eta+x_{lj}) f_{jl}-E_1(\eta+x_{li}) f_{il}).
+            \end{aligned}
+        \end{equation}
+        However, this bracket does not satisfy the Jacobi identity, although its trigonometric and rational limits do.
+    \end{enumerate}
 \end{prop}
-
-\begin{remark}
-    The bracket \eqref{eq:ellFfBracket} does not satisfy the Jacobi identity, although its trigonometric and rational limits do.
-\end{remark}
 
 \subsection{Class $\mathcal{S}_k$ and the elliptic spin Ruijsenaars--Schneider model}
