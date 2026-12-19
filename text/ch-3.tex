@@ -1021,7 +1021,7 @@ so that $\int_0^1 dw \, \delta(z-w) f(w) = f(z)$. Similarly, the principal value
 \end{definition}
 
 \begin{remark}
-    The inhomogeneities $\Delta^\alpha$ generate the action of the maximal torus of $\mathrm{GL}_\ell$ rescaling the spin index of $a(z)$ and $c(z)$. Every term of~\eqref{eq:starting_osc_br} preserves the corresponding weights, since $C^\textup{rec}$, $C^s$ and the matrices $\hat\rho(z)$ and $\check\rho(z)$ are invariant under this torus. Hence $\{ \Delta^\alpha, - \}$ is a Poisson derivation and~\eqref{eq:Delta_osc_br} is compatible with the Jacobi identity. Since $\{ \Delta^\alpha, a(z) c(z) \} = 0$, the inhomogeneities Poisson-commute with the momentum map $\omega(z)$ below, and they are invariant under the action of $L\mathrm{GL}_N$. They therefore descend to the Poisson reduction.
+    The inhomogeneities $\Delta^\alpha$ generate the action of the maximal torus of $\mathrm{GL}_\ell$ rescaling the spin index of $a(z)$ and $c(z)$. Every term of~\eqref{eq:starting_osc_br} preserves the corresponding weights, since $C^\textup{rec}$, $C^s$ and the matrices $\hat\rho(z)$ and $\check\rho(z)$ are invariant under this torus. Hence $\{ \Delta^\alpha, - \}$ is a Poisson derivation and~\eqref{eq:Delta_osc_br} is compatible with the Jacobi identity. Since $\{ \Delta^\alpha, a(z) c(z) \} = 0$, the inhomogeneities Poisson-commute with the momentum map $\omega(z)$ below, and they are invariant under the action of $L\mathrm{GL}_N$. They therefore lie in the subalgebra $\mathfrak{N}$ introduced below and descend to the Poisson reduction.
 \end{remark}
 
 \begin{prop}
@@ -1055,15 +1055,29 @@ so that $\int_0^1 dw \, \delta(z-w) f(w) = f(z)$. Similarly, the principal value
 
 \subsubsection{Solving the momentum map equation}
 
-Recall from section~\ref{sec:HamRed} that a momentum map is a homomorphism of Poisson algebras out of the algebra of functions on the dual Poisson--Lie group $G^*$, which in the present case is modeled by loops in $\mathrm{GL}_N$ equipped with the Semenov-Tian-Shansky bracket and the $\star$-multiplication defined in equation \eqref{eq:starMult}. We describe a momentum map by the image $\mathcal{M}(z)$ of the matrix of coordinate functions. Following \cite{flaschka_convexity_1996}, the momentum map for the Poisson action on $(\mathfrak{D} \otimes \mathfrak{S})$ is given by the $\star$-product
+We now describe the Poisson reduction of $\mathfrak{D} \otimes \mathfrak{S}$ in the terms of definition~\ref{def:PoissonReduction}, applied formally to the loop group $G = L\mathrm{GL}_N$ with the Sklyanin bracket~\eqref{eq:SklyaninLG}.
+\begin{enumerate}[label=(\roman*)]
+    \item The dual Poisson--Lie group $G^*$ is modeled, as in example~\ref{ex:PoissonLieGroup}, by loops $\mathcal{M}(z)$ in $\mathrm{GL}_N$ with the factorization $\mathcal{M}(z) = \mathcal{M}_+(z) \, \mathcal{M}_-^{-1}(z)$ into formal series $\mathcal{M}_\pm(z)$ determined by the $r$-matrices $r_\pm(z)$, the Semenov-Tian-Shansky bracket~\eqref{eq:STSbracket}, and the $\star$-multiplication~\eqref{eq:starMult}. Its right Maurer--Cartan form is $\theta = d\mathcal{M} \star \mathcal{M}^{-1}$, which corresponds to the pair $(d\mathcal{M}_+ \mathcal{M}_+^{-1}, d\mathcal{M}_- \mathcal{M}_-^{-1})$. We describe a momentum map by the image of the matrix $\mathcal{M}(z)$ of coordinate functions, and never need the factors $\mathcal{M}_\pm(z)$ explicitly, since the brackets~\eqref{eq:Pois_Mx_My_to_be_checked} encode the matrix form~\eqref{eq:momentumMap} of the momentum map condition.
+    \item The momentum map $\mu_\mathfrak{D}\colon \mathcal{O}(G^*) \to \mathfrak{D}$ sends $\mathcal{M}(z)$ to $M(z)$, and $\mathcal{M}(z) \mapsto \omega(z)$ defines a homomorphism $\mu_\mathfrak{S}\colon \mathcal{O}(G^*) \to \mathfrak{S}$ which reverses the sign of the Poisson bracket by~\eqref{eq:Pois_br_mom_map}. Since the antipode $S$ of $\mathcal{O}(G^*)$ also reverses the sign of the Poisson bracket, $\mu_\mathfrak{S} \circ S$ is a homomorphism of Poisson algebras. Following \cite{flaschka_convexity_1996}, the momentum map of $\mathfrak{D} \otimes \mathfrak{S}$ is
+    \begin{equation}
+        \mu \coloneq (\mu_\mathfrak{D} \otimes \mu_\mathfrak{S} \circ S) \circ \Delta \colon \mathcal{O}(G^*) \to \mathfrak{D} \otimes \mathfrak{S},
+    \end{equation}
+    where $\Delta$ is the coproduct dual to the $\star$-multiplication. In terms of matrices, $\mu$ sends $\mathcal{M}(z)$ to the $\star$-product
+    \begin{equation}
+        \mathcal{M}(z) \coloneq M(z) \star N(z),
+    \end{equation}
+    where $N(z)$ is the inverse of $\omega(z)$ with respect to the $\star$-product. This is the precise sense in which we take the inverse of $\omega(z)$ to compensate for the opposite sign in~\eqref{eq:Pois_br_mom_map}.
+    \item The infinitesimal action of $L\mathrm{GL}_N$ on $\mathfrak{D} \otimes \mathfrak{S}$ is the one determined by $\mu$ via~\eqref{eq:momentumMapMC}, i.e.\ $\rho = \pi^\sharp \circ \mu^* \circ \theta$. On $\mathfrak{D}$ it integrates to~\eqref{eq:group_action}, whereas on $\mathfrak{S}$ alone there is no Poisson action, as noted in the remark above. This causes no difficulty, since the reduction itself only uses $\mu$.
+    \item We reduce at the point $\gamma \cdot 1$, where $\gamma$ is the constant introduced in the conventions above. Evaluation at $\gamma \cdot 1$ is a character $\chi_\gamma$ of $\mathcal{O}(G^*)$ satisfying $\chi_\gamma(\{h,h'\}) = 0$, because the Semenov-Tian-Shansky bracket~\eqref{eq:STSbracket} vanishes at multiples of the identity, so $\gamma \cdot 1$ is a one-point symplectic leaf. Its vanishing ideal $I = \ker \chi_\gamma$ is generated by the Fourier modes of the entries of $\mathcal{M}(z) - \gamma$.
+    \item Let $\mathfrak{J} \coloneq (\mathfrak{D} \otimes \mathfrak{S}) \cdot \mu(I)$ and let $\mathfrak{N}$ be defined by~\eqref{eq:normalizer}. Then
+    \begin{equation}
+        (\mathfrak{D} \otimes \mathfrak{S}) \hred L\mathrm{GL}_N = \mathfrak{N} / \mathfrak{J}.
+    \end{equation}
+    Since $\gamma \cdot 1$ is a one-point leaf, $\mathfrak{N}$ is the normalizer of $\mathfrak{J}$, so the reduction amounts to imposing the constraints $\mathcal{M}(z) = \gamma$ and restricting to observables whose Poisson brackets with the constraints vanish modulo the constraints. By proposition~\ref{prop:reductionInvariants}, applied formally, every element $f$ with $\rho(\xi) f = 0$ for all $\xi$ lies in $\mathfrak{N}$, and the Poisson bracket of the classes of two such elements is computed from their Poisson bracket in $\mathfrak{D} \otimes \mathfrak{S}$ modulo $\mathfrak{J}$.
+\end{enumerate}
+In the following, we exhibit generators of $\mathfrak{N}/\mathfrak{J}$ on the generic locus in the form of invariants, and compute their Poisson brackets in this way. Modulo $\mathfrak{J}$, the momentum map equation
 \begin{equation}
-    \mathcal{M}(z) \coloneq M(z) \star N(z),
-\end{equation}
-where $M(z)$ is the momentum map of $\mathfrak{D}$ and $N(z)$ is the inverse of the momentum map $\omega(z)$ of $\mathfrak{S}$ with respect to the $\star$-product. Here, we take the inverse of $\omega(z)$ to compensate for the opposite sign in equation \eqref{eq:Pois_br_mom_map}.
-
-We perform the Poisson reduction with respect to the Poisson ideal $I$ generated by the Fourier modes of the entries of $\mathcal{M}(z) - \gamma$. This is the vanishing ideal of the point $\gamma \cdot 1$, which is a one-point symplectic leaf because the Semenov-Tian-Shansky bracket~\eqref{eq:STSbracket} vanishes at multiples of the identity. In the quotient by $(\mathfrak{D} \otimes \mathfrak{S}) \cdot \mu(I)$, the momentum map equation
-\begin{equation}
-    \mathcal{M}(z) = \gamma \qquad \Leftrightarrow \qquad M(z) = \gamma \omega(z).
+    \mathcal{M}(z) = \gamma \qquad \Leftrightarrow \qquad M(z) = \gamma \omega(z)
 \end{equation}
 holds. Explicitly, it reads
 \begin{equation}\label{eq:mom_map1eq}
