@@ -222,13 +222,13 @@ of (a certain stable locus of) $T^* V$ by the complexified gauge group $G$. The 
 
 \subsection{Poisson reduction}
 
-Suppose we are handed a Poisson manifold $(M,\{ -,- \}_M)$, which we interpret as the phase space of a classical system, on which some symmetries act. Following \cite{semenovtianshansky_dressing_1985,alekseev_symplectic_1994}, the action of the symmetry may be formalized by the notion of Poisson--Lie groups:
+Suppose we are handed a Poisson algebra $(\mathfrak{A},\{ -,- \})$, for example the algebra of regular functions on an affine Poisson variety, which we interpret as the algebra of observables of a classical system on which some symmetries act. Following \cite{semenovtianshansky_dressing_1985,alekseev_symplectic_1994}, the action of the symmetry may be formalized by the notion of Poisson--Lie groups:
 
 \begin{definition}
 	\begin{enumerate}[label=(\roman*)]
-		\item A \emph{Poisson--Lie group} $(G,\{ -,- \}_G)$ is a Lie group $G$ which is also a Poisson manifold with Poisson bracket $\{ -,- \}_G$, such that the multiplication map $G \times G \to G$ is a map of Poisson manifolds.
+		\item A \emph{Poisson--Lie group} $(G,\{ -,- \}_G)$ is an affine algebraic group $G$ whose algebra of regular functions $\mathcal{O}(G)$ carries a Poisson bracket $\{ -,- \}_G$ such that the coproduct $\Delta\colon \mathcal{O}(G) \to \mathcal{O}(G) \otimes \mathcal{O}(G)$ dual to the multiplication is a homomorphism of Poisson algebras, where $\mathcal{O}(G) \otimes \mathcal{O}(G)$ carries the tensor product Poisson bracket. In other words, $\mathcal{O}(G)$ is a commutative \emph{Poisson Hopf algebra}.
 		\item Any Poisson--Lie group $(G,\{ -,- \}_G)$ defines a \emph{Lie bialgebra} $(\mathfrak{g},\delta)$, where $\mathfrak{g}$ is the Lie algebra of $G$ and $\delta\colon \mathfrak{g} \to \mathfrak{g} \wedge \mathfrak{g}$ is a 1-cocycle called the \emph{cobracket} defined by the differential of the bivector $\{-,-\}_G$ at the identity, equipping $\mathfrak{g}^*$ with the structure of a Lie algebra.
-		\item The connected, simply connected Lie group $G^*$ whose Lie algebra is $\mathfrak{g}^*$ is called the \emph{dual Poisson--Lie group}.
+		\item A connected algebraic group $G^*$ with Lie algebra $\mathfrak{g}^*$, equipped with the Poisson bracket integrating the Lie bialgebra structure on $\mathfrak{g}^*$ dual to $(\mathfrak{g},\delta)$, is called a \emph{dual Poisson--Lie group}.
 	\end{enumerate}
 \end{definition}
 
@@ -252,12 +252,12 @@ Suppose we are handed a Poisson manifold $(M,\{ -,- \}_M)$, which we interpret a
 			\bar \iota &\colon \mathfrak{g}^* \to \mathfrak{g} \oplus \mathfrak{g}, \qquad x \mapsto (r_+^\sharp(x),r_-^\sharp(x)), \\
 			\bar \sigma &\colon \mathfrak{g} \oplus \mathfrak{g} \to \mathfrak{g}, \qquad (x_+,x_-) \mapsto x_+-x_-.
 		\end{align}
-		which integrate to maps of Lie groups
+		which integrate to maps of algebraic groups
 		\begin{align}
 			\iota &\colon G^* \to G \times G, \qquad g \mapsto (g_+,g_-) \\
 			\sigma &\colon G \times G \to G, \qquad (g_+,g_-) \mapsto g_+ g_-^{-1}.
 		\end{align}
-		The Lie bialgebra $\mathfrak{g}$ is \emph{factorizable} if $s^\sharp = \bar \sigma \circ \bar \iota$ is an isomorphism, making $\sigma \circ \iota$ a local isomorphism (giving the factorization $g = g_+ g_-^{-1}$). In the connected, simply connected case, this exhibits $G$ as a model for the dual Poisson--Lie group $G^*$ with the modified multiplication law
+		The Lie bialgebra $\mathfrak{g}$ is \emph{factorizable} if $s^\sharp = \bar \sigma \circ \bar \iota$ is an isomorphism, making $\sigma \circ \iota$ a local isomorphism (giving the factorization $g = g_+ g_-^{-1}$). This exhibits (an open subset of) $G$ as a model for the dual Poisson--Lie group $G^*$ with the modified multiplication law
 		\begin{equation}\label{eq:starMult}
 			g \star h \coloneq g_+ h g_-^{-1}.
 		\end{equation}
@@ -280,44 +280,72 @@ Suppose we are handed a Poisson manifold $(M,\{ -,- \}_M)$, which we interpret a
 	\end{enumerate}
 \end{example}
 
-\begin{definition}
+\begin{definition}[{\cite{lu_momentum_1991}}]
+	Let $G$ be a connected Poisson--Lie group and let $\mathfrak{A}$ be a Poisson algebra.
 	\begin{enumerate}[label=(\roman*)]
-		\item A Lie group action $G \times M \to M$ of a Poisson--Lie group $(G,\{-,-\}_G)$ on a Poisson manifold $(M,\{-,-\}_M)$ is a \emph{Poisson--Lie action} if it is a map of Poisson manifolds.
-		\item A Poisson--Lie action with infinitesimal action $\rho \colon \mathfrak{g} \to \Gamma(TM)$ is called \emph{Hamiltonian} if there exists a \emph{momentum map} $\mathcal{M} \colon M \to G^*$ satisfying
+		\item A \emph{Poisson--Lie action} of $G$ on $\mathfrak{A}$ is a coaction $\delta\colon \mathfrak{A} \to \mathcal{O}(G) \otimes \mathfrak{A}$ which is a homomorphism of Poisson algebras, where $\mathcal{O}(G) \otimes \mathfrak{A}$ carries the tensor product Poisson bracket. Its \emph{infinitesimal action} $\rho\colon \mathfrak{g} \to \operatorname{Der}(\mathfrak{A})$ is $\rho(\xi) \coloneq (\xi \otimes 1) \circ \delta$, where $\xi \in \mathfrak{g}$ acts on $\mathcal{O}(G)$ as a derivation at the identity. An element $f \in \mathfrak{A}$ is \emph{invariant} if $\rho(\xi) f = 0$ for all $\xi \in \mathfrak{g}$.
+		\item A Poisson--Lie action is called \emph{Hamiltonian} if there exists a \emph{momentum map}, that is a homomorphism of Poisson algebras $\mu\colon \mathcal{O}(G^*) \to \mathfrak{A}$ satisfying
 		\begin{equation}\label{eq:momentumMap}
-			\langle \{\mathcal{M},f\}_M \star \mathcal{M}^{-1}, \xi \rangle = \rho(\xi), \qquad f \in C^\infty(M), \, \xi \in \mathfrak{g}.
+			\langle \{\mathcal{M},f\} \star \mathcal{M}^{-1}, \xi \rangle = \rho(\xi) f, \qquad f \in \mathfrak{A}, \, \xi \in \mathfrak{g},
 		\end{equation}
-		Importantly, this definition makes use of the modified product $-\star-$ in the dual Poisson--Lie group $G^*$.
-		\item Given any symplectic leaf $C$ of the dual Poisson--Lie group $G^*$, the Poisson reduction of a Hamiltonian Poisson--Lie action with momentum map $\mathcal{M} \colon M \to G^*$ is defined to be
+		where $\mathcal{M}$ denotes the image under $\mu$ of the matrix of coordinate functions of $G^*$ in a faithful representation. Importantly, this definition makes use of the modified product $-\star-$ in the dual Poisson--Lie group $G^*$. In coordinate-free terms, \eqref{eq:momentumMap} states that $\rho(\xi) f = \sum_k \mu(a_k) \{\mu(h_k),f\}$ whenever $\theta_\xi = \sum_k a_k \, dh_k$, with $a_k, h_k \in \mathcal{O}(G^*)$, is the right-invariant $1$-form on $G^*$ whose value at the identity is $\xi \in \mathfrak{g} \cong (\mathfrak{g}^*)^*$.
+		\item Let $I \subseteq \mathcal{O}(G^*)$ be a Poisson ideal, for example the vanishing ideal of the closure of a symplectic leaf of $G^*$. The \emph{Poisson reduction} of a Hamiltonian Poisson--Lie action with momentum map $\mu\colon \mathcal{O}(G^*) \to \mathfrak{A}$ is
 		\begin{equation}
-			M \hred G \coloneq \mathcal{M}^{-1}(C) / G.
+			\mathfrak{A} \hred G \coloneq (\mathfrak{A}/\mathfrak{A} \cdot \mu(I))^\mathfrak{g} \coloneq \{ f + \mathfrak{A} \cdot \mu(I) \mid \rho(\xi) f \in \mathfrak{A} \cdot \mu(I) \text{ for all } \xi \in \mathfrak{g} \}
 		\end{equation}
+		with the Poisson bracket $\{ f + \mathfrak{A} \cdot \mu(I), g + \mathfrak{A} \cdot \mu(I) \} \coloneq \{ f,g \} + \mathfrak{A} \cdot \mu(I)$.
 	\end{enumerate}
 \end{definition}
 
+Geometrically, if $\mathfrak{A} = \mathcal{O}(M)$ for a Poisson variety $M$ and $I$ is the vanishing ideal of a symplectic leaf $C$ of $G^*$, then, under suitable regularity assumptions, $\mathfrak{A} \hred G$ is the algebra of $G$-invariant functions on $\mathcal{M}^{-1}(C)$, i.e.\ the algebra of functions on the quotient $\mathcal{M}^{-1}(C)/G$ considered in \cite{lu_momentum_1991}. In this thesis, we will only need the case where $C$ is a single point fixed by the dressing action, so that $I$ is the kernel of a character $\chi\colon \mathcal{O}(G^*) \to \C$ with $\chi(\{h,h'\}) = 0$ for all $h,h' \in \mathcal{O}(G^*)$.
+
+\begin{prop}
+	The Poisson reduction $\mathfrak{A} \hred G$ is a well-defined Poisson algebra.
+\end{prop}
+
+\begin{proof}
+	Since $G^*$ is an algebraic group, the module of K\"ahler differentials $\Omega^1(G^*)$ is free over $\mathcal{O}(G^*)$ with basis given by the right-invariant forms $\theta_\xi$ for $\xi$ running through a basis of $\mathfrak{g}$. Writing $dh = \sum_\xi c_\xi \theta_\xi$ with $c_\xi \in \mathcal{O}(G^*)$, the momentum map condition gives $\{\mu(h),f\} = \sum_\xi \mu(c_\xi) \rho(\xi) f$ for all $h \in \mathcal{O}(G^*)$. Hence $f + \mathfrak{A} \cdot \mu(I) \in \mathfrak{A} \hred G$ if and only if
+	\begin{equation}
+		\{ \mu(h), f \} \in \mathfrak{A} \cdot \mu(I) \qquad \text{for all } h \in \mathcal{O}(G^*).
+	\end{equation}
+	This condition does not depend on the representative $f$: for $a \in \mathfrak{A}$ and $h' \in I$ we have $\{\mu(h),a\mu(h')\} = \{\mu(h),a\} \mu(h') + a \mu(\{h,h'\})$, which lies in $\mathfrak{A} \cdot \mu(I)$ because $I$ is a Poisson ideal and $\mu$ is a homomorphism of Poisson algebras. Next, if $f$ satisfies the condition, then $\{ f, a\mu(h') \} = \{ f,a \} \mu(h') + a \{ f,\mu(h') \} \in \mathfrak{A} \cdot \mu(I)$, so the bracket on $\mathfrak{A} \hred G$ does not depend on the choice of representatives. Finally, if $f$ and $g$ satisfy the condition, then so does $\{f,g\}$, since by the Jacobi identity
+	\begin{equation}
+		\{ \mu(h),\{ f,g \} \} = \{ \{ \mu(h),f \},g \} + \{ f,\{ \mu(h),g \} \}
+	\end{equation}
+	and both terms lie in $\mathfrak{A} \cdot \mu(I)$ by the previous argument. The Jacobi identity and the Leibniz rule on $\mathfrak{A} \hred G$ are inherited from $\mathfrak{A}$.
+\end{proof}
+
 \begin{example}\label{ex:PoissonRed}
 	\begin{enumerate}[label=(\roman*)]
-		\item \label{ex:HamRed}A Hamiltonian Poisson--Lie action $G \times M \to M$ on a Poisson manifold $(M,\{-,-\}_M)$ where $G$ is endowed with the trivial Poisson bracket $\{-,-\}_G = 0$ has a momentum map which can be written as $\mathcal{M} = \exp(\mu)$ for a map $\mu\colon M \to \mathfrak{g}^*$. The momentum map condition \eqref{eq:momentumMap} then becomes
+		\item \label{ex:HamRed}If $G$ is endowed with the trivial Poisson bracket $\{-,-\}_G = 0$, then $G^* = \mathfrak{g}^*$ is abelian and $\mathcal{O}(G^*) = S(\mathfrak{g})$ carries the Kirillov--Kostant--Souriau bracket. A momentum map $\mu\colon S(\mathfrak{g}) \to \mathfrak{A}$ is then determined by a Lie algebra homomorphism $\mu\colon \mathfrak{g} \to \mathfrak{A}$, and the momentum map condition \eqref{eq:momentumMap} becomes
 		\begin{equation}
-			\langle \{\mu,f\}_M, \xi \rangle = \rho(\xi).
+			\{\mu(\xi),f\} = \rho(\xi) f.
 		\end{equation}
-		In this case, symplectic leaves of $G^*$ correspond to coadjoint orbits $\mathcal{O}$ of $\mathfrak{g}^*$ and the Poisson reduction reduces to ordinary Hamiltonian reduction
+		In this case, symplectic leaves of $G^*$ are coadjoint orbits $\mathcal{O}$ of $\mathfrak{g}^*$ and the Poisson reduction reduces to ordinary Hamiltonian reduction. For a one-point orbit $\{\chi\}$, where $\chi \in \mathfrak{g}^*$ vanishes on $[\mathfrak{g},\mathfrak{g}]$, it reads
 		\begin{equation}
-			M \hred G \coloneq \mu^{-1}(\mathcal{O}) / G.
+			\mathfrak{A} \hred G = (\mathfrak{A}/\mathfrak{A} \cdot \mu(I))^\mathfrak{g}, \qquad I = \langle \xi - \chi(\xi) \mid \xi \in \mathfrak{g} \rangle.
 		\end{equation}
-		\item \label{ex:HamRedCM}To make \ref{ex:HamRed} more concrete, consider a particle moving freely in the plane $\R^2$. Its phase space is the symplectic manifold $T^* \R^2$ with coordinates $x,y$ and momenta $p_x,p_y$, with the non-zero Poisson brackets of $\mathfrak{A} \coloneq C^\infty(T^* \R^2)$ coming from
+		\item \label{ex:HamRedCM}To make \ref{ex:HamRed} more concrete, consider a particle moving freely in the plane. Its algebra of observables is the Poisson algebra $\mathfrak{A} \coloneq \C[x,y,p_x,p_y]$ of polynomial functions on $T^* \C^2$, with the non-zero Poisson brackets of the generators given by
 	\begin{equation}
 		\{ x,p_x \} = 1, \qquad \{ y,p_y \} = 1.
 	\end{equation}
-	There is a Hamiltonian action of $\mathrm{SO}(2)$ on $\R^2$ by rotations
+	The rotations
 	\begin{equation}
 		(x,y) \mapsto (\cos(\theta) x + \sin(\theta) y,\cos(\theta) y - \sin(\theta) x)
 	\end{equation}
-	of angle $\theta$ whose momentum map is
+	of angle $\theta$, together with the induced rotation of $(p_x,p_y)$, define a Hamiltonian action of $\mathrm{SO}(2)$ whose momentum map is
 	\begin{equation}
-		\mu\colon S(\mathfrak{so}(2)) \to \mathfrak{A}, \qquad t \mapsto x p_y - y p_x,
-	\end{equation}		
-	where $t$ is defined by the isomorphism $S(\mathfrak{so}(2)) \cong \R[t]$. The combination $x p_y - y p_x$ is also known as \emph{angular momentum}, which is where the name ``momentum map'' stems from. Moving to polar coordinates $(r,\theta)$, the Hamiltonian becomes $H_\text{free} = p_x^2 + p_y^2 = p_r^2 + \frac{1}{r^2} p_\theta^2$ and the momentum map becomes $\mu(t) = p_\theta$, so $\mathfrak{A}^\mathfrak{g}$ is the algebra of functions in $p_\theta,p_r$ and $r$. Plugging the Poisson ideal $I$ generated by $t - \eta$ into the Hamiltonian reduction gives $\mathfrak{A} \hred \mathrm{SO}(2) = C^\infty(T^* (0,\infty))$ with Hamiltonian
+		\mu\colon S(\mathfrak{so}(2)) \to \mathfrak{A}, \qquad t \mapsto J \coloneq x p_y - y p_x,
+	\end{equation}
+	where $t$ is defined by the isomorphism $S(\mathfrak{so}(2)) \cong \C[t]$. The combination $J$ is also known as \emph{angular momentum}, which is where the name ``momentum map'' stems from. The invariant subalgebra $\mathfrak{A}^\mathfrak{g}$ is generated by
+	\begin{equation}
+		u \coloneq x^2+y^2, \qquad v \coloneq x p_x + y p_y, \qquad w \coloneq p_x^2+p_y^2, \qquad J,
+	\end{equation}
+	subject to the single relation $u w - v^2 = J^2$, and the non-zero brackets of the generators are $\{u,v\} = 2u$, $\{u,w\} = 4v$, and $\{v,w\} = 2w$, while $J$ is central. Reducing at the one-point orbit $\{\eta\}$, i.e.\ with the ideal $I$ generated by $t - \eta$, gives the Poisson algebra
+	\begin{equation}
+		\mathfrak{A} \hred \mathrm{SO}(2) = \C[u,v,w]/(u w - v^2 - \eta^2)
+	\end{equation}
+	with Hamiltonian $H_\text{red} = w$ induced by the free Hamiltonian $H_\text{free} = p_x^2+p_y^2$. On the real locus $u > 0$, we may introduce $r \coloneq u^{1/2}$ and $p_r \coloneq u^{-1/2} v$, which satisfy $\{ r,p_r \} = 1$, and the relation $u w = v^2 + \eta^2$ turns the Hamiltonian into
 	\begin{equation}
 		H_\text{red} = p_r^2 + \frac{\eta^2}{r^2}.
 	\end{equation}
@@ -347,7 +375,7 @@ Suppose we are handed a Poisson manifold $(M,\{ -,- \}_M)$, which we interpret a
 
 \subsection{Quantum Hamiltonian reduction}
 
-Quantum Hamiltonian reduction seeks to generalize the idea of Poisson reduction of a Poisson manifold to deformation quantizations thereof.
+Quantum Hamiltonian reduction seeks to generalize the idea of Poisson reduction of a Poisson algebra to deformation quantizations thereof.
 
 \begin{definition}
 	An \emph{(algebraic) deformation quantization} $\mathfrak{A}_\hbar$ of a Poisson algebra $\mathfrak{A}_0$ is a possibly non-commutative algebra $\mathfrak{A}_\hbar$ over $\C[\hbar]$ such that
@@ -433,7 +461,7 @@ The notion of a Poisson--Lie group then has to be replaced by the notion of a \e
 	\end{enumerate}
 \end{example}
 
-Recall from the previous section that a Hamiltonian Poisson--Lie action is characterized by its momentum map $\mathcal{M} \colon M \to G^*$, which is a map of Poisson manifolds. In algebraic geometry, this corresponds to a map between the Poisson algebras of regular functions $\mathcal{O}(G^*) \to \mathcal{O}(M)$. The analog of this map in the quantum case is a \emph{quantum momentum map}. We now proceed to define the quantum Hamiltonian reduction given a quantum momentum map. A useful review can be found in the lecture notes \cite{etingof_lectures_2009}.
+Recall from the previous section that a Hamiltonian Poisson--Lie action is characterized by its momentum map $\mu \colon \mathcal{O}(G^*) \to \mathfrak{A}$, which is a homomorphism of Poisson algebras. The analog of this map in the quantum case is a \emph{quantum momentum map}. We now proceed to define the quantum Hamiltonian reduction given a quantum momentum map. A useful review can be found in the lecture notes \cite{etingof_lectures_2009}.
 
 \begin{definition}
 	A \emph{quantum momentum map} is an algebra map $\mu \colon H_\hbar \to \mathfrak{A}_\hbar$ from a Hopf algebra $H_\hbar$ over $\C[\hbar]$ to a possibly non-commutative $\C[\hbar]$-algebra $\mathfrak{A}_\hbar$. The \emph{adjoint action} of $h \in H_\hbar$ on $f \in \mathfrak{A}_\hbar$ is defined by
@@ -457,7 +485,7 @@ Recall from the previous section that a Hamiltonian Poisson--Lie action is chara
 	The algebra structure of $\mathfrak{A}_\hbar$ descends to a well-defined algebra structure of $\mathfrak{A}_\hbar \hred H_\hbar$.
 \end{prop}
 
-The main property that makes quantum Hamiltonian reduction useful to us is that it provides deformation quantizations of Poisson algebras obtained by Poisson reduction. This idea is summarized by the slogan \emph{``Quantization commutes with reduction.''} Let us illustrate this principle by quantizing example \ref{ex:PoissonRed} \ref{ex:HamRedCM} using quantum Hamiltonian reduction.
+The main property that makes quantum Hamiltonian reduction useful to us is that, in good cases, it provides deformation quantizations of Poisson algebras obtained by Poisson reduction. This idea is summarized by the slogan \emph{``Quantization commutes with reduction,''} which we use as a guiding principle rather than as a theorem. Let us illustrate this principle by quantizing example \ref{ex:PoissonRed} \ref{ex:HamRedCM} using quantum Hamiltonian reduction.
 
 \begin{example}
 	Let $\mathfrak{A}_\hbar$ be the algebra of differential operators on $C^\infty(\R^2)$ generated by smooth functions in the coordinates $x,y$ as well as the derivations $p_x \coloneq -\I\hbar \partial_x,p_y \coloneq -\I\hbar \partial_y$ with the commutators
