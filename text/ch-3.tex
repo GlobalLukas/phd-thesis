@@ -903,11 +903,11 @@ Throughout this section, we use the algebraic language of formal Fourier series 
 \begin{equation}
     \lambda \coloneq e^{2\pi\I z}, \qquad p \coloneq e^{2\pi\I\tau}, \qquad Q_i \coloneq e^{2\pi\I x_i}, \qquad D^\alpha \coloneq e^{2\pi\I\Delta^\alpha},
 \end{equation}
-and $\mu \coloneq e^{2\pi\I w}$ for a second spectral parameter $w$. A function $f(z)$ on the circle $z \in [-\tfrac{1}{2},\tfrac{1}{2}]$ with $\pm\tfrac{1}{2}$ identified stands for a formal Fourier series $f(z) = \sum_{n \in \Z} f_n \lambda^n$, whose coefficients $f_n$ lie in the relevant algebra, extended by the formal variable $p$. Shifts by multiples of $\tau$, integration over the circle, and the Dirac delta function are defined by
+and $\mu \coloneq e^{2\pi\I w}$ for a second spectral parameter $w$. A function $f(z)$ on the circle $z \in [0,1]$ with $0$ and $1$ identified stands for a formal Fourier series $f(z) = \sum_{n \in \Z} f_n \lambda^n$, whose coefficients $f_n$ lie in the relevant algebra, extended by the formal variable $p$. Shifts by multiples of $\tau$, integration over the circle, and the Dirac delta function are defined by
 \begin{equation}
-    f(z+k\tau) \coloneq \sum_{n \in \Z} p^{kn} f_n \lambda^n, \qquad \int_{-1/2}^{+1/2} dz \, f(z) \coloneq f_0, \qquad \delta(z-w) \coloneq \sum_{n \in \Z} \lambda^n \mu^{-n},
+    f(z+k\tau) \coloneq \sum_{n \in \Z} p^{kn} f_n \lambda^n, \qquad \int_0^1 dz \, f(z) \coloneq f_0, \qquad \delta(z-w) \coloneq \sum_{n \in \Z} \lambda^n \mu^{-n},
 \end{equation}
-so that $\int_{-1/2}^{+1/2} dw \, \delta(z-w) f(w) = f(z)$. Similarly, the principal value of $\pi\cot(\pi z)$ is the formal series $\operatorname{p.v.} \pi \cot(\pi z) \coloneq \pi\I \sum_{n \geq 1} (\lambda^{-n} - \lambda^n)$. The loop group $L\mathrm{GL}_N \coloneq \mathrm{GL}_N(\C[\lambda^{\pm 1}])$ is the group of polynomial loops, and the matrix-valued generating series $A(z)$, $B(z)$, $a(z)$, $c(z)$ introduced below are polynomial loops as well, so that the Poisson brackets of their Fourier modes are well-defined. The solutions of the momentum map equation constructed below are formal series whose coefficients are determined mode by mode, and products of formal series in the same variable are only formed when each coefficient of the product is a finite sum or a $p$-adically convergent one. Tensor products of the Poisson algebras below are understood to be completed accordingly. We do not make the relevant completions explicit.
+so that $\int_0^1 dw \, \delta(z-w) f(w) = f(z)$. Similarly, the principal value of $\pi\cot(\pi z)$ is the formal series $\operatorname{p.v.} \pi \cot(\pi z) \coloneq \pi\I \sum_{n \geq 1} (\lambda^{-n} - \lambda^n)$. The loop group $L\mathrm{GL}_N \coloneq \mathrm{GL}_N(\C[\lambda^{\pm 1}])$ is the group of polynomial loops, and the matrix-valued generating series $A(z)$, $B(z)$, $a(z)$, $c(z)$ introduced below are polynomial loops as well, so that the Poisson brackets of their Fourier modes are well-defined. The solutions of the momentum map equation constructed below are formal series whose coefficients are determined mode by mode, and products of formal series in the same variable are only formed when each coefficient of the product is a finite sum or a $p$-adically convergent one. Tensor products of the Poisson algebras below are understood to be completed accordingly. We do not make the relevant completions explicit.
 
 \subsubsection{Affine Heisenberg double}
 
@@ -1131,7 +1131,7 @@ On the generic locus where $\gamma Q_j Q_i^{-1} \notin p^\Z$, i.e.\ $x_i - x_j -
 \end{equation}
 Its coefficients tend to zero $p$-adically as $n \to +\infty$ and to $2\pi\I$ as $n \to -\infty$, so the series converges in the annulus $1 < |\lambda| < |p|^{-1}$, i.e.\ in the strip $-\Im\tau < \Im z < 0$ just below the real line, where it represents $\Phi(z, x_i-x_j-\eta)$. As a formal series, it is the boundary value of $\Phi$ from below the real line, which we indicate by $z - \I 0$. The unique solution to the momentum map equation is thus
 \begin{equation}\label{eq:Loperator_general_sol}
-    \mathbf{L}_{ij}(u,z) = \int^{+1/2}_{-1/2} dw \, \Phi(z-w-\I 0, x_i-x_j - \eta) f_{ij}(u, w),
+    \mathbf{L}_{ij}(u,z) = \int_0^1 dw \, \Phi(z-w-\I 0, x_i-x_j - \eta) f_{ij}(u, w),
 \end{equation}
 where the integral extracts the constant term in $\mu = e^{2\pi\I w}$.
 In the case where we evaluate the first argument of the invariant functions at a common point $u=\Delta^0$, we abbreviate the invariants as follows
@@ -1141,7 +1141,7 @@ In the case where we evaluate the first argument of the invariant functions at a
 \end{equation}
 which then satisfy
 \begin{equation}\label{eq:Loperator_general_sol2}
-\mathbf{L}_{ij}(z) = \int^{+1/2}_{-1/2} dw \, \Phi(z-w-\I 0, x_i-x_j - \eta) f_{ij}(w).
+\mathbf{L}_{ij}(z) = \int_0^1 dw \, \Phi(z-w-\I 0, x_i-x_j - \eta) f_{ij}(w).
 \end{equation}
 
 \subsubsection{Finite dimensional representations for the oscillator algebra} \label{sec:finite_dim_osc_alg}
@@ -1174,7 +1174,7 @@ In this section, we derive the Poisson brackets of the invariants under the Pois
 
 In this section, we aim to find the Poisson bracket
 \begin{equation}\label{eq:TT_br_expr1}
-    \{ T_{ij}(z), T_{kl}(w) \} = \int^{+1/2}_{-1/2} ds  \int^{+1/2}_{-1/2} ds' \frac{\delta T_{ij}(z)}{\delta A_{mn}(s)} \frac{\delta T_{kl}(w)}{\delta A_{pq}(s')} \{A_{mn}(s), A_{pq}(s')\} .
+    \{ T_{ij}(z), T_{kl}(w) \} = \int_0^1 ds  \int_0^1 ds' \frac{\delta T_{ij}(z)}{\delta A_{mn}(s)} \frac{\delta T_{kl}(w)}{\delta A_{pq}(s')} \{A_{mn}(s), A_{pq}(s')\} .
 \end{equation}
 To obtain this Poisson bracket, we need to evaluate the variation $\delta T/\delta A$. Let us take the variation of the first equation in~\eqref{eq:D_mathcalL_parameterization}. Defining 
 \begin{equation}
@@ -1186,16 +1186,16 @@ we obtain
 \end{equation}
 Integrating both sides of this equation over the circle, we obtain
 \begin{equation}
-    \delta Q_i = \int^{+1/2}_{-1/2} dz Y_{ii}(z).
+    \delta Q_i = \int_0^1 dz Y_{ii}(z).
 \end{equation}
 Using the quasi-periodicity of the Kronecker elliptic function (see appendix~\ref{app:ellipticFuncs}) one can show that a solution to~\eqref{eq:variation_dTD_dA_new} is given by
 \begin{equation}
-    X_{ij}(z) = \alpha_{i} \delta_{ij} - \int^{+1/2}_{-1/2}\frac{dw}{2\pi\I} \frac{1}{Q_i} \Phi(z-w-\tau, x_i-x_j) Y_{ij}(w).
+    X_{ij}(z) = \alpha_{i} \delta_{ij} - \int_0^1\frac{dw}{2\pi\I} \frac{1}{Q_i} \Phi(z-w-\tau, x_i-x_j) Y_{ij}(w).
 \end{equation}
 The constant coefficients $\{\alpha_i\}^N_{i=1}$ are fixed by demanding~\eqref{eq:app_mirabolic_condition_T}, from which we obtain
 \begin{equation}
 \begin{aligned}
-X_{ij}(z) = \frac{1}{2 \pi \I } \int^{+1/2}_{-1/2} \frac{dw}{Q_i} \bigg( &\delta_{ij} \sum^N_{k=1} \, \Phi(-w-\tau, x_i-x_k) Y_{ik}(w) \\
+X_{ij}(z) = \frac{1}{2 \pi \I } \int_0^1 \frac{dw}{Q_i} \bigg( &\delta_{ij} \sum^N_{k=1} \, \Phi(-w-\tau, x_i-x_k) Y_{ik}(w) \\
 &- \Phi(z-w-\tau, x_i-x_j) Y_{ij}(w) \bigg) \,.
 \end{aligned}
 \end{equation}
@@ -1470,7 +1470,7 @@ Let $t$ be a formal parameter. The \emph{Abel-regularized Dirac delta function} 
 \end{equation}
 where $D = e^{2\pi\I\Delta}$ and the rational function is expanded in the annulus $t|D| < |\lambda| < |D|/t$. It replaces the pole of the formal delta function at $\lambda = D$ by the two poles $\lambda = tD$ and $\lambda = D/t$, and it tends to $\delta(z-\Delta)$ coefficientwise as $t \to 1$. Pairing a formal series $f(z)$ with $\delta_t(z-\Delta)$ gives the Abel mean
 \begin{equation}
-    \int^{+1/2}_{-1/2} dz \, \delta_t(z-\Delta) f(z) = \sum_{n \in \Z} t^{|n|} f_n D^n,
+    \int_0^1 dz \, \delta_t(z-\Delta) f(z) = \sum_{n \in \Z} t^{|n|} f_n D^n,
 \end{equation}
 which tends to the value $f(\Delta)$ whenever the latter is defined. We denote by $\mathcal{O}_1 \subseteq \C(t)$ the local ring of rational functions regular at $t = 1$, and by $\operatorname{ev}_1 \colon \mathcal{O}_1 \to \C$ the evaluation at $t = 1$, which is a homomorphism of rings.
 
@@ -1488,7 +1488,7 @@ Since $\pi_t$ maps $\mathbf{a}_i^0(z)$ to the constant $\mathbf{a}_i^0 = 1$, it 
 \end{equation}
 to zero. Hence the terms of~\eqref{eq:aa_main_xD1_dyn}, \eqref{eq:ab_main_xD1_dyn} and~\eqref{eq:bb_main_xD1_dyn} containing derivatives with respect to $u$ are mapped to zero. The elements whose images are the finite spin variables are the modes of $\mathbf{c}_i^\alpha(z)$ and the Abel evaluations
 \begin{equation}
-    \mathbf{a}_{i,t}^\alpha \coloneq \int^{+1/2}_{-1/2} dz \, \delta_t(z-\Delta^\alpha) \mathbf{a}_i^\alpha(z), \qquad \pi_t(\mathbf{a}_{i,t}^\alpha) = \mathbf{a}_i^\alpha.
+    \mathbf{a}_{i,t}^\alpha \coloneq \int_0^1 dz \, \delta_t(z-\Delta^\alpha) \mathbf{a}_i^\alpha(z), \qquad \pi_t(\mathbf{a}_{i,t}^\alpha) = \mathbf{a}_i^\alpha.
 \end{equation}
 These are elements of the (completed) reduced algebra, because the inhomogeneities are generators of $\mathfrak{S}$.
 
