@@ -405,8 +405,8 @@ As in the rational case, we can write down an algebra of $L$-operators:
 \begin{definition}
     Introduce the one-site $L$-operators $L^{\alpha\to\alpha+1}$ and $L^{\alpha+1\leftarrow\alpha}$, which are $N \times N$-matrices with coefficients
     \begin{equation}
-        L_{ij}^{\alpha\to\alpha+1} \coloneq \frac{u_j^{\alpha+1,-}}{Q_i^\alpha/(\mu^{\alpha\to\alpha+1} Q_j^{\alpha+1})-1}, \qquad
-        L_{ij}^{\alpha+1\leftarrow\alpha} \coloneq \frac{u_j^{\alpha+}}{1-Q_i^{\alpha+1}/(\mu^{\alpha+1\leftarrow\alpha} Q_j^{\alpha})},
+        L_{ij}^{\alpha\to\alpha+1} \coloneq \frac{u_j^{\alpha+1,-}}{(\mu^{\alpha\to\alpha+1})^{-1} Q_i^\alpha/Q_j^{\alpha+1}-1}, \qquad
+        L_{ij}^{\alpha+1\leftarrow\alpha} \coloneq \frac{u_j^{\alpha+}}{1-(\mu^{\alpha+1\leftarrow\alpha})^{-1} Q_i^{\alpha+1}/Q_j^{\alpha}},
     \end{equation}
     the products $L^{\alpha\to\beta}$ and $L^{\beta\leftarrow\alpha}$ for $\alpha \leq \beta$ as in the rational case, and the total $L$-operators
     \begin{equation}\label{eq:totLHyp}
@@ -501,7 +501,7 @@ for $\alpha=0,\dots,\ell-1$. Notice again that $a_i^0 = 1$ for $i=1,\dots,N$.
 \begin{lemma}\label{lemma:hypLOp}
     The total $L$-operator can be written as
     \begin{equation}
-    L_{ij}^{\textup{tot}+} = \frac{\sum_{\rho \in \Z_\ell} a_i^\rho c_j^\rho}{Q_i^0/(t Q_j^0)-1}.
+    L_{ij}^{\textup{tot}+} = \frac{\sum_{\rho \in \Z_\ell} a_i^\rho c_j^\rho}{t^{-1} Q_i^0/Q_j^0-1}.
 \end{equation}
 \end{lemma}
 
@@ -513,7 +513,7 @@ for $\alpha=0,\dots,\ell-1$. Notice again that $a_i^0 = 1$ for $i=1,\dots,N$.
             = \sum_{\rho=0}^{\ell-1} \sum_{k,l=1}^N L_{il}^{0\to\rho} u_k^{\rho+1,-} \frac{T^{\rho+1} Q_k^{\rho+1}}{t Q_j^0} L_{kj}^{\rho+1\to\ell} \\
             ={}& \sum_{\rho=0}^{\ell-1} \sum_{k,l=1}^N L_{il}^{0\to\rho} L_{lk}^{\rho\to\rho+1} \Big( \frac{T^\rho Q_l^{\rho}}{t Q_j^0}-\frac{T^{\rho+1} Q_k^{\rho+1}}{t Q_j^0} \Big) L_{kj}^{\rho+1\to\ell} \\
             ={}& \sum_{\rho=0}^{\ell-1} \sum_{l=1}^N L_{il}^{0\to\rho} L_{lj}^{\rho\to\ell} \frac{T^\rho Q_l^{\rho}}{t Q_j^0} - \sum_{\rho=0}^{\ell-1} \sum_{k=1}^N L_{ik}^{0\to\rho+1} L_{kj}^{\rho+1\to\ell} \frac{T^{\rho+1} Q_k^{\rho+1}}{t Q_j^0} \\
-            ={}& L_{ij}^{\textup{tot}+} (Q_i^0/(t Q_j^0) - 1),
+            ={}& L_{ij}^{\textup{tot}+} (t^{-1} Q_i^0/Q_j^0 - 1),
         \end{aligned}
     \end{equation*}
     which yields the result.
@@ -534,8 +534,8 @@ The time evolution under the Hamiltonian $H \coloneq (t^{-1}-1) H^+[1]$ reproduc
     \end{align*}
     We then use lemma \ref{lemma:hypLOp} and the identities
     \begin{align*}
-        (t^{-1}-1)\frac{1}{1-Q_j^0/Q_i^0} \frac{1}{Q_i^0/(t Q_j^0)-1} &= V(x_i-x_j), \\
-        (1-t^{-1})^2\frac{Q_i^0+Q_j^0}{Q_i^0-Q_j^0} \frac{1}{Q_i^0/(t Q_j^0)-1} \frac{1}{Q_j^0/(t Q_i^0)-1} &= V(x_i-x_j)-V(x_j-x_i)
+        (t^{-1}-1)\frac{1}{1-Q_j^0/Q_i^0} \frac{1}{t^{-1} Q_i^0/Q_j^0-1} &= V(x_i-x_j), \\
+        (1-t^{-1})^2\frac{Q_i^0+Q_j^0}{Q_i^0-Q_j^0} \frac{1}{t^{-1} Q_i^0/Q_j^0-1} \frac{1}{t^{-1} Q_j^0/Q_i^0-1} &= V(x_i-x_j)-V(x_j-x_i)
     \end{align*}
     to arrive at the desired equations of motion \eqref{eq:eoms}.
 \end{proof}
@@ -602,7 +602,7 @@ The time evolution under the Hamiltonian $H \coloneq (t^{-1}-1) H^+[1]$ reproduc
         \begin{aligned}
             \hat a_i^{\ell-1-\alpha} \coloneq \frac{a_i^\alpha}{\sum_{\rho \in \Z_\ell} a_i^\rho}, \qquad
             \hat c_i^{\ell-1-\alpha} \coloneq c_i^\alpha \sum_{\rho \in \Z_\ell} a_i^\rho, \qquad
-            \hat{ \tilde{L}}_{ij}^{\textup{tot}+} \coloneq \frac{\sum_{\rho \in \Z_\ell} \hat a_i^\rho \hat c_j^\rho}{Q_i^0/(t Q_j^0)-1}
+            \hat{ \tilde{L}}_{ij}^{\textup{tot}+} \coloneq \frac{\sum_{\rho \in \Z_\ell} \hat a_i^\rho \hat c_j^\rho}{t^{-1} Q_i^0/Q_j^0-1}
         \end{aligned}
     \end{equation}
     reproduces the Poisson brackets from \cite{arutyunov_hyperbolic_2020, fairon_compatible_2026}:
@@ -663,8 +663,8 @@ We now present the Poisson brackets of the quantum current and collective spin v
             \{ f_{ij}, f_{kl} \}
             ={}& (1-\delta_{ik})\bigg(\frac{(f_{kl}-f_{il})f_{ij}}{Q_i^0/Q_k^0-1}-\frac{(f_{kl}-f_{il})f_{kj}}{1-Q_k^0/Q_i^0}\bigg) + (1-\delta_{jl})\bigg(\frac{f_{il} f_{kj}}{Q_j^0/Q_l^0-1}+\frac{f_{ij}f_{kl}}{1-Q_l^0/Q_j^0}\bigg) \\
             &- (1-\delta_{kj})\frac{f_{ij}(f_{jl}-f_{kl})}{1-Q_j^0/Q_k^0}+(1-\delta_{il})\frac{f_{kl}(f_{lj}-f_{ij})}{1-Q_l^0/Q_i^0} \\
-            &+ \frac{f_{ij} f_{il}}{Q_i^0/(t Q_l^0)-1} -\frac{f_{ij} f_{jl}}{Q_j^0/(t Q_l^0)-1} + \frac{f_{kl} f_{lj}}{Q_l^0/(t Q_j^0)-1} \\
-            &- \frac{f_{kl} f_{kj}}{Q_k^0/(t Q_j^0)-1} + \frac{f_{il} f_{kj}}{Q_k^0/(t Q_j^0)-1} - \frac{f_{kj} f_{il}}{Q_i^0/(t Q_l^0)-1}.
+            &+ \frac{f_{ij} f_{il}}{t^{-1} Q_i^0/Q_l^0-1} -\frac{f_{ij} f_{jl}}{t^{-1} Q_j^0/Q_l^0-1} + \frac{f_{kl} f_{lj}}{t^{-1} Q_l^0/Q_j^0-1} \\
+            &- \frac{f_{kl} f_{kj}}{t^{-1} Q_k^0/Q_j^0-1} + \frac{f_{il} f_{kj}}{t^{-1} Q_k^0/Q_j^0-1} - \frac{f_{kj} f_{il}}{t^{-1} Q_i^0/Q_l^0-1}.
         \end{aligned}
     \end{equation}
 \end{prop}
@@ -681,8 +681,8 @@ This section exploits the fact that the abelianized $K$-theoretic Coulomb branch
 
 The main tool for obtaining the classical hyperbolic spin Ruijsenaars--Schneider model from the $K$-theoretic Coulomb branch algebra is the $L$-operator algebra introduced in the preceding section. In this section we quantize this algebra. As in the classical case, we label the $L$-operators by the arrows of the necklace quiver. To every arrow $\alpha \to \alpha+1$ in the necklace quiver, we associate the two $L$-operators $L^{\alpha\to\alpha+1}$ and $L^{\alpha+1\leftarrow\alpha}$, which are $N \times N$ matrices with coefficients
 \begin{align}
-    L_{ij}^{\alpha\to\alpha+1} &\coloneq \frac{q^{-1/2}}{Q_i^\alpha/(\mu^{\alpha\to\alpha+1} Q_j^{\alpha+1})-1} u_j^{\alpha+1,-}, \label{eq:LmOp} \\
-    L_{ij}^{\alpha+1\leftarrow\alpha} &\coloneq \frac{q^{1/2}}{1-Q_i^{\alpha+1}/(\mu^{\alpha+1\leftarrow\alpha} Q_j^\alpha)} u_j^{\alpha+}, \label{eq:LpOp}
+    L_{ij}^{\alpha\to\alpha+1} &\coloneq \frac{q^{-1/2}}{(\mu^{\alpha\to\alpha+1})^{-1} Q_i^\alpha/Q_j^{\alpha+1}-1} u_j^{\alpha+1,-}, \label{eq:LmOp} \\
+    L_{ij}^{\alpha+1\leftarrow\alpha} &\coloneq \frac{q^{1/2}}{1-(\mu^{\alpha+1\leftarrow\alpha})^{-1} Q_i^{\alpha+1}/Q_j^\alpha} u_j^{\alpha+}, \label{eq:LpOp}
 \end{align}
 and we use the products $L^{\alpha\to\beta}$ and $L^{\beta\leftarrow\alpha}$ for $\alpha \leq \beta$ as in the classical case.
 In \cite{arutyunov_spin_2026} it was shown that  the Poisson brackets of the classical counterparts of these $L$-operators are quadratic in the $L$-operators and can be written in terms of classical $r$-matrices. Assuming the operator ordering prescribed by equations \eqref{eq:LmOp} and \eqref{eq:LpOp}, and using the notation $\alpha \rightleftarrows \alpha\pm1$ of the classical case, we obtain the commutation relations
@@ -697,7 +697,7 @@ Here, $1$ and $2$ label auxiliary spaces and we introduce the following quantum 
     R^{\alpha\beta}(q) \coloneq{}& 1 + \delta^{\alpha\beta} (1-q^{-1}) r^\alpha, \qquad \underline R^{\alpha\beta}(q) \coloneq 1 + \delta^{\alpha\beta} (1-q^{-1}) \underline r^\alpha, \\
     \bar R^{\alpha\alpha}(q) \coloneq{}& q^{1/2} \bigg( \sum_{i=1}^N e_{ii} \otimes e_{ii} + \sum_{i \neq j} \frac{(Q_i^\alpha-Q_j^\alpha) e_{ii} - (q-1) Q_j^\alpha e_{ij}}{Q_i^\alpha - q Q_j^\alpha} \otimes e_{jj} \bigg),
 \end{align}
-with the classical $r$-matrices \eqref{eq:hypMat} and $\bar R^{\alpha\beta}(q) \coloneq 1$ for $\alpha \neq \beta$. For $q = e^\hbar$, we also have $\bar R^{\alpha\alpha}(q) = 1 + \hbar \bar r^\alpha + O(\hbar^2)$, so that the classical limit of the $L$-operators \eqref{eq:LmOp}, \eqref{eq:LpOp} and their commutation relations \eqref{eq:oneSiteLAlg} are the $L$-operators and Poisson brackets \eqref{eq:Lops} of the classical case. These $R$-matrices are identical to the evaluation at zero of the spectral parameter dependent 
+with the classical $r$-matrices \eqref{eq:hypMat} and $\bar R^{\alpha\beta}(q) \coloneq 1$ for $\alpha \neq \beta$. For $q = e^\hbar$ in the formal sense of remark~\ref{rmk:formalExp}, we also have $\bar R^{\alpha\alpha}(q) = 1 + \hbar \bar r^\alpha + O(\hbar^2)$, so that the classical limit of the $L$-operators \eqref{eq:LmOp}, \eqref{eq:LpOp} and their commutation relations \eqref{eq:oneSiteLAlg} are the $L$-operators and Poisson brackets \eqref{eq:Lops} of the classical case. These $R$-matrices are identical to the evaluation at zero of the spectral parameter dependent 
 $R$-matrices found in \cite{arutyunov_quantum_2019} for the spinless case up to a prefactor for $\bar R^{\alpha\beta}(q)$. It should be noted that $R^{\alpha\beta}(q)$ satisfies the Yang--Baxter equation
 \begin{equation}
     R_{12}^{\alpha\beta}(q) R_{13}^{\alpha\gamma}(q) R_{23}^{\beta\gamma}(q) = R_{23}^{\beta\gamma}(q) R_{13}^{\alpha\gamma}(q) R_{12}^{\alpha\beta}(q),
@@ -1239,24 +1239,24 @@ we find $\sigma_{\boldsymbol{\beta}}(\varphi_{\boldsymbol{\alpha}}(Q)) = \delta_
 
 \subsection{$L$-operator algebra}\label{sec:ellLOpAlg}
 
-Throughout this section, we use the multiplicative notation of appendix~\ref{app:ellipticFuncs} and of remark~\ref{rmk:ellMultiplicative}: the coordinates $Q_i^\alpha = e^{\varphi_i^\alpha}$, the masses $\mu^{\alpha\to\alpha+1} = e^{m^{\alpha\to\alpha+1}}$ and the quantum parameter $q = e^\hbar$, as in the hyperbolic case, with the shift operators satisfying $P_i^\alpha Q_j^\beta = q^{\delta_{ij}\delta^{\alpha\beta}} Q_j^\beta P_i^\alpha$. In the elliptic case, the $L$-operators acquire a multiplicative spectral parameter $z \in \C^\times$. As in the rational and hyperbolic cases, the $L$-operators are labeled by the arrows of the necklace quiver. To every such arrow, we associate the \emph{dynamical inhomogeneity}
+Throughout this section, we use the multiplicative notation of appendix~\ref{app:ellipticFuncs} and of remark~\ref{rmk:ellMultiplicative}: the formal variables $Q_i^\alpha$, $\mu^{\alpha\to\alpha+1}$, $q$ and $p$, which are related to additive variables by the formal statements $Q_i^\alpha = e^{\varphi_i^\alpha}$, $\mu^{\alpha\to\alpha+1} = e^{m^{\alpha\to\alpha+1}}$ and $q = e^\hbar$ of remark~\ref{rmk:formalExp}, as in the hyperbolic case, with the shift operators satisfying $P_i^\alpha Q_j^\beta = q^{\delta_{ij}\delta^{\alpha\beta}} Q_j^\beta P_i^\alpha$. In the elliptic case, the $L$-operators acquire a multiplicative spectral parameter $z$, which is a further formal variable. As in the rational and hyperbolic cases, the $L$-operators are labeled by the arrows of the necklace quiver. To every such arrow, we associate the \emph{dynamical inhomogeneity}
 \begin{equation}
-    D^{\alpha\to\alpha+1} \coloneq \prod_{i=1}^N \frac{Q_i^\alpha}{Q_i^{\alpha+1}}, \qquad D^{\alpha+1\leftarrow\alpha} \coloneq (D^{\alpha\to\alpha+1})^{-1}.
+    \Delta^{\alpha\to\alpha+1} \coloneq \prod_{i=1}^N \frac{Q_i^\alpha}{Q_i^{\alpha+1}}, \qquad \Delta^{\alpha+1\leftarrow\alpha} \coloneq (\Delta^{\alpha\to\alpha+1})^{-1}.
 \end{equation}
 
 \begin{definition}
     The one-site $L$-operators $L^{\alpha\to\alpha+1}(z)$ and $L^{\alpha+1\leftarrow\alpha}(z)$ are the $N \times N$-matrices with coefficients
     \begin{align}
-        L_{ij}^{\alpha\to\alpha+1}(z) &\coloneq \Phi(z/D^{\alpha\to\alpha+1}, Q_i^\alpha/(\mu^{\alpha\to\alpha+1} Q_j^{\alpha+1})) \, u_j^{\alpha+1,-}, \label{eq:ellLmOp} \\
-        L_{ij}^{\alpha+1\leftarrow\alpha}(z) &\coloneq \Phi(D^{\alpha+1\leftarrow\alpha}/z, \mu^{\alpha+1\leftarrow\alpha} Q_j^{\alpha}/Q_i^{\alpha+1}) \, u_j^{\alpha+}. \label{eq:ellLpOp}
+        L_{ij}^{\alpha\to\alpha+1}(z) &\coloneq \Phi(z/\Delta^{\alpha\to\alpha+1}, (\mu^{\alpha\to\alpha+1})^{-1} Q_i^\alpha/Q_j^{\alpha+1}) \, u_j^{\alpha+1,-}, \label{eq:ellLmOp} \\
+        L_{ij}^{\alpha+1\leftarrow\alpha}(z) &\coloneq \Phi(\Delta^{\alpha+1\leftarrow\alpha}/z, \mu^{\alpha+1\leftarrow\alpha} Q_j^{\alpha}/Q_i^{\alpha+1}) \, u_j^{\alpha+}. \label{eq:ellLpOp}
     \end{align}
     For integers $\alpha \leq \beta$, with node labels read modulo $\ell$, we write $L^{\alpha\to\beta}(z) \coloneq L^{\alpha\to\alpha+1}(z) \cdots L^{\beta-1\to\beta}(z)$ and $L^{\beta\leftarrow\alpha}(z) \coloneq L^{\beta\leftarrow\beta-1}(z) \cdots L^{\alpha+1\leftarrow\alpha}(z)$.
 \end{definition}
 
 The $L$-operator $L^{\alpha\to\alpha+1}(z)$ transports an excitation from the node $\alpha+1$ to the node $\alpha$, so that the monodromy matrix $L^{0\to\ell}(z)$ corresponds to transport around the necklace. In order to state the commutation relations of the $L$-operators, we introduce the $R$-matrices $R^{\alpha\beta}(z, w;q)$, $\bar R^{\alpha\beta}(z;q)$, and $\underline R^{\alpha\beta}(z;q)$, which we set equal to the identity whenever $\alpha \neq \beta$ and otherwise are given by
 \begin{align}
-    R^{\alpha\alpha}(z, w;q) \coloneq{}& \sum_{i,j=1}^N \bigg( \frac{\Phi(q, Q_i^\alpha/Q_j^\alpha)}{\Phi(z/w, q)} e_{ii} \otimes e_{jj} + \frac{\Phi(z/w, Q_i^\alpha/Q_j^\alpha)}{\Phi(z/w, q)} e_{ij} \otimes e_{ji} \\ &\hspace{4em} - \frac{\Phi(z, Q_i^\alpha/Q_j^\alpha)}{\Phi(z/w, q)} e_{ij} \otimes e_{jj} + \frac{\Phi(w/q, Q_i^\alpha/Q_j^\alpha)}{\Phi(z/w, q)} e_{jj} \otimes e_{ij} \bigg), \nonumber \\
-    \bar R^{\alpha\alpha}(z;q) \coloneq{}& \sum_{i \neq j} \theta(q) \Phi(q, Q_i^\alpha/(q Q_j^\alpha)) e_{ii} \otimes e_{jj} - \sum_{i,j=1}^N \theta(q) \Phi(z, Q_i^\alpha/(q Q_j^\alpha)) e_{ij} \otimes e_{jj}, \\
+    R^{\alpha\alpha}(z, w;q) \coloneq{}& \sum_{i,j=1}^N \bigg( \frac{\Phi(q, Q_i^\alpha/Q_j^\alpha)}{\Phi(z/w, q)} e_{ii} \otimes e_{jj} + \frac{\Phi(z/w, Q_i^\alpha/Q_j^\alpha)}{\Phi(z/w, q)} e_{ij} \otimes e_{ji} \\ &\hspace{4em} - \frac{\Phi(z, Q_i^\alpha/Q_j^\alpha)}{\Phi(z/w, q)} e_{ij} \otimes e_{jj} + \frac{\Phi(q^{-1} w, Q_i^\alpha/Q_j^\alpha)}{\Phi(z/w, q)} e_{jj} \otimes e_{ij} \bigg), \nonumber \\
+    \bar R^{\alpha\alpha}(z;q) \coloneq{}& \sum_{i \neq j} \theta(q) \Phi(q, q^{-1} Q_i^\alpha/Q_j^\alpha) e_{ii} \otimes e_{jj} - \sum_{i,j=1}^N \theta(q) \Phi(z, q^{-1} Q_i^\alpha/Q_j^\alpha) e_{ij} \otimes e_{jj}, \\
     \underline R^{\alpha\alpha}(z;q) \coloneq{}& \sum_{i=1}^N e_{ii} \otimes e_{ii} + \sum_{i \neq j} \bigg( \frac{\Phi(q, Q_j^\alpha/Q_i^\alpha)}{\Phi(z, q)} e_{ii} \otimes e_{jj} + \frac{\Phi(z, Q_i^\alpha/Q_j^\alpha)}{\Phi(z, q)} e_{ij} \otimes e_{ji} \bigg),
 \end{align}
 where $\Phi(z, 1) = E_1(z)$ as in appendix~\ref{app:ellipticFuncs}. The $R$-matrix $\underline R^{\alpha\beta}(z;q)$ is Felder's elliptic dynamical $R$-matrix \cite{felder_conformal_1994}, and $\bar R^{\alpha\beta}(z;q)$ is a face-vertex type transformation relating it to $R^{\alpha\beta}(z, w;q)$ via
@@ -1268,8 +1268,8 @@ where $\Phi(z, 1) = E_1(z)$ as in appendix~\ref{app:ellipticFuncs}. The $R$-matr
     The one-site $L$-operators satisfy the commutation relations
     \begin{equation}\label{eq:ellLOpAlg}
         \begin{aligned}
-            &R_{12}^{\alpha\beta}(z/D^{\alpha\rightleftarrows\alpha\pm1}, w/D^{\beta\rightleftarrows\beta\pm1};q^{\pm 1}) L_2^{\beta\rightleftarrows\beta\pm1}(w) \bar R_{12}^{\beta\pm1,\alpha}(z/D^{\alpha\rightleftarrows\alpha\pm1};q^{\pm 1})^{-1} L_1^{\alpha\rightleftarrows\alpha\pm1}(z) \\
-            &\qquad = L_1^{\alpha\rightleftarrows\alpha\pm1}(z) \bar R_{21}^{\beta,\alpha\pm1}(w/D^{\beta\rightleftarrows\beta\pm1};q^{\pm 1})^{-1} L_2^{\beta\rightleftarrows\beta\pm1}(w) \underline R_{12}^{\alpha\pm1,\beta\pm1}(z/w;q^{\pm 1}),
+            &R_{12}^{\alpha\beta}(z/\Delta^{\alpha\rightleftarrows\alpha\pm1}, w/\Delta^{\beta\rightleftarrows\beta\pm1};q^{\pm 1}) L_2^{\beta\rightleftarrows\beta\pm1}(w) \bar R_{12}^{\beta\pm1,\alpha}(z/\Delta^{\alpha\rightleftarrows\alpha\pm1};q^{\pm 1})^{-1} L_1^{\alpha\rightleftarrows\alpha\pm1}(z) \\
+            &\qquad = L_1^{\alpha\rightleftarrows\alpha\pm1}(z) \bar R_{21}^{\beta,\alpha\pm1}(w/\Delta^{\beta\rightleftarrows\beta\pm1};q^{\pm 1})^{-1} L_2^{\beta\rightleftarrows\beta\pm1}(w) \underline R_{12}^{\alpha\pm1,\beta\pm1}(z/w;q^{\pm 1}),
         \end{aligned}
     \end{equation}
     where $1$ and $2$ label auxiliary spaces.
@@ -1288,11 +1288,11 @@ If we define the total $L$-operators to be
 which are products of the one-site $L$-operators $L^{\alpha\rightleftarrows\alpha\pm1}(z)$, repeated use of the relations \eqref{eq:ellLOpAlg} yields
 \begin{equation}\label{eq:ellTotalAlg}
     \begin{aligned}
-        &R_{12}^{00}(z/D^{0\rightleftarrows\pm1}, w/D^{0\rightleftarrows\pm1};q^{\pm 1}) L_2^{\textup{tot}\pm}(w) \bar R_{12}^{00}(z/D^{0\rightleftarrows\pm1};q^{\pm 1})^{-1} L_1^{\textup{tot}\pm}(z) \\
-        &\qquad = L_1^{\textup{tot}\pm}(z) \bar R_{21}^{00}(w/D^{0\rightleftarrows\pm1};q^{\pm 1})^{-1} L_2^{\textup{tot}\pm}(w) \underline R_{12}^{00}(z/w;q^{\pm 1}),
+        &R_{12}^{00}(z/\Delta^{0\rightleftarrows\pm1}, w/\Delta^{0\rightleftarrows\pm1};q^{\pm 1}) L_2^{\textup{tot}\pm}(w) \bar R_{12}^{00}(z/\Delta^{0\rightleftarrows\pm1};q^{\pm 1})^{-1} L_1^{\textup{tot}\pm}(z) \\
+        &\qquad = L_1^{\textup{tot}\pm}(z) \bar R_{21}^{00}(w/\Delta^{0\rightleftarrows\pm1};q^{\pm 1})^{-1} L_2^{\textup{tot}\pm}(w) \underline R_{12}^{00}(z/w;q^{\pm 1}),
     \end{aligned}
 \end{equation}
-which implies that the transfer matrices commute for generic values of the spectral parameter:
+which implies that the transfer matrices commute as functions of the spectral parameters:
 \begin{equation}
     [\Tr L^{\textup{tot}\pm}(z),\Tr L^{\textup{tot}\pm}(w)] = 0.
 \end{equation}
@@ -1306,7 +1306,7 @@ where $::$ means that the $P_i^\alpha$ are understood to stand to the right of t
     The coefficients of the quantum spectral curve \eqref{eq:ellQsc} are given by
     \begin{equation}\label{eq:ellMacdonald}
         \begin{aligned}
-            S^\pm[n](z) ={} \sum_{\substack{I_0,\dots,I_{\ell-1} \subseteq \{ 1,\dots,N \} \\ |I_\alpha|=n}} &\prod_{\alpha \in \Z_\ell} \frac{\theta(z/\Sigma_{I, \pm}^\alpha)}{\theta(z/D^{\alpha\rightleftarrows\alpha\pm1})} \\
+            S^\pm[n](z) ={} \sum_{\substack{I_0,\dots,I_{\ell-1} \subseteq \{ 1,\dots,N \} \\ |I_\alpha|=n}} &\prod_{\alpha \in \Z_\ell} \frac{\theta(z/\Sigma_{I, \pm}^\alpha)}{\theta(z/\Delta^{\alpha\rightleftarrows\alpha\pm1})} \\
             \times &\prod_{\alpha \in \Z_\ell} \frac{\prod_{i \in I_\alpha,k \notin I_{\alpha\mp1}} \theta(\mu^{\alpha\mp1\rightleftarrows\alpha} Q_i^\alpha/Q_k^{\alpha\mp1})}{\prod_{i \in I_\alpha,k \notin I_\alpha} \theta(Q_i^\alpha/Q_k^\alpha)} \prod_{\alpha \in \Z_\ell} \prod_{i \in I_\alpha} (P_i^\alpha)^{\mp1},
         \end{aligned}
     \end{equation}
@@ -1322,23 +1322,23 @@ where $::$ means that the $P_i^\alpha$ are understood to stand to the right of t
 
 \subsection{Equations of motion}\label{sec:ellEoms}
 
-We henceforth pass to the classical limit $q \to 1$ and consider the resulting Poisson algebra. We furthermore abbreviate $D^\alpha \coloneq D^{\alpha\to\alpha+1}$ and let $\gamma \coloneq \prod_{\alpha \in \Z_\ell} \mu^{\alpha\to\alpha+1}$. Introduce
+We henceforth pass to the classical limit $q \to 1$ and consider the resulting Poisson algebra. We furthermore abbreviate $\Delta^\alpha \coloneq \Delta^{\alpha\to\alpha+1}$ and let $t \coloneq \prod_{\alpha \in \Z_\ell} \mu^{\alpha\to\alpha+1}$. Introduce
 \begin{equation}
-    Q_i \coloneq Q_i^0, \qquad a^\alpha \coloneq L^{0\to\alpha}(D^\alpha) e, \qquad c^\alpha \coloneq u^{\alpha+1,-} L^{\alpha+1\to\ell}(D^\alpha),
+    Q_i \coloneq Q_i^0, \qquad a^\alpha \coloneq L^{0\to\alpha}(\Delta^\alpha) e, \qquad c^\alpha \coloneq u^{\alpha+1,-} L^{\alpha+1\to\ell}(\Delta^\alpha),
 \end{equation}
 for $\alpha = 0,\dots,\ell-1$. Note again that $a^0 = e$. We further write $f_{ij}^\alpha \coloneq a_i^\alpha c_j^\alpha$.
 
 \begin{lemma}\label{lemma:ellLOp}
     The total $L$-operator can be written as
     \begin{equation}
-        L_{ij}^{\textup{tot}+}(z) = \sum_{\alpha \in \Z_\ell} \Phi(z/D^\alpha, Q_i/(\gamma Q_j)) f_{ij}^\alpha.
+        L_{ij}^{\textup{tot}+}(z) = \sum_{\alpha \in \Z_\ell} \Phi(z/\Delta^\alpha, t^{-1} Q_i/Q_j) f_{ij}^\alpha.
     \end{equation}
 \end{lemma}
 
 \begin{theorem}
     The time evolution under the Hamiltonian
     \begin{equation}\label{eq:ellHam}
-        H \coloneq \sum_{\alpha \in \Z_\ell} \operatorname{Res}_{z=D^\alpha} \Tr L^{\textup{tot}+}(z) \frac{dz}{z} = \sum_{i=1}^N \sum_{\alpha \in \Z_\ell} f_{ii}^\alpha
+        H \coloneq \oint \frac{dz}{2\pi\I z} \Tr \big( t^{-1} L^{\textup{tot}+}(pz) - L^{\textup{tot}+}(z) \big) = \sum_{i=1}^N \sum_{\alpha \in \Z_\ell} f_{ii}^\alpha
     \end{equation}
     reproduces the equations of motion
     \begin{equation}\label{eq:ellEoms}
@@ -1346,16 +1346,16 @@ for $\alpha = 0,\dots,\ell-1$. Note again that $a^0 = e$. We further write $f_{i
             \dot Q_i
             ={}& -Q_i \sum_{\rho \in \Z_\ell} f_{ii}^\rho, \\
             \dot a_i^\alpha
-            ={}& \sum_{j=1}^N \sum_{\rho\in \Z_\ell} (V(D^0/D^\rho, Q_i/Q_j) f_{ij}^\rho a_i^\alpha - V(D^\alpha/D^\rho, Q_i/Q_j) f_{ij}^\rho a_j^\alpha), \\
+            ={}& \sum_{j=1}^N \sum_{\rho\in \Z_\ell} (V(\Delta^0/\Delta^\rho, Q_i/Q_j) f_{ij}^\rho a_i^\alpha - V(\Delta^\alpha/\Delta^\rho, Q_i/Q_j) f_{ij}^\rho a_j^\alpha), \\
             \dot c_i^\alpha
-            ={}& \sum_{j=1}^N \sum_{\rho\in \Z_\ell} (V(D^\alpha/D^\rho, Q_j/Q_i) f_{ji}^\rho c_j^\alpha - V(D^0/D^\rho, Q_i/Q_j) f_{ij}^\rho c_i^\alpha),
+            ={}& \sum_{j=1}^N \sum_{\rho\in \Z_\ell} (V(\Delta^\alpha/\Delta^\rho, Q_j/Q_i) f_{ji}^\rho c_j^\alpha - V(\Delta^0/\Delta^\rho, Q_i/Q_j) f_{ij}^\rho c_i^\alpha),
         \end{aligned}
     \end{equation}
-    with the potential $V(z, w) \coloneq \Phi(z, w) - \Phi(z, w/\gamma)$.
+    with the potential $V(z, w) \coloneq \Phi(z, w) - \Phi(z, t^{-1} w)$.
 \end{theorem}
 
 \begin{remark}
-    The equations of motion \eqref{eq:eoms} are recovered in the homogeneous limit $D^\alpha \to 1$, with the identifications $Q_i = e^{x_i}$ and $\gamma = e^\eta$.
+    The equations of motion \eqref{eq:eoms} are recovered in the homogeneous limit $\Delta^\alpha \to 1$, with the identifications $Q_i = e^{x_i}$ and $t = e^\eta$.
 \end{remark}
 
 \begin{prop}
@@ -1366,8 +1366,8 @@ for $\alpha = 0,\dots,\ell-1$. Note again that $a^0 = e$. We further write $f_{i
     where
     \begin{equation}
         \begin{aligned}
-            M(z) ={}& {-\sum_{i=1}^N} \sum_{\alpha \in \Z_\ell} E_1(z/D^\alpha) f_{ii}^\alpha e_{ii} + \sum_{i,j=1}^N \sum_{\alpha \in \Z_\ell} V(D^0/D^\alpha, Q_i/Q_j) f_{ij}^\alpha e_{ii} \\
-            &- \sum_{i \neq j} \sum_{\alpha \in \Z_\ell} \Phi(z/D^\alpha, Q_i/Q_j) f_{ij}^\alpha e_{ij}.
+            M(z) ={}& {-\sum_{i=1}^N} \sum_{\alpha \in \Z_\ell} E_1(z/\Delta^\alpha) f_{ii}^\alpha e_{ii} + \sum_{i,j=1}^N \sum_{\alpha \in \Z_\ell} V(\Delta^0/\Delta^\alpha, Q_i/Q_j) f_{ij}^\alpha e_{ii} \\
+            &- \sum_{i \neq j} \sum_{\alpha \in \Z_\ell} \Phi(z/\Delta^\alpha, Q_i/Q_j) f_{ij}^\alpha e_{ij}.
         \end{aligned}
     \end{equation}
 \end{prop}
@@ -1379,22 +1379,22 @@ for $\alpha = 0,\dots,\ell-1$. Note again that $a^0 = e$. We further write $f_{i
     \begin{align}
         \{ Q_i,Q_j \} ={}& 0, \qquad \{ Q_i,a_j^\alpha \} = 0, \qquad \{ Q_i,c_j^\alpha \} = \delta_{ij} Q_i c_j^\alpha, \\[4pt]
         \{ a_i^\alpha,a_j^\beta \}
-        ={}& E_1(Q_i/Q_j) a_i^\alpha a_j^\beta - \Phi(D^\beta/D^\alpha, Q_j/Q_i) a_j^\alpha a_i^\beta \nonumber \\ &+ \Phi(D^0/D^\alpha, Q_j/Q_i) a_j^\alpha a_j^\beta - \Phi(D^0/D^\beta, Q_i/Q_j) a_i^\alpha a_i^\beta, \\[4pt]
+        ={}& E_1(Q_i/Q_j) a_i^\alpha a_j^\beta - \Phi(\Delta^\beta/\Delta^\alpha, Q_j/Q_i) a_j^\alpha a_i^\beta \nonumber \\ &+ \Phi(\Delta^0/\Delta^\alpha, Q_j/Q_i) a_j^\alpha a_j^\beta - \Phi(\Delta^0/\Delta^\beta, Q_i/Q_j) a_i^\alpha a_i^\beta, \\[4pt]
         \{ a_i^\alpha,c_j^\beta \}
-        ={}& {-E_1(Q_i/Q_j)} a_i^\alpha c_j^\beta - \Phi(D^0/D^\alpha, Q_j/Q_i) a_j^\alpha c_j^\beta \nonumber \\ &- \delta^{\alpha\beta} L_{ij}^{\textup{tot}+}(D^\alpha) + \delta^{0\beta} L_{ij}^{\textup{tot}+}(D^0) a_i^\alpha, \\[4pt]
+        ={}& {-E_1(Q_i/Q_j)} a_i^\alpha c_j^\beta - \Phi(\Delta^0/\Delta^\alpha, Q_j/Q_i) a_j^\alpha c_j^\beta \nonumber \\ &- \delta^{\alpha\beta} L_{ij}^{\textup{tot}+}(\Delta^\alpha) + \delta^{0\beta} L_{ij}^{\textup{tot}+}(\Delta^0) a_i^\alpha, \\[4pt]
         \{ c_i^\alpha,c_j^\beta \}
-        ={}& E_1(Q_i/Q_j) c_i^\alpha c_j^\beta + \Phi(D^\beta/D^\alpha, Q_i/Q_j) c_j^\alpha c_i^\beta \nonumber \\ &+ \delta^{\alpha0} L_{ji}^{\textup{tot}+}(D^0) c_j^\beta - \delta^{0\beta} L_{ij}^{\textup{tot}+}(D^0) c_i^\alpha, \\[4pt]
-        \{ D^\alpha,Q_i \} ={}& 0, \quad \{ D^\alpha,a_i^\beta \} = \delta^{\alpha\beta} D^\alpha a_i^\beta, \quad \{ D^\alpha,c_i^\beta \} = -\delta^{\alpha\beta} D^\alpha c_i^\beta \quad (\alpha \neq 0).
+        ={}& E_1(Q_i/Q_j) c_i^\alpha c_j^\beta + \Phi(\Delta^\beta/\Delta^\alpha, Q_i/Q_j) c_j^\alpha c_i^\beta \nonumber \\ &+ \delta^{\alpha0} L_{ji}^{\textup{tot}+}(\Delta^0) c_j^\beta - \delta^{0\beta} L_{ij}^{\textup{tot}+}(\Delta^0) c_i^\alpha, \\[4pt]
+        \{ \Delta^\alpha,Q_i \} ={}& 0, \quad \{ \Delta^\alpha,a_i^\beta \} = \delta^{\alpha\beta} \Delta^\alpha a_i^\beta, \quad \{ \Delta^\alpha,c_i^\beta \} = -\delta^{\alpha\beta} \Delta^\alpha c_i^\beta \quad (\alpha \neq 0).
     \end{align}
 \end{prop}
-Here $L_{ij}^{\textup{tot}+}(D^\alpha)$ denotes the regular part of $L_{ij}^{\textup{tot}+}(z)$ at its pole $z = D^\alpha$ in the sense of remark~\ref{rmk:oddRegularization}, which is given by lemma~\ref{lemma:ellLOp} with the convention $\Phi(1, y) = E_1(y)$ of appendix~\ref{app:ellipticFuncs}.
+Here $L_{ij}^{\textup{tot}+}(\Delta^\alpha)$ denotes the regular part of $L_{ij}^{\textup{tot}+}(z)$ at its pole $z = \Delta^\alpha$ in the sense of remark~\ref{rmk:oddRegularization}, which is given by lemma~\ref{lemma:ellLOp} with the convention $\Phi(1, w) = E_1(w)$ of appendix~\ref{app:ellipticFuncs}.
 
 \begin{remark}
-    This Poisson bracket is antisymmetric and satisfies the Jacobi identity independently of the representation in terms of the Coulomb branch variables upon imposing the constraints $a_i^0 = 1$ and $D^0 = \prod_{\alpha \in \Z_\ell \setminus \{ 0 \}} (D^\alpha)^{-1}$, leaving $2 N \ell + (\ell-1)$ independent generators. For $N,\ell \leq 3$, the Poisson bivector has rank $2N \ell$, and thus the Poisson bracket possesses $\ell - 1$ Casimirs.
+    This Poisson bracket is antisymmetric and satisfies the Jacobi identity independently of the representation in terms of the Coulomb branch variables upon imposing the constraints $a_i^0 = 1$ and $\Delta^0 = \prod_{\alpha \in \Z_\ell \setminus \{ 0 \}} (\Delta^\alpha)^{-1}$, leaving $2 N \ell + (\ell-1)$ independent generators. For $N,\ell \leq 3$, the Poisson bivector has rank $2N \ell$, and thus the Poisson bracket possesses $\ell - 1$ Casimirs.
 \end{remark}
 
 \begin{remark}
-    The inhomogeneities $D^\alpha$ generate, via the derivations $(D^\alpha)^{-1} \{ D^\alpha, - \}$, an action of the maximal torus of the Lie algebra $\mathfrak{sl}_\ell$ rotating the spin indices; equivalently, the logarithms $\log D^\alpha$ form its momentum map. The invariants under this action are given by $Q_i$ together with $f_{ij}^\alpha$. The combination $f_{ij} \coloneq \sum_{\alpha \in \Z_\ell} f_{ij}^\alpha$ is invariant under the full action of $\mathfrak{sl}_\ell$.
+    The inhomogeneities $\Delta^\alpha$ generate, via the derivations $(\Delta^\alpha)^{-1} \{ \Delta^\alpha, - \}$, an action of the maximal torus of the Lie algebra $\mathfrak{sl}_\ell$ rotating the spin indices; equivalently, the logarithms $\log \Delta^\alpha$ form its momentum map. The invariants under this action are given by $Q_i$ together with $f_{ij}^\alpha$. The combination $f_{ij} \coloneq \sum_{\alpha \in \Z_\ell} f_{ij}^\alpha$ is invariant under the full action of $\mathfrak{sl}_\ell$.
 \end{remark}
 
 \begin{prop}
@@ -1403,11 +1403,11 @@ Here $L_{ij}^{\textup{tot}+}(D^\alpha)$ denotes the regular part of $L_{ij}^{\te
         \begin{aligned}
             \{ f_{ij}^\alpha, f_{kl}^\beta \}
             ={}& (E_1(Q_i/Q_k)+E_1(Q_j/Q_l)-E_1(Q_i/Q_l)-E_1(Q_j/Q_k)) f_{ij}^\alpha f_{kl}^\beta \\
-            &+ \Phi(D^\beta/D^\alpha, Q_j/Q_l) f_{il}^\alpha f_{kj}^\beta - \Phi(D^\beta/D^\alpha, Q_k/Q_i) f_{kj}^\alpha f_{il}^\beta \\
-            &+ (\Phi(D^0/D^\alpha, Q_k/Q_i) f_{kj}^\alpha - \Phi(D^0/D^\alpha, Q_l/Q_i) f_{lj}^\alpha) f_{kl}^\beta \\
-            &+ f_{ij}^\alpha (\Phi(D^0/D^\beta, Q_j/Q_k) f_{jl}^\beta - \Phi(D^0/D^\beta, Q_i/Q_k) f_{il}^\beta) \\
-            &- \delta^{\alpha\beta} (L_{il}^{\textup{tot}+}(D^\alpha) f_{kj}^\alpha - L_{kj}^{\textup{tot}+}(D^\alpha) f_{il}^\alpha) - \delta^{\alpha0} (L_{kj}^{\textup{tot}+}(D^0)-L_{lj}^{\textup{tot}+}(D^0)) f_{kl}^\beta \\
-            &- \delta^{0\beta} f_{ij}^\alpha (L_{jl}^{\textup{tot}+}(D^0)-L_{il}^{\textup{tot}+}(D^0)).
+            &+ \Phi(\Delta^\beta/\Delta^\alpha, Q_j/Q_l) f_{il}^\alpha f_{kj}^\beta - \Phi(\Delta^\beta/\Delta^\alpha, Q_k/Q_i) f_{kj}^\alpha f_{il}^\beta \\
+            &+ (\Phi(\Delta^0/\Delta^\alpha, Q_k/Q_i) f_{kj}^\alpha - \Phi(\Delta^0/\Delta^\alpha, Q_l/Q_i) f_{lj}^\alpha) f_{kl}^\beta \\
+            &+ f_{ij}^\alpha (\Phi(\Delta^0/\Delta^\beta, Q_j/Q_k) f_{jl}^\beta - \Phi(\Delta^0/\Delta^\beta, Q_i/Q_k) f_{il}^\beta) \\
+            &- \delta^{\alpha\beta} (L_{il}^{\textup{tot}+}(\Delta^\alpha) f_{kj}^\alpha - L_{kj}^{\textup{tot}+}(\Delta^\alpha) f_{il}^\alpha) - \delta^{\alpha0} (L_{kj}^{\textup{tot}+}(\Delta^0)-L_{lj}^{\textup{tot}+}(\Delta^0)) f_{kl}^\beta \\
+            &- \delta^{0\beta} f_{ij}^\alpha (L_{jl}^{\textup{tot}+}(\Delta^0)-L_{il}^{\textup{tot}+}(\Delta^0)).
         \end{aligned}
     \end{equation}
 \end{prop}
@@ -1415,7 +1415,7 @@ Here $L_{ij}^{\textup{tot}+}(D^\alpha)$ denotes the regular part of $L_{ij}^{\te
 \begin{prop}
     \begin{enumerate}[label=(\roman*)]
         \item For generic inhomogeneities, the $\mathfrak{sl}_\ell$-invariants $Q_i$ and $f_{ij}$ do not form a closed Poisson subalgebra, generating terms of the form $f_{ij}^\alpha$.
-        \item In the homogeneous limit $D^\alpha \to 1$, the generated terms of the form $f_{ij}^\alpha$ vanish. Concretely, we obtain
+        \item In the homogeneous limit $\Delta^\alpha \to 1$, the generated terms of the form $f_{ij}^\alpha$ vanish. Concretely, we obtain
         \begin{equation}
             \begin{aligned}
                 \{ f_{ij},f_{kl} \}
@@ -1423,9 +1423,9 @@ Here $L_{ij}^{\textup{tot}+}(D^\alpha)$ denotes the regular part of $L_{ij}^{\te
                 &+ E_1(Q_j/Q_l) f_{il} f_{kj} - E_1(Q_k/Q_i) f_{kj} f_{il} \\
                 &+ (E_1(Q_k/Q_i) f_{kj} - E_1(Q_l/Q_i) f_{lj}) f_{kl} \\
                 &+ f_{ij} (E_1(Q_j/Q_k) f_{jl} - E_1(Q_i/Q_k) f_{il}) \\
-                &+ E_1(\gamma Q_l/Q_i) f_{il} f_{kj} - E_1(\gamma Q_j/Q_k) f_{kj} f_{il} \\
-                &+ (E_1(\gamma Q_j/Q_k) f_{kj}-E_1(\gamma Q_j/Q_l) f_{lj}) f_{kl} \\
-                &+ f_{ij} (E_1(\gamma Q_l/Q_j) f_{jl}-E_1(\gamma Q_l/Q_i) f_{il}).
+                &+ E_1(t Q_l/Q_i) f_{il} f_{kj} - E_1(t Q_j/Q_k) f_{kj} f_{il} \\
+                &+ (E_1(t Q_j/Q_k) f_{kj}-E_1(t Q_j/Q_l) f_{lj}) f_{kl} \\
+                &+ f_{ij} (E_1(t Q_l/Q_j) f_{jl}-E_1(t Q_l/Q_i) f_{il}).
             \end{aligned}
         \end{equation}
         However, this bracket does not satisfy the Jacobi identity, although its trigonometric and rational limits do.

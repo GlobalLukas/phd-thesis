@@ -333,7 +333,7 @@ where $\eta$ is a coupling constant and $E_1$ is the logarithmic derivative of t
 \begin{equation}
 	E_\tau \coloneq \C^\times/p^\Z \cong \C/(2\pi\I\Z+2\pi\I\tau\Z)
 \end{equation}
-on which the particles move. Following appendix~\ref{app:ellipticFuncs}, we write elliptic functions multiplicatively, in terms of the multiplicative particle positions $Q_i \coloneq e^{x_i}$, the multiplicative coupling $\gamma \coloneq e^\eta$, and a multiplicative spectral parameter $z \in \C^\times$; for instance, $V(x_i-x_j) = E_1(Q_i/Q_j) - E_1(Q_i/(\gamma Q_j))$. The equations of motion possess a symmetry which allow a simultaneous rescaling of the spin covector and spin vector:
+on which the particles move, for a complex nome $p$ with $0 < |p| < 1$. In the remainder of this thesis, $p$ and all other parameters are treated as formal variables, see remarks~\ref{rmk:formalExp} and~\ref{rmk:specialization}. Following appendix~\ref{app:ellipticFuncs}, we write elliptic functions multiplicatively, in terms of the multiplicative particle positions $Q_i = e^{x_i}$, the multiplicative coupling $t = e^\eta$, and a multiplicative spectral parameter $z \in \C^\times$; for instance, $V(x_i-x_j) = E_1(Q_i/Q_j) - E_1(t^{-1} Q_i/Q_j)$. The equations of motion possess a symmetry which allow a simultaneous rescaling of the spin covector and spin vector:
 \begin{equation}
 	a_i^\alpha \mapsto k_i a_i^\alpha, \qquad c_i^\alpha \mapsto k_i^{-1} c_i^\alpha.
 \end{equation}
@@ -350,16 +350,16 @@ Krichever and Zabrodin showed that the spin Ruijsenaars--Schneider model is an i
 Specifically, up to conventions, the Lax pair of Krichever and Zabrodin is given by
 \begin{equation}
     \begin{aligned}
-		L(z) \coloneq{}& \sum_{i,j=1}^N \Phi(z,Q_i/(\gamma Q_j)) f_{ij} e_{ij}, \qquad \\
+		L(z) \coloneq{}& \sum_{i,j=1}^N \Phi(z,t^{-1} Q_i/Q_j) f_{ij} e_{ij}, \qquad \\
         M(z) \coloneq{}& {-\sum_{i=1}^N} E_1(z) f_{ii} e_{ii} + \sum_{i,j=1}^N V(x_i-x_j) f_{ij} e_{ii} - \sum_{i \neq j}^N \Phi(z,Q_i/Q_j) f_{ij} e_{ij},
     \end{aligned}
 \end{equation}
-where $V(0) = E_1(\gamma)$ by the convention $E_1(1) \coloneq 0$ and the oddness of $E_1$, see appendix~\ref{app:ellipticFuncs}. This normalization agrees with the homogeneous limit of the total $L$-operator of chapter~\ref{chap:spinRSCB}.
+where $V(0) = E_1(t)$ by the convention $E_1(1) \coloneq 0$ and the oddness of $E_1$, see appendix~\ref{app:ellipticFuncs}. This normalization agrees with the homogeneous limit of the total $L$-operator of chapter~\ref{chap:spinRSCB}.
 Subsequently, Krichever constructed a symplectic form for the $\mathrm{M}_\ell$-invariant variables from the spectral data of the Lax matrix \cite{krichever_elliptic_1998}. However, it was not immediately obvious how to reexpress this symplectic form in terms of the natural variables $x_i,a_i^\alpha,c_i^\alpha$, except in the spinless case $\ell=1$. In the case $N=2$, \cite{soloviev_hamiltonian_2008} wrote down a symplectic form for the variables
 \begin{equation}
 	x_1, x_2, f_{11}, f_{22},
 \end{equation}
-where the dynamics of the variables $f_{12},f_{21}$ are integrated out and $\gamma$ is replaced by an effective coupling $z_0$ defined by the equation $\det L(z_0) = 0$.
+where the dynamics of the variables $f_{12},f_{21}$ are integrated out and $t$ is replaced by an effective coupling $z_0$ defined by the equation $\det L(z_0) = 0$.
 
 Constructing Poisson structures in more general cases required degenerating the underlying elliptic curve, yielding the trigonometric and rational spin Ruijsenaars--Schneider models. In the rational case, where the elliptic curve degenerates to a plane, a Poisson structure was found by Hamiltonian reduction \cite{arutyunov_hamiltonian_1998}. There, it was shown that the rational spin Ruijsenaars--Schneider model of $N$ particles and $\ell$ spin states can be obtained as a Hamiltonian reduction
 \begin{equation}\label{eq:ratRSPhaseSpace}
