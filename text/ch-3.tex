@@ -907,7 +907,7 @@ so that $\oint \frac{dw}{2\pi\I w} \, \delta(z/w) f(w) = f(z)$. Derivatives are 
 \begin{equation}
     \frac{1}{2} \frac{z+1}{z-1} = \frac{1}{2} + \sum_{n \geq 1} z^{-n} \quad \textup{in } \C((z^{-1})), \qquad \frac{1}{2} \frac{z+1}{z-1} = -\frac{1}{2} - \sum_{n \geq 1} z^{n} \quad \textup{in } \C((z)),
 \end{equation}
-and its principal value is the average $\operatorname{p.v.} \frac{1}{2} \frac{z+1}{z-1} \coloneq \frac{1}{2} \sum_{n \geq 1} (z^{-n} - z^n)$. For a rational function $f(z)$, we denote by $f^>(z)$ and $f^<(z)$ its expansions in $\C((z^{-1}))$ and $\C((z))$, respectively. When the Kronecker function $\Phi(z,w)$ enters a formal Laurent series in a spectral parameter $z$, it stands for its Kronecker series~\eqref{eq:kroneckerSeries}. The loop group $L\mathrm{GL}_N \coloneq \mathrm{GL}_N(\C[z^{\pm 1}])$ is the group of polynomial loops, and the matrix-valued generating series $A(z)$, $B(z)$, $a(z)$, $c(z)$ introduced below are polynomial loops as well, so that the Poisson brackets of their Laurent modes are well-defined. The solutions of the momentum map equation constructed below are formal series whose coefficients are determined mode by mode. As in appendix~\ref{app:ellipticFuncs}, we do not discuss convergence or the completions in which products of such series are formed.
+and its principal value is the average $\operatorname{p.v.} \frac{1}{2} \frac{z+1}{z-1} \coloneq \frac{1}{2} \sum_{n \geq 1} (z^{-n} - z^n)$. The loop group $L\mathrm{GL}_N \coloneq \mathrm{GL}_N(\C[z^{\pm 1}])$ is the group of polynomial loops, and the matrix-valued generating series $A(z)$, $B(z)$, $a(z)$, $c(z)$ introduced below are polynomial loops as well, so that the Poisson brackets of their Laurent modes are well-defined. The solutions of the momentum map equation constructed below are formal series whose coefficients are determined mode by mode. As in appendix~\ref{app:ellipticFuncs}, we do not discuss convergence or the completions in which products of such series are formed.
 
 \subsubsection{Affine Heisenberg double}
 
@@ -936,10 +936,10 @@ and its principal value is the average $\operatorname{p.v.} \frac{1}{2} \frac{z+
             &+ B_1(z) r_-(z/w) A_2(w)+ A_2(w) r_-(p^{-1} z/w) B_1(z).
         \end{aligned}
     \end{equation}
-    where the classical $r$-matrices $r_{\pm}(z)$ are the Laurent expansions
+    where the classical $r$-matrices $r_{\pm}(z)$ are the Laurent expansions of
     \begin{equation}
         \begin{gathered}
-            r_\pm(z) \coloneq \tilde r^\gtrless(z), \qquad \tilde r(z) \coloneq r + \frac{1}{2} \frac{z+1}{z-1} C, \\
+            \tilde r(z) \coloneq r + \frac{1}{2} \frac{z+1}{z-1} C, \\
             r \coloneq \frac{1}{2} \sum_{i,j=1}^N \operatorname{sgn}_{ji} e_{ij} \otimes e_{ji}, \qquad C \coloneq \sum_{i,j=1}^N e_{ij} \otimes e_{ji},
         \end{gathered}
     \end{equation}
@@ -1211,7 +1211,7 @@ and, by the Kronecker series~\eqref{eq:kroneckerSeries}, the general solution is
 \begin{equation}
     X_{ij}(z) = \alpha_{i} \delta_{ij} - \oint \frac{dw}{2\pi\I w} \frac{1}{Q_j} \Phi(z/w, Q_i/Q_j) Y_{ij}(w),
 \end{equation}
-with constants $\alpha_i$. Here and below we use the convention $\Phi(z, 1) \coloneq E_1(z)$; by~\eqref{eq:kroneckerSeries} and the expansion $E_1(z) = -\frac{1}{2} - \sum_{n \neq 0} \frac{z^n}{1-p^n}$, it solves the equation for $i = j$ up to a constant, which is absorbed into $\alpha_i$. The constants $\{\alpha_i\}^N_{i=1}$ are fixed by demanding~\eqref{eq:app_mirabolic_condition_T}, i.e.\ $X(1) e = 0$, from which we obtain
+with constants $\alpha_i$. For $i = j$, the Kronecker function is $\Phi(z,1) = E_1(z)$ by the convention of appendix~\ref{app:ellipticFuncs}; by the expansion $E_1(z) = -\frac{1}{2} - \sum_{n \neq 0} \frac{z^n}{1-p^n}$, it solves the equation up to a constant, which is absorbed into $\alpha_i$. The constants $\{\alpha_i\}^N_{i=1}$ are fixed by demanding~\eqref{eq:app_mirabolic_condition_T}, i.e.\ $X(1) e = 0$, from which we obtain
 \begin{equation}
 \begin{aligned}
 X_{ij}(z) = \oint \frac{dw}{2\pi\I w} \bigg( &\delta_{ij} \sum^N_{k=1} \frac{1}{Q_k} \Phi(w^{-1}, Q_i/Q_k) Y_{ik}(w) \\
@@ -1246,11 +1246,7 @@ The brackets of $T(z)$ with the generators of $\mathfrak{D}$ can be computed wit
     \end{equation}
     where
     \begin{equation}
-        \mathcal{X}(z,w) \coloneq -\sum_{i,j=1}^N \frac{Q_i}{Q_j} \Phi(pz/w, Q_i/Q_j) \, e_{ij} \otimes B(w) T(w) e_{ji} T^{-1}(w),
-    \end{equation}
-    Moreover, $\{ Q_i, A(w) \} = 0$ and $\{ Q_i, B(w) \} = Q_i B(w) T(w) e_{ii} T^{-1}(w)$, the coordinates $Q_i$ Poisson-commute with $Q_j$, $T(z)$, $t(u)$, $a(z)$ and $c(z)$, and
-    \begin{equation}\label{eq:QBrackets}
-        \{ Q_i, \mathbf{L}_{kl}(u,z) \} = \delta_{il} Q_i \mathbf{L}_{kl}(u,z).
+        \mathcal{X}(z,w) \coloneq -\sum_{i,j=1}^N \frac{Q_i}{Q_j} \Phi(pz/w, Q_i/Q_j) \, e_{ij} \otimes B(w) T(w) e_{ji} T^{-1}(w).
     \end{equation}
 \end{lemma}
 
@@ -1272,7 +1268,7 @@ The brackets of $T(z)$ with the generators of $\mathfrak{D}$ can be computed wit
             F(s) \coloneq \big[ B_2(w), T_1^{-1}(s) r_+(s/w) T_1(s) \big].
         \end{gathered}
     \end{equation}
-    The term $F(s) Q_1 - Q_1 F(ps)$ is solved by $X_1 = F$ and does not contribute to $\delta Q$. The entries of the delta term are $\delta(ps/w) Q_i M_{ij}$ with $M_{ij} = B(w) T(w) e_{ji} T^{-1}(w)$; by the mode equation above, they are solved by $\mathcal{X}(z,w)$, and they contribute $\delta Q_i = Q_i M_{ii}$. Since the solution is unique up to diagonal constants, fixing these by $X_1(1) e = 0$ yields~\eqref{eq:TA_bracket} and~\eqref{eq:TB_bracket}, and the contributions to $\delta Q$ give the brackets of $Q_i$ with $A$ and $B$. Since $T(z)$ and $Q$ are determined by $A$ and the normalization~\eqref{eq:app_mirabolic_condition_T}, $Q_i$ Poisson-commutes with $Q_j$ and $T(z)$, and since $a(z)$ and $c(z)$ generate the second tensor factor $\mathfrak{S}$, also with $a(z)$, $c(z)$ and $t(u)$. Hence $\{ Q_i, L(w) \} = T^{-1}(w) \{ Q_i, B(w) \} T(w) = Q_i L(w) e_{ii}$, and~\eqref{eq:QBrackets} follows from the definition~\eqref{eq:full_inv_L}, because $t(u)$ is diagonal.
+    The term $F(s) Q_1 - Q_1 F(ps)$ is solved by $X_1 = F$. The entries of the delta term are $\delta(ps/w) Q_i M_{ij}$ with $M_{ij} = B(w) T(w) e_{ji} T^{-1}(w)$; by the mode equation above, they are solved by $\mathcal{X}(z,w)$. Since the solution is unique up to diagonal constants, fixing these by $X_1(1) e = 0$ yields~\eqref{eq:TA_bracket} and~\eqref{eq:TB_bracket}.
 \end{proof}
 
 We can now plug the variation~\eqref{eq:TovA_variation} into equation~\eqref{eq:TT_br_expr1}. The integral over $s'$ gives the bracket of $A(s)$ with $T(w)$, which is~\eqref{eq:TA_bracket} with the tensor factors exchanged; the remaining integral involves the evaluation of the normalization terms at the coincident points $z = w = 1$, where the formal series are singular. Specializing $p$ as in remark~\ref{rmk:specialization} and using the analyticity properties of the function $\Phi$, together with the assumption that $T(z)$ has neither poles nor zeros of its determinant on the annulus $|p| \leq |z| \leq 1$, the integrals can be computed exactly in a closed form by the Cauchy residue theorem, yielding
@@ -1314,7 +1310,7 @@ Once the brackets of $T(z)$ with $A(w)$, $B(w)$ and $T(w)$ are known, the deriva
 &\scriptstyle{- \mathbf{L}_{kj}(u,z) \mathbf{L}_{kl}(v,w)  t_i^{-1}(u) t_k^{-1}(v) \Phi(z/v, Q_i/Q_k) t_i(v) t_k(u)   +\mathbf{L}_{lj}(u,z) \mathbf{L}_{kl}(v,w) t_i^{-1}(u) t_l^{-1}(v) \Phi(z/v, Q_i/Q_l) t_i(v) t_l(u)  }\,.
   \end{split}
 \end{equation}
-We notice that for arbitrary values of the loop parameters $u$, $z$, $v$ and $w$, the bracket above does not close on the $\mathbf{L}$ operators. Rather, the right-hand-side includes the elements $t_i$. To remove these elements, we need to take the limit in which $u$ and $v$ are evaluated at coincident points $u=v=\Delta^0$. Even though multiple terms of the right-hand-side of the expression above are singular for $u=v$, it turns out that all singularities cancel each other and the final expression is finite. Remarkably, also derivative terms arising from taking the limit $u \to \Delta^0$ and $v \to \Delta^0$ cancel each other, leading to a formula written entirely in terms of $\mathbf{L}$ operators. After the localization of section~\ref{sec:finite_dim_osc_alg}, the quasi-periodicity $\Phi(pz,w) = w^{-1} \Phi(z,w)$ shows that $t^{-1} Q \mathbf{L}(pz) Q^{-1}$ and $\mathbf{L}(z)$ are the same elliptic function~\eqref{eq:Loperator_specific_sol} of $z$; they differ only by the formal delta functions of~\eqref{eq:kroneckerDelta} in their Kronecker series. As an identity of elliptic functions in $z$ and $w$, the bracket therefore reads
+We notice that for arbitrary values of the loop parameters $u$, $z$, $v$ and $w$, the bracket above does not close on the $\mathbf{L}$ operators. Rather, the right-hand-side includes the elements $t_i$. To remove these elements, we need to take the limit in which $u$ and $v$ are evaluated at coincident points $u=v=\Delta^0$. Even though multiple terms of the right-hand-side of the expression above are singular for $u=v$, it turns out that all singularities cancel each other and the final expression is finite. Remarkably, also derivative terms arising from taking the limit $u \to \Delta^0$ and $v \to \Delta^0$ cancel each other, leading to a formula written entirely in terms of $\mathbf{L}$ operators. As an identity of elliptic functions in $z$ and $w$, the bracket reads
 \begin{equation}\label{eq:LL_bracket_main}
     \begin{aligned}
         \{ \mathbf{L}_{ij}(z), \mathbf{L}_{kl}(w) \} ={}& (E_1(Q_i/Q_k) + E_1(Q_j/Q_l) - E_1(Q_i/Q_l) - E_1(Q_j/Q_k)) \mathbf{L}_{ij}(z) \mathbf{L}_{kl}(w) \\
@@ -1360,11 +1356,7 @@ and applying the Leibniz rule and cyclic property of the trace, we obtain
         \big(r_{12}^\textup{ell}(z/\Delta^0, w/\Delta^0) - \underline r_{12}^\textup{ell}(z/w) + \bar r_{21}^\textup{ell}(w/\Delta^0) - \bar r_{12}^\textup{ell}(z/\Delta^0)\big) \mathbf{L}_1(z)^n \mathbf{L}_2(w)^m = 0.
     \end{aligned}
 \end{equation}
-Here $\Tr_{12}$ denotes the trace over both auxiliary spaces. Thus the functions $H^+[n](z)$ form a Poisson-commutative family of Hamiltonians for all positive integers $n$ and arbitrary values of the spectral parameter $z$. The Ruijsenaars--Schneider Hamiltonian can then be identified with
-\begin{equation}
-H = \oint \frac{dz}{2\pi\I z} \Tr \big( t^{-1} \mathbf{L}(pz) - \mathbf{L}(z) \big),
-\end{equation}
-see~\eqref{eq:ham_contour} below.
+Here $\Tr_{12}$ denotes the trace over both auxiliary spaces. Thus the functions $H^+[n](z)$ form a Poisson-commutative family of Hamiltonians for all positive integers $n$ and arbitrary values of the spectral parameter $z$. The Ruijsenaars--Schneider Hamiltonian is expressed through $\mathbf{L}$ in~\eqref{eq:ham_contour} below.
 
 \todo{stopped here}
 
@@ -1562,10 +1554,6 @@ to zero. Hence the terms of~\eqref{eq:aa_main_xD1_dyn}, \eqref{eq:ab_main_xD1_dy
     \mathbf{a}_{i,s}^\alpha \coloneq \oint \frac{dz}{2\pi\I z} \, \delta_s(z/\Delta^\alpha) \mathbf{a}_i^\alpha(z), \qquad \pi_s(\mathbf{a}_{i,s}^\alpha) = \mathbf{a}_i^\alpha.
 \end{equation}
 These are elements of the (completed) reduced algebra, because the inhomogeneities are generators of $\mathfrak{S}$.
-
-\begin{remark}
-    In~\eqref{eq:aa_bracket_final_components_main}, \eqref{eq:ab_main_xD1_dyn} and~\eqref{eq:bb_main_xD1_dyn}, the $L$-operator enters through the definition~\eqref{eq:b_inv_spin} of $\mathbf{c}$. If $\mathbf{L}(w)$ were replaced by $t^{-1} Q \mathbf{L}(pw) Q^{-1}$, which by the momentum map equation differs from $\mathbf{L}(w)$ by $\mathbf{a}(w) \mathbf{c}(w)$, the images under $\pi_s$ of the $\mathbf{a}$-$\mathbf{c}$ and $\mathbf{c}$-$\mathbf{c}$ brackets would acquire poles at $s = 1$ that do not cancel.
-\end{remark}
 
 \begin{lemma}\label{lemma:abel_sums}
     \begin{enumerate}[label=(\roman*)]

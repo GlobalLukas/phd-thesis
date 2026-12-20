@@ -43,8 +43,7 @@ over the field $\C((p))$, i.e.\ the Tate curve; functions on $E_p$ are represent
 		\begin{equation}
 			\theta(z^{-1}) = -\theta(z), \qquad \theta(pz) = -p^{-1/2} z^{-1} \theta(z),
 		\end{equation}
-		it factorizes as $\theta(z) = z^{-1/2} (1-z) \, u(z)$ with $u(z)$ a unit of $\C[z^{\pm 1}][[p]]$, and it is normalized by $\theta(e^\varphi) = \varphi + O(\varphi^3)$.
-		\item By the Jacobi triple product identity, $(p;p)_\infty \vartheta(z) = \sum_{n \in \Z} (-1)^n p^{n(n-1)/2} z^{n-1/2}$, so that $\vartheta(z) \in z^{1/2} \C[z^{\pm 1}][[p]]$.
+		and it is normalized by $\theta(e^\varphi) = \varphi + O(\varphi^3)$.
 		\item The logarithmic derivative is odd and quasi-periodic,
 		\begin{equation}
 			E_1(z^{-1}) = -E_1(z), \qquad E_1(pz) = E_1(z) - 1,
@@ -55,7 +54,6 @@ over the field $\C((p))$, i.e.\ the Tate curve; functions on $E_p$ are represent
 		\begin{equation}
 			\theta(z) \equiv z^{1/2} - z^{-1/2}, \qquad E_1(z) \equiv \frac{1}{2} \frac{z+1}{z-1},
 		\end{equation}
-		which are formally $2\sinh(\tfrac{\varphi}{2})$ and $\tfrac{1}{2}\coth(\tfrac{\varphi}{2})$.
 	\end{enumerate}
 \end{lemma}
 
@@ -97,11 +95,6 @@ is free of square roots whenever $a_1 \cdots a_n = b_1 \cdots b_n$.
 		\begin{equation}\label{eq:kroneckerDelta}
 			w \Phi(pz,w) - \Phi(z,w) = \delta(z), \qquad \delta(z) \coloneq \sum_{n \in \Z} z^n.
 		\end{equation}
-		In particular, the formal contour integral
-		\begin{equation}
-			\oint \frac{dz}{2\pi\I z} \big( w \Phi(pz/\Delta,w) - \Phi(z/\Delta,w) \big) = 1
-		\end{equation}
-		replaces the residue of $\Phi(z/\Delta,w) \frac{dz}{z}$ at its pole $z = \Delta$, where $\oint \frac{dz}{2\pi\I z} f(z)$ denotes the constant term of a formal Laurent series $f(z)$.
 		\item $\Phi(z,w)$ satisfies the \emph{Fay identity}:
 		\begin{equation}
 			\Phi(z,a) \Phi(w,b) = \Phi(z,a/b) \Phi(zw,b) + \Phi(w,b/a) \Phi(zw,a),
