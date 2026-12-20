@@ -235,13 +235,13 @@ The advantage of this identification is uniformity. Poisson structures for spin 
 
 \section{Brane construction}\label{sec:branes}
 
-We recall the brane construction described in \cite[\S 5]{maruyoshi_wilsont_2021}. We start out with $M$-theory on the eleven-dimensional spacetime
+From the point of view of mathematical physics, it is useful to locate the results of this thesis in a big picture, connecting it to the intricate web of dualities and correspondences between quantum field theories, string theories, $M$-theory, integrable models, and so on. To this end, we recall the brane construction described in \cite[\S 5]{maruyoshi_wilsont_2021}, which provides an overarching framework and vantage point in and from which the results of this thesis may be understood.
+
+Concretely, we start out with $M$-theory on the eleven-dimensional spacetime
 \begin{equation*}
 \R_0 \times \R_{12}^2 \times_\epsilon S_3^1 \times_{-\epsilon} \R_{45}^2 \times S_6^1 \times \R_{789}^3 \times S_{10}^1,
 \end{equation*}
-where the subscript $\epsilon$ on the cartesian products indicates and $\epsilon$-twisted cartesian product. We put $N$ M5 branes in dimensions 0,1,2,3,6,10. Their world volume theory is the 6d $\mathcal{N}=(2,0)$ superconformal field theory of type $A_{N-1}$ on $\R_0 \times \R_{12}^2 \times_\epsilon S_3^1 \times E_{6,10}$, where $E_{6,10} = S_6^1 \times S_{10}^1$ is the class $\mathcal{S}$ compactification torus.
-
-We then place $\ell$ M5 branes in dimensions 0,1,2,3,8,9 at positions $z^\alpha$ in $E_{6,10}$, which create codimension two defects in the 6d theory corresponding to the punctures of the compactification torus. Wilson--'t Hooft lines are M2 branes at specific $t \in \R_0$ and $\theta \in S_{10}^1$ with extent $S_3^1 \times S_6^1 \times \R_8^{\geq 0}$. The configuration is depicted in figure~\ref{fig:branes}.
+where the subscript $\epsilon$ on the cartesian products indicates and $\epsilon$-twisted cartesian product. We put $N$ M5 branes in dimensions 0,1,2,3,6,10. Their world volume theory is the 6d $\mathcal{N}=(2,0)$ superconformal field theory of type $A_{N-1}$ on $\R_0 \times \R_{12}^2 \times_\epsilon S_3^1 \times E_{6,10}$, where $E_{6,10} = S_6^1 \times S_{10}^1$ is the class $\mathcal{S}$ compactification torus. We then place $\ell$ M5 branes in dimensions 0,1,2,3,8,9 at positions $z^\alpha$ in $E_{6,10}$, which create codimension two defects in the 6d theory corresponding to the punctures of the compactification torus. Wilson--'t Hooft lines are M2 branes at specific $t \in \R_0$ and $\theta \in S_{10}^1$ with extent $S_3^1 \times S_6^1 \times \R_8^{\geq 0}$. The configuration is depicted in figure~\ref{fig:branes}.
 
 \begin{figure}[ht]
     \centering
@@ -329,11 +329,11 @@ and the potential is
 \begin{equation}
 	V(x) \coloneq E_1(e^x) - E_1(e^{x-\eta}),
 \end{equation}
-where $\eta$ is a coupling constant and $E_1$ is the logarithmic derivative of the odd theta function of appendix~\ref{app:ellipticFuncs}, depending on the modulus $p = e^{2\pi\I\tau}$ of the elliptic curve
+where $\eta$ is a coupling constant and $E_1$ is the logarithmic derivative of the odd theta function of appendix~\ref{app:ellipticFuncs}, depending on the nome $p = e^{2\pi\I\tau}$ of the elliptic curve
 \begin{equation}
 	E_\tau \coloneq \C^\times/p^\Z \cong \C/(2\pi\I\Z+2\pi\I\tau\Z)
 \end{equation}
-on which the particles move, for a complex nome $p$ with $0 < |p| < 1$. In the remainder of this thesis, $p$ and all other parameters are treated as formal variables, see remarks~\ref{rmk:formalExp} and~\ref{rmk:specialization}. Following appendix~\ref{app:ellipticFuncs}, we write elliptic functions multiplicatively, in terms of the multiplicative particle positions $Q_i = e^{x_i}$, the multiplicative coupling $t = e^\eta$, and a multiplicative spectral parameter $z \in \C^\times$; for instance, $V(x_i-x_j) = E_1(Q_i/Q_j) - E_1(t^{-1} Q_i/Q_j)$. The equations of motion possess a symmetry which allow a simultaneous rescaling of the spin covector and spin vector:
+on which the particles move. The equations of motion possess a symmetry which allow a simultaneous rescaling of the spin covector and spin vector:
 \begin{equation}
 	a_i^\alpha \mapsto k_i a_i^\alpha, \qquad c_i^\alpha \mapsto k_i^{-1} c_i^\alpha.
 \end{equation}
@@ -354,8 +354,7 @@ Specifically, up to conventions, the Lax pair of Krichever and Zabrodin is given
         M(z) \coloneq{}& {-\sum_{i=1}^N} E_1(z) f_{ii} e_{ii} + \sum_{i,j=1}^N V(x_i-x_j) f_{ij} e_{ii} - \sum_{i \neq j}^N \Phi(z,Q_i/Q_j) f_{ij} e_{ij},
     \end{aligned}
 \end{equation}
-where $V(0) = E_1(t)$ by the convention $E_1(1) \coloneq 0$ and the oddness of $E_1$, see appendix~\ref{app:ellipticFuncs}. This normalization agrees with the homogeneous limit of the total $L$-operator of chapter~\ref{chap:spinRSCB}.
-Subsequently, Krichever constructed a symplectic form for the $\mathrm{M}_\ell$-invariant variables from the spectral data of the Lax matrix \cite{krichever_elliptic_1998}. However, it was not immediately obvious how to reexpress this symplectic form in terms of the natural variables $x_i,a_i^\alpha,c_i^\alpha$, except in the spinless case $\ell=1$. In the case $N=2$, \cite{soloviev_hamiltonian_2008} wrote down a symplectic form for the variables
+where $V(0) = E_1(t)$ by the conventions of appendix~\ref{app:ellipticFuncs}. Subsequently, Krichever constructed a symplectic form for the $\mathrm{M}_\ell$-invariant variables from the spectral data of the Lax matrix \cite{krichever_elliptic_1998}. However, it was not immediately obvious how to reexpress this symplectic form in terms of the natural variables $x_i,a_i^\alpha,c_i^\alpha$, except in the spinless case $\ell=1$. In the case $N=2$, \cite{soloviev_hamiltonian_2008} wrote down a symplectic form for the variables
 \begin{equation}
 	x_1, x_2, f_{11}, f_{22},
 \end{equation}

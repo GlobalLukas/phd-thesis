@@ -171,17 +171,17 @@ If the compactification circle has radius $R$ then the large gauge group acts on
 \begin{equation}
 	A_4 \mapsto A_4 + n/R, \qquad n \in \Z.
 \end{equation}
-Gauge invariant combinations of the complex scalar field $\varphi$ thus become functions of $\exp(2\pi R \varphi)$.
+Gauge invariant combinations of the complex scalar field $\varphi$ thus become functions of $Q = e^{2\pi R \varphi}$.
 
-We can instead also replace the spacetime $\R^{1,4}$ by $\R^{1,2} \times T^2$, where the torus $T^2$ is taken to have non-zero volume and modular parameter $\tau$ (giving a complex structure and making $T^2$ an elliptic curve). In this case, the zero mode of the $d=5$ gauge field $A$ of the vector multiplet splits into a $d=3$ gauge field $A_{d=3} = (A_0,A_1,A_2)$ and a $d=3$ complex scalar
+We can instead also replace the spacetime $\R^{1,4}$ by $\R^{1,2} \times T^2$, where the torus $T^2$ has a radius $R$ and a modular parameter $\tau$ (giving a complex structure and making $T^2$ an elliptic curve). In this case, the zero mode of the $d=5$ gauge field $A$ of the vector multiplet splits into a $d=3$ gauge field $A_{d=3} = (A_0,A_1,A_2)$ and a $d=3$ complex scalar
 \begin{equation}
 	\varphi \coloneq A_3 + \tau A_4,
 \end{equation}
 which in the presence of the compactification torus gets acted upon as
 \begin{equation}
-	\varphi \mapsto \varphi + n + \tau m, \qquad n,m \in \Z
+	\varphi \mapsto \varphi + n/R + \tau m/R, \qquad n,m \in \Z
 \end{equation}
-by the large gauge group. Gauge covariant combinations must thus be expressed in terms of theta functions $\theta(\varphi;\tau)$.
+by the large gauge group. Gauge covariant combinations must thus be expressed in terms of theta functions $\theta(e^{2\pi R\varphi};e^{2\pi\I\tau})$.
 
 With this in hand, we have the following recipe for constructing 5d $\mathcal{N}=1$, 4d $\mathcal{N}=2$, and 3d $\mathcal{N}=4$ supersymmetric gauge theories. The gauge group---a choice of a compact Lie group $G_c$---gives rise to a massless vector multiplet valued in the adjoint representation of $G_c$. Given a complex representation $V$ of the complexified gauge group $G$, called the \emph{matter representation}, we can then add possibly massive hypermultiplets---called \emph{matter content}---valued in the cotangent representation $T^* V$, which is a \emph{quaternionic} representation on which the $\mathrm{SU}(2)$ corresponding to the $R$-symmetry $\mathfrak{su}(2)$ (or $\mathfrak{su}(2)_H$) acts by unit quaternions. There is then an essentially unique action functional which is invariant under the action of the super-Poincaré and gauge group actions.
 
@@ -226,7 +226,7 @@ Suppose we are handed a Poisson algebra $\mathfrak{A}$, which we interpret as th
 
 \begin{definition}
 	\begin{enumerate}[label=(\roman*)]
-		\item A \emph{Poisson--Lie group} $(G,\{ -,- \}_G)$ is an algebraic group $G$ whose algebra of regular functions $\mathcal{O}(G)$ carries a Poisson bracket $\{ -,- \}_G$ such that the coproduct $\Delta\colon \mathcal{O}(G) \to \mathcal{O}(G) \otimes \mathcal{O}(G)$ dual to the multiplication is a homomorphism of Poisson algebras, where $\mathcal{O}(G) \otimes \mathcal{O}(G)$ carries the tensor product Poisson bracket.
+		\item A \emph{Poisson--Lie group} $(G,\{ -,- \}_G)$ is an algebraic group $G$ whose algebra of regular functions $\mathcal{O}(G)$ carries a Poisson bracket $\{ -,- \}_G$ such that the coproduct $\Delta\colon \mathcal{O}(G) \to \mathcal{O}(G) \otimes \mathcal{O}(G)$ is a homomorphism of Poisson algebras.
 		\item Any Poisson--Lie group $(G,\{ -,- \}_G)$ defines a \emph{Lie bialgebra} $(\mathfrak{g},\delta)$, where $\mathfrak{g}$ is the Lie algebra of $G$ and $\delta\colon \mathfrak{g} \to \mathfrak{g} \wedge \mathfrak{g}$ is a 1-cocycle called the \emph{cobracket} defined by the differential of the bivector $\{-,-\}_G$ at the identity, equipping $\mathfrak{g}^*$ with the structure of a Lie algebra.
 		\item The connected algebraic group $G^*$ with Lie algebra $\mathfrak{g}^*$, equipped with the Poisson bracket integrating the Lie bialgebra structure on $\mathfrak{g}^*$ dual to $(\mathfrak{g},\delta)$, is called the \emph{dual Poisson--Lie group}.
 	\end{enumerate}
@@ -290,7 +290,7 @@ Suppose we are handed a Poisson algebra $\mathfrak{A}$, which we interpret as th
         where $\xi \in \mathfrak{g}$ acts on $\mathcal{O}(G)$ as a derivation at the identity.
 		\item A Poisson--Lie action is \emph{Hamiltonian} if there exists a \emph{momentum map}, \emph{i.e.}~a homomorphism of Poisson algebras $\mu\colon \mathcal{O}(G^*) \to \mathfrak{A}$ satisfying
 		\begin{equation}\label{eq:momentumMapMC}
-			\rho(\xi) = \pi^\sharp \mu^* \theta(\xi), \qquad \xi \in \mathfrak{g}.
+			\rho(\xi) = \langle \pi^\sharp \mu^* \theta, \xi \rangle, \qquad \xi \in \mathfrak{g}.
 		\end{equation}
 		Here $\theta \in \Omega^1(G^*) \otimes \mathfrak{g}^*$ is the \emph{right Maurer--Cartan form} of $G^*$, $\mu^*$ is the pullback of Kähler differentials, and
 		\begin{equation}
@@ -366,7 +366,7 @@ Suppose we are handed a Poisson algebra $\mathfrak{A}$, which we interpret as th
 	\begin{enumerate}[label=(\roman*)]
 		\item \label{ex:HamRed}If $G$ is endowed with the trivial Poisson bracket $\{-,-\}_G = 0$, then $G^* = \mathfrak{g}^*$ is abelian and $\mathcal{O}(G^*) = S(\mathfrak{g})$ carries the Kirillov--Kostant--Souriau bracket. A momentum map $\mu\colon S(\mathfrak{g}) \to \mathfrak{A}$ is then determined by a Lie algebra homomorphism $\mu\colon \mathfrak{g} \to \mathfrak{A}$, and the momentum map condition \eqref{eq:momentumMap} becomes
 		\begin{equation}
-			\{\mu(\xi),f\} = \rho(\xi) f.
+			\rho(\xi) = \{\mu(\xi), - \}.
 		\end{equation}
 		In this case, Poisson reduction reduces to ordinary Hamiltonian reduction. For a one-point coadjoint orbit $\{ \chi \}$, where $\chi \in \mathfrak{g}^*$ vanishes on $[\mathfrak{g},\mathfrak{g}]$, it reads, by proposition~\ref{prop:reductionInvariants},
 		\begin{equation}
@@ -425,28 +425,25 @@ Suppose we are handed a Poisson algebra $\mathfrak{A}$, which we interpret as th
 Quantum Hamiltonian reduction seeks to generalize the idea of Poisson reduction of a Poisson algebra to deformation quantizations thereof.
 
 \begin{definition}
-	Let $\Bbbk$ be a commutative $\C$-algebra, the \emph{ring of parameters}. An \emph{(algebraic) deformation quantization} $\mathfrak{A}_\hbar$ of a Poisson algebra $\mathfrak{A}_0$ over $\Bbbk$ is a possibly non-commutative algebra $\mathfrak{A}_\hbar$ over $\Bbbk[\hbar]$ such that
+	An \emph{(algebraic) deformation quantization} $\mathfrak{A}_\hbar$ of a Poisson algebra $\mathfrak{A}_0$ is a possibly non-commutative algebra $\mathfrak{A}_\hbar$ over $\C[\hbar]$ such that
 	\begin{enumerate}[label=(\roman*)]
-		\item $\mathfrak{A}_\hbar \cong \mathfrak{A}_0[\hbar]$ as $\Bbbk$-modules,
+		\item $\mathfrak{A}_\hbar \cong \mathfrak{A}_0[\hbar]$ as $\C[\hbar]$-modules,
 		\item $[\mathfrak{A}_\hbar,\mathfrak{A}_\hbar] \subseteq \hbar \mathfrak{A}_\hbar$,
 		\item $\mathfrak{A}_\hbar/\hbar \mathfrak{A}_\hbar \cong \mathfrak{A}_0$ as Poisson algebras with the induced Poisson bracket
-\begin{equation}
-	\{ f, g \} \coloneq \frac{1}{\hbar} [f,g] + \hbar \mathfrak{A}_\hbar.
-\end{equation}
+        \begin{equation}
+        	\{ f, g \} \coloneq \frac{1}{\hbar} [f,g] + \hbar \mathfrak{A}_\hbar.
+        \end{equation}
 	\end{enumerate}
-    Similarly, a \emph{multiplicative} deformation quantization $\mathfrak{A}_q$ of a Poisson algebra $\mathfrak{A}_1$ over $\Bbbk$ is an algebra $\mathfrak{A}_q$ over $\Bbbk[q^{\pm 1/2}]$ such that $\mathfrak{A}_q \cong \mathfrak{A}_1[q^{\pm 1/2}]$ as $\Bbbk$-modules, $[\mathfrak{A}_q,\mathfrak{A}_q] \subseteq (q-1) \mathfrak{A}_q$, and $\mathfrak{A}_q/(q^{1/2}-1) \mathfrak{A}_q \cong \mathfrak{A}_1$ as Poisson algebras with the induced Poisson bracket
-    \begin{equation}
-        \{ f, g \} \coloneq \frac{1}{q-1} [f,g] + (q^{1/2}-1) \mathfrak{A}_q.
-    \end{equation}
+    Similarly, we define \emph{multiplicative} deformation quantizations $\mathfrak{A}_q$ of Poisson algebras $\mathfrak{A}_1$ using the ring $\C[q^{\pm 1}]$.
 \end{definition}
 
-\begin{remark}\label{rmk:formalExp}
-    Throughout this thesis, $\hbar$, $q$ and all further parameters such as $p$, $t$ and $\mu^{\alpha\to\beta}$ are formal variables, i.e.\ generators of the relevant ring of parameters, and are not assumed to be complex numbers. The rings $\Bbbk[\hbar]$ and $\Bbbk[q^{\pm 1/2}]$ are formally separate. Whenever we write $q = e^\hbar$, this is the formal statement that we apply the homomorphism of $\Bbbk$-algebras
-    \begin{equation}
-        \Bbbk[q^{\pm 1/2}] \to \Bbbk[[\hbar]], \qquad q^{1/2} \mapsto e^{\hbar/2} = \sum_{n \geq 0} \frac{\hbar^n}{2^n n!}.
-    \end{equation}
-    Since it maps $q - 1$ to $\hbar (1 + \frac{\hbar}{2} + \dots)$, i.e.\ to $\hbar$ times a unit, the Poisson brackets of the classical limits defined via $\hbar$ and via $q-1$ agree. Similarly, $Q = e^\varphi$ and $\mu = e^m$ are formal statements relating multiplicative variables to additive ones, which are only used to compare with the additive (rational) setting.
-\end{remark}
+%\begin{remark}\label{rmk:formalExp}
+%    Throughout this thesis, $\hbar$, $q$ and all further parameters such as $p$, $t$ and $\mu^{\alpha\to\beta}$ are formal variables, i.e.\ generators of the relevant ring of parameters, and are not assumed to be complex numbers. The rings $\Bbbk[\hbar]$ and $\Bbbk[q^{\pm 1/2}]$ are formally separate. Whenever we write $q = e^\hbar$, this is the formal statement that we apply the homomorphism of $\Bbbk$-algebras
+%    \begin{equation}
+%        \Bbbk[q^{\pm 1/2}] \to \Bbbk[[\hbar]], \qquad q^{1/2} \mapsto e^{\hbar/2} = \sum_{n \geq 0} \frac{\hbar^n}{2^n n!}.
+%    \end{equation}
+%    Since it maps $q - 1$ to $\hbar (1 + \frac{\hbar}{2} + \dots)$, i.e.\ to $\hbar$ times a unit, the Poisson brackets of the classical limits defined via $\hbar$ and via $q-1$ agree. Similarly, $Q = e^\varphi$ and $\mu = e^m$ are formal statements relating multiplicative variables to additive ones, which are only used to compare with the additive (rational) setting.
+%\end{remark}
 
 \noindent In the quantum case, the notion of a Poisson--Lie group is replaced by the notion of a \emph{Hopf algebra} over $\C[\hbar]$:
 
@@ -490,18 +487,18 @@ Quantum Hamiltonian reduction seeks to generalize the idea of Poisson reduction 
 			S&\colon U(\mathfrak{g}_\hbar) \to U(\mathfrak{g}_\hbar), \qquad &&\xi \in \mathfrak{g} \mapsto -\xi, \\
 			\epsilon&\colon U(\mathfrak{g}_\hbar) \to \C[\hbar], \qquad &&\xi \in \mathfrak{g} \mapsto 0.
 		\end{align}
-		\item Following \cite{faddeev_quantization_1989,alekseev_hidden_1992}, we may present the Drinfeld--Jimbo quantum group $U_q(\mathfrak{gl}_N)$ (a Hopf algebra over $\C[q^{\pm 1}]$) by generators $l_\pm^{ij}$ for $i,j=1,\dots,N$ satisfying
+		\item Following \cite{faddeev_quantization_1989,alekseev_hidden_1992}, we may present the Drinfeld--Jimbo quantum group $U_q(\mathfrak{gl}_N)$ by generators $l^\pm_{ij}$ for $i,j=1,\dots,N$ satisfying
 		\begin{equation}
-			l_\pm^{ij} = 0, \qquad i \lessgtr j, \qquad l_\pm^{ii} l_\mp^{ii} = 1.
+			l^\pm_{ij} = 0, \qquad i \lessgtr j, \qquad l^\pm_{ii} l^\mp_{ii} = 1.
 		\end{equation}
 		Defining the matrices
 		\begin{equation}
-			L_\pm = \sum_{i,j=1}^N l_\pm^{ij} \otimes e_{ij} \in U_q(\mathfrak{gl}_N) \otimes \operatorname{End}(\C^N),
+			L^\pm = \sum_{i,j=1}^N l^\pm_{ij} \otimes e_{ij} \in U_q(\mathfrak{gl}_N) \otimes \operatorname{End}(\C^N),
 		\end{equation}
 		the commutation relations between the generators can then be concisely written in RLL form quantizing the Poisson brackets \eqref{eq:PBpp} and \eqref{eq:PBpm}:
 		\begin{align}
-			R (L_\pm)_1 (L_\pm)_2 &= (L_\pm)_2 (L_\pm)_1 R \\
-			R (L_-)_1 (L_+)_2 &= (L_+)_2 (L_-)_1 R
+			R L^\pm_1 L^\pm_2 &= L^\pm_2 L^\pm_1 R \\
+			R L^-_1 L^+_2 &= L^+_2 L^-_1 R
 		\end{align}
 		with
 		\begin{align}
@@ -509,14 +506,14 @@ Quantum Hamiltonian reduction seeks to generalize the idea of Poisson reduction 
 		\end{align}
 		The Hopf algebra structure of $U_q(\mathfrak{gl}_N)$ is given by
 		\begin{align}
-			\Delta &\colon U_q(\mathfrak{gl}_N) \to U_q(\mathfrak{gl}_N) \otimes U_q(\mathfrak{gl}_N), \qquad &&l_\pm^{ij} \mapsto \sum_{k=1}^N l_\pm^{ik} \otimes l_\pm^{kj} \\[-2pt]
+			\Delta &\colon U_q(\mathfrak{gl}_N) \to U_q(\mathfrak{gl}_N) \otimes U_q(\mathfrak{gl}_N), \qquad &&l^\pm_{ij} \mapsto \sum_{k=1}^N l^\pm_{ik} \otimes l^\pm_{kj} \\[-2pt]
 			S &\colon U_q(\mathfrak{gl}_N) \to U_q(\mathfrak{gl}_N), \qquad &&L_\pm \mapsto L_\pm^{-1} \\[6pt]
-			\epsilon &\colon U_q(\mathfrak{gl}_N) \to \C[q^{\pm 1}], \qquad &&l_\pm^{ij} \mapsto \delta^{ij}
+			\epsilon &\colon U_q(\mathfrak{gl}_N) \to \C[q^{\pm 1}], \qquad &&l^\pm_{ij} \mapsto \delta_{ij}
 		\end{align}
 	\end{enumerate}
 \end{example}
 
-Recall from the previous section that a Hamiltonian Poisson--Lie action is characterized by its momentum map $\mu \colon \mathcal{O}(G^*) \to \mathfrak{A}$, which is a homomorphism of Poisson algebras. The analog of this map in the quantum case is a \emph{quantum momentum map}. We now proceed to define the quantum Hamiltonian reduction given a quantum momentum map. A useful review can be found in the lecture notes \cite{etingof_lectures_2009}.
+\noindent Recall from the previous section that a Hamiltonian Poisson--Lie action is characterized by its momentum map $\mu \colon \mathcal{O}(G^*) \to \mathfrak{A}$, which is a homomorphism of Poisson algebras. The analog of this map in the quantum case is a \emph{quantum momentum map}. We now proceed to define the quantum Hamiltonian reduction given a quantum momentum map. A useful review can be found in the lecture notes \cite{etingof_lectures_2009}.
 
 \begin{definition}
 	A \emph{quantum momentum map} is an algebra map $\mu \colon H_\hbar \to \mathfrak{A}_\hbar$ from a Hopf algebra $H_\hbar$ over $\C[\hbar]$ to a possibly non-commutative $\C[\hbar]$-algebra $\mathfrak{A}_\hbar$. The \emph{adjoint action} of $h \in H_\hbar$ on $f \in \mathfrak{A}_\hbar$ is defined by
@@ -947,7 +944,7 @@ Let $G$ be a complex reductive algebraic group (the complexified gauge group) wi
 \end{prop}
 
 \begin{remark}\label{remark:generation_by_mono}
-    We remark that the dressed monopole operators $f [R_{G,V}^\lambda]$ for finitely many generating $\lambda$ generate the Coulomb branch algebra by \cite[Proof of proposition 6.8]{braverman_mathematical_2018}. This is further simplified in the quiver case, where the dominant minuscule coweights suffice. In fact, when $\hbar \neq 0$, it is sufficient to consider $f=1$ together with the coweights $\square_\alpha^\pm$, which are the first fundamental coweight and its dual at a single node $\alpha$ and zero at all other nodes \cite[Theorem 3.7]{weekes_generators_2019}. In the classical limit $\hbar=0$, the same generators are known to generate the Poisson algebra for quivers of finite ADE type, which is conjectured to be true more generally \cite[Theorem 3.13, conjecture 3.8]{weekes_generators_2019}.
+    We remark that the dressed monopole operators $f [R_{G,V}^\lambda]$ for finitely many generating $\lambda$ generate the Coulomb branch algebra by \cite[Proof of proposition 6.8]{braverman_mathematical_2018}. This is further simplified in the quiver case, where the dominant minuscule coweights suffice. In fact, over $\C[\hbar^{\pm 1}]$, it is sufficient to consider $f=1$ together with the coweights $\square_\alpha^\pm$, which are the first fundamental coweight and its dual at a single node $\alpha$ and zero at all other nodes \cite[Theorem 3.7]{weekes_generators_2019}. In the classical limit $\hbar \to 0$, the same generators are known to generate the Poisson algebra for quivers of finite ADE type, which is conjectured to be true more generally \cite[Theorem 3.13, conjecture 3.8]{weekes_generators_2019}.
 \end{remark}
 
 \subsection{Coulomb branches of ADE quiver gauge theories}
@@ -961,7 +958,7 @@ We now restrict our attention to quiver gauge theories whose quiver is an ADE qu
         \begin{equation}
             F_Q \coloneq \prod_{\alpha \to \beta} \C_{\alpha\to\beta}^\times,
         \end{equation}
-        where $\C_{\alpha\to\beta}^\times$ acts on $V_\alpha^\vee \otimes V_\beta$ by rescaling. Denoting its equivariant parameter by $m_F^{\alpha\to\beta}$, we define the \emph{bifundamental masses} $m^{\alpha\to\beta} \coloneq m_F^{\alpha\to\beta} - \frac{\hbar}{2}$ and write $m^{\beta \leftarrow \alpha} \coloneq -m^{\alpha\to\beta}$. We denote the Coulomb branch associated to these data by $\mathfrak{M}_Q$.
+        where $\C_{\alpha\to\beta}^\times$ acts on $V_\alpha^\vee \otimes V_\beta$ by rescaling. We denote its equivariant parameter by $m^{\alpha\to\beta} + \frac{\hbar}{2}$ and write $m^{\beta \leftarrow \alpha} \coloneq -m^{\alpha\to\beta}$. We denote the Coulomb branch associated to these data by $\mathfrak{M}_Q$.
 		\item If the quiver $Q$ is of finite or affine type ADE, then we associate to it the complex adjoint simple group $G_Q$ of the same type.
 	\end{enumerate}
 \end{definition}
@@ -1025,11 +1022,13 @@ We now restrict our attention to quiver gauge theories whose quiver is an ADE qu
 \end{prop}
 
 \begin{remark}
-    The Coulomb branch literature (such as \cite{braverman_coulomb_2018}) mostly uses the étale rational coordinates $y_i^{\alpha\pm} \coloneq u_i^{\alpha\pm} \prod_{k(\neq i)} (\varphi_i^\alpha-\varphi_k^\alpha)$ in place of $u_i^{\alpha\pm}$. We choose to use $u_i^{\alpha\pm}$ to be able to make an exact comparison with the Poisson brackets obtained in \cite{bullimore_coulomb_2015} for Coulomb branches of linear quivers using the abelianization method. This exact comparison motivates us to refer to the Poisson algebra of the étale rational coordinates as the \emph{abelianized Coulomb branch algebra}, and we denote it by ${}^\textup{ab}\mathfrak{C}$. The paper \cite{bullimore_coulomb_2015} furthermore computes the deformation quantization of these Poisson brackets coming from the $\Omega$-background parameter $\hbar$, which is the equivariant parameter for loop rotation group $\C_\hbar^\times$ above. Since the generators and relations of this quantization are local in the quiver (depending only on a node and its adjacent nodes), we obtain the following
+    The Coulomb branch literature (such as \cite{braverman_coulomb_2018}) mostly uses the étale rational coordinates $y_i^{\alpha\pm} \coloneq u_i^{\alpha\pm} \prod_{k(\neq i)} (\varphi_i^\alpha-\varphi_k^\alpha)$ in place of $u_i^{\alpha\pm}$. We choose to use $u_i^{\alpha\pm}$ to be able to make an exact comparison with the Poisson algebra obtained in \cite{bullimore_coulomb_2015} for Coulomb branches of linear quivers using the abelianization method. This exact comparison motivates us to refer to the Poisson algebra of the étale rational coordinates as the \emph{abelianized Coulomb branch algebra}, and we denote it by ${}^\textup{ab}\mathfrak{C}$ (allowing any rational function in the $m^{\alpha \to \beta}$ and $\varphi_i^\alpha$).
+    
+    The paper \cite{bullimore_coulomb_2015} furthermore computes the deformation quantization of this Poisson algebra coming from the $\Omega$-background parameter $\hbar$, which is the equivariant parameter for loop rotation group $\C_\hbar^\times$ above. Since the generators and relations of this quantization are local in the quiver (depending only on a node and its adjacent nodes), we obtain the following
 \end{remark}
 
 \begin{definition}[Following \cite{bullimore_coulomb_2015}]
-    The \emph{abelianized quantized Coulomb branch algebra} ${}^\textup{ab}\mathfrak{C}_\hbar$ is generated by $u_i^{\alpha\pm}$ and rational functions in $\varphi_i^\alpha$ for $i=1,\dots,N$ and $\alpha \in \Z_\ell$ subject to the relations
+    The \emph{abelianized quantized Coulomb branch algebra} ${}^\textup{ab}\mathfrak{C}_\hbar$ is generated by $u_i^{\alpha\pm}$ and rational functions in $\hbar$, $m^{\alpha \to \beta}$, and $\varphi_i^\alpha$ for $i=1,\dots,N$ and $\alpha,\beta \in \Z_\ell$ subject to the relations
     \begin{equation}\label{eq:QuantCBRel}
     \begin{aligned}
         [\varphi_i^\alpha,\varphi_j^\beta] &= 0, \quad
@@ -1138,7 +1137,8 @@ Physically speaking, the hyperbolic and elliptic deformations describe the Coulo
             0, & \textup{otherwise},
         \end{cases}
 	\end{align}
-	respectively. Here we use the multiplicative coordinates $Q_i^\alpha$ and masses $\mu^{\alpha\to\beta}$, with $\mu^{\beta\leftarrow\alpha} \coloneq (\mu^{\alpha\to\beta})^{-1}$, related to the additive ones by the formal statements $Q_i^\alpha = e^{\varphi_i^\alpha}$ and $\mu^{\alpha\to\beta} = e^{m^{\alpha\to\beta}}$ of remark~\ref{rmk:formalExp}, see also remarks~\ref{rmk:KMultiplicative} and~\ref{rmk:ellMultiplicative}: the structure functions are evaluated at $Q_i^\alpha/Q_j^\beta$ instead of $\varphi_i^\alpha-\varphi_j^\beta$, the bracket $\{ \varphi_i^\alpha, u_j^{\beta\pm} \} = \mp\delta_{ij}\delta^{\alpha\beta} u_j^{\beta\pm}$ becomes $\{ Q_i^\alpha, u_j^{\beta\pm} \} = \mp \delta_{ij}\delta^{\alpha\beta} Q_i^\alpha u_j^{\beta\pm}$, and in the $u_i^{\alpha\pm} u_i^{\alpha\mp}$-relations each linear factor $\varphi_i^\alpha - \varphi_k^\beta \pm m$ is replaced by $(\mu^{\pm 1} Q_i^\alpha/Q_k^\beta)^{1/2} - (\mu^{\mp 1} Q_k^\beta/Q_i^\alpha)^{1/2}$ and by $\theta(\mu^{\pm 1} Q_i^\alpha/Q_k^\beta)$, respectively.
+	respectively.
+    %Here we use the multiplicative coordinates $Q_i^\alpha$ and masses $\mu^{\alpha\to\beta}$, with $\mu^{\beta\leftarrow\alpha} \coloneq (\mu^{\alpha\to\beta})^{-1}$, related to the additive ones by the formal statements $Q_i^\alpha = e^{\varphi_i^\alpha}$ and $\mu^{\alpha\to\beta} = e^{m^{\alpha\to\beta}}$ of remark~\ref{rmk:formalExp}, see also remarks~\ref{rmk:KMultiplicative} and~\ref{rmk:ellMultiplicative}: the structure functions are evaluated at $Q_i^\alpha/Q_j^\beta$ instead of $\varphi_i^\alpha-\varphi_j^\beta$, the bracket $\{ \varphi_i^\alpha, u_j^{\beta\pm} \} = \mp\delta_{ij}\delta^{\alpha\beta} u_j^{\beta\pm}$ becomes $\{ Q_i^\alpha, u_j^{\beta\pm} \} = \mp \delta_{ij}\delta^{\alpha\beta} Q_i^\alpha u_j^{\beta\pm}$, and in the $u_i^{\alpha\pm} u_i^{\alpha\mp}$-relations each linear factor $\varphi_i^\alpha - \varphi_k^\beta \pm m$ is replaced by $(\mu^{\pm 1} Q_i^\alpha/Q_k^\beta)^{1/2} - (\mu^{\mp 1} Q_k^\beta/Q_i^\alpha)^{1/2}$ and by $\theta(\mu^{\pm 1} Q_i^\alpha/Q_k^\beta)$, respectively.
 	\end{enumerate}
 \end{prop}
 
