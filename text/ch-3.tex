@@ -874,7 +874,7 @@ where $\mathfrak{D}$ is the Poisson algebra of the affine Heisenberg double \cit
     \pi \colon (\mathfrak{D} \otimes \mathfrak{S}) \hred L\mathrm{GL}_N \to \mathfrak{A}^\textup{ell}.
 \end{equation}
 
-The agreement of the Poisson brackets between the Poisson reduction discussed here and that of the elliptic Coulomb branch discussed in section~\ref{sec:ellipticCB} admits a gauge-theoretic interpretation, in which the nome $p$ is specialized to a complex number with $0 < |p| < 1$ as in remark~\ref{rmk:specialization}, in terms of the brane construction laid out in section~\ref{sec:branes}. Specifically, the agreement relates two moduli spaces associated with two theories: The (elliptic) Coulomb branch of the 5d $\mathcal N=1$ necklace quiver gauge theory on $\mathbb R^3\times T^2$, with $\ell$ nodes of rank $N$, and the degree zero $t$-twisted subspace of the phase space of four-dimensional $\mathrm{PGL}_N$-Chern--Simons theory on $\mathbb R \times S^1\times E$, with $\ell$ line defects extended along $\mathbb R$ and sitting at the points $\{ \Delta^\alpha \}_{\alpha\in\Z_\ell} \subseteq E$. Here $E = \C^\times/p^\Z$ is the elliptic curve with modular parameter $\tau$, $p = e^{2\pi\I\tau}$, as in appendix~\ref{app:ellipticFuncs}.
+The agreement of the Poisson brackets between the Poisson reduction discussed here and that of the elliptic Coulomb branch discussed in section~\ref{sec:ellipticCB} admits a gauge-theoretic interpretation in terms of the brane construction laid out in section~\ref{sec:branes}. Specifically, the agreement relates two moduli spaces associated with two theories: The (elliptic) Coulomb branch of the 5d $\mathcal N=1$ necklace quiver gauge theory on $\R^3 \times T^2$, with $\ell$ nodes of rank $N$, and the degree zero $t$-twisted subspace of the phase space of four-dimensional $\mathrm{PGL}_N$-Chern--Simons theory on $\R \times S^1 \times E$, with $\ell$ line defects extended along $\mathbb R$ and sitting at the points $\{ \Delta^\alpha \}_{\alpha\in\Z_\ell} \subseteq E$. Here $E = \C^\times/p^\Z$ is the elliptic curve with elliptic nome $p$.
 
 To explain this relation, we start with the moduli space of degree-zero $t$-twisted multiplicative $\mathrm{GL}_N$-Higgs bundles, following \cite{elliott_multiplicative_2019}. We note that $t$-twisted multiplicative $\mathrm{GL}_N$-Higgs bundles are special cases of (untwisted) $\mathrm{PGL}_N$-Higgs bundles. For $c \in \C^\times$, let $\mathcal L_c$ denote the degree-zero line bundle on $E$ whose sections are functions $f(z)$ on $\C^\times$ satisfying $f(pz) = c f(z)$. A $t$-twisted multiplicative $\mathrm{GL}_N$-Higgs bundle on $E$ with minimal punctures $\{ \Delta^\alpha \}_{\alpha\in\Z_\ell}$ consists of a rank-$N$ holomorphic vector bundle $\mathscr V\to E$ and a meromorphic invertible map
 \begin{equation}
@@ -895,15 +895,7 @@ The moduli space of multiplicative Higgs bundles was identified in \cite{elliott
 
 \subsection{Affine Heisenberg double and oscillator manifolds}\label{sec:AffineHD_osc}
 
-In this subsection, we introduce the Poisson algebras on which we perform our Poisson reduction. These are the Poisson algebra $\mathfrak{D}$ of the affine Heisenberg double and the Poisson algebra $\mathfrak{S}$ of the affine oscillator manifold, which carry a Poisson action by the loop group $L\mathrm{GL}_N$.
-
-\subsubsection{Conventions}
-
-Throughout this section, we use the multiplicative notation of appendix~\ref{app:ellipticFuncs} and the algebraic language of formal Laurent series instead of functions and distributions on a circle. All spectral parameters $u,v,z,w$ are multiplicative formal variables, and the nome $p$ is a formal variable as in appendix~\ref{app:ellipticFuncs}. The particle coordinates $Q_i$, the inhomogeneities $\Delta^\alpha$ and the parameter $t$ are multiplicative as well, and $t$ is a formal variable, i.e.\ an invertible element of the ring of parameters. A function $f(z)$ on the unit circle $|z| = 1$ stands for a formal Laurent series $f(z) = \sum_{n \in \Z} f_n z^n$, whose coefficients $f_n$ lie in the relevant algebra, extended by the formal variable $p$. Rescalings by powers of $p$, integration over the circle, and the Dirac delta function are defined by
-\begin{equation}
-    f(p^k z) \coloneq \sum_{n \in \Z} p^{kn} f_n z^n, \qquad \oint \frac{dz}{2\pi\I z} \, f(z) \coloneq f_0, \qquad \delta(z/w) \coloneq \sum_{n \in \Z} z^n w^{-n},
-\end{equation}
-so that $\oint \frac{dw}{2\pi\I w} \, \delta(z/w) f(w) = f(z)$. Derivatives are expressed through the Euler operator $z \partial_z$, which is the derivative with respect to the additive coordinate $\log z$. The principal value of the rational function $\frac{1}{2} \frac{z+1}{z-1}$, which is $\frac{1}{2}\coth(\frac{1}{2}\log z)$, is the average $\operatorname{p.v.} \frac{1}{2} \frac{z+1}{z-1} \coloneq \frac{1}{2} \sum_{n \geq 1} (z^{-n} - z^n)$ of its expansions in $\C((z^{-1}))$ and $\C((z))$. The loop group $L\mathrm{GL}_N \coloneq \mathrm{GL}_N(\C[z^{\pm 1}])$ is the group of polynomial loops, and the matrix-valued generating series $A(z)$, $B(z)$, $a(z)$, $c(z)$ introduced below are polynomial loops as well, so that the Poisson brackets of their Laurent modes are well-defined. The solutions of the momentum map equation constructed below are formal series whose coefficients are determined mode by mode. As in appendix~\ref{app:ellipticFuncs}, we do not discuss convergence or the completions in which products of such series are formed.
+In this subsection, we introduce the Poisson algebras on which we perform our Poisson reduction. These are the Poisson algebra $\mathfrak{D}$ of the affine Heisenberg double and the Poisson algebra $\mathfrak{S}$ of the affine oscillator manifold, which carry a Poisson action by the loop group $L\mathrm{GL}_N$. The loop group $L\mathrm{GL}_N \coloneq \mathrm{GL}_N(\C[z^{\pm 1}])$ is the group of polynomial loops, and the matrix-valued generating series $A(z)$, $B(z)$, $a(z)$, $c(z)$ introduced below are polynomial loops as well, so that the Poisson brackets of their Laurent modes are well-defined. The solutions of the momentum map equation constructed below are formal series whose coefficients are determined mode by mode. As in appendix~\ref{app:ellipticFuncs}, we do not discuss convergence or the completions in which products of such series are formed.
 
 \subsubsection{Affine Heisenberg double}
 
@@ -936,16 +928,19 @@ so that $\oint \frac{dw}{2\pi\I w} \, \delta(z/w) f(w) = f(z)$. Derivatives are 
     \begin{equation}
         \begin{gathered}
             \tilde r(z) \coloneq r + \frac{1}{2} \frac{z+1}{z-1} C, \\
-            r \coloneq \frac{1}{2} \sum_{i,j=1}^N \operatorname{sgn}_{ji} e_{ij} \otimes e_{ji}, \qquad C \coloneq \sum_{i,j=1}^N e_{ij} \otimes e_{ji},
+            r \coloneq \frac{1}{2} \sum_{i,j=1}^N \operatorname{sgn}(j-i) e_{ij} \otimes e_{ji}, \qquad C \coloneq \sum_{i,j=1}^N e_{ij} \otimes e_{ji},
         \end{gathered}
     \end{equation}
-    in $\C((z^{-1}))$ and $\C((z))$, respectively, i.e.\ $r_\pm(z) = r \pm \big( \frac{1}{2} + \sum_{n \geq 1} z^{\mp n} \big) C$. Here $\operatorname{sgn}_{ji}$ denotes the sign of $j-i$. We also write $r(z) \coloneq \frac{1}{2}(r_+(z)+r_-(z))$, so that $r_\pm(z) = r(z) \pm \frac{1}{2} \delta(z) C$.
+    in $\C((z^{-1}))$ and $\C((z))$, respectively:
+    \begin{equation}
+        r_\pm(z) = r \pm \bigg( \frac{1}{2} + \sum_{n \geq 1} z^{\mp n} \bigg) C.
+    \end{equation}
+    We also write $r(z) \coloneq \frac{1}{2}(r_+(z)+r_-(z))$, so that $r_\pm(z) = r(z) \pm \frac{1}{2} \delta(z) C$.
 \end{definition}
 
 \begin{remark}
     \begin{enumerate}[label=(\roman*)]
-        \item As explained in the conventions above, all statements involving distributions, such as the Dirac delta function and principal values, are identities of formal Laurent series.
-        \item The modular parameter $\tau$ plays the role of the central charge in the sense developed in \cite{reshetikhin_central_1990}.
+        \item The elliptic nome $p$ plays the role of the central charge in the sense developed in \cite{reshetikhin_central_1990}.
         \item Restricting the left-hand side of \eqref{eq:affineHD} to zero modes and setting to zero all non-zero modes on the right-hand side yields a Poisson structure which the change of generators $(A,B) \mapsto (A, A B A^{-1})$ identifies with that of the finite-dimensional Heisenberg double used in \cite{arutyunov_hyperbolic_2020}. From a physical point of view, restricting to zero modes corresponds to the Kaluza--Klein reduction.
     \end{enumerate}
 \end{remark}
@@ -1004,12 +999,9 @@ so that $\oint \frac{dw}{2\pi\I w} \, \delta(z/w) f(w) = f(z)$. Derivatives are 
     \{c_1(z),a_2(w)\}&=-c_1(z)r_-(z/w)a_2(w)+a_2(w)\rho_+(z/w)c_1(z)+C_{12}^{\textup{rec}}\delta(z/w).
     \end{aligned}
     \end{equation}
-    Here $C^\textup{rec} = \sum_{i=1}^N \sum_{\alpha \in \Z_\ell} e_{i\alpha} \otimes e_{\alpha i}$, where $e_{i\alpha}$ and $e_{\alpha i}$ denote the rectangular matrix units, and the matrix $\rho(z) = \frac{1}{2}(\rho_+(z)+\rho_-(z))$ is a classical $r$-matrix of rank $\ell$ which has to satisfy the modified classical Yang--Baxter equation. We consider the two choices
+    Here $C^\textup{rec} = \sum_{i=1}^N \sum_{\alpha \in \Z_\ell} e_{i\alpha} \otimes e_{\alpha i}$, where $e_{i\alpha}$ and $e_{\alpha i}$ denote the rectangular matrix units, and the matrix $\rho(z) = \frac{1}{2}(\rho_+(z)+\rho_-(z))$ is a classical $r$-matrix of rank $\ell$ which has to satisfy the modified classical Yang--Baxter equation:
     \begin{equation}
-    \begin{aligned}
-        \hat\rho(z) &\coloneq \frac{1}{2} \sum_{\alpha, \beta \in \Z_\ell} \operatorname{sgn}_{\beta \alpha} e_{\alpha \beta} \otimes e_{\beta \alpha} + \operatorname{p.v.} \frac{1}{2} \frac{z+1}{z-1} \sum_{\alpha,\beta \in \Z_\ell} e_{\alpha \beta} \otimes e_{\beta \alpha}, \\
-        \check\rho(z) &\coloneq \frac{1}{2} \delta(z) \sum_{\alpha, \beta \in \Z_\ell} \operatorname{sgn}_{\beta \alpha} e_{\alpha \beta} \otimes e_{\beta \alpha} + \operatorname{p.v.} \frac{1}{2} \frac{z+1}{z-1} \sum_{\alpha \in \Z_\ell} e_{\alpha \alpha} \otimes e_{\alpha \alpha},
-    \end{aligned}
+        \rho(z) \coloneq \frac{1}{2} \delta(z) \sum_{\alpha, \beta \in \Z_\ell} \operatorname{sgn}(\beta-\alpha) e_{\alpha \beta} \otimes e_{\beta \alpha} + \operatorname{p.v.} \frac{1}{2} \frac{z+1}{z-1} \sum_{\alpha \in \Z_\ell} e_{\alpha \alpha} \otimes e_{\alpha \alpha},
     \end{equation}
     where $\operatorname{p.v.}$ denotes the principal value, together with $\rho_\pm(z) \coloneq \rho(z) \pm \frac{1}{2} \delta(z) C^s$ for $\rho = \hat\rho$ or $\rho = \check\rho$, where $C^s = \sum_{\alpha,\beta \in \Z_\ell} e_{\alpha\beta} \otimes e_{\beta\alpha}$.
 
@@ -1020,7 +1012,7 @@ so that $\oint \frac{dw}{2\pi\I w} \, \delta(z/w) f(w) = f(z)$. Derivatives are 
 \end{definition}
 
 \begin{remark}
-    The inhomogeneities $\Delta^\alpha$ generate the action of the maximal torus of $\mathrm{GL}_\ell$ rescaling the spin index of $a(z)$ and $c(z)$: the derivation $(\Delta^\alpha)^{-1} \{ \Delta^\alpha, - \}$ multiplies $a^\beta(z)$ and $c^\beta(z)$ by their weights $\delta^{\alpha\beta}$ and $-\delta^{\alpha\beta}$. Every term of~\eqref{eq:starting_osc_br} preserves these weights, since $C^\textup{rec}$, $C^s$ and the matrices $\hat\rho(z)$ and $\check\rho(z)$ are invariant under this torus. Hence $\{ \Delta^\alpha, - \}$ is a Poisson derivation and~\eqref{eq:Delta_osc_br} is compatible with the Jacobi identity. Since $\{ \Delta^\alpha, a(z) c(z) \} = 0$, the inhomogeneities Poisson-commute with the momentum map $\omega(z)$ below, and they are invariant under the action of $L\mathrm{GL}_N$. They therefore lie in the subalgebra $\mathfrak{N}$ introduced below and descend to the Poisson reduction.
+    The inhomogeneities $\Delta^\alpha$ generate the action of the maximal torus of $\mathrm{GL}_\ell$ rescaling the spin index of $a(z)$ and $c(z)$: the derivation $(\Delta^\alpha)^{-1} \{ \Delta^\alpha, - \}$ multiplies $a^\beta(z)$ and $c^\beta(z)$ by their weights $\delta^{\alpha\beta}$ and $-\delta^{\alpha\beta}$. Every term of~\eqref{eq:starting_osc_br} preserves these weights, since $C^\textup{rec}$, $C^s$ and the matrix $\rho(z)$ is invariant under this torus. Hence $\{ \Delta^\alpha, - \}$ is a Poisson derivation and~\eqref{eq:Delta_osc_br} is compatible with the Jacobi identity. Since $\{ \Delta^\alpha, a(z) c(z) \} = 0$, the inhomogeneities Poisson-commute with the momentum map $\omega(z)$ below, and they are invariant under the action of $L\mathrm{GL}_N$. They therefore lie in the subalgebra $\mathfrak{N}$ introduced below and descend to the Poisson reduction.
 \end{remark}
 
 \begin{prop}
