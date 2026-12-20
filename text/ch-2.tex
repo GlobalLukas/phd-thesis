@@ -1123,7 +1123,7 @@ Physically speaking, the hyperbolic and elliptic deformations describe the Coulo
 		G_\textup{ell}^{\alpha \to \beta}(Q)
         &=
         \begin{cases}
-            -E_1(Q/\mu^{\alpha\to\beta}), & \alpha\to\beta, \\
+            -E_1((\mu^{\alpha\to\beta})^{-1} Q), & \alpha\to\beta, \\
             0, & \textup{otherwise},
         \end{cases} \\
 		G_\textup{ell}^{\alpha = \beta}(Q)
@@ -1134,11 +1134,11 @@ Physically speaking, the hyperbolic and elliptic deformations describe the Coulo
         \end{cases} \\
 		G_\textup{ell}^{\alpha \leftarrow \beta}(Q)
         &= \begin{cases}
-            -E_1(Q/\mu^{\alpha\leftarrow\beta}), & \alpha\leftarrow\beta, \\
+            -E_1((\mu^{\alpha\leftarrow\beta})^{-1} Q), & \alpha\leftarrow\beta, \\
             0, & \textup{otherwise},
         \end{cases}
 	\end{align}
-	respectively. Here we use the multiplicative coordinates $Q_i^\alpha$ and masses $\mu^{\alpha\to\beta}$, with $\mu^{\beta\leftarrow\alpha} \coloneq (\mu^{\alpha\to\beta})^{-1}$, related to the additive ones by the formal statements $Q_i^\alpha = e^{\varphi_i^\alpha}$ and $\mu^{\alpha\to\beta} = e^{m^{\alpha\to\beta}}$ of remark~\ref{rmk:formalExp}, see also remarks~\ref{rmk:KMultiplicative} and~\ref{rmk:ellMultiplicative}: the structure functions are evaluated at $Q_i^\alpha/Q_j^\beta$ instead of $\varphi_i^\alpha-\varphi_j^\beta$, the bracket $\{ \varphi_i^\alpha, u_j^{\beta\pm} \} = \mp\delta_{ij}\delta^{\alpha\beta} u_j^{\beta\pm}$ becomes $\{ Q_i^\alpha, u_j^{\beta\pm} \} = \mp \delta_{ij}\delta^{\alpha\beta} Q_i^\alpha u_j^{\beta\pm}$, and in the $u_i^{\alpha\pm} u_i^{\alpha\mp}$-relations each linear factor $\varphi_i^\alpha - \varphi_k^\beta \pm m$ is replaced by $(Q_i^\alpha \mu^{\pm 1}/Q_k^\beta)^{1/2} - (Q_k^\beta \mu^{\mp 1}/Q_i^\alpha)^{1/2}$ and by $\theta(Q_i^\alpha \mu^{\pm 1}/Q_k^\beta)$, respectively.
+	respectively. Here we use the multiplicative coordinates $Q_i^\alpha$ and masses $\mu^{\alpha\to\beta}$, with $\mu^{\beta\leftarrow\alpha} \coloneq (\mu^{\alpha\to\beta})^{-1}$, related to the additive ones by the formal statements $Q_i^\alpha = e^{\varphi_i^\alpha}$ and $\mu^{\alpha\to\beta} = e^{m^{\alpha\to\beta}}$ of remark~\ref{rmk:formalExp}, see also remarks~\ref{rmk:KMultiplicative} and~\ref{rmk:ellMultiplicative}: the structure functions are evaluated at $Q_i^\alpha/Q_j^\beta$ instead of $\varphi_i^\alpha-\varphi_j^\beta$, the bracket $\{ \varphi_i^\alpha, u_j^{\beta\pm} \} = \mp\delta_{ij}\delta^{\alpha\beta} u_j^{\beta\pm}$ becomes $\{ Q_i^\alpha, u_j^{\beta\pm} \} = \mp \delta_{ij}\delta^{\alpha\beta} Q_i^\alpha u_j^{\beta\pm}$, and in the $u_i^{\alpha\pm} u_i^{\alpha\mp}$-relations each linear factor $\varphi_i^\alpha - \varphi_k^\beta \pm m$ is replaced by $(\mu^{\pm 1} Q_i^\alpha/Q_k^\beta)^{1/2} - (\mu^{\mp 1} Q_k^\beta/Q_i^\alpha)^{1/2}$ and by $\theta(\mu^{\pm 1} Q_i^\alpha/Q_k^\beta)$, respectively.
 	\end{enumerate}
 \end{prop}
 
@@ -1176,18 +1176,18 @@ Physically speaking, the hyperbolic and elliptic deformations describe the Coulo
 		g_\textup{ell}^{\alpha \to \beta}(Q)
         &=
         \begin{cases}
-            \frac{\theta(Q/(\mu^{\alpha\to\beta} q))}{\theta(Q/\mu^{\alpha\to\beta})}, & \alpha\to\beta, \\
+            \frac{\theta((\mu^{\alpha\to\beta})^{-1} q^{-1} Q)}{\theta((\mu^{\alpha\to\beta})^{-1} Q)}, & \alpha\to\beta, \\
             1, & \textup{otherwise},
         \end{cases} \\
 		g_\textup{ell}^{\alpha = \beta}(Q)
         &=
         \begin{cases}
-            \frac{\theta(qQ)}{\theta(Q/q)}, \qquad & \alpha=\beta, Q \neq 1, \\
+            \frac{\theta(qQ)}{\theta(q^{-1} Q)}, \qquad & \alpha=\beta, Q \neq 1, \\
             1, & \textup{otherwise},
         \end{cases} \\
 		g_\textup{ell}^{\alpha \leftarrow \beta}(Q)
         &= \begin{cases}
-            \frac{\theta(Q/\mu^{\alpha \leftarrow \beta})}{\theta(qQ/\mu^{\alpha \leftarrow \beta})}, & \alpha\leftarrow\beta, \\
+            \frac{\theta((\mu^{\alpha \leftarrow \beta})^{-1} Q)}{\theta(q (\mu^{\alpha \leftarrow \beta})^{-1} Q)}, & \alpha\leftarrow\beta, \\
             1, & \textup{otherwise},
         \end{cases}
 	\end{align}
@@ -1230,7 +1230,7 @@ Physically speaking, the hyperbolic and elliptic deformations describe the Coulo
 The quantized elliptic Coulomb branch algebra of the necklace quiver has a difference operator representation on functions in the coordinates $Q_i^\alpha$. In the rational and hyperbolic degenerations, this representation is nothing but the GKLO representation \cite{gerasimov_class_2005,gerasimov_class_2005-1} and was explicitly identified with the difference operator representation of the BFN Coulomb branch algebras described in proposition~\ref{prop:CB_GKLO} in \cite{braverman_coulomb_2018,finkelberg_multiplicative_2019,finkelberg_shifted_2019}.
 
 \begin{prop}[GKLO representation]\label{prop:ellGKLO}
-    Let $\mathcal{R}$ be the field of fractions of the $p$-adically completed ring $\C[q^{\pm 1/2}, (\mu^{\alpha\to\beta})^{\pm 1/2}, (Q_i^\alpha)^{\pm 1/2}][[p]]$ for $i=1,\dots,N$ and $\alpha \in \Z_\ell$, with the multiplicative notation of remark~\ref{rmk:ellMultiplicative}; it contains all theta functions of appendix~\ref{app:ellipticFuncs} evaluated at monomials in these variables. Let $P_i^\alpha$ be the $q$-shift automorphism $Q_i^\alpha \mapsto q Q_i^\alpha$ of $\mathcal{R}$, which is formally $P_i^\alpha = \exp(\hbar \frac{\partial}{\partial \varphi_i^\alpha})$ in the sense of remark~\ref{rmk:formalExp}, and let
+    Let $\mathcal{R}$ be the field of fractions of the ring $\C[q^{\pm 1/2}, (\mu^{\alpha\to\beta})^{\pm 1/2}, (Q_i^\alpha)^{\pm 1/2}][[p]]$ for $i=1,\dots,N$ and $\alpha \in \Z_\ell$, with the multiplicative notation of remark~\ref{rmk:ellMultiplicative}; it contains all theta functions of appendix~\ref{app:ellipticFuncs} evaluated at monomials in these variables. Let $P_i^\alpha$ be the $q$-shift automorphism $Q_i^\alpha \mapsto q Q_i^\alpha$ of $\mathcal{R}$, which is formally $P_i^\alpha = \exp(\hbar \frac{\partial}{\partial \varphi_i^\alpha})$ in the sense of remark~\ref{rmk:formalExp}, and let
     \begin{equation}
         \mathcal{D} \coloneq \mathcal{R} \langle (P_i^\alpha)^{\pm 1} \mid i=1,\dots,N, \alpha \in \Z_\ell \rangle.
     \end{equation}
@@ -1238,7 +1238,7 @@ The quantized elliptic Coulomb branch algebra of the necklace quiver has a diffe
     \begin{equation}\label{eq:ell_GKLO_rep}
         \begin{aligned}
             \rho^\textup{ell} \colon {}^\textup{ab} \mathfrak{C}_\hbar^\textup{ell} &\to \mathcal{D}, \qquad f \in \mathcal{R} \mapsto f, \\
-            u_i^{\alpha+} &\mapsto \frac{\prod_{k=1}^N \theta(Q_i^\alpha/(\mu^{\alpha \to \alpha+1} Q_k^{\alpha+1}))}{\prod_{k(\neq i)} \theta(Q_i^\alpha/Q_k^\alpha)} P_i^\alpha, \\
+            u_i^{\alpha+} &\mapsto \frac{\prod_{k=1}^N \theta((\mu^{\alpha \to \alpha+1})^{-1} Q_i^\alpha/Q_k^{\alpha+1})}{\prod_{k(\neq i)} \theta(Q_i^\alpha/Q_k^\alpha)} P_i^\alpha, \\
             u_i^{\alpha-} &\mapsto -\frac{\prod_{k=1}^N \theta(\mu^{\alpha-1 \to \alpha} Q_i^\alpha/Q_k^{\alpha-1})}{\prod_{k(\neq i)} \theta(Q_i^\alpha/Q_k^\alpha)} (P_i^\alpha)^{-1},
         \end{aligned}
     \end{equation}
