@@ -1099,51 +1099,51 @@ Physically speaking, the hyperbolic and elliptic deformations describe the Coulo
 	where $\operatorname{\underline{Spec}}$ denotes the relative spectrum, and $\mathring Z_Q^\textup{tri}$ and $\mathring Z_Q^\textup{ell}$ are the trigonometric open zastava and the (compactified) elliptic (Coulomb) open zastava.
 	\item $\mathring Z_Q^\textup{tri}$ and $\mathring Z_Q^\textup{ell}$ have étale rational coordinates $\varphi_i^\alpha,u_i^{\alpha\pm}$ with $\alpha \in Q_0$ and $i=1,\dots,N_\alpha$ with Poisson brackets exactly as in equation \eqref{eq:etaleCoordsPB}, except that the rational structure functions $G_\textup{rat}^{\alpha \to \beta}(z)$, $G_\textup{rat}^{\alpha = \beta}(z)$, and $G_\textup{rat}^{\alpha \leftarrow \beta}(z)$ are replaced by their hyperbolic and elliptic analogs
     \begin{align}
-		G_\textup{hyp}^{\alpha \to \beta}(Q)
+		G_\textup{hyp}^{\alpha \to \beta}(z)
         &=
         \begin{cases}
-            -\frac{1}{2} \frac{Q+\mu^{\alpha\to\beta}}{Q-\mu^{\alpha\to\beta}}, & \alpha\to\beta, \\
+            -\frac{1}{2} \coth\big(\frac{z-m^{\alpha\to\beta}}{2}\big), & \alpha\to\beta, \\
             0, & \textup{otherwise},
         \end{cases} \\
-		G_\textup{hyp}^{\alpha = \beta}(Q)
+		G_\textup{hyp}^{\alpha = \beta}(z)
         &=
         \begin{cases}
-            \frac{Q+1}{Q-1}, \quad \ \ & \alpha=\beta, Q \neq 1, \\
+            \coth\big(\frac{z}{2}\big), \qquad \quad \ & \alpha=\beta, z \neq 0, \\
             0, & \textup{otherwise},
         \end{cases} \\
-		G_\textup{hyp}^{\alpha \leftarrow \beta}(Q)
+		G_\textup{hyp}^{\alpha \leftarrow \beta}(z)
         &= \begin{cases}
-            -\frac{1}{2} \frac{Q+\mu^{\alpha\leftarrow\beta}}{Q-\mu^{\alpha\leftarrow\beta}}, & \alpha\leftarrow\beta, \\
+            -\frac{1}{2} \coth\big(\frac{z-m^{\alpha\leftarrow\beta}}{2}\big), & \alpha\leftarrow\beta, \\
             0, & \textup{otherwise},
         \end{cases}
 	\end{align}
 	and
     \begin{align}
-		G_\textup{ell}^{\alpha \to \beta}(Q)
+		G_\textup{ell}^{\alpha \to \beta}(z)
         &=
         \begin{cases}
-            -E_1((\mu^{\alpha\to\beta})^{-1} Q), & \alpha\to\beta, \\
+            -\frac{\vartheta'(z-m^{\alpha\to\beta})}{\vartheta(z-m^{\alpha\to\beta})}, & \alpha\to\beta, \\
             0, & \textup{otherwise},
         \end{cases} \\
-		G_\textup{ell}^{\alpha = \beta}(Q)
+		G_\textup{ell}^{\alpha = \beta}(z)
         &=
         \begin{cases}
-            2E_1(Q), \qquad \quad ~\ & \alpha=\beta, Q \neq 1, \\
+            \frac{2\vartheta'(z)}{\vartheta(z)}, \qquad \quad \ & \alpha=\beta, z \neq 0, \\
             0, & \textup{otherwise},
         \end{cases} \\
-		G_\textup{ell}^{\alpha \leftarrow \beta}(Q)
+		G_\textup{ell}^{\alpha \leftarrow \beta}(z)
         &= \begin{cases}
-            -E_1((\mu^{\alpha\leftarrow\beta})^{-1} Q), & \alpha\leftarrow\beta, \\
+            -\frac{\vartheta'(z-m^{\alpha\leftarrow\beta})}{\vartheta(z-m^{\alpha\leftarrow\beta})}, & \alpha\leftarrow\beta, \\
             0, & \textup{otherwise},
         \end{cases}
 	\end{align}
-	respectively.
+	respectively, where $\vartheta(z)$ is the additive odd theta function~\eqref{eq:additiveTheta}.
     %Here we use the multiplicative coordinates $Q_i^\alpha$ and masses $\mu^{\alpha\to\beta}$, with $\mu^{\beta\leftarrow\alpha} \coloneq (\mu^{\alpha\to\beta})^{-1}$, related to the additive ones by the formal statements $Q_i^\alpha = e^{\varphi_i^\alpha}$ and $\mu^{\alpha\to\beta} = e^{m^{\alpha\to\beta}}$ of remark~\ref{rmk:formalExp}, see also remarks~\ref{rmk:KMultiplicative} and~\ref{rmk:ellMultiplicative}: the structure functions are evaluated at $Q_i^\alpha/Q_j^\beta$ instead of $\varphi_i^\alpha-\varphi_j^\beta$, the bracket $\{ \varphi_i^\alpha, u_j^{\beta\pm} \} = \mp\delta_{ij}\delta^{\alpha\beta} u_j^{\beta\pm}$ becomes $\{ Q_i^\alpha, u_j^{\beta\pm} \} = \mp \delta_{ij}\delta^{\alpha\beta} Q_i^\alpha u_j^{\beta\pm}$, and in the $u_i^{\alpha\pm} u_i^{\alpha\mp}$-relations each linear factor $\varphi_i^\alpha - \varphi_k^\beta \pm m$ is replaced by $(\mu^{\pm 1} Q_i^\alpha/Q_k^\beta)^{1/2} - (\mu^{\mp 1} Q_k^\beta/Q_i^\alpha)^{1/2}$ and by $\theta(\mu^{\pm 1} Q_i^\alpha/Q_k^\beta)$, respectively.
 	\end{enumerate}
 \end{prop}
 
 \begin{remark}
-    The careful reader will note that the elliptic Poisson algebra uses the function $E_1(z) = \frac{\theta'(z)}{\theta(z)}$ in place of the Weierstraß $\zeta$-function used in \cite{finkelberg_elliptic_2022}. These two conventions differ only by a rescaling of $u_i^{\alpha\pm}$.
+    The careful reader will note that the elliptic Poisson algebra uses the function $\frac{\vartheta'(z)}{\vartheta(z)} = E_1(e^z)$ in place of the Weierstraß $\zeta$-function used in \cite{finkelberg_elliptic_2022}. These two conventions differ only by a rescaling of $u_i^{\alpha\pm}$.
 \end{remark}
 
 \begin{remark}
@@ -1191,15 +1191,14 @@ Physically speaking, the hyperbolic and elliptic deformations describe the Coulo
             1, & \textup{otherwise},
         \end{cases}
 	\end{align}
-    respectively, in the multiplicative variables of proposition~\ref{prop:CB_classical_KEll}, and the $u_i^{\alpha\pm} u_i^{\alpha\mp}$-relations are obtained by the same replacement of linear factors as in proposition~\ref{prop:CB_classical_KEll}.
+    respectively, in the multiplicative variables $Q_i^\alpha = e^{\varphi_i^\alpha}$, $\mu^{\alpha\to\beta} = e^{m^{\alpha\to\beta}}$ and $q = e^\hbar$, and the $u_i^{\alpha\pm} u_i^{\alpha\mp}$-relations are obtained from those of the rational case by replacing each linear factor $x$ by $e^{x/2} - e^{-x/2}$ and by $\theta(e^x)$, respectively.
 \end{definition}
 
 \begin{remark}\label{rmk:KMultiplicative}
     In the $K$-theoretic case, the multiplicative variables $Q_i^\alpha$, $q$ and $\mu^{\alpha\to\beta}$ are related to the additive variables by the formal statements $Q_i^\alpha = e^{\varphi_i^\alpha}$, $q = e^\hbar$ and $\mu^{\alpha\to\beta} = e^{m^{\alpha\to\beta}}$ of remark~\ref{rmk:formalExp}. Formally, with $Q = e^z$, the structure functions are hyperbolic functions of the additive variables, e.g.
-    \begin{gather}
-        g_\textup{hyp}^{\alpha \to \beta}(e^z) = \frac{\sinh(\frac{1}{2}(z-m^{\alpha\to\beta}-\hbar))}{\sinh(\frac{1}{2}(z-m^{\alpha\to\beta}))}, \\
-        G_\textup{hyp}^{\alpha \to \beta}(e^z) = -\frac{1}{2} \coth\Big(\frac{z-m^{\alpha\to\beta}}{2}\Big), \qquad G_\textup{hyp}^{\alpha = \beta}(e^z) = \coth\Big(\frac{z}{2}\Big),
-    \end{gather}
+    \begin{equation}
+        g_\textup{hyp}^{\alpha \to \beta}(e^z) = \frac{\sinh(\frac{1}{2}(z-m^{\alpha\to\beta}-\hbar))}{\sinh(\frac{1}{2}(z-m^{\alpha\to\beta}))},
+    \end{equation}
     and the replacement of linear factors in the $u_i^{\alpha\pm} u_i^{\alpha\mp}$-relations is formally the replacement of $z$ by $2\sinh(\frac{z}{2})$.
     The commutation relations of the quantized $K$-theoretic Coulomb branch algebra then read
     \begin{equation}
@@ -1217,8 +1216,9 @@ Physically speaking, the hyperbolic and elliptic deformations describe the Coulo
     \end{equation}
     together with the $u_i^{\alpha+} u_i^{\alpha-}$ relations, and their classical limits are
     \begin{equation}
-        \{ Q_i^\alpha,Q_j^\beta \} = 0, \quad \{ Q_i^\alpha, u_j^{\beta\pm} \} = \mp \delta_{ij}\delta^{\alpha\beta} Q_i^\alpha u_j^{\beta\pm}, \quad \{ u_i^{\alpha\pm},u_j^{\beta\pm} \} = \mp G_\textup{ell}^{\alpha\beta}(Q_i^\alpha/Q_j^\beta) u_i^{\alpha\pm} u_j^{\beta\pm}.
+        \{ Q_i^\alpha,Q_j^\beta \} = 0, \quad \{ Q_i^\alpha, u_j^{\beta\pm} \} = \mp \delta_{ij}\delta^{\alpha\beta} Q_i^\alpha u_j^{\beta\pm}, \quad \{ u_i^{\alpha\pm},u_j^{\beta\pm} \} = \mp G_\textup{ell}^{\alpha\beta}(\varphi_i^\alpha - \varphi_j^\beta) u_i^{\alpha\pm} u_j^{\beta\pm},
     \end{equation}
+    where, by $\frac{\vartheta'(z)}{\vartheta(z)} = E_1(e^z)$, the structure function $G_\textup{ell}^{\alpha\beta}(\varphi_i^\alpha - \varphi_j^\beta)$ depends only on $Q_i^\alpha/Q_j^\beta$ and $\mu^{\alpha\to\beta}$.
 \end{remark}
 
 \begin{remark}
