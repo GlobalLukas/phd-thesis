@@ -6,89 +6,100 @@
 
 \chapter{Elliptic functions}\label{app:ellipticFuncs}
 
-Throughout this thesis, we consider the elliptic curve $E_\tau = \C/(\Z + \tau \Z)$ for some complex number $\tau$ with $\operatorname{Im} \tau > 0$.
+Throughout this thesis, we fix a complex number $\tau$ with $\operatorname{Im} \tau > 0$ and write $p \coloneq e^{2\pi\I\tau}$, so that $0 < |p| < 1$. We work multiplicatively: the elliptic curve with modular parameter $\tau$ is
+\begin{equation}
+	E_\tau \coloneq \C^\times / p^\Z \cong \C/(\Z + \tau \Z),
+\end{equation}
+where the isomorphism is induced by $z \mapsto x = e^{2\pi\I z}$. A function of $x \in \C^\times$ is called \emph{additively written} if it is regarded as a function of $z$, and we write $x^{1/2} \coloneq e^{\pi\I z}$ whenever a square root appears. Derivatives are related by $\partial_z = 2\pi\I \, x \partial_x$.
 
 \begin{definition}
 \begin{enumerate}[label=(\roman*)]
-	\item The \emph{first Jacobi theta function} of $E_\tau$ is defined by
-	\begin{equation}
-		\theta_1(z;e^{\I\pi\tau}) \coloneq -\I \sum_{n \in \Z} (-1)^n e^{\I\pi(n+1/2)^2\tau} e^{\I(2n+1)z}.
-	\end{equation}
-	\item The \emph{(normalized) odd Jacobi theta function} of $E_\tau$ is defined by
-	\begin{equation}\label{eq:oddTheta}
-	    \theta(z) \coloneq \frac{\theta_1(\pi z,e^{\I \pi \tau})}{\pi \theta_1'(0,e^{\I \pi \tau})}.
-	\end{equation}
-	\item We denote the logarithmic derivative of $\theta(z)$ by
-	\begin{equation}
-    	E_1(z) \coloneq \frac{\theta'(z)}{\theta(z)}.
-	\end{equation}
-	At $z=0$, $E_1(z)$ has a pole of residue one. Taking the regular part, we set $E_1(0) \coloneq 0$.
-	\item The \emph{Weierstraß $\wp$-function} is
-	\begin{equation}
-		\wp(z) \coloneq E_1(z)^2 - \frac{\theta''(z)}{\theta(z)} + \frac{\theta'''(0)}{3}.
-	\end{equation}
-	It has a double pole at $z=0$ with coefficient one.
 	\item The \emph{infinite $p$-Pochhammer symbol} is defined by
 	\begin{equation}
 		(x;p)_\infty \coloneq \prod_{n=0}^\infty (1-p^n x).
+	\end{equation}
+	\item The \emph{odd theta function} is defined by
+	\begin{equation}\label{eq:oddTheta}
+		\vartheta(x) \coloneq x^{-1/2} (x;p)_\infty (p x^{-1};p)_\infty = (x^{-1/2} - x^{1/2}) \prod_{n=1}^\infty (1-p^n x)(1-p^n x^{-1}).
+	\end{equation}
+	\item The \emph{logarithmic derivative} of $\vartheta(x)$ is
+	\begin{equation}
+		E_1(x) \coloneq 2\pi\I \, \frac{x \vartheta'(x)}{\vartheta(x)}.
+	\end{equation}
+	It has a simple pole at $x = 1$, and we set $E_1(1) \coloneq 0$, see remark~\ref{rmk:oddRegularization} below.
+	\item The \emph{Weierstraß $\wp$-function} is
+	\begin{equation}
+		\wp(x) \coloneq E_1(x)^2 - (2\pi\I)^2 \frac{x \partial_x (x \partial_x \vartheta(x))}{\vartheta(x)} + c, \qquad c \coloneq \frac{(2\pi\I)^2}{3} \frac{\big( (x\partial_x)^3 \vartheta \big)(1)}{\big( x\partial_x \vartheta \big)(1)}.
 	\end{equation}
 \end{enumerate}
 \end{definition}
 
 \begin{lemma}
 	\begin{enumerate}[label=(\roman*)]
-		\item The odd Jacobi theta function $\theta(z)$ satisfies the quasi-periodicity
+		\item The odd theta function is odd and quasi-periodic,
 		\begin{equation}
-		    \theta(z+1) = -\theta(z), \quad \theta(z+\tau) = -e^{-\I\pi \tau - 2\pi \I z} \theta(z),
+			\vartheta(x^{-1}) = -\vartheta(x), \qquad \vartheta(px) = -p^{-1/2} x^{-1} \vartheta(x),
 		\end{equation}
-		and is normalized such that $\theta'(0) = 1$.
-		\item Letting $x \coloneq e^{2\pi\I z}$ and $p=e^{2\pi\I\tau}$, we have
+		and its zeros are simple and located at $x \in p^\Z$.
+		\item In terms of the first Jacobi theta function $\theta_1(z;q) = -\I \sum_{n \in \Z} (-1)^n q^{(n+1/2)^2} e^{\I(2n+1)z}$ with $q = e^{\I\pi\tau}$, we have $\theta_1(\pi z;q) = \I p^{1/8} (p;p)_\infty \vartheta(e^{2\pi\I z})$. In particular, the additively written function
 		\begin{equation}
-			\theta(z) = \frac{x^{1/2}-x^{-1/2}}{2\pi\I} \prod_{n=1}^\infty \frac{(1-p^n x) (1-p^n x^{-1})}{(1-p^n)^2} = -\frac{x^{-1/2}}{2\pi\I (p;p)_\infty^2} (x;p)_\infty (px^{-1};p)_\infty,
+			\theta(z) \coloneq -\frac{\vartheta(e^{2\pi\I z})}{2\pi\I (p;p)_\infty^2}
 		\end{equation}
-		\item In the limit $\tau \to \I\infty$, \emph{i.e.} $p \to 0$, we have $\theta(z) \to \frac{1}{\pi} \sin(\pi z)$ and $E_1(z) \to \pi \cot(\pi z)$.
-		\item The logarithmic derivative $E_1(z)$ satisfies the quasi-periodicity
+		is the odd Jacobi theta function normalized by $\theta'(0) = 1$, and $E_1(e^{2\pi\I z}) = \theta'(z)/\theta(z)$.
+		\item The logarithmic derivative is odd and quasi-periodic,
 		\begin{equation}
-			E_1(z+1) = E_1(z), \qquad E_1(z+\tau) = E_1(z) - 2\pi\I.
+			E_1(x^{-1}) = -E_1(x), \qquad E_1(px) = E_1(x) - 2\pi\I.
 		\end{equation}
-		\item The Weierstraß $\wp$-function is doubly periodic:
-		\begin{equation}
-			\wp(z+1) = \wp(z), \qquad \wp(z+\tau) = \wp(z).
-		\end{equation}
+		\item The Weierstraß $\wp$-function is elliptic: $\wp(px) = \wp(x)$, and it has a double pole at $x = 1$ with $\wp(e^{2\pi\I z}) = z^{-2} + O(z^2)$.
+		\item In the limit $p \to 0$, we have $\vartheta(x) \to x^{-1/2} - x^{1/2}$ and $E_1(x) \to \pi\I \frac{x+1}{x-1}$, which is $\pi\cot(\pi z)$ for $x = e^{2\pi\I z}$.
 	\end{enumerate}
 \end{lemma}
+
+\begin{remark}\label{rmk:oddRegularization}
+	Let $f$ be meromorphic near $x = 1$ with at most a simple pole there. A local coordinate $s(x)$ at $x = 1$ is called \emph{odd} if $s(x^{-1}) = -s(x)$, for example $s(x) = x^{1/2} - x^{-1/2}$, $s(x) = \vartheta(x)$, or $s(e^{2\pi\I z}) = z$. Any two odd coordinates satisfy $s_1 = c s_2 (1 + O(s_2^2))$ for a constant $c \neq 0$, so the constant term of the Laurent expansion of $f$ does not depend on the choice of odd coordinate. We call it the \emph{regular part} of $f$ at $x = 1$. Since $E_1$ is odd, its regular part at $x = 1$ vanishes, which is the convention $E_1(1) \coloneq 0$. For a coordinate which is not odd, such as $1 - x$, the constant term differs in general; for example, $\frac{2\pi\I}{\log x} = -\frac{2\pi\I}{1-x} + \pi\I + O(1-x)$.
+\end{remark}
 
 \begin{definition}
 	The \emph{Kronecker elliptic function} is defined by
 	\begin{equation}\label{eq:kronecker}
-    	\Phi(z,u) \coloneq \frac{\theta(z+u)}{\theta(z) \theta(u)}.
+		\Phi(x,y) \coloneq -2\pi\I \, (p;p)_\infty^2 \, \frac{\vartheta(xy)}{\vartheta(x) \vartheta(y)}.
 	\end{equation}
-	At $z=0$ or $u=0$, we define the Kronecker elliptic function by its regular part:
+	At $x = 1$ or $y = 1$, we define it by its regular part in the sense of remark~\ref{rmk:oddRegularization}:
 	\begin{equation}
-		\Phi(z,0) \coloneq E_1(z), \qquad \Phi(0,u) \coloneq E_1(u), \qquad \Phi(0,0) \coloneq 0.
+		\Phi(x,1) \coloneq E_1(x), \qquad \Phi(1,y) \coloneq E_1(y), \qquad \Phi(1,1) \coloneq 0.
 	\end{equation}
 \end{definition}
+
+The square roots in the definition of $\vartheta$ cancel in $\Phi(x,y)$, which is therefore a single-valued meromorphic function of $x,y \in \C^\times$. More generally, for monomials $a_1,\dots,a_n$ and $b_1,\dots,b_n$ in the variables, the quotient
+\begin{equation}
+	\frac{\vartheta(a_1) \cdots \vartheta(a_n)}{\vartheta(b_1) \cdots \vartheta(b_n)}
+\end{equation}
+is single-valued whenever $a_1 \cdots a_n = b_1 \cdots b_n$. Additively written, $\Phi(e^{2\pi\I z},e^{2\pi\I u}) = \theta(z+u)/(\theta(z)\theta(u))$.
 
 \begin{lemma}
 	The Kronecker elliptic function satisfies the following properties:
 	\begin{enumerate}[label=(\roman*)]
-		\item $\Phi(z,u) = \Phi(u,z)$.
-		\item $\Phi(z,u)$ is quasi-periodic:
+		\item $\Phi(x,y) = \Phi(y,x)$ and $\Phi(x^{-1},y^{-1}) = -\Phi(x,y)$.
+		\item $\Phi(x,y)$ is quasi-periodic:
 		\begin{equation}
-    		\Phi(z+1,u) = \Phi(z,u), \qquad \Phi(z+\tau,u) = e^{-2\pi\I u} \Phi(z,u).
+			\Phi(px,y) = y^{-1} \Phi(x,y).
 		\end{equation}
-    	\item $\Phi(z,u) = \frac{1}{z} + E_1(u) + O(z)$.
-    	\item $\Phi(z,u)$ satisfies the \emph{Fay identity}:
-    	\begin{equation}
-			\Phi(z,x) \Phi(w,y) = \Phi(z,x-y) \Phi(z+w,y) + \Phi(w,y-x) \Phi(z+w,x),
+		\item $\Phi(e^{2\pi\I z},y) = \frac{1}{z} + E_1(y) + O(z)$.
+		\item In the annulus $|p| < |x| < 1$, it is given by the \emph{Kronecker series}
+		\begin{equation}\label{eq:kroneckerSeries}
+			\Phi(x,y) = -2\pi\I \sum_{n \in \Z} \frac{x^n}{1 - y p^n}, \qquad y \notin p^\Z.
 		\end{equation}
-		which, combined with the symmetry $\Phi(z,u) = \Phi(u,z)$, becomes in the limit of coinciding second arguments ($x \to y$)
+		\item $\Phi(x,y)$ satisfies the \emph{Fay identity}:
 		\begin{equation}
-			\Phi(z,x) \Phi(z,y) = \Phi(z,x+y)(\Phi(z,0) + \Phi(x,0) + \Phi(y,0) - \Phi(z+x+y,0)).
+			\Phi(x,a) \Phi(y,b) = \Phi(x,ab^{-1}) \Phi(xy,b) + \Phi(y,a^{-1}b) \Phi(xy,a),
 		\end{equation}
-		\item In the limit $\tau \to \I \infty$, we have
+		which, combined with the symmetry $\Phi(x,y) = \Phi(y,x)$, becomes in the limit of coinciding second arguments ($a \to b$)
 		\begin{equation}
-			\Phi(z,u) \to \pi \cot(\pi z) + \pi \cot(\pi u).
+			\Phi(x,a) \Phi(x,b) = \Phi(x,ab)(E_1(x) + E_1(a) + E_1(b) - E_1(xab)).
+		\end{equation}
+		\item In the limit $p \to 0$, we have
+		\begin{equation}
+			\Phi(x,y) \to \pi\I \Big( \frac{x+1}{x-1} + \frac{y+1}{y-1} \Big).
 		\end{equation}
 	\end{enumerate}
 \end{lemma}
