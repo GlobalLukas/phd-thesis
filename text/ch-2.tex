@@ -1127,7 +1127,7 @@ Physically speaking, the hyperbolic and elliptic deformations describe the Coulo
             0, & \textup{otherwise},
         \end{cases}
 	\end{align}
-	respectively, and the $u_i^{\alpha\pm} u_i^{\alpha\mp}$-relations are obtained by replacing each linear factor $z$ by $2\sinh(\tfrac{z}{2})$ and by $\theta$ of the corresponding multiplicative variable, respectively. In the elliptic case, we use the multiplicative coordinates of remark~\ref{rmk:ellMultiplicative}: the structure functions are evaluated at $Q_i^\alpha/Q_j^\beta$ instead of $\varphi_i^\alpha-\varphi_j^\beta$, the bracket $\{ \varphi_i^\alpha, u_j^{\beta\pm} \} = \mp\delta_{ij}\delta^{\alpha\beta} u_j^{\beta\pm}$ becomes $\{ Q_i^\alpha, u_j^{\beta\pm} \} = \mp 2\pi\I \delta_{ij}\delta^{\alpha\beta} Q_i^\alpha u_j^{\beta\pm}$, and a linear factor $\varphi_i^\alpha - \varphi_k^\beta \pm m$ becomes $\theta(Q_i^\alpha \mu^{\pm 1}/Q_k^\beta)$.
+	respectively, and the $u_i^{\alpha\pm} u_i^{\alpha\mp}$-relations are obtained by replacing each linear factor $z$ by $2\sinh(\tfrac{z}{2})$ and by $\theta$ of the corresponding multiplicative variable, respectively. In the elliptic case, we use the multiplicative coordinates of remark~\ref{rmk:ellMultiplicative}: the structure functions are evaluated at $Q_i^\alpha/Q_j^\beta$ instead of $\varphi_i^\alpha-\varphi_j^\beta$, the bracket $\{ \varphi_i^\alpha, u_j^{\beta\pm} \} = \mp\delta_{ij}\delta^{\alpha\beta} u_j^{\beta\pm}$ becomes $\{ Q_i^\alpha, u_j^{\beta\pm} \} = \mp \delta_{ij}\delta^{\alpha\beta} Q_i^\alpha u_j^{\beta\pm}$, and a linear factor $\varphi_i^\alpha - \varphi_k^\beta \pm m$ becomes $\theta(Q_i^\alpha \mu^{\pm 1}/Q_k^\beta)$.
 	\end{enumerate}
 \end{prop}
 
@@ -1233,14 +1233,14 @@ Physically speaking, the hyperbolic and elliptic deformations describe the Coulo
 \end{remark}
 
 \begin{remark}\label{rmk:ellMultiplicative}
-    In the elliptic case, we work multiplicatively as in appendix~\ref{app:ellipticFuncs} and write $Q_i^\alpha \coloneq e^{2\pi\I\varphi_i^\alpha}$, $q \coloneq e^{2\pi\I\hbar}$, $\mu^{\alpha\to\beta} \coloneq e^{2\pi\I m^{\alpha\to\beta}}$ and $\mu^{\beta\leftarrow\alpha} \coloneq (\mu^{\alpha\to\beta})^{-1}$. Note the factor $2\pi\I$ compared with the $K$-theoretic case, which reflects that the elliptic curve is $\C/(\Z+\tau\Z) \cong \C^\times/p^\Z$. The function $\theta$ is the normalized odd theta function of appendix~\ref{app:ellipticFuncs}, evaluated at monomials in $Q_i^\alpha$, $\mu^{\alpha\to\beta}$ and $q$; its definition involves square roots of these variables, which are understood as formal square roots and cancel in all quotients of theta functions with equal products of arguments in the numerator and the denominator. The commutation relations of the quantized elliptic Coulomb branch algebra then read
+    In the elliptic case, we work multiplicatively as in appendix~\ref{app:ellipticFuncs} and use the same variables as in the $K$-theoretic case, $Q_i^\alpha \coloneq e^{\varphi_i^\alpha}$, $q \coloneq e^\hbar$, $\mu^{\alpha\to\beta} \coloneq e^{m^{\alpha\to\beta}}$ and $\mu^{\beta\leftarrow\alpha} \coloneq (\mu^{\alpha\to\beta})^{-1}$. In terms of $\varphi_i^\alpha$, the elliptic curve is $\C/(2\pi\I\Z + 2\pi\I\tau\Z) \cong \C^\times/p^\Z$, and in the limit $p \to 0$ the elliptic structure functions reduce to the hyperbolic ones of the previous remark. The function $\theta$ is the normalized odd theta function of appendix~\ref{app:ellipticFuncs}, evaluated at monomials in $Q_i^\alpha$, $\mu^{\alpha\to\beta}$ and $q$; its definition involves square roots of these variables, which are understood as formal square roots and cancel in all quotients of theta functions with equal products of arguments in the numerator and the denominator. The commutation relations of the quantized elliptic Coulomb branch algebra then read
     \begin{equation}
         [Q_i^\alpha,Q_j^\beta] = 0, \quad u_i^{\alpha\pm} Q_j^\beta = q^{\pm\delta_{ij} \delta^{\alpha\beta}} Q_j^\beta u_i^{\alpha\pm}, \quad
         u_i^{\alpha\pm} u_j^{\beta\pm} = g_\textup{ell}^{\alpha\beta}(Q_i^\alpha/Q_j^\beta)^{\mp1} u_j^{\beta\pm} u_i^{\alpha\pm},
     \end{equation}
     together with the $u_i^{\alpha+} u_i^{\alpha-}$ relations, and their classical limits are
     \begin{equation}
-        \{ Q_i^\alpha,Q_j^\beta \} = 0, \quad \{ Q_i^\alpha, u_j^{\beta\pm} \} = \mp 2\pi\I \delta_{ij}\delta^{\alpha\beta} Q_i^\alpha u_j^{\beta\pm}, \quad \{ u_i^{\alpha\pm},u_j^{\beta\pm} \} = \mp G_\textup{ell}^{\alpha\beta}(Q_i^\alpha/Q_j^\beta) u_i^{\alpha\pm} u_j^{\beta\pm}.
+        \{ Q_i^\alpha,Q_j^\beta \} = 0, \quad \{ Q_i^\alpha, u_j^{\beta\pm} \} = \mp \delta_{ij}\delta^{\alpha\beta} Q_i^\alpha u_j^{\beta\pm}, \quad \{ u_i^{\alpha\pm},u_j^{\beta\pm} \} = \mp G_\textup{ell}^{\alpha\beta}(Q_i^\alpha/Q_j^\beta) u_i^{\alpha\pm} u_j^{\beta\pm}.
     \end{equation}
 \end{remark}
 
@@ -1253,7 +1253,7 @@ Physically speaking, the hyperbolic and elliptic deformations describe the Coulo
 The quantized elliptic Coulomb branch algebra of the necklace quiver has a difference operator representation on functions in the coordinates $Q_i^\alpha$. In the rational and hyperbolic degenerations, this representation is nothing but the GKLO representation \cite{gerasimov_class_2005,gerasimov_class_2005-1} and was explicitly identified with the difference operator representation of the BFN Coulomb branch algebras described in proposition~\ref{prop:CB_GKLO} in \cite{braverman_coulomb_2018,finkelberg_multiplicative_2019,finkelberg_shifted_2019}.
 
 \begin{prop}[GKLO representation]
-    Let $\mathcal{R}$ be the algebra of meromorphic functions in the variables $Q_i^\alpha$ and their square roots for $i=1,\dots,N$ and $\alpha \in \Z_\ell$, with the multiplicative notation of remark~\ref{rmk:ellMultiplicative}. Let $P_i^\alpha$ be the $q$-shift operator $Q_i^\alpha \mapsto q Q_i^\alpha$ in the variable $Q_i^\alpha$, i.e.\ $P_i^\alpha = \exp(\hbar \frac{\partial}{\partial \varphi_i^\alpha})$ for $Q_i^\alpha = e^{2\pi\I\varphi_i^\alpha}$ and $q = e^{2\pi\I\hbar}$, and let
+    Let $\mathcal{R}$ be the algebra of meromorphic functions in the variables $Q_i^\alpha$ and their square roots for $i=1,\dots,N$ and $\alpha \in \Z_\ell$, with the multiplicative notation of remark~\ref{rmk:ellMultiplicative}. Let $P_i^\alpha$ be the $q$-shift operator $Q_i^\alpha \mapsto q Q_i^\alpha$ in the variable $Q_i^\alpha$, i.e.\ $P_i^\alpha = \exp(\hbar \frac{\partial}{\partial \varphi_i^\alpha})$ for $Q_i^\alpha = e^{\varphi_i^\alpha}$ and $q = e^\hbar$, and let
     \begin{equation}
         \mathcal{D} \coloneq \mathcal{R} \langle (P_i^\alpha)^{\pm 1} \mid i=1,\dots,N, \alpha \in \Z_\ell \rangle.
     \end{equation}
@@ -1277,15 +1277,15 @@ The quantized elliptic Coulomb branch algebra of the necklace quiver has a diffe
     \begin{equation}
         [Q_i^\alpha,Q_j^\beta] = 0, \qquad P_i^\alpha Q_j^\beta = q^{\delta_{ij} \delta^{\alpha\beta}} Q_j^\beta P_i^\alpha, \qquad [P_i^\alpha,P_j^\beta] = 0,
     \end{equation}
-    with $Q_i^\alpha = e^{\varphi_i^\alpha}$, $q = e^\hbar$ in the $K$-theoretic case and $Q_i^\alpha = e^{2\pi\I\varphi_i^\alpha}$, $q = e^{2\pi\I\hbar}$ in the elliptic case. Their respective classical limits are
+    with $Q_i^\alpha = e^{\varphi_i^\alpha}$ and $q = e^\hbar$. Their respective classical limits are
     \begin{equation}
         \{ \varphi_i^\alpha,\varphi_j^\beta \} = 0, \qquad \{ P_i^\alpha,\varphi_j^\beta \} = \delta_{ij} \delta^{\alpha\beta} P_i^\alpha, \qquad \{ P_i^\alpha,P_j^\beta \} = 0,
     \end{equation}
     and, in the $K$-theoretic and elliptic cases,
     \begin{equation}
-        \{ Q_i^\alpha,Q_j^\beta \} = 0, \qquad \{ P_i^\alpha,Q_j^\beta \} = \kappa \, \delta_{ij} \delta^{\alpha\beta} P_i^\alpha Q_j^\beta, \qquad \{ P_i^\alpha,P_j^\beta \} = 0,
+        \{ Q_i^\alpha,Q_j^\beta \} = 0, \qquad \{ P_i^\alpha,Q_j^\beta \} = \delta_{ij} \delta^{\alpha\beta} P_i^\alpha Q_j^\beta, \qquad \{ P_i^\alpha,P_j^\beta \} = 0,
     \end{equation}
-    with $\kappa = 1$ in the $K$-theoretic case and $\kappa = 2\pi\I$ in the elliptic case. The variables $\varphi_i^\alpha$ and $\log P_i^\alpha$ are Darboux variables in this sense.
+    The variables $\varphi_i^\alpha$ and $\log P_i^\alpha$ are Darboux variables in this sense.
 \end{remark}
 
 \begin{remark}

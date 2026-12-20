@@ -1239,7 +1239,7 @@ we find $\sigma_{\boldsymbol{\beta}}(\varphi_{\boldsymbol{\alpha}}(Q)) = \delta_
 
 \subsection{$L$-operator algebra}\label{sec:ellLOpAlg}
 
-Throughout this section, we use the multiplicative notation of appendix~\ref{app:ellipticFuncs} and of remark~\ref{rmk:ellMultiplicative}: the coordinates $Q_i^\alpha = e^{2\pi\I\varphi_i^\alpha}$, the masses $\mu^{\alpha\to\alpha+1} = e^{2\pi\I m^{\alpha\to\alpha+1}}$ and the quantum parameter $q = e^{2\pi\I\hbar}$, with the shift operators satisfying $P_i^\alpha Q_j^\beta = q^{\delta_{ij}\delta^{\alpha\beta}} Q_j^\beta P_i^\alpha$. In the elliptic case, the $L$-operators acquire a multiplicative spectral parameter $z \in \C^\times$. As in the rational and hyperbolic cases, the $L$-operators are labeled by the arrows of the necklace quiver. To every such arrow, we associate the \emph{dynamical inhomogeneity}
+Throughout this section, we use the multiplicative notation of appendix~\ref{app:ellipticFuncs} and of remark~\ref{rmk:ellMultiplicative}: the coordinates $Q_i^\alpha = e^{\varphi_i^\alpha}$, the masses $\mu^{\alpha\to\alpha+1} = e^{m^{\alpha\to\alpha+1}}$ and the quantum parameter $q = e^\hbar$, as in the hyperbolic case, with the shift operators satisfying $P_i^\alpha Q_j^\beta = q^{\delta_{ij}\delta^{\alpha\beta}} Q_j^\beta P_i^\alpha$. In the elliptic case, the $L$-operators acquire a multiplicative spectral parameter $z \in \C^\times$. As in the rational and hyperbolic cases, the $L$-operators are labeled by the arrows of the necklace quiver. To every such arrow, we associate the \emph{dynamical inhomogeneity}
 \begin{equation}
     D^{\alpha\to\alpha+1} \coloneq \prod_{i=1}^N \frac{Q_i^\alpha}{Q_i^{\alpha+1}}, \qquad D^{\alpha+1\leftarrow\alpha} \coloneq (D^{\alpha\to\alpha+1})^{-1}.
 \end{equation}
@@ -1338,13 +1338,13 @@ for $\alpha = 0,\dots,\ell-1$. Note again that $a^0 = e$. We further write $f_{i
 \begin{theorem}
     The time evolution under the Hamiltonian
     \begin{equation}\label{eq:ellHam}
-        H \coloneq \sum_{\alpha \in \Z_\ell} \operatorname{Res}_{z=D^\alpha} \Tr L^{\textup{tot}+}(z) \frac{dz}{2\pi\I z} = \sum_{i=1}^N \sum_{\alpha \in \Z_\ell} f_{ii}^\alpha
+        H \coloneq \sum_{\alpha \in \Z_\ell} \operatorname{Res}_{z=D^\alpha} \Tr L^{\textup{tot}+}(z) \frac{dz}{z} = \sum_{i=1}^N \sum_{\alpha \in \Z_\ell} f_{ii}^\alpha
     \end{equation}
     reproduces the equations of motion
     \begin{equation}\label{eq:ellEoms}
         \begin{aligned}
             \dot Q_i
-            ={}& -2\pi\I Q_i \sum_{\rho \in \Z_\ell} f_{ii}^\rho, \\
+            ={}& -Q_i \sum_{\rho \in \Z_\ell} f_{ii}^\rho, \\
             \dot a_i^\alpha
             ={}& \sum_{j=1}^N \sum_{\rho\in \Z_\ell} (V(D^0/D^\rho, Q_i/Q_j) f_{ij}^\rho a_i^\alpha - V(D^\alpha/D^\rho, Q_i/Q_j) f_{ij}^\rho a_j^\alpha), \\
             \dot c_i^\alpha
@@ -1355,7 +1355,7 @@ for $\alpha = 0,\dots,\ell-1$. Note again that $a^0 = e$. We further write $f_{i
 \end{theorem}
 
 \begin{remark}
-    The equations of motion \eqref{eq:eoms} are recovered in the homogeneous limit $D^\alpha \to 1$, with the identifications $Q_i = e^{2\pi\I x_i}$ and $\gamma = e^{2\pi\I\eta}$.
+    The equations of motion \eqref{eq:eoms} are recovered in the homogeneous limit $D^\alpha \to 1$, with the identifications $Q_i = e^{x_i}$ and $\gamma = e^\eta$.
 \end{remark}
 
 \begin{prop}
@@ -1377,14 +1377,14 @@ for $\alpha = 0,\dots,\ell-1$. Note again that $a^0 = e$. We further write $f_{i
 \begin{prop}\label{prop:ellSpinPoisson}
     The Poisson brackets of the spins can be written as
     \begin{align}
-        \{ Q_i,Q_j \} ={}& 0, \qquad \{ Q_i,a_j^\alpha \} = 0, \qquad \{ Q_i,c_j^\alpha \} = 2\pi\I \delta_{ij} Q_i c_j^\alpha, \\[4pt]
+        \{ Q_i,Q_j \} ={}& 0, \qquad \{ Q_i,a_j^\alpha \} = 0, \qquad \{ Q_i,c_j^\alpha \} = \delta_{ij} Q_i c_j^\alpha, \\[4pt]
         \{ a_i^\alpha,a_j^\beta \}
         ={}& E_1(Q_i/Q_j) a_i^\alpha a_j^\beta - \Phi(D^\beta/D^\alpha, Q_j/Q_i) a_j^\alpha a_i^\beta \nonumber \\ &+ \Phi(D^0/D^\alpha, Q_j/Q_i) a_j^\alpha a_j^\beta - \Phi(D^0/D^\beta, Q_i/Q_j) a_i^\alpha a_i^\beta, \\[4pt]
         \{ a_i^\alpha,c_j^\beta \}
         ={}& {-E_1(Q_i/Q_j)} a_i^\alpha c_j^\beta - \Phi(D^0/D^\alpha, Q_j/Q_i) a_j^\alpha c_j^\beta \nonumber \\ &- \delta^{\alpha\beta} L_{ij}^{\textup{tot}+}(D^\alpha) + \delta^{0\beta} L_{ij}^{\textup{tot}+}(D^0) a_i^\alpha, \\[4pt]
         \{ c_i^\alpha,c_j^\beta \}
         ={}& E_1(Q_i/Q_j) c_i^\alpha c_j^\beta + \Phi(D^\beta/D^\alpha, Q_i/Q_j) c_j^\alpha c_i^\beta \nonumber \\ &+ \delta^{\alpha0} L_{ji}^{\textup{tot}+}(D^0) c_j^\beta - \delta^{0\beta} L_{ij}^{\textup{tot}+}(D^0) c_i^\alpha, \\[4pt]
-        \{ D^\alpha,Q_i \} ={}& 0, \quad \{ D^\alpha,a_i^\beta \} = 2\pi\I \delta^{\alpha\beta} D^\alpha a_i^\beta, \quad \{ D^\alpha,c_i^\beta \} = -2\pi\I \delta^{\alpha\beta} D^\alpha c_i^\beta \quad (\alpha \neq 0).
+        \{ D^\alpha,Q_i \} ={}& 0, \quad \{ D^\alpha,a_i^\beta \} = \delta^{\alpha\beta} D^\alpha a_i^\beta, \quad \{ D^\alpha,c_i^\beta \} = -\delta^{\alpha\beta} D^\alpha c_i^\beta \quad (\alpha \neq 0).
     \end{align}
 \end{prop}
 Here $L_{ij}^{\textup{tot}+}(D^\alpha)$ denotes the regular part of $L_{ij}^{\textup{tot}+}(z)$ at its pole $z = D^\alpha$ in the sense of remark~\ref{rmk:oddRegularization}, which is given by lemma~\ref{lemma:ellLOp} with the convention $\Phi(1, y) = E_1(y)$ of appendix~\ref{app:ellipticFuncs}.
@@ -1394,7 +1394,7 @@ Here $L_{ij}^{\textup{tot}+}(D^\alpha)$ denotes the regular part of $L_{ij}^{\te
 \end{remark}
 
 \begin{remark}
-    The inhomogeneities $D^\alpha$ generate, via the derivations $(2\pi\I D^\alpha)^{-1} \{ D^\alpha, - \}$, an action of the maximal torus of the Lie algebra $\mathfrak{sl}_\ell$ rotating the spin indices; in additive notation, the logarithms $(2\pi\I)^{-1} \log D^\alpha$ form its momentum map. The invariants under this action are given by $Q_i$ together with $f_{ij}^\alpha$. The combination $f_{ij} \coloneq \sum_{\alpha \in \Z_\ell} f_{ij}^\alpha$ is invariant under the full action of $\mathfrak{sl}_\ell$.
+    The inhomogeneities $D^\alpha$ generate, via the derivations $(D^\alpha)^{-1} \{ D^\alpha, - \}$, an action of the maximal torus of the Lie algebra $\mathfrak{sl}_\ell$ rotating the spin indices; equivalently, the logarithms $\log D^\alpha$ form its momentum map. The invariants under this action are given by $Q_i$ together with $f_{ij}^\alpha$. The combination $f_{ij} \coloneq \sum_{\alpha \in \Z_\ell} f_{ij}^\alpha$ is invariant under the full action of $\mathfrak{sl}_\ell$.
 \end{remark}
 
 \begin{prop}

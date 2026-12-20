@@ -327,13 +327,13 @@ These equations of motion describe the dynamics of $N$ particles with $\ell$ spi
 \end{equation}
 and the potential is
 \begin{equation}
-	V(x) \coloneq E_1(e^{2\pi\I x}) - E_1(e^{2\pi\I (x-\eta)}),
+	V(x) \coloneq E_1(e^x) - E_1(e^{x-\eta}),
 \end{equation}
 where $\eta$ is a coupling constant and $E_1$ is the logarithmic derivative of the odd theta function of appendix~\ref{app:ellipticFuncs}, depending on the modulus $p = e^{2\pi\I\tau}$ of the elliptic curve
 \begin{equation}
-	E_\tau \coloneq \C^\times/p^\Z \cong \C/(\Z+\tau\Z)
+	E_\tau \coloneq \C^\times/p^\Z \cong \C/(2\pi\I\Z+2\pi\I\tau\Z)
 \end{equation}
-on which the particles move. Following appendix~\ref{app:ellipticFuncs}, we write elliptic functions multiplicatively, in terms of the multiplicative particle positions $Q_i \coloneq e^{2\pi\I x_i}$, the multiplicative coupling $\gamma \coloneq e^{2\pi\I\eta}$, and a multiplicative spectral parameter $z \in \C^\times$; for instance, $V(x_i-x_j) = E_1(Q_i/Q_j) - E_1(Q_i/(\gamma Q_j))$. The equations of motion possess a symmetry which allow a simultaneous rescaling of the spin covector and spin vector:
+on which the particles move. Following appendix~\ref{app:ellipticFuncs}, we write elliptic functions multiplicatively, in terms of the multiplicative particle positions $Q_i \coloneq e^{x_i}$, the multiplicative coupling $\gamma \coloneq e^\eta$, and a multiplicative spectral parameter $z \in \C^\times$; for instance, $V(x_i-x_j) = E_1(Q_i/Q_j) - E_1(Q_i/(\gamma Q_j))$. The equations of motion possess a symmetry which allow a simultaneous rescaling of the spin covector and spin vector:
 \begin{equation}
 	a_i^\alpha \mapsto k_i a_i^\alpha, \qquad c_i^\alpha \mapsto k_i^{-1} c_i^\alpha.
 \end{equation}
