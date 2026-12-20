@@ -1252,11 +1252,45 @@ where $\mathfrak{r}(z, w) \coloneq T_1^{-1}(z) T_2^{-1}(w) r(z/w) T_1(z) T_2(w)$
 
 \subsubsection{$\mathbf{L}(z)$--$\mathbf{L}(w)$ bracket}
 
-Once the TT and TB brackets are known, the derivation of the remaining brackets is a matter of an algebraic computation. For arbitrary loop parameters, the bracket takes its simplest form for the unshifted invariant
+We first record the brackets of the particle coordinates $Q_i$, which are needed to pass between the invariant~\eqref{eq:full_inv_L} and the unshifted invariant
 \begin{equation}
-    t^{-1} t^{-1}(u) L(z) t(u) = t^{-1} Q \mathbf{L}(u,pz) Q^{-1},
+    t^{-1} t^{-1}(u) L(z) t(u) = t^{-1} Q \mathbf{L}(u,pz) Q^{-1}.
+\end{equation} Denote by $e_{ii}$ the matrix unit and by $\Tr_1$ the trace over the first tensor factor.
+
+\begin{lemma}\label{lemma:QBrackets}
+    For all $i,k,l = 1,\dots,N$,
+    \begin{equation}\label{eq:QBrackets}
+        \begin{gathered}
+            \{ Q_i, A(w) \} = 0, \qquad \{ Q_i, B(w) \} = Q_i \, B(w) T(w) e_{ii} T^{-1}(w), \\
+            \{ Q_i, \mathbf{L}_{kl}(u,z) \} = \delta_{il} Q_i \mathbf{L}_{kl}(u,z),
+        \end{gathered}
+    \end{equation}
+    and $Q_i$ Poisson-commutes with $Q_j$, $T(z)$, $t(u)$, $a(z)$ and $c(z)$.
+\end{lemma}
+
+\begin{proof}
+    By the variation $\delta Q_i = \oint \frac{ds}{2\pi\I s} \big(T^{-1}(s) \delta A(s) T(ps)\big)_{ii}$ derived above,
+    \begin{equation}
+        \{ Q_i, X_2(w) \} = \oint \frac{ds}{2\pi\I s} \Tr_1 \big( K_1(s) \{ A_1(s), X_2(w) \} \big), \qquad K(s) \coloneq T(ps) e_{ii} T^{-1}(s).
+    \end{equation} Since $A(s) = T(s) Q T^{-1}(ps)$, we have $K(s) A(s) = Q_i P(ps)$ and $A(s) K(s) = Q_i P(s)$ with the projector $P(s) \coloneq T(s) e_{ii} T^{-1}(s)$. Write $r_\pm(s) = r + \kappa_\pm(s) C$, where $\kappa_+$ and $\kappa_-$ are the expansions of $\frac{1}{2}\frac{s+1}{s-1}$ in $\C((s^{-1}))$ and $\C((s))$, so that $\kappa_+(s) - \kappa_-(s) = \delta(s)$, and set $\rho_\pm(x,y) \coloneq \Tr_1 \big(P_1(x) r_\pm(y)\big) = \Tr_1 \big(P_1(x) r\big) + \kappa_\pm(y) P(x)$, using $\Tr_1(X_1 C) = X_2$. Inserting the bracket~\eqref{eq:affineHD} of $A$ with $B$ and using the cyclicity of $\Tr_1$ gives
+    \begin{equation}
+        \{ Q_i, B(w) \} = Q_i \oint \frac{ds}{2\pi\I s} \Big( -\rho_-(s, s/w) B(w) + B(w) \rho_+(s, s/w) + \big[ \rho_-(ps, ps/w), B(w) \big] \Big).
+    \end{equation}
+    Since $\oint \frac{ds}{2\pi\I s} f(ps) = \oint \frac{ds}{2\pi\I s} f(s)$ for every formal Laurent series $f$, the last term may be replaced by $\big[\rho_-(s,s/w), B(w)\big]$. It cancels the first term and leaves $-B(w)\rho_-(s,s/w)$, so that what remains is $Q_i \oint \frac{ds}{2\pi\I s} B(w) \delta(s/w) P(s) = Q_i B(w) P(w)$. In the same way, the bracket of $A$ with $A$ gives
+    \begin{equation}
+        \begin{aligned}
+            \{ Q_i, A(w) \} = Q_i \oint \frac{ds}{2\pi\I s} \Big( &-\rho_-(s, s/w) A(w) + \rho_-(ps, ps/w) A(w) \\
+            &- A(w) \rho_+(ps, s/w) + A(w) \rho_+(s, p^{-1}s/w) \Big) = 0.
+        \end{aligned}
+    \end{equation}
+    Since $T(z)$ and $Q$ are determined by $A$ and the normalization~\eqref{eq:app_mirabolic_condition_T}, $Q_i$ Poisson-commutes with $Q_j$ and $T(z)$, and since $a(z)$ and $c(z)$ generate the second tensor factor $\mathfrak{S}$, also with $a(z)$, $c(z)$ and $t(u)$. Hence $\{ Q_i, L(w) \} = T^{-1}(w) \{ Q_i, B(w) \} T(w) = Q_i L(w) e_{ii}$, and the last identity of~\eqref{eq:QBrackets} follows from the definition~\eqref{eq:full_inv_L}, because $t(u)$ and $Q$ are diagonal.
+\end{proof}
+
+Once the TT and TB brackets are known, the derivation of the remaining brackets is a matter of an algebraic computation. For the unshifted invariant $t^{-1} t^{-1}(u) L(z) t(u)$, whose entries are $t^{-1} (Q_i/Q_j) \mathbf{L}_{ij}(u,pz)$, this computation yields the right-hand side of~\eqref{eq:LL_bracket_with_index_arbitraryxz} below with $\mathbf{L}_{ij}(u,z)$ replaced by $t^{-1} (Q_i/Q_j) \mathbf{L}_{ij}(u,pz)$ and $\mathbf{L}_{kl}(v,w)$ replaced by $t^{-1} (Q_k/Q_l) \mathbf{L}_{kl}(v,pw)$ throughout. To pass to $\mathbf{L}$ itself, write $\mathbf{L}_{ij}(u,z) = t (Q_j/Q_i) \, x$ and $\mathbf{L}_{kl}(v,w) = t (Q_l/Q_k) \, y$, where $x$ and $y$ are the corresponding entries of the unshifted invariant at $p^{-1}z$ and $p^{-1}w$. By lemma~\ref{lemma:QBrackets} and the Leibniz rule,
+\begin{equation}
+    \{ \mathbf{L}_{ij}(u,z), \mathbf{L}_{kl}(v,w) \} = t^2 \frac{Q_j Q_l}{Q_i Q_k} \big( \{ x, y \} + (\delta_{kj} - \delta_{il}) \, x y \big).
 \end{equation}
-whose entries are $t^{-1} (Q_i/Q_j) \mathbf{L}_{ij}(u,pz)$. In the following equation only, we abbreviate these entries by $\mathbf{L}_{ij}(u,z)$, and we find the bracket
+In each term of $t^2 \frac{Q_j Q_l}{Q_i Q_k} \{x,y\}$, the prefactor combines with the entries of $x$, $y$ into products of entries of $\mathbf{L}$ times a ratio of the $Q$'s. The ratio is $1$ for the terms with $\Phi(v/u, \cdot)$, $\Phi(u/v, \cdot)$, $\Phi(z/w, \cdot)$ and $\Phi(w/z, \cdot)$, and it is cancelled by the quasi-periodicity $\Phi(p^{-1} z, w) = w \Phi(z,w)$ in the terms with $\Phi(p^{-1}w/u, \cdot)$ and $\Phi(p^{-1}z/v, \cdot)$. In these last four terms, the second argument of $\Phi$ equals $1$ when $k = j$, $k = i$, $i = k$ and $i = l$, respectively, and there the convention $\Phi(z,1) \coloneq E_1(z)$ together with $E_1(p^{-1}z) = E_1(z) + 1$ produces the additional terms $(-\delta_{kj} + \delta_{ik} - \delta_{ik} + \delta_{il}) \mathbf{L}_{ij}(u,z) \mathbf{L}_{kl}(v,w)$. They cancel the Leibniz term. Hence the bracket of the invariant $\mathbf{L}$-operator~\eqref{eq:full_inv_L} takes the same form as that of the unshifted invariant:
 \begin{equation}
 \label{eq:LL_bracket_with_index_arbitraryxz}
 \begin{split}
