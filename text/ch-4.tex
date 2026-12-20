@@ -697,7 +697,7 @@ Here, $1$ and $2$ label auxiliary spaces and we introduce the following quantum 
     R^{\alpha\beta}(q) \coloneq{}& 1 + \delta^{\alpha\beta} (1-q^{-1}) r^\alpha, \qquad \underline R^{\alpha\beta}(q) \coloneq 1 + \delta^{\alpha\beta} (1-q^{-1}) \underline r^\alpha, \\
     \bar R^{\alpha\alpha}(q) \coloneq{}& q^{1/2} \bigg( \sum_{i=1}^N e_{ii} \otimes e_{ii} + \sum_{i \neq j} \frac{(Q_i^\alpha-Q_j^\alpha) e_{ii} - (q-1) Q_j^\alpha e_{ij}}{Q_i^\alpha - q Q_j^\alpha} \otimes e_{jj} \bigg),
 \end{align}
-with the classical $r$-matrices \eqref{eq:hypMat} and $\bar R^{\alpha\beta}(q) \coloneq 1$ for $\alpha \neq \beta$. For $q = e^\hbar$, we also have $\bar R^{\alpha\alpha}(q) = 1 + \hbar \bar r^\alpha + O(\hbar^2)$, so that the classical limit of the $L$-operators \eqref{eq:LmOp}, \eqref{eq:LpOp} and their commutation relations \eqref{eq:oneSiteLAlg} are the $L$-operators and Poisson brackets \eqref{eq:Lops} of the classical case. These $R$-matrices are identical to the evaluation at zero of the spectral parameter dependent 
+with the classical $r$-matrices \eqref{eq:hypMat} and $\bar R^{\alpha\beta}(q) \coloneq 1$ for $\alpha \neq \beta$. For $q = e^\hbar$ in the formal sense of remark~\ref{rmk:formalExp}, we also have $\bar R^{\alpha\alpha}(q) = 1 + \hbar \bar r^\alpha + O(\hbar^2)$, so that the classical limit of the $L$-operators \eqref{eq:LmOp}, \eqref{eq:LpOp} and their commutation relations \eqref{eq:oneSiteLAlg} are the $L$-operators and Poisson brackets \eqref{eq:Lops} of the classical case. These $R$-matrices are identical to the evaluation at zero of the spectral parameter dependent 
 $R$-matrices found in \cite{arutyunov_quantum_2019} for the spinless case up to a prefactor for $\bar R^{\alpha\beta}(q)$. It should be noted that $R^{\alpha\beta}(q)$ satisfies the Yang--Baxter equation
 \begin{equation}
     R_{12}^{\alpha\beta}(q) R_{13}^{\alpha\gamma}(q) R_{23}^{\beta\gamma}(q) = R_{23}^{\beta\gamma}(q) R_{13}^{\alpha\gamma}(q) R_{12}^{\alpha\beta}(q),
@@ -1239,7 +1239,7 @@ we find $\sigma_{\boldsymbol{\beta}}(\varphi_{\boldsymbol{\alpha}}(Q)) = \delta_
 
 \subsection{$L$-operator algebra}\label{sec:ellLOpAlg}
 
-Throughout this section, we use the multiplicative notation of appendix~\ref{app:ellipticFuncs} and of remark~\ref{rmk:ellMultiplicative}: the coordinates $Q_i^\alpha = e^{\varphi_i^\alpha}$, the masses $\mu^{\alpha\to\alpha+1} = e^{m^{\alpha\to\alpha+1}}$ and the quantum parameter $q = e^\hbar$, as in the hyperbolic case, with the shift operators satisfying $P_i^\alpha Q_j^\beta = q^{\delta_{ij}\delta^{\alpha\beta}} Q_j^\beta P_i^\alpha$. In the elliptic case, the $L$-operators acquire a multiplicative spectral parameter $z \in \C^\times$. As in the rational and hyperbolic cases, the $L$-operators are labeled by the arrows of the necklace quiver. To every such arrow, we associate the \emph{dynamical inhomogeneity}
+Throughout this section, we use the multiplicative notation of appendix~\ref{app:ellipticFuncs} and of remark~\ref{rmk:ellMultiplicative}: the formal variables $Q_i^\alpha$, $\mu^{\alpha\to\alpha+1}$, $q$ and $p$, which are related to additive variables by the formal statements $Q_i^\alpha = e^{\varphi_i^\alpha}$, $\mu^{\alpha\to\alpha+1} = e^{m^{\alpha\to\alpha+1}}$ and $q = e^\hbar$ of remark~\ref{rmk:formalExp}, as in the hyperbolic case, with the shift operators satisfying $P_i^\alpha Q_j^\beta = q^{\delta_{ij}\delta^{\alpha\beta}} Q_j^\beta P_i^\alpha$. In the elliptic case, the $L$-operators acquire a multiplicative spectral parameter $z$, which is a further formal variable. As in the rational and hyperbolic cases, the $L$-operators are labeled by the arrows of the necklace quiver. To every such arrow, we associate the \emph{dynamical inhomogeneity}
 \begin{equation}
     D^{\alpha\to\alpha+1} \coloneq \prod_{i=1}^N \frac{Q_i^\alpha}{Q_i^{\alpha+1}}, \qquad D^{\alpha+1\leftarrow\alpha} \coloneq (D^{\alpha\to\alpha+1})^{-1}.
 \end{equation}
@@ -1292,7 +1292,7 @@ which are products of the one-site $L$-operators $L^{\alpha\rightleftarrows\alph
         &\qquad = L_1^{\textup{tot}\pm}(z) \bar R_{21}^{00}(w/D^{0\rightleftarrows\pm1};q^{\pm 1})^{-1} L_2^{\textup{tot}\pm}(w) \underline R_{12}^{00}(z/w;q^{\pm 1}),
     \end{aligned}
 \end{equation}
-which implies that the transfer matrices commute for generic values of the spectral parameter:
+which implies that the transfer matrices commute as functions of the spectral parameters:
 \begin{equation}
     [\Tr L^{\textup{tot}\pm}(z),\Tr L^{\textup{tot}\pm}(w)] = 0.
 \end{equation}

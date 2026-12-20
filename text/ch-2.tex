@@ -425,17 +425,28 @@ Suppose we are handed a Poisson algebra $\mathfrak{A}$, which we interpret as th
 Quantum Hamiltonian reduction seeks to generalize the idea of Poisson reduction of a Poisson algebra to deformation quantizations thereof.
 
 \begin{definition}
-	An \emph{(algebraic) deformation quantization} $\mathfrak{A}_\hbar$ of a Poisson algebra $\mathfrak{A}_0$ is a possibly non-commutative algebra $\mathfrak{A}_\hbar$ over $\C[\hbar]$ such that
+	Let $\Bbbk$ be a commutative $\C$-algebra, the \emph{ring of parameters}. An \emph{(algebraic) deformation quantization} $\mathfrak{A}_\hbar$ of a Poisson algebra $\mathfrak{A}_0$ over $\Bbbk$ is a possibly non-commutative algebra $\mathfrak{A}_\hbar$ over $\Bbbk[\hbar]$ such that
 	\begin{enumerate}[label=(\roman*)]
-		\item $\mathfrak{A}_\hbar \cong \mathfrak{A}_0[\hbar]$ as vector spaces,
+		\item $\mathfrak{A}_\hbar \cong \mathfrak{A}_0[\hbar]$ as $\Bbbk$-modules,
 		\item $[\mathfrak{A}_\hbar,\mathfrak{A}_\hbar] \subseteq \hbar \mathfrak{A}_\hbar$,
 		\item $\mathfrak{A}_\hbar/\hbar \mathfrak{A}_\hbar \cong \mathfrak{A}_0$ as Poisson algebras with the induced Poisson bracket
 \begin{equation}
 	\{ f, g \} \coloneq \frac{1}{\hbar} [f,g] + \hbar \mathfrak{A}_\hbar.
 \end{equation}
 	\end{enumerate}
-    Similarly, we define (algebraic) deformation quantizations of Poisson algebras $\mathfrak{A}_1$ which are algebras $\mathfrak{A}_q$ over the ring $\C[q^{\pm 1}]$.
+    Similarly, a \emph{multiplicative} deformation quantization $\mathfrak{A}_q$ of a Poisson algebra $\mathfrak{A}_1$ over $\Bbbk$ is an algebra $\mathfrak{A}_q$ over $\Bbbk[q^{\pm 1/2}]$ such that $\mathfrak{A}_q \cong \mathfrak{A}_1[q^{\pm 1/2}]$ as $\Bbbk$-modules, $[\mathfrak{A}_q,\mathfrak{A}_q] \subseteq (q-1) \mathfrak{A}_q$, and $\mathfrak{A}_q/(q^{1/2}-1) \mathfrak{A}_q \cong \mathfrak{A}_1$ as Poisson algebras with the induced Poisson bracket
+    \begin{equation}
+        \{ f, g \} \coloneq \frac{1}{q-1} [f,g] + (q^{1/2}-1) \mathfrak{A}_q.
+    \end{equation}
 \end{definition}
+
+\begin{remark}\label{rmk:formalExp}
+    Throughout this thesis, $\hbar$, $q$ and all further parameters such as $p$, $t$ and $\mu^{\alpha\to\beta}$ are formal variables, i.e.\ generators of the relevant ring of parameters, and are not assumed to be complex numbers. The rings $\Bbbk[\hbar]$ and $\Bbbk[q^{\pm 1/2}]$ are formally separate. Whenever we write $q = e^\hbar$, this is the formal statement that we apply the homomorphism of $\Bbbk$-algebras
+    \begin{equation}
+        \Bbbk[q^{\pm 1/2}] \to \Bbbk[[\hbar]], \qquad q^{1/2} \mapsto e^{\hbar/2} = \sum_{n \geq 0} \frac{\hbar^n}{2^n n!}.
+    \end{equation}
+    Since it maps $q - 1$ to $\hbar (1 + \frac{\hbar}{2} + \dots)$, i.e.\ to $\hbar$ times a unit, the Poisson brackets of the classical limits defined via $\hbar$ and via $q-1$ agree. Similarly, $Q = e^\varphi$ and $\mu = e^m$ are formal statements relating multiplicative variables to additive ones, which are only used to compare with the additive (rational) setting.
+\end{remark}
 
 \noindent In the quantum case, the notion of a Poisson--Lie group is replaced by the notion of a \emph{Hopf algebra} over $\C[\hbar]$:
 
@@ -1079,7 +1090,7 @@ The BFN construction of Coulomb branches of 3d $\mathcal{N}=4$ gauge theories po
 
 Physically speaking, the hyperbolic and elliptic deformations describe the Coulomb branches of 4d $\mathcal{N}=2$ and 5d $\mathcal{N}=1$ gauge theories on the compactified spacetimes $\R^3 \times S^1$ and $\R^3 \times T^2$. The fields in the effective three-dimensional theory then consist of infinite towers of Kaluza--Klein modes (Fourier modes of the fields along $S^1$ or $T^2$) and summing over them yields periodic or doubly quasi-periodic---\emph{i.e.}~hyperbolic or elliptic---functions, which are exactly the gauge covariant combinations of the fields under the large gauge group, as discussed in subsection~\ref{subsection:multiplets}.
 
-\begin{prop}[\cite{finkelberg_cluster_2018,finkelberg_elliptic_2022}, elliptic case unpublished]
+\begin{prop}[\cite{finkelberg_cluster_2018,finkelberg_elliptic_2022}, elliptic case unpublished]\label{prop:CB_classical_KEll}
 	Let $Q$ be a quiver of finite type ADE with dimension vector $N_\bullet$ and $G,V$ the corresponding complexified gauge group and matter representation.
 	\begin{enumerate}[label=(\roman*)]
 	\item Then
@@ -1089,21 +1100,21 @@ Physically speaking, the hyperbolic and elliptic deformations describe the Coulo
 	where $\operatorname{\underline{Spec}}$ denotes the relative spectrum, and $\mathring Z_Q^\textup{tri}$ and $\mathring Z_Q^\textup{ell}$ are the trigonometric open zastava and the (compactified) elliptic (Coulomb) open zastava.
 	\item $\mathring Z_Q^\textup{tri}$ and $\mathring Z_Q^\textup{ell}$ have étale rational coordinates $\varphi_i^\alpha,u_i^{\alpha\pm}$ with $\alpha \in Q_0$ and $i=1,\dots,N_\alpha$ with Poisson brackets exactly as in equation \eqref{eq:etaleCoordsPB}, except that the rational structure functions $G_\textup{rat}^{\alpha \to \beta}(z)$, $G_\textup{rat}^{\alpha = \beta}(z)$, and $G_\textup{rat}^{\alpha \leftarrow \beta}(z)$ are replaced by their hyperbolic and elliptic analogs
     \begin{align}
-		G_\textup{hyp}^{\alpha \to \beta}(z)
+		G_\textup{hyp}^{\alpha \to \beta}(Q)
         &=
         \begin{cases}
-            -\tfrac{1}{2}\coth(\tfrac{z-m^{\alpha\to\beta}}{2}), & \alpha\to\beta, \\
+            -\frac{1}{2} \frac{Q+\mu^{\alpha\to\beta}}{Q-\mu^{\alpha\to\beta}}, & \alpha\to\beta, \\
             0, & \textup{otherwise},
         \end{cases} \\
-		G_\textup{hyp}^{\alpha = \beta}(z)
+		G_\textup{hyp}^{\alpha = \beta}(Q)
         &=
         \begin{cases}
-            \coth(\tfrac{z}{2}), \qquad \quad ~\ & \alpha=\beta, z \neq 0, \\
+            \frac{Q+1}{Q-1}, \quad \ \ & \alpha=\beta, Q \neq 1, \\
             0, & \textup{otherwise},
         \end{cases} \\
-		G_\textup{hyp}^{\alpha \leftarrow \beta}(z)
+		G_\textup{hyp}^{\alpha \leftarrow \beta}(Q)
         &= \begin{cases}
-            -\tfrac{1}{2}\coth(\tfrac{z-m^{\alpha\leftarrow\beta}}{2}), & \alpha\leftarrow\beta, \\
+            -\frac{1}{2} \frac{Q+\mu^{\alpha\leftarrow\beta}}{Q-\mu^{\alpha\leftarrow\beta}}, & \alpha\leftarrow\beta, \\
             0, & \textup{otherwise},
         \end{cases}
 	\end{align}
@@ -1127,7 +1138,7 @@ Physically speaking, the hyperbolic and elliptic deformations describe the Coulo
             0, & \textup{otherwise},
         \end{cases}
 	\end{align}
-	respectively, and the $u_i^{\alpha\pm} u_i^{\alpha\mp}$-relations are obtained by replacing each linear factor $z$ by $2\sinh(\tfrac{z}{2})$ and by $\theta$ of the corresponding multiplicative variable, respectively. In the elliptic case, we use the multiplicative coordinates of remark~\ref{rmk:ellMultiplicative}: the structure functions are evaluated at $Q_i^\alpha/Q_j^\beta$ instead of $\varphi_i^\alpha-\varphi_j^\beta$, the bracket $\{ \varphi_i^\alpha, u_j^{\beta\pm} \} = \mp\delta_{ij}\delta^{\alpha\beta} u_j^{\beta\pm}$ becomes $\{ Q_i^\alpha, u_j^{\beta\pm} \} = \mp \delta_{ij}\delta^{\alpha\beta} Q_i^\alpha u_j^{\beta\pm}$, and a linear factor $\varphi_i^\alpha - \varphi_k^\beta \pm m$ becomes $\theta(Q_i^\alpha \mu^{\pm 1}/Q_k^\beta)$.
+	respectively. Here we use the multiplicative coordinates $Q_i^\alpha$ and masses $\mu^{\alpha\to\beta}$, with $\mu^{\beta\leftarrow\alpha} \coloneq (\mu^{\alpha\to\beta})^{-1}$, related to the additive ones by the formal statements $Q_i^\alpha = e^{\varphi_i^\alpha}$ and $\mu^{\alpha\to\beta} = e^{m^{\alpha\to\beta}}$ of remark~\ref{rmk:formalExp}, see also remarks~\ref{rmk:KMultiplicative} and~\ref{rmk:ellMultiplicative}: the structure functions are evaluated at $Q_i^\alpha/Q_j^\beta$ instead of $\varphi_i^\alpha-\varphi_j^\beta$, the bracket $\{ \varphi_i^\alpha, u_j^{\beta\pm} \} = \mp\delta_{ij}\delta^{\alpha\beta} u_j^{\beta\pm}$ becomes $\{ Q_i^\alpha, u_j^{\beta\pm} \} = \mp \delta_{ij}\delta^{\alpha\beta} Q_i^\alpha u_j^{\beta\pm}$, and in the $u_i^{\alpha\pm} u_i^{\alpha\mp}$-relations each linear factor $\varphi_i^\alpha - \varphi_k^\beta \pm m$ is replaced by $(Q_i^\alpha \mu^{\pm 1}/Q_k^\beta)^{1/2} - (Q_k^\beta \mu^{\mp 1}/Q_i^\alpha)^{1/2}$ and by $\theta(Q_i^\alpha \mu^{\pm 1}/Q_k^\beta)$, respectively.
 	\end{enumerate}
 \end{prop}
 
@@ -1140,23 +1151,23 @@ Physically speaking, the hyperbolic and elliptic deformations describe the Coulo
 \end{remark}
 
 \begin{definition}
-    The \emph{abelianized quantized $K$-theoretic and elliptic Coulomb branch algebras of the necklace quiver}, respectively denoted by ${}^\textup{ab}\mathfrak{C}_\hbar^K$ and ${}^\textup{ab}\mathfrak{C}_\hbar^\textup{ell}$, are generated by $u_i^{\alpha\pm}$ and meromorphic functions in $\varphi_i^\alpha$ for $i=1,\dots,N$ and $\alpha \in \Z_\ell$ subject to the relations \eqref{eq:QuantCBRel} except that the rational quantum structure functions $g_\textup{rat}^{\alpha \to \beta}(z)$, $g_\textup{rat}^{\alpha = \beta}(z)$, and $g_\textup{rat}^{\alpha \leftarrow \beta}(z)$ are replaced by their hyperbolic and elliptic analogs
+    The \emph{abelianized quantized $K$-theoretic and elliptic Coulomb branch algebras of the necklace quiver}, respectively denoted by ${}^\textup{ab}\mathfrak{C}_\hbar^K$ and ${}^\textup{ab}\mathfrak{C}_\hbar^\textup{ell}$, are the algebras over $\C[q^{\pm 1/2}, (\mu^{\alpha\to\beta})^{\pm 1/2}]$ and over $\C[q^{\pm 1/2}, (\mu^{\alpha\to\beta})^{\pm 1/2}]((p))$, respectively, generated by $u_i^{\alpha\pm}$ and by rational functions in $(Q_i^\alpha)^{1/2}$, respectively by the elements of the field $\mathcal{R}$ of proposition~\ref{prop:ellGKLO}, for $i=1,\dots,N$ and $\alpha \in \Z_\ell$, subject to the relations \eqref{eq:QuantCBRel} except that the rational quantum structure functions $g_\textup{rat}^{\alpha \to \beta}(z)$, $g_\textup{rat}^{\alpha = \beta}(z)$, and $g_\textup{rat}^{\alpha \leftarrow \beta}(z)$ are replaced by their hyperbolic and elliptic analogs
     \begin{align}
-		g_\textup{hyp}^{\alpha \to \beta}(z)
+		g_\textup{hyp}^{\alpha \to \beta}(Q)
         &=
         \begin{cases}
-            \frac{\sinh(\frac{1}{2}(z-m^{\alpha\to\beta}-\hbar))}{\sinh(\frac{1}{2}(z-m^{\alpha\to\beta}))}, & \alpha\to\beta, \\
+            \frac{q^{-1/2} Q-q^{1/2} \mu^{\alpha\to\beta}}{Q-\mu^{\alpha\to\beta}}, & \alpha\to\beta, \\
             1, & \textup{otherwise},
         \end{cases} \\
-		g_\textup{hyp}^{\alpha = \beta}(z)
+		g_\textup{hyp}^{\alpha = \beta}(Q)
         &=
         \begin{cases}
-            \frac{\sinh(\frac{1}{2}(z+\hbar))}{\sinh(\frac{1}{2}(z-\hbar))}, \qquad & \alpha=\beta, z \neq 0, \\
+            \frac{q Q-1}{Q-q}, \qquad \quad \ & \alpha=\beta, Q \neq 1, \\
             1, & \textup{otherwise},
         \end{cases} \\
-		g_\textup{hyp}^{\alpha \leftarrow \beta}(z)
+		g_\textup{hyp}^{\alpha \leftarrow \beta}(Q)
         &= \begin{cases}
-            \frac{\sinh(\frac{1}{2}(z-m^{\alpha \leftarrow \beta}))}{\sinh(\frac{1}{2}(z-m^{\alpha \leftarrow \beta}+\hbar))}, & \alpha\leftarrow\beta, \\
+            \frac{Q-\mu^{\alpha\leftarrow\beta}}{q^{1/2} Q-q^{-1/2} \mu^{\alpha\leftarrow\beta}}, & \alpha\leftarrow\beta, \\
             1, & \textup{otherwise},
         \end{cases}
 	\end{align}
@@ -1180,50 +1191,16 @@ Physically speaking, the hyperbolic and elliptic deformations describe the Coulo
             1, & \textup{otherwise},
         \end{cases}
 	\end{align}
-    respectively, written in the multiplicative variables of remark~\ref{rmk:ellMultiplicative} in the elliptic case, and the $u_i^{\alpha\pm} u_i^{\alpha\mp}$-relations are obtained by replacing each linear factor $z$ by $2\sinh(\tfrac{z}{2})$ and by $\theta$ of the corresponding multiplicative variable, respectively.
+    respectively, in the multiplicative variables of proposition~\ref{prop:CB_classical_KEll}, and the $u_i^{\alpha\pm} u_i^{\alpha\mp}$-relations are obtained by the same replacement of linear factors as in proposition~\ref{prop:CB_classical_KEll}.
 \end{definition}
 
-\begin{remark}
-    In the $K$-theoretic case, we write $Q_i^\alpha \coloneq \exp(\varphi_i^\alpha)$, $q \coloneq \exp(\hbar)$, as well as $\mu^{\alpha\to\beta} \coloneq \exp(m^{\alpha\to\beta})$ and $\mu^{\beta\leftarrow\alpha} \coloneq \exp(m^{\beta\leftarrow\alpha}) = (\mu^{\alpha\to\beta})^{-1}$. In this parametrization with $Q \coloneq \exp(z)$, the quantum structure functions become
-    \begin{align}
-		g_\textup{hyp}^{\alpha \to \beta}(Q)
-        &=
-        \begin{cases}
-            \frac{q^{-1/2} Q-q^{1/2} \mu^{\alpha\to\beta}}{Q-\mu^{\alpha\to\beta}}, & \alpha\to\beta, \\
-            1, & \textup{otherwise},
-        \end{cases} \\
-		g_\textup{hyp}^{\alpha = \beta}(Q)
-        &=
-        \begin{cases}
-            \frac{q Q-1}{Q-q}, \qquad \quad \ & \alpha=\beta, z \neq 0, \\
-            1, & \textup{otherwise},
-        \end{cases} \\
-		g_\textup{hyp}^{\alpha \leftarrow \beta}(Q)
-        &= \begin{cases}
-            \frac{Q-\mu^{\alpha\leftarrow\beta}}{q^{1/2} Q-q^{-1/2} \mu^{\alpha\leftarrow\beta}}, & \alpha\leftarrow\beta, \\
-            1, & \textup{otherwise},
-        \end{cases}
-	\end{align}
-    and the classical structure functions become
-    \begin{align}
-		G_\textup{hyp}^{\alpha \to \beta}(Q)
-        &=
-        \begin{cases}
-            -\frac{1}{2} \frac{Q+\mu^{\alpha\to\beta}}{Q-\mu^{\alpha\to\beta}}, & \alpha\to\beta, \\
-            0, & \textup{otherwise},
-        \end{cases} \\
-		G_\textup{hyp}^{\alpha = \beta}(Q)
-        &=
-        \begin{cases}
-            \frac{Q+1}{Q-1}, \quad \ \ & \alpha=\beta, \\
-            0, & \textup{otherwise},
-        \end{cases} \\
-		G_\textup{hyp}^{\alpha \leftarrow \beta}(Q)
-        &= \begin{cases}
-            -\frac{1}{2} \frac{Q+\mu^{\alpha\leftarrow\beta}}{Q-\mu^{\alpha\leftarrow\beta}}, & \alpha\leftarrow\beta, \\
-            0, & \textup{otherwise}.
-        \end{cases}
-	\end{align}
+\begin{remark}\label{rmk:KMultiplicative}
+    In the $K$-theoretic case, the multiplicative variables $Q_i^\alpha$, $q$ and $\mu^{\alpha\to\beta}$ are related to the additive variables by the formal statements $Q_i^\alpha = e^{\varphi_i^\alpha}$, $q = e^\hbar$ and $\mu^{\alpha\to\beta} = e^{m^{\alpha\to\beta}}$ of remark~\ref{rmk:formalExp}. Formally, with $Q = e^z$, the structure functions are hyperbolic functions of the additive variables, e.g.
+    \begin{gather}
+        g_\textup{hyp}^{\alpha \to \beta}(e^z) = \frac{\sinh(\frac{1}{2}(z-m^{\alpha\to\beta}-\hbar))}{\sinh(\frac{1}{2}(z-m^{\alpha\to\beta}))}, \\
+        G_\textup{hyp}^{\alpha \to \beta}(e^z) = -\frac{1}{2} \coth\Big(\frac{z-m^{\alpha\to\beta}}{2}\Big), \qquad G_\textup{hyp}^{\alpha = \beta}(e^z) = \coth\Big(\frac{z}{2}\Big),
+    \end{gather}
+    and the replacement of linear factors in the $u_i^{\alpha\pm} u_i^{\alpha\mp}$-relations is formally the replacement of $z$ by $2\sinh(\frac{z}{2})$.
     The commutation relations of the quantized $K$-theoretic Coulomb branch algebra then read
     \begin{equation}
         [Q_i^\alpha,Q_j^\beta] = 0, \quad u_i^{\alpha\pm} Q_j^\beta = q^{\pm\delta_{ij} \delta^{\alpha\beta}} Q_j^\beta u_i^{\alpha\pm}, \quad
@@ -1233,7 +1210,7 @@ Physically speaking, the hyperbolic and elliptic deformations describe the Coulo
 \end{remark}
 
 \begin{remark}\label{rmk:ellMultiplicative}
-    In the elliptic case, we work multiplicatively as in appendix~\ref{app:ellipticFuncs} and use the same variables as in the $K$-theoretic case, $Q_i^\alpha \coloneq e^{\varphi_i^\alpha}$, $q \coloneq e^\hbar$, $\mu^{\alpha\to\beta} \coloneq e^{m^{\alpha\to\beta}}$ and $\mu^{\beta\leftarrow\alpha} \coloneq (\mu^{\alpha\to\beta})^{-1}$. In terms of $\varphi_i^\alpha$, the elliptic curve is $\C/(2\pi\I\Z + 2\pi\I\tau\Z) \cong \C^\times/p^\Z$, and in the limit $p \to 0$ the elliptic structure functions reduce to the hyperbolic ones of the previous remark. The function $\theta$ is the normalized odd theta function of appendix~\ref{app:ellipticFuncs}, evaluated at monomials in $Q_i^\alpha$, $\mu^{\alpha\to\beta}$ and $q$; its definition involves square roots of these variables, which are understood as formal square roots and cancel in all quotients of theta functions with equal products of arguments in the numerator and the denominator. The commutation relations of the quantized elliptic Coulomb branch algebra then read
+    In the elliptic case, we work multiplicatively as in appendix~\ref{app:ellipticFuncs} and use the same formal variables $Q_i^\alpha$, $q$ and $\mu^{\alpha\to\beta}$ as in the $K$-theoretic case, together with the formal variable $p$ of appendix~\ref{app:ellipticFuncs}; the ring of parameters is $\Bbbk = \C[(\mu^{\alpha\to\beta})^{\pm 1/2}]((p))$. Upon setting $p = 0$, i.e.\ reducing modulo $p$, the elliptic structure functions reduce to the hyperbolic ones of the previous remark. The function $\theta$ is the normalized odd theta function of appendix~\ref{app:ellipticFuncs}, evaluated at monomials in $Q_i^\alpha$, $\mu^{\alpha\to\beta}$ and $q$; its definition involves square roots of these variables, which are understood as formal square roots and cancel in all quotients of theta functions with equal products of arguments in the numerator and the denominator. The commutation relations of the quantized elliptic Coulomb branch algebra then read
     \begin{equation}
         [Q_i^\alpha,Q_j^\beta] = 0, \quad u_i^{\alpha\pm} Q_j^\beta = q^{\pm\delta_{ij} \delta^{\alpha\beta}} Q_j^\beta u_i^{\alpha\pm}, \quad
         u_i^{\alpha\pm} u_j^{\beta\pm} = g_\textup{ell}^{\alpha\beta}(Q_i^\alpha/Q_j^\beta)^{\mp1} u_j^{\beta\pm} u_i^{\alpha\pm},
@@ -1252,8 +1229,8 @@ Physically speaking, the hyperbolic and elliptic deformations describe the Coulo
 
 The quantized elliptic Coulomb branch algebra of the necklace quiver has a difference operator representation on functions in the coordinates $Q_i^\alpha$. In the rational and hyperbolic degenerations, this representation is nothing but the GKLO representation \cite{gerasimov_class_2005,gerasimov_class_2005-1} and was explicitly identified with the difference operator representation of the BFN Coulomb branch algebras described in proposition~\ref{prop:CB_GKLO} in \cite{braverman_coulomb_2018,finkelberg_multiplicative_2019,finkelberg_shifted_2019}.
 
-\begin{prop}[GKLO representation]
-    Let $\mathcal{R}$ be the algebra of meromorphic functions in the variables $Q_i^\alpha$ and their square roots for $i=1,\dots,N$ and $\alpha \in \Z_\ell$, with the multiplicative notation of remark~\ref{rmk:ellMultiplicative}. Let $P_i^\alpha$ be the $q$-shift operator $Q_i^\alpha \mapsto q Q_i^\alpha$ in the variable $Q_i^\alpha$, i.e.\ $P_i^\alpha = \exp(\hbar \frac{\partial}{\partial \varphi_i^\alpha})$ for $Q_i^\alpha = e^{\varphi_i^\alpha}$ and $q = e^\hbar$, and let
+\begin{prop}[GKLO representation]\label{prop:ellGKLO}
+    Let $\mathcal{R}$ be the field of fractions of the $p$-adically completed ring $\C[q^{\pm 1/2}, (\mu^{\alpha\to\beta})^{\pm 1/2}, (Q_i^\alpha)^{\pm 1/2}][[p]]$ for $i=1,\dots,N$ and $\alpha \in \Z_\ell$, with the multiplicative notation of remark~\ref{rmk:ellMultiplicative}; it contains all theta functions of appendix~\ref{app:ellipticFuncs} evaluated at monomials in these variables. Let $P_i^\alpha$ be the $q$-shift automorphism $Q_i^\alpha \mapsto q Q_i^\alpha$ of $\mathcal{R}$, which is formally $P_i^\alpha = \exp(\hbar \frac{\partial}{\partial \varphi_i^\alpha})$ in the sense of remark~\ref{rmk:formalExp}, and let
     \begin{equation}
         \mathcal{D} \coloneq \mathcal{R} \langle (P_i^\alpha)^{\pm 1} \mid i=1,\dots,N, \alpha \in \Z_\ell \rangle.
     \end{equation}
@@ -1277,7 +1254,7 @@ The quantized elliptic Coulomb branch algebra of the necklace quiver has a diffe
     \begin{equation}
         [Q_i^\alpha,Q_j^\beta] = 0, \qquad P_i^\alpha Q_j^\beta = q^{\delta_{ij} \delta^{\alpha\beta}} Q_j^\beta P_i^\alpha, \qquad [P_i^\alpha,P_j^\beta] = 0,
     \end{equation}
-    with $Q_i^\alpha = e^{\varphi_i^\alpha}$ and $q = e^\hbar$. Their respective classical limits are
+    over $\C[q^{\pm 1/2}]$, which is formally separate from the rational case over $\C[\hbar]$. Their respective classical limits, defined via $\hbar$ and $q-1$, are
     \begin{equation}
         \{ \varphi_i^\alpha,\varphi_j^\beta \} = 0, \qquad \{ P_i^\alpha,\varphi_j^\beta \} = \delta_{ij} \delta^{\alpha\beta} P_i^\alpha, \qquad \{ P_i^\alpha,P_j^\beta \} = 0,
     \end{equation}

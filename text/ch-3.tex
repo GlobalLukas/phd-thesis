@@ -874,7 +874,7 @@ where $\mathfrak{D}$ is the Poisson algebra of the affine Heisenberg double \cit
     \pi \colon (\mathfrak{D} \otimes \mathfrak{S}) \hred L\mathrm{GL}_N \to \mathfrak{A}^\textup{ell}.
 \end{equation}
 
-The agreement of the Poisson brackets between the Poisson reduction discussed here and that of the elliptic Coulomb branch discussed in section~\ref{sec:ellipticCB} admits a gauge-theoretic interpretation in terms of the brane construction laid out in section~\ref{sec:branes}. Specifically, the agreement relates two moduli spaces associated with two theories: The (elliptic) Coulomb branch of the 5d $\mathcal N=1$ necklace quiver gauge theory on $\mathbb R^3\times T^2$, with $\ell$ nodes of rank $N$, and the degree zero $\gamma$-twisted subspace of the phase space of four-dimensional $\mathrm{PGL}_N$-Chern--Simons theory on $\mathbb R \times S^1\times E$, with $\ell$ line defects extended along $\mathbb R$ and sitting at the points $\{ D^\alpha \}_{\alpha\in\Z_\ell} \subseteq E$. Here $E = \C^\times/p^\Z$ is the elliptic curve with modular parameter $\tau$, $p = e^{2\pi\I\tau}$, as in appendix~\ref{app:ellipticFuncs}.
+The agreement of the Poisson brackets between the Poisson reduction discussed here and that of the elliptic Coulomb branch discussed in section~\ref{sec:ellipticCB} admits a gauge-theoretic interpretation, in which the nome $p$ is specialized to a complex number with $0 < |p| < 1$ as in remark~\ref{rmk:specialization}, in terms of the brane construction laid out in section~\ref{sec:branes}. Specifically, the agreement relates two moduli spaces associated with two theories: The (elliptic) Coulomb branch of the 5d $\mathcal N=1$ necklace quiver gauge theory on $\mathbb R^3\times T^2$, with $\ell$ nodes of rank $N$, and the degree zero $\gamma$-twisted subspace of the phase space of four-dimensional $\mathrm{PGL}_N$-Chern--Simons theory on $\mathbb R \times S^1\times E$, with $\ell$ line defects extended along $\mathbb R$ and sitting at the points $\{ D^\alpha \}_{\alpha\in\Z_\ell} \subseteq E$. Here $E = \C^\times/p^\Z$ is the elliptic curve with modular parameter $\tau$, $p = e^{2\pi\I\tau}$, as in appendix~\ref{app:ellipticFuncs}.
 
 To explain this relation, we start with the moduli space of degree-zero $\gamma$-twisted multiplicative $\mathrm{GL}_N$-Higgs bundles, following \cite{elliott_multiplicative_2019}. We note that $\gamma$-twisted multiplicative $\mathrm{GL}_N$-Higgs bundles are special cases of (untwisted) $\mathrm{PGL}_N$-Higgs bundles. For $c \in \C^\times$, let $\mathcal L_c$ denote the degree-zero line bundle on $E$ whose sections are functions $f(z)$ on $\C^\times$ satisfying $f(pz) = c f(z)$. A $\gamma$-twisted multiplicative $\mathrm{GL}_N$-Higgs bundle on $E$ with minimal punctures $\{ D^\alpha \}_{\alpha\in\Z_\ell}$ consists of a rank-$N$ holomorphic vector bundle $\mathscr V\to E$ and a meromorphic invertible map
 \begin{equation}
@@ -899,15 +899,15 @@ In this subsection, we introduce the Poisson algebras on which we perform our Po
 
 \subsubsection{Conventions}
 
-Throughout this section, we use the multiplicative notation of appendix~\ref{app:ellipticFuncs} and the algebraic language of formal Laurent series instead of functions and distributions on a circle. All spectral parameters $u,v,z,w$ are multiplicative, i.e.\ they are coordinates on $\C^\times$, and $p = e^{2\pi\I\tau}$. The particle coordinates $Q_i$, the inhomogeneities $D^\alpha$ and the constant $\gamma \in \C^\times$ are multiplicative as well. A function $f(z)$ on the unit circle $|z| = 1$ stands for a formal Laurent series $f(z) = \sum_{n \in \Z} f_n z^n$, whose coefficients $f_n$ lie in the relevant algebra, extended by the formal variable $p$. Rescalings by powers of $p$, integration over the circle, and the Dirac delta function are defined by
+Throughout this section, we use the multiplicative notation of appendix~\ref{app:ellipticFuncs} and the algebraic language of formal Laurent series instead of functions and distributions on a circle. All spectral parameters $u,v,z,w$ are multiplicative formal variables, and the nome $p$ is a formal variable as in appendix~\ref{app:ellipticFuncs}. The particle coordinates $Q_i$, the inhomogeneities $D^\alpha$ and the parameter $\gamma$ are multiplicative as well, and $\gamma$ is a formal variable, i.e.\ an invertible element of the ring of parameters. A function $f(z)$ on the unit circle $|z| = 1$ stands for a formal Laurent series $f(z) = \sum_{n \in \Z} f_n z^n$, whose coefficients $f_n$ lie in the relevant algebra, extended by the formal variable $p$. Rescalings by powers of $p$, integration over the circle, and the Dirac delta function are defined by
 \begin{equation}
     f(p^k z) \coloneq \sum_{n \in \Z} p^{kn} f_n z^n, \qquad \oint \frac{dz}{2\pi\I z} \, f(z) \coloneq f_0, \qquad \delta(z/w) \coloneq \sum_{n \in \Z} z^n w^{-n},
 \end{equation}
 so that $\oint \frac{dw}{2\pi\I w} \, \delta(z/w) f(w) = f(z)$. Derivatives are expressed through the Euler operator $z \partial_z$, which is the derivative with respect to the additive coordinate $\log z$. The rational function $\frac{1}{2} \frac{z+1}{z-1}$, which is $\frac{1}{2}\coth(\frac{1}{2}\log z)$, has the expansions
 \begin{equation}
-    \frac{1}{2} \frac{z+1}{z-1} = \frac{1}{2} + \sum_{n \geq 1} z^{-n} \quad (|z| > 1), \qquad \frac{1}{2} \frac{z+1}{z-1} = -\frac{1}{2} - \sum_{n \geq 1} z^{n} \quad (|z| < 1),
+    \frac{1}{2} \frac{z+1}{z-1} = \frac{1}{2} + \sum_{n \geq 1} z^{-n} \quad \textup{in } \C((z^{-1})), \qquad \frac{1}{2} \frac{z+1}{z-1} = -\frac{1}{2} - \sum_{n \geq 1} z^{n} \quad \textup{in } \C((z)),
 \end{equation}
-and its principal value is the average $\operatorname{p.v.} \frac{1}{2} \frac{z+1}{z-1} \coloneq \frac{1}{2} \sum_{n \geq 1} (z^{-n} - z^n)$. More generally, for a function $f$ meromorphic near the unit circle, we denote by $f^>(z)$ and $f^<(z)$ its Laurent expansions in annuli just outside and just inside the unit circle, respectively. The loop group $L\mathrm{GL}_N \coloneq \mathrm{GL}_N(\C[z^{\pm 1}])$ is the group of polynomial loops, and the matrix-valued generating series $A(z)$, $B(z)$, $a(z)$, $c(z)$ introduced below are polynomial loops as well, so that the Poisson brackets of their Laurent modes are well-defined. The solutions of the momentum map equation constructed below are formal series whose coefficients are determined mode by mode, and products of formal series in the same variable are only formed when each coefficient of the product is a finite sum or a $p$-adically convergent one. Tensor products of the Poisson algebras below are understood to be completed accordingly. We do not make the relevant completions explicit.
+and its principal value is the average $\operatorname{p.v.} \frac{1}{2} \frac{z+1}{z-1} \coloneq \frac{1}{2} \sum_{n \geq 1} (z^{-n} - z^n)$. More generally, for an element $f$ of a field of fractions as in appendix~\ref{app:ellipticFuncs}, such as a quotient of theta functions, we denote by $f^>(z)$ and $f^<(z)$ its expansions in the rings $\mathcal{R}_z^>$ and $\mathcal{R}_z^<$ of appendix~\ref{app:ellipticFuncs}, whenever they exist; upon specializing $p$ to a complex number with $0 < |p| < 1$, these are its Laurent expansions in annuli just outside and just inside the unit circle, respectively. The loop group $L\mathrm{GL}_N \coloneq \mathrm{GL}_N(\C[z^{\pm 1}])$ is the group of polynomial loops, and the matrix-valued generating series $A(z)$, $B(z)$, $a(z)$, $c(z)$ introduced below are polynomial loops as well, so that the Poisson brackets of their Laurent modes are well-defined. The solutions of the momentum map equation constructed below are formal series whose coefficients are determined mode by mode, and products of formal series in the same variable are only formed when each coefficient of the product is a finite sum or a $p$-adically convergent one. Tensor products of the Poisson algebras below are understood to be completed accordingly. We do not make the relevant completions explicit.
 
 \subsubsection{Affine Heisenberg double}
 
@@ -943,7 +943,7 @@ and its principal value is the average $\operatorname{p.v.} \frac{1}{2} \frac{z+
             r \coloneq \frac{1}{2} \sum_{i,j=1}^N \operatorname{sgn}_{ji} e_{ij} \otimes e_{ji}, \qquad C \coloneq \sum_{i,j=1}^N e_{ij} \otimes e_{ji},
         \end{gathered}
     \end{equation}
-    outside and inside the unit circle, respectively, i.e.\ $r_\pm(z) = r \pm \big( \frac{1}{2} + \sum_{n \geq 1} z^{\mp n} \big) C$. Here $\operatorname{sgn}_{ji}$ denotes the sign of $j-i$. We also write $r(z) \coloneq \frac{1}{2}(r_+(z)+r_-(z))$, so that $r_\pm(z) = r(z) \pm \frac{1}{2} \delta(z) C$.
+    in $\C((z^{-1}))$ and $\C((z))$, respectively, i.e.\ $r_\pm(z) = r \pm \big( \frac{1}{2} + \sum_{n \geq 1} z^{\mp n} \big) C$. Here $\operatorname{sgn}_{ji}$ denotes the sign of $j-i$. We also write $r(z) \coloneq \frac{1}{2}(r_+(z)+r_-(z))$, so that $r_\pm(z) = r(z) \pm \frac{1}{2} \delta(z) C$.
 \end{definition}
 
 \begin{remark}
@@ -1142,11 +1142,11 @@ To solve the momentum map equation~\eqref{eq:mom_map_constr_L_comp}, we expand $
 \begin{equation}
     \big( 1 - \gamma Q_j Q_i^{-1} p^{-n} \big) \mathbf{L}_{ij,n}(u) = f_{ij,n}(u), \qquad n \in \Z.
 \end{equation}
-On the generic locus where $\gamma Q_j Q_i^{-1} \notin p^\Z$, all prefactors are invertible and the solution is unique. The resulting Green's function is a Laurent expansion of the Kronecker elliptic function~\eqref{eq:kronecker},
+After localizing at $1 - \gamma Q_j Q_i^{-1}$, all prefactors are invertible, since $1 - \gamma Q_j Q_i^{-1} p^{-n}$ is a unit of the ring of parameters extended by $Q_i^{\pm 1}$ and completed $p$-adically for $n \neq 0$, and the solution is unique. The resulting Green's function is a Laurent expansion of the Kronecker elliptic function~\eqref{eq:kronecker},
 \begin{equation}\label{eq:eq_for_Green_fun}
     \Phi^>(z, Q_i/(\gamma Q_j)) = \sum_{n \in \Z} \frac{z^n}{1 - \gamma Q_j Q_i^{-1} p^{-n}}.
 \end{equation}
-Its coefficients tend to zero $p$-adically as $n \to +\infty$ and to $1$ as $n \to -\infty$, so the series converges in the annulus $1 < |z| < |p|^{-1}$ just outside the unit circle, where it represents $\Phi(z, Q_i/(\gamma Q_j))$. This is the expansion $\Phi^>$ in the notation of the conventions above, which differs from the Kronecker series~\eqref{eq:kroneckerSeries} valid inside the unit circle. The unique solution to the momentum map equation is thus
+Its coefficients tend to zero $p$-adically as $n \to +\infty$ and to $1$ as $n \to -\infty$, so the series lies in the ring $\mathcal{R}_z^>$ of appendix~\ref{app:ellipticFuncs}. It is the expansion $\Phi^>$ of $\Phi(z, Q_i/(\gamma Q_j))$ in $\mathcal{R}_z^>$, in the notation of the conventions above, which differs from the Kronecker series~\eqref{eq:kroneckerSeries} in $\mathcal{R}_z^<$; upon specialization of $p$, it converges in the annulus $1 < |z| < |p|^{-1}$. The unique solution to the momentum map equation is thus
 \begin{equation}\label{eq:Loperator_general_sol}
     \mathbf{L}_{ij}(u,z) = \oint \frac{dw}{2\pi\I w} \, \Phi^>(z/w, Q_i/(\gamma Q_j)) f_{ij}(u, w),
 \end{equation}
@@ -1223,7 +1223,7 @@ From this solution, we can read off the variation of $T$ with respect to $A$:
         &-Q_j^{-1} \Phi((p w)^{-1}, Q_j/Q_k) T_{ij}(z) T^{-1}_{jm}(w) T_{nk}(pw) \biggr)
     \end{split}
 \end{equation}
-We can now plug this variation into equation~\eqref{eq:TT_br_expr1} and evaluate the integral. Using the analyticity properties of the function $\Phi$, together with the assumption that $T(z)$ has neither poles nor zeros of its determinant on the annulus $|p| \leq |z| \leq 1$, the integral can be computed exactly in a closed form by the Cauchy residue theorem, yielding
+We can now plug this variation into equation~\eqref{eq:TT_br_expr1} and evaluate the integral. Specializing $p$ as in remark~\ref{rmk:specialization} and using the analyticity properties of the function $\Phi$, together with the assumption that $T(z)$ has neither poles nor zeros of its determinant on the annulus $|p| \leq |z| \leq 1$, the integral can be computed exactly in a closed form by the Cauchy residue theorem, yielding
 \begin{equation}\label{eq:brackets_TT_final}
     \begin{split}
         \{ T_1(z), T_2(w) \} ={}& T_1(z) T_2(w) r_{Q}(z, w) - T_1(z) T_2(w) \mathfrak{r}_{\pi}(z,w) \\
@@ -1482,45 +1482,45 @@ In this section, we make precise the localization $\mathbf{c}^\alpha(z) \mapsto 
 
 \subsubsection{Abel-regularized localization}
 
-Let $t$ be a formal parameter. The \emph{Abel-regularized Dirac delta function} is
+Let $s$ be a formal parameter, called the \emph{regulator}, which should not be confused with the parameters of the models. The \emph{Abel-regularized Dirac delta function} is
 \begin{equation}\label{eq:abel_delta}
-    \delta_t(z/D) \coloneq \sum_{n \in \Z} t^{|n|} z^n D^{-n} = \frac{1}{1-tz/D} - \frac{1}{1-z/(tD)} = \frac{1-t^2}{(1-tz/D)(1-tD/z)},
+    \delta_s(z/D) \coloneq \sum_{n \in \Z} s^{|n|} z^n D^{-n} = \frac{1}{1-sz/D} - \frac{1}{1-z/(sD)} = \frac{1-s^2}{(1-sz/D)(1-sD/z)},
 \end{equation}
-where $D \in \C^\times$ and the rational function is expanded in the annulus $t|D| < |z| < |D|/t$. It replaces the pole of the formal delta function at $z = D$ by the two poles $z = tD$ and $z = D/t$, and it tends to $\delta(z/D)$ coefficientwise as $t \to 1$. Pairing a formal series $f(z)$ with $\delta_t(z/D)$ gives the Abel mean
+where $D$ is an invertible element and the rational function is expanded in the ring of series $\sum_{n \in \Z} c_n z^n$ with $c_n \in \C[D^{\pm 1}][[s]]$ and $c_n \to 0$ $s$-adically as $|n| \to \infty$; upon specializing $0 < s < 1$, this is its Laurent expansion in the annulus $s|D| < |z| < |D|/s$. It replaces the pole of the formal delta function at $z = D$ by the two poles $z = sD$ and $z = D/s$, and it tends to $\delta(z/D)$ coefficientwise as $s \to 1$. Pairing a formal series $f(z)$ with $\delta_s(z/D)$ gives the Abel mean
 \begin{equation}
-    \oint \frac{dz}{2\pi\I z} \, \delta_t(z/D) f(z) = \sum_{n \in \Z} t^{|n|} f_n D^n,
+    \oint \frac{dz}{2\pi\I z} \, \delta_s(z/D) f(z) = \sum_{n \in \Z} s^{|n|} f_n D^n,
 \end{equation}
-which tends to the value $f(D)$ whenever the latter is defined. We denote by $\mathcal{O}_1 \subseteq \C(t)$ the local ring of rational functions regular at $t = 1$, and by $\operatorname{ev}_1 \colon \mathcal{O}_1 \to \C$ the evaluation at $t = 1$, which is a homomorphism of rings.
+which tends to the value $f(D)$ whenever the latter is defined. We denote by $\mathcal{O}_1 \subseteq \C(s)$ the local ring of rational functions regular at $s = 1$, and by $\operatorname{ev}_1 \colon \mathcal{O}_1 \to \C$ the evaluation at $s = 1$, which is a homomorphism of rings.
 
 \begin{definition}
-    The \emph{regularized localization} $\pi_t$ is the homomorphism of commutative algebras defined on the generators of $(\mathfrak{D} \otimes \mathfrak{S}) \hred L\mathrm{GL}_N$ by
+    The \emph{regularized localization} $\pi_s$ is the homomorphism of commutative algebras defined on the generators of $(\mathfrak{D} \otimes \mathfrak{S}) \hred L\mathrm{GL}_N$ by
     \begin{equation}
-        Q_i \mapsto Q_i, \qquad D^\alpha \mapsto D^\alpha, \qquad \mathbf{a}_i^\alpha(z) \mapsto \mathbf{a}_i^\alpha, \qquad \mathbf{c}_i^\alpha(z) \mapsto \mathbf{c}_i^\alpha \delta_t(z/D^\alpha),
+        Q_i \mapsto Q_i, \qquad D^\alpha \mapsto D^\alpha, \qquad \mathbf{a}_i^\alpha(z) \mapsto \mathbf{a}_i^\alpha, \qquad \mathbf{c}_i^\alpha(z) \mapsto \mathbf{c}_i^\alpha \delta_s(z/D^\alpha),
     \end{equation}
-    with values in $\mathfrak{A}^\textup{ell}$ extended by $t$ and completed in the spectral parameters. Here $\mathfrak{A}^\textup{ell}$ is localized at the differences $D^\alpha - D^\beta$ for $\alpha \neq \beta$, i.e.\ the inhomogeneities are pairwise distinct.
+    with values in $\mathfrak{A}^\textup{ell}$ extended by $s$ and completed in the spectral parameters. Here $\mathfrak{A}^\textup{ell}$ is localized at the differences $D^\alpha - D^\beta$ for $\alpha \neq \beta$, i.e.\ the inhomogeneities are pairwise distinct.
 \end{definition}
 
-Since $\pi_t$ maps $\mathbf{a}_i^0(z)$ to the constant $\mathbf{a}_i^0 = 1$, it maps the derivative
+Since $\pi_s$ maps $\mathbf{a}_i^0(z)$ to the constant $\mathbf{a}_i^0 = 1$, it maps the derivative
 \begin{equation}
     \tau_i \coloneq u\partial_u \log t_i(u) \big|_{u=D^0} = z\partial_z \mathbf{a}_i^0(D^0,z) \big|_{z=D^0}
 \end{equation}
 to zero. Hence the terms of~\eqref{eq:aa_main_xD1_dyn}, \eqref{eq:ab_main_xD1_dyn} and~\eqref{eq:bb_main_xD1_dyn} containing derivatives with respect to $u$ are mapped to zero. The elements whose images are the finite spin variables are the modes of $\mathbf{c}_i^\alpha(z)$ and the Abel evaluations
 \begin{equation}
-    \mathbf{a}_{i,t}^\alpha \coloneq \oint \frac{dz}{2\pi\I z} \, \delta_t(z/D^\alpha) \mathbf{a}_i^\alpha(z), \qquad \pi_t(\mathbf{a}_{i,t}^\alpha) = \mathbf{a}_i^\alpha.
+    \mathbf{a}_{i,s}^\alpha \coloneq \oint \frac{dz}{2\pi\I z} \, \delta_s(z/D^\alpha) \mathbf{a}_i^\alpha(z), \qquad \pi_s(\mathbf{a}_{i,s}^\alpha) = \mathbf{a}_i^\alpha.
 \end{equation}
 These are elements of the (completed) reduced algebra, because the inhomogeneities are generators of $\mathfrak{S}$.
 
 \begin{remark}
-    In~\eqref{eq:ab_main_xD1_dyn} and~\eqref{eq:bb_main_xD1_dyn}, the operator $L^{\textup{tot}+}(w)$ has to be understood as the expansion inside the unit circle, $L^{\textup{tot}+,<}(w) = \gamma Q^{-1} \mathbf{L}(p^{-1}w) Q$, which is the form in which the $L$-operator enters the definition~\eqref{eq:b_inv_spin} of $\mathbf{c}$. By the momentum map equation, it differs from the expansion outside the unit circle $\mathbf{L}(w) = L^{\textup{tot}+,>}(w)$ by $\mathbf{a}(w) \mathbf{c}(w)$. With the expansion outside the unit circle, the images under $\pi_t$ of the $\mathbf{a}$-$\mathbf{c}$ and $\mathbf{c}$-$\mathbf{c}$ brackets acquire poles at $t = 1$ that do not cancel.
+    In~\eqref{eq:ab_main_xD1_dyn} and~\eqref{eq:bb_main_xD1_dyn}, the operator $L^{\textup{tot}+}(w)$ has to be understood as the expansion in $\mathcal{R}_w^<$, $L^{\textup{tot}+,<}(w) = \gamma Q^{-1} \mathbf{L}(p^{-1}w) Q$, which is the form in which the $L$-operator enters the definition~\eqref{eq:b_inv_spin} of $\mathbf{c}$. By the momentum map equation, it differs from the expansion in $\mathcal{R}_w^>$, $\mathbf{L}(w) = L^{\textup{tot}+,>}(w)$, by $\mathbf{a}(w) \mathbf{c}(w)$. With the expansion in $\mathcal{R}_w^>$, the images under $\pi_s$ of the $\mathbf{a}$-$\mathbf{c}$ and $\mathbf{c}$-$\mathbf{c}$ brackets acquire poles at $s = 1$ that do not cancel.
 \end{remark}
 
 \begin{lemma}\label{lemma:abel_sums}
     \begin{enumerate}[label=(\roman*)]
-        \item If $D^\alpha \neq D^\beta$, then $\delta_t(D^\alpha/D^\beta) \in \mathcal{O}_1$ and $\operatorname{ev}_1 \delta_t(D^\alpha/D^\beta) = 0$.
-        \item For all $n,m \in \Z$, the sum $\sum_{k \in \Z} \operatorname{sgn}(k) t^{|n-k|+|m+k|}$ is a polynomial in $t$ whose value at $t = 1$ is $n-m$. Consequently,
+        \item If $D^\alpha \neq D^\beta$, then $\delta_s(D^\alpha/D^\beta) \in \mathcal{O}_1$ and $\operatorname{ev}_1 \delta_s(D^\alpha/D^\beta) = 0$.
+        \item For all $n,m \in \Z$, the sum $\sum_{k \in \Z} \operatorname{sgn}(k) s^{|n-k|+|m+k|}$ is a polynomial in $s$ whose value at $s = 1$ is $n-m$. Consequently,
         \begin{equation}
             \begin{aligned}
-                &\operatorname{ev}_1 \Big( \operatorname{p.v.} \frac{1}{2} \frac{z/w+1}{z/w-1} \, \delta_t(z/D) \delta_t(w/D) \Big) \\
+                &\operatorname{ev}_1 \Big( \operatorname{p.v.} \frac{1}{2} \frac{z/w+1}{z/w-1} \, \delta_s(z/D) \delta_s(w/D) \Big) \\
                 &\qquad = -\frac{1}{2} \big( \delta'(z/D) \delta(w/D) - \delta(z/D) \delta'(w/D) \big),
             \end{aligned}
         \end{equation}
@@ -1529,42 +1529,42 @@ These are elements of the (completed) reduced algebra, because the inhomogeneiti
 \end{lemma}
 
 \begin{proof}
-    Part (i) follows from the rational form~\eqref{eq:abel_delta}, whose numerator vanishes at $t = 1$ while the denominator does not. For part (ii), the two geometric tails of the sum cancel up to finitely many terms, and the value at $t = 1$ follows by counting. The coefficient of $z^n w^m$ of the product is $-\frac{1}{2} \sum_k \operatorname{sgn}(k) t^{|n-k|+|m+k|} D^{-n-m}$, whose value at $t = 1$ is $\frac{1}{2} (m-n) D^{-n-m}$, which is the coefficient of the right-hand side, since $\delta'(z/D)\delta(w/D)$ has the coefficient $n D^{-n-m}$.
+    Part (i) follows from the rational form~\eqref{eq:abel_delta}, whose numerator vanishes at $s = 1$ while the denominator does not. For part (ii), the two geometric tails of the sum cancel up to finitely many terms, and the value at $s = 1$ follows by counting. The coefficient of $z^n w^m$ of the product is $-\frac{1}{2} \sum_k \operatorname{sgn}(k) s^{|n-k|+|m+k|} D^{-n-m}$, whose value at $s = 1$ is $\frac{1}{2} (m-n) D^{-n-m}$, which is the coefficient of the right-hand side, since $\delta'(z/D)\delta(w/D)$ has the coefficient $n D^{-n-m}$.
 \end{proof}
 
 \begin{theorem}\label{thm:abel_localization}
-    Let $F$ and $G$ be any of the generators $D^\alpha$, the modes of $\mathbf{c}_i^\alpha(z)$, and the Abel evaluations $\mathbf{a}_{i,t}^\alpha$, with their Poisson brackets in $(\mathfrak{D} \otimes \mathfrak{S}) \hred L\mathrm{GL}_N$ given by~\eqref{eq:aa_main_xD1_dyn}, \eqref{eq:ab_main_xD1_dyn} and~\eqref{eq:bb_main_xD1_dyn} and by the torus weights $\{ D^\alpha, \mathbf{a}_i^\beta(z) \} = (\delta^{\alpha\beta}-\delta^{\alpha0}) D^\alpha \mathbf{a}_i^\beta(z)$ and $\{ D^\alpha, \mathbf{c}_i^\beta(z) \} = -(\delta^{\alpha\beta}-\delta^{\alpha0}) D^\alpha \mathbf{c}_i^\beta(z)$, and with the kernels in the principal value prescription. Then the coefficients of $\pi_t(\{ F,G \})$ and of $\{ \pi_t(F), \pi_t(G) \}$ lie in $\mathcal{O}_1 \otimes \mathfrak{A}^\textup{ell}$, and
+    Let $F$ and $G$ be any of the generators $D^\alpha$, the modes of $\mathbf{c}_i^\alpha(z)$, and the Abel evaluations $\mathbf{a}_{i,s}^\alpha$, with their Poisson brackets in $(\mathfrak{D} \otimes \mathfrak{S}) \hred L\mathrm{GL}_N$ given by~\eqref{eq:aa_main_xD1_dyn}, \eqref{eq:ab_main_xD1_dyn} and~\eqref{eq:bb_main_xD1_dyn} and by the torus weights $\{ D^\alpha, \mathbf{a}_i^\beta(z) \} = (\delta^{\alpha\beta}-\delta^{\alpha0}) D^\alpha \mathbf{a}_i^\beta(z)$ and $\{ D^\alpha, \mathbf{c}_i^\beta(z) \} = -(\delta^{\alpha\beta}-\delta^{\alpha0}) D^\alpha \mathbf{c}_i^\beta(z)$, and with the kernels in the principal value prescription. Then the coefficients of $\pi_s(\{ F,G \})$ and of $\{ \pi_s(F), \pi_s(G) \}$ lie in $\mathcal{O}_1 \otimes \mathfrak{A}^\textup{ell}$, and
     \begin{equation}
-        \operatorname{ev}_1 \pi_t(\{ F,G \}) = \operatorname{ev}_1 \{ \pi_t(F), \pi_t(G) \},
+        \operatorname{ev}_1 \pi_s(\{ F,G \}) = \operatorname{ev}_1 \{ \pi_s(F), \pi_s(G) \},
     \end{equation}
-    where the right-hand side is computed with the Poisson brackets~\eqref{eq:oscillator_final_inhom} and~\eqref{eq:Delta_a_b_br} below, which coincide with those of proposition~\ref{prop:ellSpinPoisson}. Consequently, $\pi \coloneq \operatorname{ev}_1 \circ \pi_t$ intertwines the Poisson brackets of these generators, and hence, since $\pi_t$ is a homomorphism of algebras, of all polynomials in them.
+    where the right-hand side is computed with the Poisson brackets~\eqref{eq:oscillator_final_inhom} and~\eqref{eq:Delta_a_b_br} below, which coincide with those of proposition~\ref{prop:ellSpinPoisson}. Consequently, $\pi \coloneq \operatorname{ev}_1 \circ \pi_s$ intertwines the Poisson brackets of these generators, and hence, since $\pi_s$ is a homomorphism of algebras, of all polynomials in them.
 \end{theorem}
 
-The proof consists of a coefficientwise computation, of which we present a representative case. All kernels evaluated at distinct localization points are regular, and products of regularized delta functions at distinct points vanish at $t = 1$ by lemma~\ref{lemma:abel_sums}~(i). Products at coincident points produce, by lemma~\ref{lemma:abel_sums}~(ii), derivatives of delta functions. These match the terms of $\{ \pi_t(F), \pi_t(G) \}$ coming from the dependence of $\delta_t(z/D^\alpha)$ on the dynamical inhomogeneities. Poles at $t = 1$, arising for instance from $\delta_t(1) = \frac{1+t}{1-t}$ at the gauge point $D^0$, cancel between the terms.
+The proof consists of a coefficientwise computation, of which we present a representative case. All kernels evaluated at distinct localization points are regular, and products of regularized delta functions at distinct points vanish at $s = 1$ by lemma~\ref{lemma:abel_sums}~(i). Products at coincident points produce, by lemma~\ref{lemma:abel_sums}~(ii), derivatives of delta functions. These match the terms of $\{ \pi_s(F), \pi_s(G) \}$ coming from the dependence of $\delta_s(z/D^\alpha)$ on the dynamical inhomogeneities. Poles at $s = 1$, arising for instance from $\delta_s(1) = \frac{1+s}{1-s}$ at the gauge point $D^0$, cancel between the terms.
 
-As an example, consider the $\mathbf{c}$-$\mathbf{c}$ bracket~\eqref{eq:bb_main_xD1_dyn} for $\alpha,\beta \neq 0$. For $\alpha \neq \beta$, the term containing the component $\check\rho^{\alpha\beta,\beta\alpha}(z/w)$, which equals $\tfrac{1}{2} \operatorname{sgn}_{\beta\alpha} \delta(z/w)$, is mapped by $\pi_t$ to a multiple of $\delta(z/w) \delta_t(z/D^\beta) \delta_t(w/D^\alpha)$, which vanishes at $t = 1$ by lemma~\ref{lemma:abel_sums}~(i). With $\hat\rho$ instead of $\check\rho$, this term would be proportional to
+As an example, consider the $\mathbf{c}$-$\mathbf{c}$ bracket~\eqref{eq:bb_main_xD1_dyn} for $\alpha,\beta \neq 0$. For $\alpha \neq \beta$, the term containing the component $\check\rho^{\alpha\beta,\beta\alpha}(z/w)$, which equals $\tfrac{1}{2} \operatorname{sgn}_{\beta\alpha} \delta(z/w)$, is mapped by $\pi_s$ to a multiple of $\delta(z/w) \delta_s(z/D^\beta) \delta_s(w/D^\alpha)$, which vanishes at $s = 1$ by lemma~\ref{lemma:abel_sums}~(i). With $\hat\rho$ instead of $\check\rho$, this term would be proportional to
 \begin{equation}
     \frac{D^\beta/D^\alpha+1}{D^\beta/D^\alpha-1} \, \delta(z/D^\beta) \, \delta(w/D^\alpha),
-\end{equation} whose support does not match that of the left-hand side, so that the localization requires $\rho = \check\rho$. The remaining terms give $\operatorname{ev}_1 \pi_t(\{ \mathbf{c}_i^\alpha(z), \mathbf{c}_j^\beta(w) \}) = (\Phi(D^\beta/D^\alpha, Q_i/Q_j) \mathbf{c}_j^\alpha \mathbf{c}_i^\beta + E_1(Q_i/Q_j) \mathbf{c}_i^\alpha \mathbf{c}_j^\beta) \delta(z/D^\alpha) \delta(w/D^\beta)$. Since $\{ D^\alpha, \mathbf{c}_j^\beta \} = 0$ for $\alpha \neq \beta$, the right-hand side $\operatorname{ev}_1 \{ \mathbf{c}_i^\alpha \delta_t(z/D^\alpha), \mathbf{c}_j^\beta \delta_t(w/D^\beta) \}$ equals $\{ \mathbf{c}_i^\alpha, \mathbf{c}_j^\beta \} \delta(z/D^\alpha) \delta(w/D^\beta)$, in agreement with~\eqref{eq:oscillator_final_inhom}.
+\end{equation} whose support does not match that of the left-hand side, so that the localization requires $\rho = \check\rho$. The remaining terms give $\operatorname{ev}_1 \pi_s(\{ \mathbf{c}_i^\alpha(z), \mathbf{c}_j^\beta(w) \}) = (\Phi(D^\beta/D^\alpha, Q_i/Q_j) \mathbf{c}_j^\alpha \mathbf{c}_i^\beta + E_1(Q_i/Q_j) \mathbf{c}_i^\alpha \mathbf{c}_j^\beta) \delta(z/D^\alpha) \delta(w/D^\beta)$. Since $\{ D^\alpha, \mathbf{c}_j^\beta \} = 0$ for $\alpha \neq \beta$, the right-hand side $\operatorname{ev}_1 \{ \mathbf{c}_i^\alpha \delta_s(z/D^\alpha), \mathbf{c}_j^\beta \delta_s(w/D^\beta) \}$ equals $\{ \mathbf{c}_i^\alpha, \mathbf{c}_j^\beta \} \delta(z/D^\alpha) \delta(w/D^\beta)$, in agreement with~\eqref{eq:oscillator_final_inhom}.
 
 For $\alpha = \beta \neq 0$, we write $\Phi(z, y) = \frac{1}{2} \frac{z+1}{z-1} + E_1(y) + R(z,y)$ with $R(z,y)$ regular at $z = 1$ and $R(1,y) = 0$, which holds since $\frac{1}{2} \frac{z+1}{z-1}$ is odd under $z \mapsto z^{-1}$, see remark~\ref{rmk:oddRegularization}. The singular part of~\eqref{eq:bb_main_xD1_dyn} is $-2 \operatorname{p.v.} \frac{1}{2} \frac{z/w+1}{z/w-1} \mathbf{c}_i^\alpha(z) \mathbf{c}_j^\alpha(w)$, and by lemma~\ref{lemma:abel_sums}~(ii) we obtain
 \begin{equation}
     \begin{aligned}
-        \operatorname{ev}_1 \pi_t(\{ \mathbf{c}_i^\alpha(z), \mathbf{c}_j^\alpha(w) \}) ={}& \mathbf{c}_i^\alpha \mathbf{c}_j^\alpha \big( \delta'(z/D^\alpha) \delta(w/D^\alpha) - \delta(z/D^\alpha) \delta'(w/D^\alpha) \big) \\
+        \operatorname{ev}_1 \pi_s(\{ \mathbf{c}_i^\alpha(z), \mathbf{c}_j^\alpha(w) \}) ={}& \mathbf{c}_i^\alpha \mathbf{c}_j^\alpha \big( \delta'(z/D^\alpha) \delta(w/D^\alpha) - \delta(z/D^\alpha) \delta'(w/D^\alpha) \big) \\
         &+ 2 E_1(Q_i/Q_j) \mathbf{c}_i^\alpha \mathbf{c}_j^\alpha \delta(z/D^\alpha) \delta(w/D^\alpha).
     \end{aligned}
 \end{equation}
 On the other hand, $\{ D^\alpha, \mathbf{c}_j^\alpha \} = -D^\alpha \mathbf{c}_j^\alpha$ gives $\{ \delta(z/D^\alpha), \mathbf{c}_j^\alpha \} = \delta'(z/D^\alpha) \mathbf{c}_j^\alpha$, so that
 \begin{equation}
     \begin{aligned}
-        &\operatorname{ev}_1 \{ \mathbf{c}_i^\alpha \delta_t(z/D^\alpha), \mathbf{c}_j^\alpha \delta_t(w/D^\alpha) \} \\
+        &\operatorname{ev}_1 \{ \mathbf{c}_i^\alpha \delta_s(z/D^\alpha), \mathbf{c}_j^\alpha \delta_s(w/D^\alpha) \} \\
         &\qquad = \{ \mathbf{c}_i^\alpha, \mathbf{c}_j^\alpha \} \delta(z/D^\alpha) \delta(w/D^\alpha) \\
         &\qquad\phantom{=}+ \mathbf{c}_i^\alpha \mathbf{c}_j^\alpha \big( \delta'(z/D^\alpha) \delta(w/D^\alpha) - \delta(z/D^\alpha) \delta'(w/D^\alpha) \big).
     \end{aligned}
 \end{equation}
 The derivatives of delta functions agree, and comparing the remaining terms yields $\{ \mathbf{c}_i^\alpha, \mathbf{c}_j^\alpha \} = 2 E_1(Q_i/Q_j) \mathbf{c}_i^\alpha \mathbf{c}_j^\alpha$, in agreement with~\eqref{eq:oscillator_final_inhom}.
 
-The remaining cases, including the spin index $0$ at the gauge point $D^0$, are treated in the same way. We have verified theorem~\ref{thm:abel_localization} numerically for $N = 2$ and $\ell = 3$, for all spin indices, particle indices and several Laurent modes, by evaluating the coefficients at $t = e^{-\epsilon}$ and letting $\epsilon \to 0$.
+The remaining cases, including the spin index $0$ at the gauge point $D^0$, are treated in the same way. We have verified theorem~\ref{thm:abel_localization} numerically for $N = 2$ and $\ell = 3$, for all spin indices, particle indices and several Laurent modes, by evaluating the coefficients at $s = e^{-\epsilon}$ and letting $\epsilon \to 0$.
 
 \begin{remark}
     The Abel regularization is a choice: other ways of splitting the localization point lead to different derivatives of delta functions in the individual brackets of $\mathbf{a}$ and $\mathbf{c}$. For the torus-invariant products $f_{ij}^\alpha(z) = \mathbf{a}_i^\alpha(z) \mathbf{c}_j^\alpha(z)$, however, the singular terms of the source brackets cancel among themselves, and the localization $f_{ij}^\alpha(z) \mapsto \mathbf{a}_i^\alpha \mathbf{c}_j^\alpha \delta(z/D^\alpha)$ intertwines their Poisson brackets independently of the choice of regularization. We have checked this numerically for Abel, Gaussian and one-sided regularizations. In particular, this applies to the $L$-operator $\mathbf{L}_{ij}(z) = \oint \frac{dw}{2\pi\I w} \, \Phi^>(z/w, Q_i/(\gamma Q_j)) \sum_\alpha f_{ij}^\alpha(w)$.
@@ -1572,7 +1572,7 @@ The remaining cases, including the spin index $0$ at the gauge point $D^0$, are 
 
 \subsubsection{Summary of the results}
 
-Applying $\pi = \operatorname{ev}_1 \circ \pi_t$, the localized brackets for the invariant oscillators turn out to be 
+Applying $\pi = \operatorname{ev}_1 \circ \pi_s$, the localized brackets for the invariant oscillators turn out to be 
 \begin{equation}
 \label{eq:oscillator_final_inhom}
 \begin{split}

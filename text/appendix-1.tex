@@ -6,11 +6,15 @@
 
 \chapter{Elliptic functions}\label{app:ellipticFuncs}
 
-Throughout this thesis, we fix a complex number $\tau$ with $\operatorname{Im} \tau > 0$ and write $p \coloneq e^{2\pi\I\tau}$, so that $0 < |p| < 1$. We work multiplicatively: the elliptic curve with modular parameter $\tau$ is
+Throughout this thesis, the \emph{nome} $p$ is a formal variable, and elliptic functions are formal power series in $p$. We work multiplicatively, with formal variables $x, y, \dots$ playing the role of coordinates on the elliptic curve
 \begin{equation}
-	E_\tau \coloneq \C^\times / p^\Z \cong \C/(2\pi\I\Z + 2\pi\I\tau \Z),
+	E_p \coloneq \mathbb{G}_m / p^\Z
 \end{equation}
-where the isomorphism is induced by $\varphi \mapsto x = e^\varphi$. This is the same exponential parametrization as in the $K$-theoretic (hyperbolic) setting, and we refer to $\varphi = \log x$ as the \emph{additive coordinate}. We write $x^{1/2} \coloneq e^{\varphi/2}$ whenever a square root appears. Derivatives are related by $\partial_\varphi = x \partial_x$.
+over the field $\C((p))$, i.e.\ the Tate curve; functions on $E_p$ are represented by functions of $x$ which are invariant under $x \mapsto px$. Formally, $x = e^\varphi$ for an \emph{additive coordinate} $\varphi$, as in the $K$-theoretic (hyperbolic) setting, and derivatives are related by $\partial_\varphi = x \partial_x$. Square roots $x^{1/2}$ of the variables are adjoined formally whenever they appear. For an integral domain $A$ of coefficients, we use the ring $A[x^{\pm 1/2}][[p]]$ and its field of fractions, as well as the ring
+\begin{equation}
+	\mathcal{R}_x^< \coloneq \Big\{ \sum_{n \in \Z} c_n x^n \;\Big|\; c_n \in A((p)), \; c_n \to 0 \textup{ $p$-adically as } n \to -\infty \Big\},
+\end{equation}
+in which every coefficient of a product is a $p$-adically convergent sum, and similarly $\mathcal{R}_x^>$ with $c_n \to 0$ as $n \to +\infty$. When $p$ is specialized to a complex number with $0 < |p| < 1$, elements of $\mathcal{R}_x^<$ and $\mathcal{R}_x^>$ which converge become Laurent expansions in the annuli $|p| < |x| < 1$ and $1 < |x| < |p|^{-1}$, respectively, see remark~\ref{rmk:specialization}.
 
 \begin{definition}
 \begin{enumerate}[label=(\roman*)]
@@ -43,23 +47,24 @@ where the isomorphism is induced by $\varphi \mapsto x = e^\varphi$. This is the
 		\begin{equation}
 			\theta(x^{-1}) = -\theta(x), \qquad \theta(px) = -p^{-1/2} x^{-1} \theta(x),
 		\end{equation}
-		its zeros are simple and located at $x \in p^\Z$, and it is normalized by $\theta(e^\varphi) = \varphi + O(\varphi^3)$.
-		\item In terms of the first Jacobi theta function $\theta_1(z;q) = -\I \sum_{n \in \Z} (-1)^n q^{(n+1/2)^2} e^{\I(2n+1)z}$ with $q = e^{\I\pi\tau}$, we have $\theta_1(\pi z;q) = \I p^{1/8} (p;p)_\infty \vartheta(e^{2\pi\I z})$. In particular, $\theta(e^{2\pi\I z})/(2\pi\I)$ is the odd Jacobi theta function of $z$ with periods $1$ and $\tau$ normalized to have derivative $1$ at $z = 0$.
+		it factorizes as $\theta(x) = x^{-1/2} (1-x) \, u(x)$ with $u(x)$ a unit of $\C[x^{\pm 1}][[p]]$, and it is normalized by $\theta(e^\varphi) = \varphi + O(\varphi^3)$.
+		\item By the Jacobi triple product identity, $(p;p)_\infty \vartheta(x) = \sum_{n \in \Z} (-1)^n p^{n(n-1)/2} x^{n-1/2}$, so that $\vartheta(x) \in x^{1/2} \C[x^{\pm 1}][[p]]$.
 		\item The logarithmic derivative is odd and quasi-periodic,
 		\begin{equation}
 			E_1(x^{-1}) = -E_1(x), \qquad E_1(px) = E_1(x) - 1,
 		\end{equation}
 		and $E_1(e^\varphi) = \varphi^{-1} + O(\varphi)$.
 		\item The Weierstraß $\wp$-function is elliptic: $\wp(px) = \wp(x)$, and it has a double pole at $x = 1$ with $\wp(e^\varphi) = \varphi^{-2} + O(\varphi^2)$.
-		\item In the limit $p \to 0$, we have
+		\item Modulo $p$, we have
 		\begin{equation}
-			\theta(x) \to x^{1/2} - x^{-1/2} = 2\sinh(\tfrac{\varphi}{2}), \qquad E_1(x) \to \frac{1}{2} \frac{x+1}{x-1} = \frac{1}{2} \coth(\tfrac{\varphi}{2}).
+			\theta(x) \equiv x^{1/2} - x^{-1/2}, \qquad E_1(x) \equiv \frac{1}{2} \frac{x+1}{x-1},
 		\end{equation}
+		which are formally $2\sinh(\tfrac{\varphi}{2})$ and $\tfrac{1}{2}\coth(\tfrac{\varphi}{2})$.
 	\end{enumerate}
 \end{lemma}
 
 \begin{remark}\label{rmk:oddRegularization}
-	Let $f$ be meromorphic near $x = 1$ with at most a simple pole there. A local coordinate $s(x)$ at $x = 1$ is called \emph{odd} if $s(x^{-1}) = -s(x)$, for example $s(x) = x^{1/2} - x^{-1/2}$, $s(x) = \theta(x)$, or $s(x) = \log x$. Any two odd coordinates satisfy $s_1 = c s_2 (1 + O(s_2^2))$ for a constant $c \neq 0$, so the constant term of the Laurent expansion of $f$ does not depend on the choice of odd coordinate. We call it the \emph{regular part} of $f$ at $x = 1$. Since $E_1$ is odd, its regular part at $x = 1$ vanishes, which is the convention $E_1(1) \coloneq 0$. For a coordinate which is not odd, such as $1 - x$, the constant term differs in general; for example, $\frac{1}{\log x} = -\frac{1}{1-x} + \frac{1}{2} + O(1-x)$.
+	Let $f$ be an element of the field of fractions of $A[x^{\pm 1/2}][[p]]$ with at most a simple pole at $x = 1$, i.e.\ such that $(1-x) f$ lies in the localization of $A[x^{\pm 1/2}][[p]]$ at the elements not divisible by $1-x$. Its Laurent expansion in a local coordinate $s$ at $x = 1$ is taken coefficientwise in $p$. A local coordinate $s(x)$ at $x = 1$ is called \emph{odd} if $s(x^{-1}) = -s(x)$, for example $s(x) = x^{1/2} - x^{-1/2}$, $s(x) = \theta(x)$, or $s(x) = \log x$. Any two odd coordinates satisfy $s_1 = c s_2 (1 + O(s_2^2))$ for a constant $c \neq 0$, so the constant term of the Laurent expansion of $f$ does not depend on the choice of odd coordinate. We call it the \emph{regular part} of $f$ at $x = 1$. Since $E_1$ is odd, its regular part at $x = 1$ vanishes, which is the convention $E_1(1) \coloneq 0$. For a coordinate which is not odd, such as $1 - x$, the constant term differs in general; for example, $\frac{1}{\log x} = -\frac{1}{1-x} + \frac{1}{2} + O(1-x)$.
 \end{remark}
 
 \begin{definition}
@@ -73,7 +78,7 @@ where the isomorphism is induced by $\varphi \mapsto x = e^\varphi$. This is the
 	\end{equation}
 \end{definition}
 
-The square roots in the definition of $\theta$ cancel in $\Phi(x,y)$, which is therefore a single-valued meromorphic function of $x,y \in \C^\times$. More generally, for monomials $a_1,\dots,a_n$ and $b_1,\dots,b_n$ in the variables, the quotient
+The square roots in the definition of $\theta$ cancel in $\Phi(x,y)$, which is therefore an element of the field of fractions of $\C[x^{\pm 1},y^{\pm 1}][[p]]$. More generally, for monomials $a_1,\dots,a_n$ and $b_1,\dots,b_n$ in the variables, the quotient
 \begin{equation}
 	\frac{\theta(a_1) \cdots \theta(a_n)}{\theta(b_1) \cdots \theta(b_n)}
 \end{equation}
@@ -88,10 +93,11 @@ is single-valued whenever $a_1 \cdots a_n = b_1 \cdots b_n$.
 			\Phi(px,y) = y^{-1} \Phi(x,y).
 		\end{equation}
 		\item $\Phi(e^\varphi,y) = \frac{1}{\varphi} + E_1(y) + O(\varphi)$.
-		\item In the annulus $|p| < |x| < 1$, it is given by the \emph{Kronecker series}
+		\item In the ring $\mathcal{R}_x^<$ with coefficients $A = \C[y^{\pm 1}, (1-y)^{-1}]$, it is given by the \emph{Kronecker series}
 		\begin{equation}\label{eq:kroneckerSeries}
-			\Phi(x,y) = -\sum_{n \in \Z} \frac{x^n}{1 - y p^n}, \qquad y \notin p^\Z.
+			\Phi(x,y) = -\sum_{n \in \Z} \frac{x^n}{1 - y p^n},
 		\end{equation}
+		where $(1-yp^n)^{-1}$ is expanded in $A[[p]]$ for $n > 0$ and $(1-yp^n)^{-1} = -y^{-1}p^{-n}(1-y^{-1}p^{-n})^{-1}$ in $p^{-n} A[[p]]$ for $n < 0$.
 		\item $\Phi(x,y)$ satisfies the \emph{Fay identity}:
 		\begin{equation}
 			\Phi(x,a) \Phi(y,b) = \Phi(x,ab^{-1}) \Phi(xy,b) + \Phi(y,a^{-1}b) \Phi(xy,a),
@@ -100,13 +106,15 @@ is single-valued whenever $a_1 \cdots a_n = b_1 \cdots b_n$.
 		\begin{equation}
 			\Phi(x,a) \Phi(x,b) = \Phi(x,ab)(E_1(x) + E_1(a) + E_1(b) - E_1(xab)).
 		\end{equation}
-		\item In the limit $p \to 0$, we have
+		\item Modulo $p$, we have
 		\begin{equation}
-			\Phi(x,y) \to \frac{1}{2} \Big( \frac{x+1}{x-1} + \frac{y+1}{y-1} \Big).
+			\Phi(x,y) \equiv \frac{1}{2} \Big( \frac{x+1}{x-1} + \frac{y+1}{y-1} \Big).
 		\end{equation}
 	\end{enumerate}
 \end{lemma}
 
-\begin{remark}
-	For particles moving on a circle, the physical positions $x_i \in \R/\Z$ correspond to purely imaginary additive coordinates $\varphi_i = 2\pi\I x_i$. Hence the elliptic models with real positions and real time correspond to imaginary $\varphi$ and imaginary time in the conventions used here, and their trigonometric degenerations $p \to 0$ are the trigonometric models, whereas real $\varphi$ gives the hyperbolic models. This is the only place where the factor $2\pi\I$ enters.
+\begin{remark}\label{rmk:specialization}
+	All statements of this appendix are identities of formal power series in $p$ whose coefficients are Laurent polynomials or rational functions. When $p = e^{2\pi\I\tau}$ is specialized to a complex number with $\operatorname{Im} \tau > 0$, i.e.\ $0 < |p| < 1$, all these series converge, the Tate curve becomes the complex elliptic curve $\C^\times/p^\Z \cong \C/(2\pi\I\Z + 2\pi\I\tau\Z)$, and $\theta$, $E_1$, $\Phi$ and $\wp$ become meromorphic functions. In terms of the first Jacobi theta function $\theta_1(z;q) = -\I \sum_{n \in \Z} (-1)^n q^{(n+1/2)^2} e^{\I(2n+1)z}$ with $q = e^{\I\pi\tau}$, we then have $\theta_1(\pi z;q) = \I p^{1/8} (p;p)_\infty \vartheta(e^{2\pi\I z})$, so that $\theta(e^{2\pi\I z})/(2\pi\I)$ is the odd Jacobi theta function with periods $1$ and $\tau$ normalized to have derivative $1$ at $z = 0$, and the zeros of $\theta$ are simple and located at $x \in p^\Z$. Conversely, an identity between such formal series holds as soon as it holds for all complex $p$ in a neighbourhood of $0$, by the uniqueness of power series coefficients. Hence the classical analytic proofs of the identities of this appendix, for instance of the Fay identity via ellipticity and the comparison of poles, also prove the corresponding formal identities.
+
+	For particles moving on a circle, the physical positions $x_i \in \R/\Z$ correspond to purely imaginary additive coordinates $\varphi_i = 2\pi\I x_i$. Hence the elliptic models with real positions and real time correspond to imaginary $\varphi$ and imaginary time in the conventions used here, and their trigonometric degenerations $p = 0$ are the trigonometric models, whereas real $\varphi$ gives the hyperbolic models.
 \end{remark}
