@@ -12,7 +12,7 @@ Throughout this thesis, the \emph{nome} $p$ is a formal variable, and elliptic f
 \end{equation}
 Concretely, we consider elliptic functions as elements of the ring $\C((z))\llbracket p \rrbracket$ and adjoin square roots of $z$ or $p$ whenever needed. We will often use the annulus
 \begin{equation}
-    A \coloneq \{ z \in \C^\times \mid |p| < |z| < |1| \}
+    A \coloneq \{ z \in \C^\times \mid |p| < |z| < 1 \}
 \end{equation}
 as the fundamental domain of $E_p$ on the cover $\C^\times$. Functions on the annulus are expanded as elements of the ring $\C\llbracket z,p/z \rrbracket$. We do not discuss issues of convergence in this thesis.
 
@@ -38,9 +38,8 @@ We make use of the following elements of $\C((z^{1/2}))\llbracket p \rrbracket$:
 	with $\frac{u'(z)}{u(z)} = O(p)$. We set $E_1(1) \coloneq 0$ matching the regular part.
 	\item The \emph{additive odd theta function} is defined by
 	\begin{equation}\label{eq:additiveTheta}
-		\vartheta(z) \coloneq \theta(e^z) \in \C\llbracket z \rrbracket \llbracket p \rrbracket,
+		\vartheta(z) \coloneq \theta(e^z) \in \C\llbracket z \rrbracket \llbracket p \rrbracket.
 	\end{equation}
-	where the substitution $z \mapsto e^z$ is well-defined because the coefficients of $\theta(z)$ in $p$ are Laurent polynomials in $z^{1/2}$. It is odd, $\vartheta(z) \equiv 2\sinh(\frac{z}{2})$ modulo $p$, and its logarithmic derivative is $\frac{\vartheta'(z)}{\vartheta(z)} = E_1(e^z)$.
 \end{enumerate}
 \end{definition}
 
@@ -98,7 +97,7 @@ We make use of the following elements of $\C((z^{1/2}))\llbracket p \rrbracket$:
 		\end{equation}
 		\item Modulo $p$, we have
 		\begin{equation}
-			\Phi(z,w) \equiv \frac{1}{2} \Big( \frac{z+1}{z-1} + \frac{w+1}{w-1} \Big).
+			\Phi(z,w) \equiv \frac{1}{2} \bigg( \frac{z+1}{z-1} + \frac{w+1}{w-1} \bigg).
 		\end{equation}
 		\item On the annulus $A$, $\Phi(z,w)$ has the Laurent expansion
 		\begin{equation}\label{eq:kroneckerSeries}
