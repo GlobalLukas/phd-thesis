@@ -903,11 +903,7 @@ Throughout this section, we use the multiplicative notation of appendix~\ref{app
 \begin{equation}
     f(p^k z) \coloneq \sum_{n \in \Z} p^{kn} f_n z^n, \qquad \oint \frac{dz}{2\pi\I z} \, f(z) \coloneq f_0, \qquad \delta(z/w) \coloneq \sum_{n \in \Z} z^n w^{-n},
 \end{equation}
-so that $\oint \frac{dw}{2\pi\I w} \, \delta(z/w) f(w) = f(z)$. Derivatives are expressed through the Euler operator $z \partial_z$, which is the derivative with respect to the additive coordinate $\log z$. The rational function $\frac{1}{2} \frac{z+1}{z-1}$, which is $\frac{1}{2}\coth(\frac{1}{2}\log z)$, has the expansions
-\begin{equation}
-    \frac{1}{2} \frac{z+1}{z-1} = \frac{1}{2} + \sum_{n \geq 1} z^{-n} \quad \textup{in } \C((z^{-1})), \qquad \frac{1}{2} \frac{z+1}{z-1} = -\frac{1}{2} - \sum_{n \geq 1} z^{n} \quad \textup{in } \C((z)),
-\end{equation}
-and its principal value is the average $\operatorname{p.v.} \frac{1}{2} \frac{z+1}{z-1} \coloneq \frac{1}{2} \sum_{n \geq 1} (z^{-n} - z^n)$. The loop group $L\mathrm{GL}_N \coloneq \mathrm{GL}_N(\C[z^{\pm 1}])$ is the group of polynomial loops, and the matrix-valued generating series $A(z)$, $B(z)$, $a(z)$, $c(z)$ introduced below are polynomial loops as well, so that the Poisson brackets of their Laurent modes are well-defined. The solutions of the momentum map equation constructed below are formal series whose coefficients are determined mode by mode. As in appendix~\ref{app:ellipticFuncs}, we do not discuss convergence or the completions in which products of such series are formed.
+so that $\oint \frac{dw}{2\pi\I w} \, \delta(z/w) f(w) = f(z)$. Derivatives are expressed through the Euler operator $z \partial_z$, which is the derivative with respect to the additive coordinate $\log z$. The principal value of the rational function $\frac{1}{2} \frac{z+1}{z-1}$, which is $\frac{1}{2}\coth(\frac{1}{2}\log z)$, is the average $\operatorname{p.v.} \frac{1}{2} \frac{z+1}{z-1} \coloneq \frac{1}{2} \sum_{n \geq 1} (z^{-n} - z^n)$ of its expansions in $\C((z^{-1}))$ and $\C((z))$. The loop group $L\mathrm{GL}_N \coloneq \mathrm{GL}_N(\C[z^{\pm 1}])$ is the group of polynomial loops, and the matrix-valued generating series $A(z)$, $B(z)$, $a(z)$, $c(z)$ introduced below are polynomial loops as well, so that the Poisson brackets of their Laurent modes are well-defined. The solutions of the momentum map equation constructed below are formal series whose coefficients are determined mode by mode. As in appendix~\ref{app:ellipticFuncs}, we do not discuss convergence or the completions in which products of such series are formed.
 
 \subsubsection{Affine Heisenberg double}
 
@@ -1297,7 +1293,7 @@ where $\mathfrak{r}(z, w) \coloneq T_1^{-1}(z) T_2^{-1}(w) r(z/w) T_1(z) T_2(w)$
 
 \subsubsection{$\mathbf{L}(z)$--$\mathbf{L}(w)$ bracket}
 
-Once the brackets of $T(z)$ with $A(w)$, $B(w)$ and $T(w)$ are known, the derivation of the remaining brackets is a matter of an algebraic computation. For $z \neq w$, the brackets~\eqref{eq:affineHD} of $B$ with $B$ and~\eqref{eq:TB_bracket} of $T$ with $B$ have the same form as the corresponding brackets of the generator $B$ of \cite{arutyunov_elliptic_2026-1}, which differs from ours by the change of generators described below~\eqref{eq:affineHD}, so that the computation carried out there applies. Denoting by $t_i(u)$ the diagonal entries of $t(u)$ and using the convention $\Phi(z,1) \coloneq E_1(z)$, it yields the following bracket of the invariant $\mathbf{L}$-operators:
+Once the brackets of $T(z)$ with $A(w)$, $B(w)$ and $T(w)$ are known, the derivation of the remaining brackets is a matter of an algebraic computation. For $z \neq w$, the brackets~\eqref{eq:affineHD} of $B$ with $B$ and~\eqref{eq:TB_bracket} of $T$ with $B$ have the same form as the corresponding brackets of the generator $B$ of \cite{arutyunov_elliptic_2026-1}, which differs from ours by the change of generators described below~\eqref{eq:affineHD}, so that the computation carried out there applies. Denoting by $t_i(u)$ the diagonal entries of $t(u)$, it yields the following bracket of the invariant $\mathbf{L}$-operators:
 \begin{equation}
 \label{eq:LL_bracket_with_index_arbitraryxz}
 \begin{split}
@@ -1332,10 +1328,10 @@ with the $r$-matrices
         r^\textup{ell}(z, w) \coloneq{}& {-E_1(z/w)} + \sum_{i,j=1}^N E_1(Q_i/Q_j) e_{ii} \otimes e_{jj} + \sum_{i,j=1}^N \Phi(z/w, Q_i/Q_j) e_{ij} \otimes e_{ji} \\
         &- \sum_{i,j=1}^N \Phi(z, Q_i/Q_j) e_{ij} \otimes e_{jj} + \sum_{i,j=1}^N \Phi(w, Q_i/Q_j) e_{jj} \otimes e_{ij}, \\
         \bar r^\textup{ell}(z) \coloneq{}& \sum_{i,j=1}^N E_1(Q_i/Q_j) e_{ii} \otimes e_{jj} - \sum_{i,j=1}^N \Phi(z, Q_i/Q_j) e_{ij} \otimes e_{jj}, \\
-        \underline r^\textup{ell}(z) \coloneq{}& \sum_{i \neq j} \big( (E_1(Q_j/Q_i)-E_1(z)) e_{ii} \otimes e_{jj} + \Phi(z, Q_i/Q_j) e_{ij} \otimes e_{ji} \big),
+        \underline r^\textup{ell}(z) \coloneq{}& \sum_{i \neq j} \big( (E_1(Q_j/Q_i)-E_1(z)) e_{ii} \otimes e_{jj} + \Phi(z, Q_i/Q_j) e_{ij} \otimes e_{ji} \big).
     \end{aligned}
 \end{equation}
-where $\Phi(z, 1) \coloneq E_1(z)$ and $E_1(1) \coloneq 0$. These are the classical limits of the $R$-matrices of section~\ref{sec:ellLOpAlg}, $R^{00}(z, w;q) = 1 + \hbar r^\textup{ell}(z, w) + O(\hbar^2)$, $\bar R^{00}(z;q) = 1 + \hbar \bar r^\textup{ell}(z) + O(\hbar^2)$ and $\underline R^{00}(z;q) = 1 + \hbar \underline r^\textup{ell}(z) + O(\hbar^2)$ for $q = e^\hbar$, with $Q_i^0 = Q_i$, so that \eqref{eq:Poiss_bracket_inv_L_magic_limit} is the classical limit of \eqref{eq:ellTotalAlg}.
+These are the classical limits of the $R$-matrices of section~\ref{sec:ellLOpAlg}, $R^{00}(z, w;q) = 1 + \hbar r^\textup{ell}(z, w) + O(\hbar^2)$, $\bar R^{00}(z;q) = 1 + \hbar \bar r^\textup{ell}(z) + O(\hbar^2)$ and $\underline R^{00}(z;q) = 1 + \hbar \underline r^\textup{ell}(z) + O(\hbar^2)$ for $q = e^\hbar$, with $Q_i^0 = Q_i$, so that \eqref{eq:Poiss_bracket_inv_L_magic_limit} is the classical limit of \eqref{eq:ellTotalAlg}.
 
 The quadratic Poisson algebra~\eqref{eq:Poiss_bracket_inv_L_magic_limit} implies that the spectral invariants of the Lax operator are in involution. 
 Indeed, the $r$-matrices satisfy
@@ -1565,7 +1561,7 @@ These are elements of the (completed) reduced algebra, because the inhomogeneiti
                 &\qquad = -\frac{1}{2} \big( \delta'(z/\Delta) \delta(w/\Delta) - \delta(z/\Delta) \delta'(w/\Delta) \big),
             \end{aligned}
         \end{equation}
-        coefficientwise in $z$ and $w$, where $\operatorname{p.v.} \frac{1}{2} \frac{z+1}{z-1} = \frac{1}{2} \sum_{n \geq 1} (z^{-n}-z^n)$ and $\delta'(z/\Delta) \coloneq z\partial_z \delta(z/\Delta) = \sum_{n \in \Z} n z^n \Delta^{-n}$.
+        coefficientwise in $z$ and $w$, where $\delta'(z/\Delta) \coloneq z\partial_z \delta(z/\Delta) = \sum_{n \in \Z} n z^n \Delta^{-n}$.
     \end{enumerate}
 \end{lemma}
 
@@ -1625,7 +1621,7 @@ Applying $\pi = \operatorname{ev}_1 \circ \pi_s$, the localized brackets for the
 &-\delta^{\alpha\beta} \mathbf{L}_{ij}(\Delta^\alpha) +\delta^{\beta0} \mathbf{L}_{ij}(\Delta^0) \mathbf{a}_i^\alpha,
 \end{split}
 \end{equation}
-where, with the convention $\Phi(1, w) \coloneq E_1(w)$,
+where
 \begin{equation}
     \mathbf{L}_{ij}(\Delta^\alpha) = \sum_{\mu \neq \alpha} \Phi(\Delta^\alpha/\Delta^\mu, t^{-1} Q_i/Q_j) \mathbf{a}_i^\mu \mathbf{c}_j^\mu + E_1(t^{-1} Q_i/Q_j) \mathbf{a}_i^\alpha \mathbf{c}_j^\alpha
 \end{equation}
