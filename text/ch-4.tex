@@ -1336,9 +1336,9 @@ for $\alpha = 0,\dots,\ell-1$. Note again that $a^0 = e$. We further write $f_{i
 \end{lemma}
 
 \begin{theorem}
-    Let $L^{\textup{tot}+,>}(z)$ and $L^{\textup{tot}+,<}(z)$ denote the formal Laurent series obtained from lemma~\ref{lemma:ellLOp} by replacing $\Phi$ with its Kronecker series $\Phi^>$ and $\Phi^<$ of~\eqref{eq:kroneckerSeries}, respectively. The time evolution under the Hamiltonian
+    Regard $L^{\textup{tot}+}(z)$ as the formal Laurent series obtained from lemma~\ref{lemma:ellLOp} by replacing $\Phi$ with its Kronecker series~\eqref{eq:kroneckerSeries}. The time evolution under the Hamiltonian
     \begin{equation}\label{eq:ellHam}
-        H \coloneq \oint \frac{dz}{2\pi\I z} \Tr \big( L^{\textup{tot}+,>}(z) - L^{\textup{tot}+,<}(z) \big) = \sum_{i=1}^N \sum_{\alpha \in \Z_\ell} f_{ii}^\alpha
+        H \coloneq \oint \frac{dz}{2\pi\I z} \Tr \big( t^{-1} L^{\textup{tot}+}(pz) - L^{\textup{tot}+}(z) \big) = \sum_{i=1}^N \sum_{\alpha \in \Z_\ell} f_{ii}^\alpha
     \end{equation}
     reproduces the equations of motion
     \begin{equation}\label{eq:ellEoms}

@@ -89,17 +89,17 @@ is free of square roots whenever $a_1 \cdots a_n = b_1 \cdots b_n$.
 			\Phi(pz,w) = w^{-1} \Phi(z,w).
 		\end{equation}
 		\item $\Phi(e^\varphi,w) = \frac{1}{\varphi} + E_1(w) + O(\varphi)$.
-		\item As a function of $z$, it has the two Laurent expansions, called \emph{Kronecker series},
+		\item As a function of $z$, it has the Laurent expansion
 		\begin{equation}\label{eq:kroneckerSeries}
-			\Phi^<(z,w) \coloneq -\sum_{n \in \Z} \frac{z^n}{1 - w p^n}, \qquad \Phi^>(z,w) \coloneq \sum_{n \in \Z} \frac{z^n}{1 - w^{-1} p^{-n}},
+			\Phi(z,w) = -\sum_{n \in \Z} \frac{z^n}{1 - w p^n},
 		\end{equation}
-		where each coefficient is expanded as a formal Laurent series in $p$. They are related by
+		called the \emph{Kronecker series}, where each coefficient is expanded as a formal Laurent series in $p$. Whenever $\Phi$ appears in a formal Laurent series in a spectral parameter, it stands for its Kronecker series. Since the rescaling $z \mapsto pz$ moves the expansion across the pole at $z = 1$, the quasi-periodicity (ii) holds for the Kronecker series only up to a formal delta function:
 		\begin{equation}\label{eq:kroneckerDelta}
-			\Phi^>(z,w) - \Phi^<(z,w) = \delta(z), \qquad \Phi^>(p^{-1}z,w) = w \Phi^<(z,w),
+			w \Phi(pz,w) - \Phi(z,w) = \delta(z), \qquad \delta(z) \coloneq \sum_{n \in \Z} z^n.
 		\end{equation}
-		where $\delta(z) \coloneq \sum_{n \in \Z} z^n$ is the formal delta function. In particular, the formal contour integral
+		In particular, the formal contour integral
 		\begin{equation}
-			\oint \frac{dz}{2\pi\I z} \big( \Phi^>(z/\Delta,w) - \Phi^<(z/\Delta,w) \big) = 1
+			\oint \frac{dz}{2\pi\I z} \big( w \Phi(pz/\Delta,w) - \Phi(z/\Delta,w) \big) = 1
 		\end{equation}
 		replaces the residue of $\Phi(z/\Delta,w) \frac{dz}{z}$ at its pole $z = \Delta$, where $\oint \frac{dz}{2\pi\I z} f(z)$ denotes the constant term of a formal Laurent series $f(z)$.
 		\item $\Phi(z,w)$ satisfies the \emph{Fay identity}:
@@ -118,7 +118,7 @@ is free of square roots whenever $a_1 \cdots a_n = b_1 \cdots b_n$.
 \end{lemma}
 
 \begin{remark}\label{rmk:specialization}
-	All statements of this appendix are identities of formal power series in $p$ whose coefficients are Laurent polynomials or rational functions. When $p = e^{2\pi\I\tau}$ is specialized to a complex number with $\operatorname{Im} \tau > 0$, i.e.\ $0 < |p| < 1$, all these series converge, the Tate curve becomes the complex elliptic curve $\C^\times/p^\Z \cong \C/(2\pi\I\Z + 2\pi\I\tau\Z)$, the functions $\theta$, $E_1$, $\Phi$ and $\wp$ become meromorphic, and the Kronecker series $\Phi^<(z,w)$ and $\Phi^>(z,w)$ become the Laurent expansions of $\Phi(z,w)$ in the annuli $|p| < |z| < 1$ and $1 < |z| < |p|^{-1}$, respectively. In terms of the first Jacobi theta function $\theta_1(\zeta;q) = -\I \sum_{n \in \Z} (-1)^n q^{(n+1/2)^2} e^{\I(2n+1)\zeta}$ of an additive complex variable $\zeta$ with $q = e^{\I\pi\tau}$, we then have $\theta_1(\pi\zeta;q) = \I p^{1/8} (p;p)_\infty \vartheta(e^{2\pi\I \zeta})$, so that $\theta(e^{2\pi\I \zeta})/(2\pi\I)$ is the odd Jacobi theta function with periods $1$ and $\tau$ normalized to have derivative $1$ at $\zeta = 0$, and the zeros of $\theta$ are simple and located at $z \in p^\Z$. Conversely, an identity between such formal series holds as soon as it holds for all complex $p$ in a neighbourhood of $0$, by the uniqueness of power series coefficients. Hence the classical analytic proofs of the identities of this appendix, for instance of the Fay identity via ellipticity and the comparison of poles, also prove the corresponding formal identities.
+	All statements of this appendix are identities of formal power series in $p$ whose coefficients are Laurent polynomials or rational functions. When $p = e^{2\pi\I\tau}$ is specialized to a complex number with $\operatorname{Im} \tau > 0$, i.e.\ $0 < |p| < 1$, all these series converge, the Tate curve becomes the complex elliptic curve $\C^\times/p^\Z \cong \C/(2\pi\I\Z + 2\pi\I\tau\Z)$, the functions $\theta$, $E_1$, $\Phi$ and $\wp$ become meromorphic, and the Kronecker series becomes the Laurent expansion of $\Phi(z,w)$ in the annulus $|p| < |z| < 1$. In terms of the first Jacobi theta function $\theta_1(\zeta;q) = -\I \sum_{n \in \Z} (-1)^n q^{(n+1/2)^2} e^{\I(2n+1)\zeta}$ of an additive complex variable $\zeta$ with $q = e^{\I\pi\tau}$, we then have $\theta_1(\pi\zeta;q) = \I p^{1/8} (p;p)_\infty \vartheta(e^{2\pi\I \zeta})$, so that $\theta(e^{2\pi\I \zeta})/(2\pi\I)$ is the odd Jacobi theta function with periods $1$ and $\tau$ normalized to have derivative $1$ at $\zeta = 0$, and the zeros of $\theta$ are simple and located at $z \in p^\Z$. Conversely, an identity between such formal series holds as soon as it holds for all complex $p$ in a neighbourhood of $0$, by the uniqueness of power series coefficients. Hence the classical analytic proofs of the identities of this appendix, for instance of the Fay identity via ellipticity and the comparison of poles, also prove the corresponding formal identities.
 
 	For particles moving on a circle, the physical positions $x_i \in \R/\Z$ correspond to purely imaginary additive coordinates $\varphi_i = 2\pi\I x_i$. Hence the elliptic models with real positions and real time correspond to imaginary $\varphi$ and imaginary time in the conventions used here, and their trigonometric degenerations $p = 0$ are the trigonometric models, whereas real $\varphi$ gives the hyperbolic models.
 \end{remark}

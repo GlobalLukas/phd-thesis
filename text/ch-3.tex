@@ -907,7 +907,7 @@ so that $\oint \frac{dw}{2\pi\I w} \, \delta(z/w) f(w) = f(z)$. Derivatives are 
 \begin{equation}
     \frac{1}{2} \frac{z+1}{z-1} = \frac{1}{2} + \sum_{n \geq 1} z^{-n} \quad \textup{in } \C((z^{-1})), \qquad \frac{1}{2} \frac{z+1}{z-1} = -\frac{1}{2} - \sum_{n \geq 1} z^{n} \quad \textup{in } \C((z)),
 \end{equation}
-and its principal value is the average $\operatorname{p.v.} \frac{1}{2} \frac{z+1}{z-1} \coloneq \frac{1}{2} \sum_{n \geq 1} (z^{-n} - z^n)$. More generally, for an expression $f(z)$ built from Kronecker elliptic functions, we denote by $f^>(z)$ and $f^<(z)$ the formal Laurent series obtained by replacing each $\Phi$ by its Kronecker series $\Phi^>$ and $\Phi^<$ of~\eqref{eq:kroneckerSeries}, respectively. The loop group $L\mathrm{GL}_N \coloneq \mathrm{GL}_N(\C[z^{\pm 1}])$ is the group of polynomial loops, and the matrix-valued generating series $A(z)$, $B(z)$, $a(z)$, $c(z)$ introduced below are polynomial loops as well, so that the Poisson brackets of their Laurent modes are well-defined. The solutions of the momentum map equation constructed below are formal series whose coefficients are determined mode by mode. As in appendix~\ref{app:ellipticFuncs}, we do not discuss convergence or the completions in which products of such series are formed.
+and its principal value is the average $\operatorname{p.v.} \frac{1}{2} \frac{z+1}{z-1} \coloneq \frac{1}{2} \sum_{n \geq 1} (z^{-n} - z^n)$. For a rational function $f(z)$, we denote by $f^>(z)$ and $f^<(z)$ its expansions in $\C((z^{-1}))$ and $\C((z))$, respectively. When the Kronecker function $\Phi(z,w)$ enters a formal Laurent series in a spectral parameter $z$, it stands for its Kronecker series~\eqref{eq:kroneckerSeries}. The loop group $L\mathrm{GL}_N \coloneq \mathrm{GL}_N(\C[z^{\pm 1}])$ is the group of polynomial loops, and the matrix-valued generating series $A(z)$, $B(z)$, $a(z)$, $c(z)$ introduced below are polynomial loops as well, so that the Poisson brackets of their Laurent modes are well-defined. The solutions of the momentum map equation constructed below are formal series whose coefficients are determined mode by mode. As in appendix~\ref{app:ellipticFuncs}, we do not discuss convergence or the completions in which products of such series are formed.
 
 \subsubsection{Affine Heisenberg double}
 
@@ -1113,26 +1113,30 @@ t(u) \mapsto h[T]^{-1} t(u).
 Therefore, the $\mathbf{L}$-operator
 \begin{equation}
     \label{eq:full_inv_L}
-    \mathbf{L}(u,z) \coloneq t^{-1} t^{-1}(u) L(z) t(u) \,,
+    \mathbf{L}(u,z) \coloneq t^{-1}(u) Q^{-1} L(p^{-1}z) Q \, t(u) \,,
 \end{equation}
-is an invariant under the Poisson action. In terms of the invariant~\eqref{eq:full_inv_L}, the momentum map equation becomes
+is an invariant under the Poisson action. It is the gauge-fixed form of
+\begin{equation}
+    \tilde B(z) \coloneq A^{-1}(p^{-1}z) B(p^{-1}z) A(p^{-1}z) = T(z) Q^{-1} L(p^{-1}z) Q T^{-1}(z),
+\end{equation}
+in terms of which the momentum map equation~\eqref{eq:mom_map1eq} reads $B(z) = t \big(1 + a(z) c(z)\big) \tilde B(z)$. Since $Q$ and $t(u)$ are diagonal, $t^{-1}(u) L(z) t(u) = Q \mathbf{L}(u,pz) Q^{-1}$, and in terms of the invariant~\eqref{eq:full_inv_L} the momentum map equation becomes
 \begin{equation}\label{eq:D_mathcalL_parameterization2}
-    \mathbf{L}(u,z) - t Q^{-1} \mathbf{L}(u,p^{-1}z) Q = t^{-1}(u) T^{-1}(z) a(z) c(z) T(z) Q^{-1} L(p^{-1}z) Q t(u).
+    t^{-1} Q \mathbf{L}(u,pz) Q^{-1} - \mathbf{L}(u,z) = t^{-1}(u) T^{-1}(z) a(z) c(z) T(z) t(u) \mathbf{L}(u,z).
 \end{equation}
 We now define the invariant spin variables by
 \begin{align}
     \label{eq:a_inv_spin}
     \mathbf{a}(u,z) &\coloneq t^{-1}(u) T^{-1}(z) a(z) \\
     \label{eq:b_inv_spin}
-    \mathbf{c}(u,z) &\coloneq c(z) T(z) Q^{-1} L(p^{-1}z) Q t(u).
+    \mathbf{c}(u,z) &\coloneq c(z) T(z) t(u) \mathbf{L}(u,z) = c(z) T(z) Q^{-1} L(p^{-1}z) Q t(u).
 \end{align}
 Note that this implies $\mathbf{a}_i^0(u,u) = 1$. Plugging these definitions into the momentum map equation~\eqref{eq:D_mathcalL_parameterization2}, we obtain
 \begin{equation}
-    \mathbf{L}(u,z) - t Q^{-1} \mathbf{L}(u,p^{-1}z) Q = \mathbf{a}(u,z) \mathbf{c}(u,z)
+    t^{-1} Q \mathbf{L}(u,pz) Q^{-1} - \mathbf{L}(u,z) = \mathbf{a}(u,z) \mathbf{c}(u,z).
 \end{equation}
 In components, the momentum map equation reads
 \begin{equation}\label{eq:mom_map_constr_L_comp}
-    \mathbf{L}_{ij}(u,z) - \frac{t Q_j}{Q_i} \mathbf{L}_{ij}(u, p^{-1}z) = f_{ij}(u,z),
+    t^{-1} \frac{Q_i}{Q_j} \mathbf{L}_{ij}(u, pz) - \mathbf{L}_{ij}(u,z) = f_{ij}(u,z),
 \end{equation}
 where we have introduced
 \begin{equation}
@@ -1140,15 +1144,14 @@ where we have introduced
 \end{equation}
 To solve the momentum map equation~\eqref{eq:mom_map_constr_L_comp}, we expand $\mathbf{L}_{ij}(u,z) = \sum_{n \in \Z} \mathbf{L}_{ij,n}(u) z^n$ and $f_{ij}(u,z) = \sum_{n \in \Z} f_{ij,n}(u) z^n$ in Laurent modes, for which it becomes
 \begin{equation}
-    \big( 1 - t p^{-n} Q_j/Q_i \big) \mathbf{L}_{ij,n}(u) = f_{ij,n}(u), \qquad n \in \Z.
+    -\big( 1 - t^{-1} p^{n} Q_i/Q_j \big) \mathbf{L}_{ij,n}(u) = f_{ij,n}(u), \qquad n \in \Z.
 \end{equation}
-After localizing at $1 - t Q_j/Q_i$, all prefactors are invertible, since $1 - t p^{-n} Q_j/Q_i$ is invertible as a formal Laurent series in $p$ for $n \neq 0$, and the solution is unique. The resulting Green's function is the Kronecker series $\Phi^>$ of~\eqref{eq:kroneckerSeries},
+After localizing at $1 - t^{-1} Q_i/Q_j$, all prefactors are invertible, since $1 - t^{-1} p^{n} Q_i/Q_j$ is invertible as a formal Laurent series in $p$ for $n \neq 0$, and the solution is unique. The resulting Green's function is the Kronecker series~\eqref{eq:kroneckerSeries} of the Kronecker elliptic function $\Phi(z, t^{-1} Q_i/Q_j)$ of~\eqref{eq:kronecker},
 \begin{equation}\label{eq:eq_for_Green_fun}
-    \Phi^>(z, t^{-1} Q_i/Q_j) = \sum_{n \in \Z} \frac{z^n}{1 - t p^{-n} Q_j/Q_i}.
-\end{equation}
-It is one of the two Laurent expansions of the Kronecker elliptic function $\Phi(z, t^{-1} Q_i/Q_j)$ of~\eqref{eq:kronecker}. The unique solution to the momentum map equation is thus
+    \Phi(z, t^{-1} Q_i/Q_j) = -\sum_{n \in \Z} \frac{z^n}{1 - t^{-1} p^{n} Q_i/Q_j}.
+\end{equation} The unique solution to the momentum map equation is thus
 \begin{equation}\label{eq:Loperator_general_sol}
-    \mathbf{L}_{ij}(u,z) = \oint \frac{dw}{2\pi\I w} \, \Phi^>(z/w, t^{-1} Q_i/Q_j) f_{ij}(u, w),
+    \mathbf{L}_{ij}(u,z) = \oint \frac{dw}{2\pi\I w} \, \Phi(z/w, t^{-1} Q_i/Q_j) f_{ij}(u, w),
 \end{equation}
 where the integral extracts the constant term in $w$.
 In the case where we evaluate the first argument of the invariant functions at a common point $u=\Delta^0$, we abbreviate the invariants as follows
@@ -1158,7 +1161,7 @@ In the case where we evaluate the first argument of the invariant functions at a
 \end{equation}
 which then satisfy
 \begin{equation}\label{eq:Loperator_general_sol2}
-\mathbf{L}_{ij}(z) = \oint \frac{dw}{2\pi\I w} \, \Phi^>(z/w, t^{-1} Q_i/Q_j) f_{ij}(w).
+\mathbf{L}_{ij}(z) = \oint \frac{dw}{2\pi\I w} \, \Phi(z/w, t^{-1} Q_i/Q_j) f_{ij}(w).
 \end{equation}
 
 \subsubsection{Finite dimensional representations for the oscillator algebra} \label{sec:finite_dim_osc_alg}
@@ -1249,7 +1252,11 @@ where $\mathfrak{r}(z, w) \coloneq T_1^{-1}(z) T_2^{-1}(w) r(z/w) T_1(z) T_2(w)$
 
 \subsubsection{$\mathbf{L}(z)$--$\mathbf{L}(w)$ bracket}
 
-Once the TT and TB brackets are known, the derivation of the remaining brackets is a matter of an algebraic computation. We find the following bracket between invariant $\mathbf{L}$ operators:
+Once the TT and TB brackets are known, the derivation of the remaining brackets is a matter of an algebraic computation. For arbitrary loop parameters, the bracket takes its simplest form for the unshifted invariant
+\begin{equation}
+    t^{-1} t^{-1}(u) L(z) t(u) = t^{-1} Q \mathbf{L}(u,pz) Q^{-1},
+\end{equation}
+whose entries are $t^{-1} (Q_i/Q_j) \mathbf{L}_{ij}(u,pz)$. In the following equation only, we abbreviate these entries by $\mathbf{L}_{ij}(u,z)$, and we find the bracket
 \begin{equation}
 \label{eq:LL_bracket_with_index_arbitraryxz}
 \begin{split}
@@ -1262,7 +1269,7 @@ Once the TT and TB brackets are known, the derivation of the remaining brackets 
 &\scriptstyle{- \mathbf{L}_{kj}(u,z) \mathbf{L}_{kl}(v,w)  t_i^{-1}(u) t_k^{-1}(v) \Phi(z/v, Q_i/Q_k) t_i(v) t_k(u)   +\mathbf{L}_{lj}(u,z) \mathbf{L}_{kl}(v,w) t_i^{-1}(u) t_l^{-1}(v) \Phi(z/v, Q_i/Q_l) t_i(v) t_l(u)  }\,.
   \end{split}
 \end{equation}
-We notice that for arbitrary values of the loop parameters $u$, $z$, $v$ and $w$, the bracket above does not close on the $\mathbf{L}$ operators. Rather, the right-hand-side includes the elements $t_i$. To remove these elements, we need to take the limit in which $u$ and $v$ are evaluated at coincident points $u=v=\Delta^0$. Even though multiple terms of the right-hand-side of the expression above are singular for $u=v$, it turns out that all singularities cancel each other and the final expression is finite. Remarkably, also derivative terms arising from taking the limit $u \to \Delta^0$ and $v \to \Delta^0$ cancel each other, leading to a formula written entirely in terms of $\mathbf{L}$ operators. In terms of the $\mathbf{L}$-operator~\eqref{eq:Loperator_specific_sol}, it reads
+We notice that for arbitrary values of the loop parameters $u$, $z$, $v$ and $w$, the bracket above does not close on the $\mathbf{L}$ operators. Rather, the right-hand-side includes the elements $t_i$. To remove these elements, we need to take the limit in which $u$ and $v$ are evaluated at coincident points $u=v=\Delta^0$. Even though multiple terms of the right-hand-side of the expression above are singular for $u=v$, it turns out that all singularities cancel each other and the final expression is finite. Remarkably, also derivative terms arising from taking the limit $u \to \Delta^0$ and $v \to \Delta^0$ cancel each other, leading to a formula written entirely in terms of $\mathbf{L}$ operators. After the localization of section~\ref{sec:finite_dim_osc_alg}, the quasi-periodicity $\Phi(pz,w) = w^{-1} \Phi(z,w)$ shows that $t^{-1} Q \mathbf{L}(pz) Q^{-1}$ and $\mathbf{L}(z)$ are the same elliptic function~\eqref{eq:Loperator_specific_sol} of $z$; they differ only by the formal delta functions of~\eqref{eq:kroneckerDelta} in their Kronecker series. As an identity of elliptic functions in $z$ and $w$, the bracket therefore reads
 \begin{equation}\label{eq:LL_bracket_main}
     \begin{aligned}
         \{ \mathbf{L}_{ij}(z), \mathbf{L}_{kl}(w) \} ={}& (E_1(Q_i/Q_k) + E_1(Q_j/Q_l) - E_1(Q_i/Q_l) - E_1(Q_j/Q_k)) \mathbf{L}_{ij}(z) \mathbf{L}_{kl}(w) \\
@@ -1310,8 +1317,9 @@ and applying the Leibniz rule and cyclic property of the trace, we obtain
 \end{equation}
 Here $\Tr_{12}$ denotes the trace over both auxiliary spaces. Thus the functions $H^+[n](z)$ form a Poisson-commutative family of Hamiltonians for all positive integers $n$ and arbitrary values of the spectral parameter $z$. The Ruijsenaars--Schneider Hamiltonian can then be identified with
 \begin{equation}
-H = \oint \frac{dz}{2\pi\I z} \Tr \big( \mathbf{L}^>(z) - \mathbf{L}^<(z) \big),
+H = \oint \frac{dz}{2\pi\I z} \Tr \big( t^{-1} \mathbf{L}(pz) - \mathbf{L}(z) \big),
 \end{equation}
+see~\eqref{eq:ham_contour} below.
 
 \todo{stopped here}
 
@@ -1357,7 +1365,7 @@ Similarly, we obtain the following Poisson brackets for the other oscillators at
 &\{\mathbf{a}_i^\alpha(u,z), \mathbf{c}_j^\beta(v,w)\}\bigl|_{u=v=\Delta^0}=\\
 &- \Phi(\Delta^0/z, Q_j/Q_i)   \mathbf{a}_j^\alpha(z) \mathbf{c}_j^\beta(w) + E_1(Q_j/Q_i) \mathbf{a}_i^\alpha(z) \mathbf{c}_j^\beta(w)\\
 &+\mathbf{a}_i^\mu(z) \rho_-^{\mu \alpha, \beta \mu}(z/w) \mathbf{c}_j^\mu(w)-  \mathbf{a}_i^0 (z)\mathbf{a}_j^\alpha(\Delta^0,\Delta^0) \rho^{0 \alpha, \alpha 0}(z/\Delta^0) \mathbf{c}_j^\beta(w)\\
-&-\delta^{\alpha\beta} \mathbf{L}^<_{ij}(w) \delta(z/w)+\delta^{0\beta} \mathbf{L}^<_{ij}(w) \delta(\Delta^0/w)\mathbf{a}_i^\alpha(z)\\
+&-\delta^{\alpha\beta} \mathbf{L}_{ij}(w) \delta(z/w)+\delta^{0\beta} \mathbf{L}_{ij}(w) \delta(\Delta^0/w)\mathbf{a}_i^\alpha(z)\\
 &-\mathbf{a}_i^\mu(\Delta^0,\Delta^0) \rho_-^{\mu 0, \beta \nu}(\Delta^0/w) \mathbf{c}_j^\nu(w) \mathbf{a}_i^\alpha(z)\\
 &- \mathbf{a}_i^\alpha(z) u\partial_u \mathbf{c}_j^\beta(u,w)\Bigl|_{u=\Delta^0} - \mathbf{c}_j^\beta(w) u\partial_u \mathbf{a}_i^\alpha(u,z)\Bigl|_{u=\Delta^0}  \, ,
 \end{split}
@@ -1369,8 +1377,8 @@ Similarly, we obtain the following Poisson brackets for the other oscillators at
 &-\rho^{\alpha \mu, \beta \nu}(z/w)
 \mathbf{c}_i^\mu(z) \mathbf{c}_j^\nu(w)+\mathbf{c}_j^\beta(w)  \mathbf{a}_j^\mu(\Delta^0,\Delta^0) \rho_+^{\alpha \mu, \mu 0}(z/\Delta^0) \mathbf{c}_i^\mu(z)  \\
 &+\mathbf{c}_i^\alpha(z)  \mathbf{a}_i^\mu(\Delta^0,\Delta^0)  \rho_-^{\mu 0, \beta \mu}(\Delta^0/w) \mathbf{c}_j^\mu(w)\\
-&+\delta^{\alpha0}  \delta(z/\Delta^0)  \, \mathbf{c}_j^\beta(w) \mathbf{L}^<_{ji}(z)\\
-&-\delta^{0\beta} \mathbf{c}_i^\alpha(z) \mathbf{L}^<_{ij}(w) \delta(\Delta^0/w)\\
+&+\delta^{\alpha0}  \delta(z/\Delta^0)  \, \mathbf{c}_j^\beta(w) \mathbf{L}_{ji}(z)\\
+&-\delta^{0\beta} \mathbf{c}_i^\alpha(z) \mathbf{L}_{ij}(w) \delta(\Delta^0/w)\\
 &- v\partial_v\mathbf{c}_i^\alpha(v,z) \Bigl|_{v=\Delta^0} \mathbf{c}_j^\beta(w)+ \mathbf{c}_i^\alpha(\Delta^0,z) v\partial_v\mathbf{c}_j^\beta(v,w) \Bigl|_{v=\Delta^0}\,.
 \end{split}
 \end{equation}
@@ -1454,7 +1462,7 @@ The brackets~\eqref{eq:D1_ab_comm_main} supply the chain-rule contributions need
 &\{\mathbf{a}_i^\alpha(z), \mathbf{c}_j^\beta(w)\}=+\mathbf{a}_i^\mu(z) \rho_-^{\mu \alpha, \beta \mu}(z/w) \mathbf{c}_j^\mu(w)\\
 &- \Phi(\Delta^0/z, Q_j/Q_i)   \mathbf{a}_j^\alpha(z) \mathbf{c}_j^\beta(w) + E_1(Q_j/Q_i) \mathbf{a}_i^\alpha(z) \mathbf{c}_j^\beta(w)\\
 &-  \mathbf{a}_i^0 (z)\mathbf{a}_j^\alpha(\Delta^0) \rho^{0 \alpha, \alpha 0}(z/\Delta^0) \mathbf{c}_j^\beta(w) -\mathbf{a}_i^\mu(\Delta^0) \rho_-^{\mu 0, \beta \nu}(\Delta^0/w) \mathbf{c}_j^\nu(w) \mathbf{a}_i^\alpha(z)\\
-&-\delta^{\alpha\beta} \mathbf{L}^<_{ij}(w) \delta(z/w)+\delta^{0\beta} \mathbf{L}^<_{ij}(w) \delta(\Delta^0/w)\mathbf{a}_i^\alpha(z)\\
+&-\delta^{\alpha\beta} \mathbf{L}_{ij}(w) \delta(z/w)+\delta^{0\beta} \mathbf{L}_{ij}(w) \delta(\Delta^0/w)\mathbf{a}_i^\alpha(z)\\
 &- \delta^{\beta0}  u\partial_u \mathbf{a}_i^\alpha(u,z)\Bigl|_{u=\Delta^0} \mathbf{c}_j^\beta(\Delta^0 ,w) - \delta^{\alpha0} \mathbf{a}_i^\alpha(\Delta^0 ,z) u\partial_u \mathbf{c}_j^\beta(u,w)\Bigl|_{u=\Delta^0}  \,,
 \end{split}
 \end{equation}
@@ -1465,7 +1473,7 @@ The brackets~\eqref{eq:D1_ab_comm_main} supply the chain-rule contributions need
 \mathbf{c}_i^\beta(z) \mathbf{c}_j^\alpha(w) \\
 &- \mathbf{c}_j^\alpha(z) \mathbf{c}_i^\beta(w)   \Phi(z/w, Q_j/Q_i)   - \mathbf{c}_i^\alpha(z) E_1(Q_j/Q_i)    \mathbf{c}_j^\beta(w) \\
 &+\mathbf{c}_j^\beta(w)  \mathbf{a}_j^\mu(\Delta^0) \rho_+^{\alpha \mu, \mu 0}(z/\Delta^0) \mathbf{c}_i^\mu(z)  -\mathbf{c}_i^\alpha(z)  \mathbf{a}_i^\mu(\Delta^0)  \rho_+^{\beta \mu, \mu 0}(w/\Delta^0) \mathbf{c}_j^\mu(w)\\
-&+\delta^{\alpha0}  \delta(z/\Delta^0)  \, \mathbf{c}_j^\beta(w) \mathbf{L}^<_{ji}(z) -\delta^{0\beta} \mathbf{c}_i^\alpha(z) \mathbf{L}^<_{ij}(w) \delta(\Delta^0/w)\\
+&+\delta^{\alpha0}  \delta(z/\Delta^0)  \, \mathbf{c}_j^\beta(w) \mathbf{L}_{ji}(z) -\delta^{0\beta} \mathbf{c}_i^\alpha(z) \mathbf{L}_{ij}(w) \delta(\Delta^0/w)\\
 &- \delta^{\beta0}u\partial_u\mathbf{c}_i^\alpha(u,z) \Bigl|_{u=\Delta^0} \mathbf{c}_j^\beta(\Delta^0,w)+ \delta^{\alpha0} \mathbf{c}_i^\alpha(\Delta^0,z) u\partial_u\mathbf{c}_j^\beta(u,w) \Bigl|_{u=\Delta^0} \,.
 \end{split}
 \end{equation}
@@ -1511,7 +1519,7 @@ to zero. Hence the terms of~\eqref{eq:aa_main_xD1_dyn}, \eqref{eq:ab_main_xD1_dy
 These are elements of the (completed) reduced algebra, because the inhomogeneities are generators of $\mathfrak{S}$.
 
 \begin{remark}
-    In~\eqref{eq:aa_bracket_final_components_main}, \eqref{eq:ab_main_xD1_dyn} and~\eqref{eq:bb_main_xD1_dyn}, the $L$-operator appears in the form $\mathbf{L}^<(w) \coloneq t Q^{-1} \mathbf{L}(p^{-1}w) Q$, which is how it enters the definition~\eqref{eq:b_inv_spin} of $\mathbf{c}$. By~\eqref{eq:kroneckerDelta}, $\mathbf{L}^<(w)$ is obtained from $\mathbf{L}(w)$ by replacing the Kronecker series $\Phi^>$ by $\Phi^<$, and by the momentum map equation it differs from $\mathbf{L}(w)$ by $\mathbf{a}(w) \mathbf{c}(w)$. With $\mathbf{L}(w)$ in place of $\mathbf{L}^<(w)$, the images under $\pi_s$ of the $\mathbf{a}$-$\mathbf{c}$ and $\mathbf{c}$-$\mathbf{c}$ brackets would acquire poles at $s = 1$ that do not cancel.
+    In~\eqref{eq:aa_bracket_final_components_main}, \eqref{eq:ab_main_xD1_dyn} and~\eqref{eq:bb_main_xD1_dyn}, the $L$-operator enters through the definition~\eqref{eq:b_inv_spin} of $\mathbf{c}$. If $\mathbf{L}(w)$ were replaced by $t^{-1} Q \mathbf{L}(pw) Q^{-1}$, which by the momentum map equation differs from $\mathbf{L}(w)$ by $\mathbf{a}(w) \mathbf{c}(w)$, the images under $\pi_s$ of the $\mathbf{a}$-$\mathbf{c}$ and $\mathbf{c}$-$\mathbf{c}$ brackets would acquire poles at $s = 1$ that do not cancel.
 \end{remark}
 
 \begin{lemma}\label{lemma:abel_sums}
@@ -1567,7 +1575,7 @@ The derivatives of delta functions agree, and comparing the remaining terms yiel
 The remaining cases, including the spin index $0$ at the gauge point $\Delta^0$, are treated in the same way. We have verified theorem~\ref{thm:abel_localization} numerically for $N = 2$ and $\ell = 3$, for all spin indices, particle indices and several Laurent modes, by evaluating the coefficients at $s = e^{-\epsilon}$ and letting $\epsilon \to 0$.
 
 \begin{remark}
-    The regularization is a choice: other ways of splitting the localization point lead to different derivatives of delta functions in the individual brackets of $\mathbf{a}$ and $\mathbf{c}$. For the torus-invariant products $f_{ij}^\alpha(z) = \mathbf{a}_i^\alpha(z) \mathbf{c}_j^\alpha(z)$, however, the singular terms of the source brackets cancel among themselves, and the localization $f_{ij}^\alpha(z) \mapsto \mathbf{a}_i^\alpha \mathbf{c}_j^\alpha \delta(z/\Delta^\alpha)$ intertwines their Poisson brackets independently of the choice of regularization. We have checked this numerically for the regularization above as well as for Gaussian and one-sided regularizations. In particular, this applies to the $L$-operator $\mathbf{L}_{ij}(z) = \oint \frac{dw}{2\pi\I w} \, \Phi^>(z/w, t^{-1} Q_i/Q_j) \sum_\alpha f_{ij}^\alpha(w)$.
+    The regularization is a choice: other ways of splitting the localization point lead to different derivatives of delta functions in the individual brackets of $\mathbf{a}$ and $\mathbf{c}$. For the torus-invariant products $f_{ij}^\alpha(z) = \mathbf{a}_i^\alpha(z) \mathbf{c}_j^\alpha(z)$, however, the singular terms of the source brackets cancel among themselves, and the localization $f_{ij}^\alpha(z) \mapsto \mathbf{a}_i^\alpha \mathbf{c}_j^\alpha \delta(z/\Delta^\alpha)$ intertwines their Poisson brackets independently of the choice of regularization. We have checked this numerically for the regularization above as well as for Gaussian and one-sided regularizations. In particular, this applies to the $L$-operator $\mathbf{L}_{ij}(z) = \oint \frac{dw}{2\pi\I w} \, \Phi(z/w, t^{-1} Q_i/Q_j) \sum_\alpha f_{ij}^\alpha(w)$.
 \end{remark}
 
 \subsubsection{Summary of the results}
@@ -1609,13 +1617,12 @@ The Hamiltonian corresponding to that of~\cite{arutyunov_elliptic_2026} is
 H=\sum_{i=1}^{N}\sum_{\alpha \in \Z_\ell}
 \mathbf a_i^\alpha\mathbf c_i^\alpha.
 \end{equation}
-Using~\eqref{eq:Loperator_specific_sol} and~\eqref{eq:kroneckerDelta}, it can be expressed as a formal contour integral of the Lax matrix:
-\begin{equation}
+Using~\eqref{eq:Loperator_specific_sol} and~\eqref{eq:kroneckerDelta} with $w = t^{-1}$, it can be expressed as a formal contour integral of the Lax matrix:
+\begin{equation}\label{eq:ham_contour}
 H=
 \oint \frac{dz}{2\pi\I z}
-\Tr \big( \mathbf{L}^>(z) - \mathbf{L}^<(z) \big),
+\Tr \big( t^{-1} \mathbf{L}(pz) - \mathbf{L}(z) \big).
 \end{equation}
-where $\mathbf{L}^>(z)$ and $\mathbf{L}^<(z)$ are obtained from~\eqref{eq:Loperator_specific_sol} by replacing $\Phi$ with its Kronecker series $\Phi^>$ and $\Phi^<$, respectively.
 With the convention 
 \begin{equation}
 \dot{F}=\{H,F \} \,,
