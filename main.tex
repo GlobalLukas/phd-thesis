@@ -50,6 +50,19 @@
 \newcommand{\todo}[1]{\textcolor{red}{#1}}
 \newcommand{\todomargin}[1]{\marginpar{\tiny \textcolor{red}{#1}}}
 
+% uniform notation for the rational/hyperbolic/elliptic families:
+% pre-superscript = type (rat, hyp, ell), post-subscript = quantization constant,
+% post-superscript = modifier (ab, loc) or sign/label of a structure function
+\usepackage{mathtools} % for \prescript
+\newcommand{\pre}[2]{\prescript{\textup{#1}}{}{#2}}
+\newcommand{\ifemptyelse}[3]{\if\relax\detokenize{#1}\relax #2\else #3\fi}
+\newcommand{\CB}[3]{\pre{#1}{\mathfrak{C}}\ifemptyelse{#2}{}{_{#2}}\ifemptyelse{#3}{}{^{\textup{#3}}}} % Coulomb branch algebras
+\newcommand{\RF}[2]{\pre{#1}{\mathcal{R}}\ifemptyelse{#2}{}{_{#2}}} % coefficient fields
+\newcommand{\DO}[2]{\pre{#1}{\mathcal{D}}\ifemptyelse{#2}{}{_{#2}}} % difference operators
+\newcommand{\Zas}[1]{\pre{#1}{\mathring{Z}}_Q} % open zastava
+\newcommand{\sG}[2]{\pre{#1}{G}^{#2}} % classical structure functions
+\newcommand{\sg}[2]{\pre{#1}{g}^{#2}} % quantum structure functions
+
 % theorem defs
 \usepackage{amsthm}
 \newtheorem{theorem}{Theorem}[chapter]

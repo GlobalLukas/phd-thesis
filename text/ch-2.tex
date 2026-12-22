@@ -706,7 +706,7 @@ which induces a Poincaré duality isomorphism for (possibly non-compact!) orient
 \begin{definition}
 	Let $G$ be a complex reductive algebraic group acting on a complex variety $X$. The \emph{localized equivariant Borel--Moore homology} is defined by
 	\begin{equation}
-		H_G^\textup{BM}(X)_\textup{loc} \coloneq H_G^\textup{BM}(X) \otimes_{H_G^\textup{BM}(\textup{pt})} \operatorname{Frac}(H_G^\textup{BM}(\textup{pt})),
+		H_G^\textup{BM}(X)^\textup{loc} \coloneq H_G^\textup{BM}(X) \otimes_{H_G^\textup{BM}(\textup{pt})} \operatorname{Frac}(H_G^\textup{BM}(\textup{pt})),
 	\end{equation}
 	where $\operatorname{Frac}(H_G^\textup{BM}(\textup{pt}))$ is the fraction field of $H_G^\textup{BM}(\textup{pt}) = S(\mathfrak{g}^*)^G$.
 \end{definition}
@@ -718,15 +718,15 @@ which induces a Poincaré duality isomorphism for (possibly non-compact!) orient
 	\end{equation}
 	which is an isomorphism after localization. If $X^T$ consists of finitely many and non-singular points, then $\iota^* \circ \iota_* = \operatorname{eu}_T$ is the componentwise multiplication by the Euler class of the tangent bundle. In particular, $\operatorname{eu}_T^{-1} \iota_*$ is the inverse of $\iota^*$ on localized equivariant Borel--Moore homology:
 	\begin{equation}
-		\iota^* \colon H_T^\textup{BM}(X)_\textup{loc} \overset \sim \rightleftarrows \bigoplus_{x \in X^T} \operatorname{Frac}(H_T^\textup{BM}(\{ x \})) \colon \operatorname{eu}_T^{-1} \iota_*.
+		\iota^* \colon H_T^\textup{BM}(X)^\textup{loc} \overset \sim \rightleftarrows \bigoplus_{x \in X^T} \operatorname{Frac}(H_T^\textup{BM}(\{ x \})) \colon \operatorname{eu}_T^{-1} \iota_*.
 	\end{equation}
 \end{theorem}
 
 \begin{corollary}
 	Let $X$ and $Y$ be complex varieties on which a complex torus $T$ acts with finitely many and non-singular fixed points. Let $f\colon X \to Y$ be an equivariant map and let $\iota_x$ denote the equivariant inclusions of fixed points. The pullback and pushforward along $f$ may be described in terms of fixed point data as follows:
 	\begin{enumerate}[label=(\roman*)]
-		\item Let $c \in H_T^\textup{BM}(Y)_\textup{loc}$ and $f$ be smooth. Then $\iota_x^* f^* c = \iota_{f(x)}^* c$ for all fixed points $x \in X^T$.
-		\item Let $c \in H_T^\textup{BM}(X)_\textup{loc}$ and $f$ be proper. Then $\iota_y^* f_* c = \sum_{x \in f^{-1}(y)^T} \frac{\operatorname{eu}_T(T_y Y)}{\operatorname{eu}_T(T_x X)} \iota_x^* c$ for all fixed points $y \in Y^T$.
+		\item Let $c \in H_T^\textup{BM}(Y)^\textup{loc}$ and $f$ be smooth. Then $\iota_x^* f^* c = \iota_{f(x)}^* c$ for all fixed points $x \in X^T$.
+		\item Let $c \in H_T^\textup{BM}(X)^\textup{loc}$ and $f$ be proper. Then $\iota_y^* f_* c = \sum_{x \in f^{-1}(y)^T} \frac{\operatorname{eu}_T(T_y Y)}{\operatorname{eu}_T(T_x X)} \iota_x^* c$ for all fixed points $y \in Y^T$.
 	\end{enumerate}
 \end{corollary}
 
@@ -761,7 +761,7 @@ which induces a Poincaré duality isomorphism for (possibly non-compact!) orient
 	\end{equation}
 	Combining these two facts, we see that $\iota_{\C e_i}^* \prod_{k \neq i} (t+a_k) = \operatorname{eu}_T(T_{\C e_i} \mathbb{P}^{N-1})$. The localization theorem thus implies $[\C e_i] = \iota_{\C e_i*} 1 = \prod_{k \neq i} (t+a_k)$. The isomorphism
 	\begin{equation}
-		\iota^* \colon H_T^\textup{BM}(\mathbb{P}^{N-1})_\textup{loc} \overset \sim \rightleftarrows \bigoplus_{i=1}^N \operatorname{Frac}(H_T^\textup{BM}(\C e_i)) \colon \operatorname{eu}_T^{-1} \iota_*.
+		\iota^* \colon H_T^\textup{BM}(\mathbb{P}^{N-1})^\textup{loc} \overset \sim \rightleftarrows \bigoplus_{i=1}^N \operatorname{Frac}(H_T^\textup{BM}(\C e_i)) \colon \operatorname{eu}_T^{-1} \iota_*.
 	\end{equation}
 	is therefore nothing but the Lagrange interpolation isomorphism
 	\begin{equation}
@@ -876,17 +876,17 @@ Let $G$ be a complex reductive algebraic group (the complexified gauge group) wi
 \end{remark}
 
 \begin{definition}
-	The \emph{quantized Coulomb branch algebra} is $\mathfrak{C}_\hbar \coloneq H_{\tilde G}^\textup{BM}(R)$ equipped with the convolution product, which is an algebra over $\C[\hbar]$. The \emph{(classical) Coulomb branch algebra} is its specialization $\mathfrak{C} \coloneq \mathfrak{C}_\hbar/\hbar \mathfrak{C}_\hbar$.
+	The \emph{quantized Coulomb branch algebra} is $\CB{rat}{\hbar}{} \coloneq H_{\tilde G}^\textup{BM}(R)$ equipped with the convolution product, which is an algebra over $\C[\hbar]$. The \emph{(classical) Coulomb branch algebra} is its specialization $\CB{rat}{}{} \coloneq \CB{rat}{\hbar}{}/\hbar \CB{rat}{\hbar}{}$.
 \end{definition}
 
 \begin{prop}[\cite{braverman_mathematical_2018}]
-	The Coulomb branch algebra $\mathfrak{C}$ is commutative and has the structure of a Poisson algebra.
+	The Coulomb branch algebra $\CB{rat}{}{}$ is commutative and has the structure of a Poisson algebra.
 \end{prop}
 
 \begin{definition}[\cite{braverman_mathematical_2018}]
 	The \emph{Coulomb branch} is the affine complex Poisson variety
 	\begin{equation}
-		\mathfrak{M} \coloneq \operatorname{Spec} \mathfrak{C}.
+		\mathfrak{M} \coloneq \operatorname{Spec} \CB{rat}{}{}.
 	\end{equation}
 \end{definition}
 
@@ -922,24 +922,24 @@ Let $G$ be a complex reductive algebraic group (the complexified gauge group) wi
 \end{example}
 
 \begin{prop}[\cite{braverman_mathematical_2018}]
-	Suppose $G' = G = T = (\C^\times)^N$ and $V=0$. Then $\mathfrak{C}_{\hbar,\textup{loc}} \coloneq H_{\tilde G}^\textup{BM}(R)_\textup{loc}$ is generated by the fixed point fundamental classes $[x^\lambda]$ for $\lambda \in X_*(T)$ as a right module over $\operatorname{Frac}(H_{\tilde G}^\textup{BM}(\textup{pt})) = \C(\hbar,a_1,\dots,a_N)$. The convolution product is given by
+	Suppose $G' = G = T = (\C^\times)^N$ and $V=0$. Then $\CB{rat}{\hbar}{loc} \coloneq H_{\tilde G}^\textup{BM}(R)^\textup{loc}$ is generated by the fixed point fundamental classes $[x^\lambda]$ for $\lambda \in X_*(T)$ as a right module over $\operatorname{Frac}(H_{\tilde G}^\textup{BM}(\textup{pt})) = \C(\hbar,a_1,\dots,a_N)$. The convolution product is given by
 	\begin{equation}
 		(f_1(a) [x^{\lambda_1}]) * (f_2(a) [x^{\lambda_2}]) = f_1(a) f_2(a + \lambda_1 \hbar) [x^{\lambda_1 + \lambda_2}].
 	\end{equation}
 	In particular, the isomorphism
 	\begin{align}
-		H_{\tilde G}^\textup{BM}(R)_\textup{loc} &\to \C(\hbar,a_1,\dots,a_N)\langle e^{\pm\hbar\partial_1},\dots,e^{\pm\hbar\partial_N} \rangle, \\[6pt]
+		H_{\tilde G}^\textup{BM}(R)^\textup{loc} &\to \C(\hbar,a_1,\dots,a_N)\langle e^{\pm\hbar\partial_1},\dots,e^{\pm\hbar\partial_N} \rangle, \\[6pt]
 		f(a_1,\dots,a_N) &\mapsto f(a_1,\dots,a_N) \\[-2pt]
 		[x^\lambda] &\mapsto \prod_{i=1}^N e^{\hbar \lambda_i \partial_i}
 	\end{align}
-	exhibits $\mathfrak{C}_{\hbar,\textup{loc}}$ as an algebra of difference operators on $\C(\hbar,a_1,\dots,a_N)$.
+	exhibits $\CB{rat}{\hbar}{loc}$ as an algebra of difference operators on $\C(\hbar,a_1,\dots,a_N)$.
 \end{prop}
 
 \begin{prop}[\cite{braverman_mathematical_2018,braverman_coulomb_2018}]
 \label{prop:CB_GKLO}
 	Let $\mathbf{z} \colon R_{T,0} \to R_{T,V}$ be the zero section and let $\iota\colon R_{T,V} \to R_{G,V}$ be the abelianization map. Then
 	\begin{equation}
-		H_{\tilde G}^\textup{BM}(R_{G,V})_\textup{loc} \cong H_{\tilde T}^\textup{BM}(R_{G,V})_\textup{loc}^W \overset{(\iota_*)^{-1}}{\to} H_{\tilde T}^\textup{BM}(R_{T,V})_\textup{loc}^W \overset{\mathbf{z}^*}{\to} H_{\tilde T}^\textup{BM}(R_{T,0})_\textup{loc}^W \hookrightarrow H_{\tilde T}^\textup{BM}(R_{T,0})_\textup{loc}
+		H_{\tilde G}^\textup{BM}(R_{G,V})^\textup{loc} \cong H_{\tilde T}^\textup{BM}(R_{G,V})^{\textup{loc},W} \overset{(\iota_*)^{-1}}{\to} H_{\tilde T}^\textup{BM}(R_{T,V})^{\textup{loc},W} \overset{\mathbf{z}^*}{\to} H_{\tilde T}^\textup{BM}(R_{T,0})^{\textup{loc},W} \hookrightarrow H_{\tilde T}^\textup{BM}(R_{T,0})^\textup{loc}
 	\end{equation}
 	is a well-defined algebra map into an algebra of difference operators. For a dominant minuscule coweight $\lambda$ and an element $f \in \C[\mathfrak{t}]^{W_\lambda}$, where $W_\lambda$ is the stabilizer of $\lambda$, we have
 	\begin{equation}\label{eq:localization_formula}
@@ -968,7 +968,7 @@ We now restrict our attention to quiver gauge theories whose quiver is an ADE qu
 \end{definition}
 
 \begin{definition}
-	Let $Q$ be a quiver of finite or affine type ADE with dimension vector $N_\bullet$ and associated complex adjoint simple group $G_Q$. Let $B_\pm$ be a pair of opposite Borel subgroups for a given maximal torus $T_Q \subseteq G_Q$. The \emph{rational open zastava} is the moduli space $\mathring Z_Q^\textup{rat}$ of based rational maps into the flag variety $G_Q/B_+$
+	Let $Q$ be a quiver of finite or affine type ADE with dimension vector $N_\bullet$ and associated complex adjoint simple group $G_Q$. Let $B_\pm$ be a pair of opposite Borel subgroups for a given maximal torus $T_Q \subseteq G_Q$. The \emph{rational open zastava} is the moduli space $\Zas{rat}$ of based rational maps into the flag variety $G_Q/B_+$
 	\begin{equation}
 		\varphi\colon \mathbb{P}^1 \to G_Q/B_+, \qquad \varphi(\infty) = B_-
 	\end{equation}
@@ -982,7 +982,7 @@ We now restrict our attention to quiver gauge theories whose quiver is an ADE qu
 \begin{theorem}[\cite{braverman_coulomb_2018}]
 	Let $Q$ be a quiver of finite type ADE or affine type A and $N_\bullet$ a dimension vector. Then 
 	\begin{equation}
-		\mathfrak{M}_Q \cong \mathring Z_Q^\textup{rat}.
+		\mathfrak{M}_Q \cong \Zas{rat}.
 	\end{equation}
 \end{theorem}
 
@@ -991,33 +991,33 @@ We now restrict our attention to quiver gauge theories whose quiver is an ADE qu
 \end{definition}
 
 \begin{prop}[\cite{finkelberg_quantization_2014,braverman_coulomb_2018,nakajima_cherkis_2025}]
-	Let $Q$ be the necklace quiver. Then $\mathring Z_Q^\textup{rat}$ has étale rational coordinates $\varphi_i^\alpha$ and $u_i^{\alpha\pm}$ for $\alpha \in \Z_\ell$ and $i=1,\dots,N$, and their Poisson brackets are given by
+	Let $Q$ be the necklace quiver. Then $\Zas{rat}$ has étale rational coordinates $\varphi_i^\alpha$ and $u_i^{\alpha\pm}$ for $\alpha \in \Z_\ell$ and $i=1,\dots,N$, and their Poisson brackets are given by
 	\begin{equation}\label{eq:etaleCoordsPB}
 	\begin{aligned}
 		\{ \varphi_i^\alpha,\varphi_j^\beta \} &= 0, \quad
 		\{ \varphi_i^\alpha,u_j^{\beta\pm} \} = \mp\delta_{ij} \delta^{\alpha\beta} u_j^{\beta\pm}, \quad
-		\{ u_i^{\alpha\pm},u_j^{\beta\pm} \} = \mp G_\textup{rat}^{\alpha\beta}(\varphi_i^\alpha - \varphi_j^\beta) u_i^{\alpha\pm} u_j^{\beta\pm},
+		\{ u_i^{\alpha\pm},u_j^{\beta\pm} \} = \mp \sG{rat}{\alpha\beta}(\varphi_i^\alpha - \varphi_j^\beta) u_i^{\alpha\pm} u_j^{\beta\pm},
 	\end{aligned}
 	\end{equation}
     as well as
     \begin{equation}\label{eq:rat_euler_class}
         u_i^{\alpha+} u_i^{\alpha-} = -\frac{\prod_{\alpha^-\to\alpha} \prod_{k=1}^N (\varphi_i^\alpha - \varphi_k^{\alpha^-} + m^{\alpha^-\to\alpha}) \prod_{\alpha\to\alpha^+} \prod_{k=1}^N (\varphi_i^\alpha - \varphi_k^{\alpha^+} - m^{\alpha\to\alpha^+})}{\prod_{k(\neq i)} (\varphi_i^\alpha - \varphi_k^\alpha)^2},
     \end{equation}
-	where the rational structure function $G_\textup{rat}^{\alpha\beta}(z)$ decomposes according to the adjacency of the nodes $\alpha$ and $\beta$ as $G_\textup{rat}^{\alpha\beta}(z) = G_\textup{rat}^{\alpha \to \beta}(z) + G_\textup{rat}^{\alpha = \beta}(z) + G_\textup{rat}^{\alpha \leftarrow \beta}(z)$, with
+	where the rational structure function $\sG{rat}{\alpha\beta}(z)$ decomposes according to the adjacency of the nodes $\alpha$ and $\beta$ as $\sG{rat}{\alpha\beta}(z) = \sG{rat}{\alpha \to \beta}(z) + \sG{rat}{\alpha = \beta}(z) + \sG{rat}{\alpha \leftarrow \beta}(z)$, with
 	\begin{align}
-		G_\textup{rat}^{\alpha \to \beta}(z)
+		\sG{rat}{\alpha \to \beta}(z)
         &=
         \begin{cases}
             \frac{-1}{z-m^{\alpha\to\beta}}, & \alpha\to\beta, \\
             0, & \textup{otherwise},
         \end{cases} \\
-		G_\textup{rat}^{\alpha = \beta}(z)
+		\sG{rat}{\alpha = \beta}(z)
         &=
         \begin{cases}
             \frac{2}{z}, \qquad & \alpha=\beta, z \neq 0, \\
             0, & \textup{otherwise},
         \end{cases} \\
-		G_\textup{rat}^{\alpha \leftarrow \beta}(z)
+		\sG{rat}{\alpha \leftarrow \beta}(z)
         &= \begin{cases}
             \frac{-1}{z-m^{\alpha\leftarrow\beta}}, & \alpha\leftarrow\beta, \\
             0, & \textup{otherwise}.
@@ -1026,18 +1026,18 @@ We now restrict our attention to quiver gauge theories whose quiver is an ADE qu
 \end{prop}
 
 \begin{remark}
-    The Coulomb branch literature (such as \cite{braverman_coulomb_2018}) mostly uses the étale rational coordinates $y_i^{\alpha\pm} \coloneq u_i^{\alpha\pm} \prod_{k(\neq i)} (\varphi_i^\alpha-\varphi_k^\alpha)$ in place of $u_i^{\alpha\pm}$. We choose to use $u_i^{\alpha\pm}$ to be able to make an exact comparison with the Poisson algebra obtained in \cite{bullimore_coulomb_2015} for Coulomb branches of linear quivers using the abelianization method. This exact comparison motivates us to refer to the Poisson algebra of the étale rational coordinates as the \emph{abelianized Coulomb branch algebra}, and we denote it by ${}^\textup{ab}\mathfrak{C}$ (allowing any rational function in $\mathcal{R} \coloneq \C(m^{\alpha \to \beta},\varphi_i^\alpha)$).
+    The Coulomb branch literature (such as \cite{braverman_coulomb_2018}) mostly uses the étale rational coordinates $y_i^{\alpha\pm} \coloneq u_i^{\alpha\pm} \prod_{k(\neq i)} (\varphi_i^\alpha-\varphi_k^\alpha)$ in place of $u_i^{\alpha\pm}$. We choose to use $u_i^{\alpha\pm}$ to be able to make an exact comparison with the Poisson algebra obtained in \cite{bullimore_coulomb_2015} for Coulomb branches of linear quivers using the abelianization method. This exact comparison motivates us to refer to the Poisson algebra of the étale rational coordinates as the \emph{abelianized Coulomb branch algebra}, and we denote it by $\CB{rat}{}{ab}$ (allowing any rational function in $\mathcal{R} \coloneq \C(m^{\alpha \to \beta},\varphi_i^\alpha)$).
     
     The paper \cite{bullimore_coulomb_2015} furthermore computes the deformation quantization of this Poisson algebra coming from the $\Omega$-background parameter $\hbar$, which is the equivariant parameter for loop rotation group $\C_\hbar^\times$ above. Since the generators and relations of this quantization are local in the quiver (depending only on a node and its adjacent nodes), we obtain the following
 \end{remark}
 
 \begin{definition}[Following \cite{bullimore_coulomb_2015}]
-    The \emph{abelianized quantized Coulomb branch algebra} ${}^\textup{ab}\mathfrak{C}_\hbar$ is generated by $u_i^{\alpha\pm}$ and $\mathcal{R}_\hbar \coloneq \C(\hbar,m^{\alpha \to \beta},\varphi_i^\alpha)$ subject to the relations
+    The \emph{abelianized quantized Coulomb branch algebra} $\CB{rat}{\hbar}{ab}$ is generated by $u_i^{\alpha\pm}$ and $\RF{rat}{\hbar} \coloneq \C(\hbar,m^{\alpha \to \beta},\varphi_i^\alpha)$ subject to the relations
     \begin{equation}\label{eq:QuantCBRel}
     \begin{aligned}
         [\varphi_i^\alpha,\varphi_j^\beta] &= 0, \quad
         [\varphi_i^\alpha,u_j^{\beta\pm}] = \mp\hbar\delta_{ij}\delta^{\alpha\beta}u_j^{\beta\pm}, \quad
-        u_i^{\alpha\pm} u_j^{\beta\pm} = g_\textup{rat}^{\alpha\beta}(\varphi_i^\alpha-\varphi_j^\beta)^{\mp 1} u_j^{\beta\pm} u_i^{\alpha\pm},
+        u_i^{\alpha\pm} u_j^{\beta\pm} = \sg{rat}{\alpha\beta}(\varphi_i^\alpha-\varphi_j^\beta)^{\mp 1} u_j^{\beta\pm} u_i^{\alpha\pm},
     \end{aligned}
     \end{equation}
     as well as\footnote{In the case where the quiver has a 1-cycle, which happens for our necklace quiver when $\ell=1$, the numerators of the $u_i^{\alpha\pm} u_i^{\alpha\mp}$-relations have a different shift of $\hbar$, \emph{cf.}~the explicit GKLO representation of section \ref{sec:GKLO}.}
@@ -1047,21 +1047,21 @@ We now restrict our attention to quiver gauge theories whose quiver is an ADE qu
             u_i^{\alpha-} u_i^{\alpha+} &= -\frac{\prod_{\alpha^-\to\alpha} \prod_{k=1}^N (\varphi_i^\alpha - \varphi_k^{\alpha^-} + m^{\alpha^-\to\alpha}) \prod_{\alpha\to\alpha^+} \prod_{k=1}^N (\varphi_i^\alpha - \varphi_k^{\alpha^+} - m^{\alpha\to\alpha^+} - \hbar)}{\prod_{k(\neq i)} (\varphi_i^\alpha - \varphi_k^\alpha)(\varphi_i^\alpha - \varphi_k^\alpha - \hbar)},
         \end{aligned}
     \end{equation}
-    where the rational quantum structure function $g_\textup{rat}^{\alpha\beta}(z)$ decomposes according to the adjacency of the nodes $\alpha$ and $\beta$ as $g_\textup{rat}^{\alpha\beta}(z) = g_\textup{rat}^{\alpha \to \beta}(z) g_\textup{rat}^{\alpha = \beta}(z) g_\textup{rat}^{\alpha \leftarrow \beta}(z)$, with
+    where the rational quantum structure function $\sg{rat}{\alpha\beta}(z)$ decomposes according to the adjacency of the nodes $\alpha$ and $\beta$ as $\sg{rat}{\alpha\beta}(z) = \sg{rat}{\alpha \to \beta}(z) \sg{rat}{\alpha = \beta}(z) \sg{rat}{\alpha \leftarrow \beta}(z)$, with
     \begin{align}
-		g_\textup{rat}^{\alpha \to \beta}(z)
+		\sg{rat}{\alpha \to \beta}(z)
         &=
         \begin{cases}
             \frac{z-m^{\alpha\to\beta}-\hbar}{z-m^{\alpha\to\beta}}, & \alpha\to\beta, \\
             1, & \textup{otherwise},
         \end{cases} \\
-		g_\textup{rat}^{\alpha = \beta}(z)
+		\sg{rat}{\alpha = \beta}(z)
         &=
         \begin{cases}
             \frac{z+\hbar}{z-\hbar}, \qquad & \alpha=\beta, z \neq 0, \\
             1, & \textup{otherwise},
         \end{cases} \\
-		g_\textup{rat}^{\alpha \leftarrow \beta}(z)
+		\sg{rat}{\alpha \leftarrow \beta}(z)
         &= \begin{cases}
             \frac{z-m^{\alpha\leftarrow\beta}}{z-m^{\alpha\leftarrow\beta}+\hbar}, & \alpha\leftarrow\beta, \\
             1, & \textup{otherwise}.
@@ -1070,7 +1070,7 @@ We now restrict our attention to quiver gauge theories whose quiver is an ADE qu
 \end{definition}
 
 \begin{remark}\label{rem:reflection}
-    The necklace quiver has the orientation-reversing reflection automorphism $\alpha \mapsto -\alpha$ of $\Z_\ell$. This automorphism extends to the abelianized quantized Coulomb branch algebra ${}^\textup{ab} \mathfrak{C}_\hbar$ with
+    The necklace quiver has the orientation-reversing reflection automorphism $\alpha \mapsto -\alpha$ of $\Z_\ell$. This automorphism extends to the abelianized quantized Coulomb branch algebra ${}^\textup{ab} \CB{rat}{\hbar}{}$ with
     \begin{equation}
         \varphi_i^\alpha \mapsto -\varphi_i^{-\alpha}, \qquad u_i^{\alpha\pm} \mapsto u_i^{-\alpha\mp}, \qquad m^{\alpha\to\alpha+1} \mapsto m^{-\alpha-1 \to -\alpha}.
     \end{equation}
@@ -1084,9 +1084,9 @@ The BFN construction of Coulomb branches of 3d $\mathcal{N}=4$ gauge theories po
 \begin{definition}
     The \emph{quantized $K$-theoretic} and \emph{elliptic Coulomb branch algebras} are defined by
     \begin{equation}
-        \mathfrak{C}_q^K \coloneq K_{\tilde G}(R_{G,V}), \qquad \mathfrak{C}_q^\textup{ell} \coloneq E_{\tilde G}(R_{G,V}).
+        \CB{hyp}{q}{} \coloneq K_{\tilde G}(R_{G,V}), \qquad \CB{ell}{q}{} \coloneq E_{\tilde G}(R_{G,V}).
     \end{equation}
-    We denote their Poisson algebras in the classical limit $q \to 1$ by $\mathfrak{C}^K$ and $\mathfrak{C}^\textup{ell}$, respectively.
+    We denote their Poisson algebras in the classical limit $q \to 1$ by $\CB{hyp}{}{}$ and $\CB{ell}{}{}$, respectively.
 \end{definition}
 
 \noindent The former case is well-studied, while the latter case is much less explored, since a fully workable definition of equivariant elliptic Borel--Moore homology is lacking. However, the description of Coulomb branches of quivers of (finite) type ADE in terms of the open zastava is known to generalize to the trigonometric and elliptic cases \cite{finkelberg_cluster_2018, finkelberg_elliptic_2022}, subject to announced but as-of-yet unpublished work of Perunov and Prikhodko in the elliptic case. The group of Yamashita \emph{et al.}~is also working in this direction.
@@ -1098,24 +1098,24 @@ Physically speaking, the hyperbolic and elliptic deformations describe the Coulo
 	\begin{enumerate}[label=(\roman*)]
 	\item Then
 	\begin{equation}
-		\operatorname{Spec} \mathfrak{C}^K \cong \mathring Z_Q^\textup{tri}, \qquad \operatorname{\underline{Spec}} \mathfrak{C}^\textup{ell} \cong \mathring Z_Q^\textup{ell},
+		\operatorname{Spec} \CB{hyp}{}{} \cong \Zas{hyp}, \qquad \operatorname{\underline{Spec}} \CB{ell}{}{} \cong \Zas{ell},
 	\end{equation}		
-	where $\operatorname{\underline{Spec}}$ denotes the relative spectrum, and $\mathring Z_Q^\textup{tri}$ and $\mathring Z_Q^\textup{ell}$ are the trigonometric open zastava and the (compactified) elliptic (Coulomb) open zastava.
-	\item $\mathring Z_Q^\textup{tri}$ and $\mathring Z_Q^\textup{ell}$ have étale rational coordinates $\varphi_i^\alpha,u_i^{\alpha\pm}$ with $\alpha \in Q_0$ and $i=1,\dots,N_\alpha$ with Poisson brackets exactly as in equations \eqref{eq:etaleCoordsPB} and \eqref{eq:rat_euler_class}, except that the rational structure functions $G_\textup{rat}^{\alpha \to \beta}(z)$, $G_\textup{rat}^{\alpha = \beta}(z)$, and $G_\textup{rat}^{\alpha \leftarrow \beta}(z)$ are replaced by their hyperbolic and elliptic analogs
+	where $\operatorname{\underline{Spec}}$ denotes the relative spectrum, and $\Zas{hyp}$ and $\Zas{ell}$ are the trigonometric open zastava and the (compactified) elliptic (Coulomb) open zastava.
+	\item $\Zas{hyp}$ and $\Zas{ell}$ have étale rational coordinates $\varphi_i^\alpha,u_i^{\alpha\pm}$ with $\alpha \in Q_0$ and $i=1,\dots,N_\alpha$ with Poisson brackets exactly as in equations \eqref{eq:etaleCoordsPB} and \eqref{eq:rat_euler_class}, except that the rational structure functions $\sG{rat}{\alpha \to \beta}(z)$, $\sG{rat}{\alpha = \beta}(z)$, and $\sG{rat}{\alpha \leftarrow \beta}(z)$ are replaced by their hyperbolic and elliptic analogs
     \begin{align}
-		G_\textup{hyp}^{\alpha \to \beta}(z)
+		\sG{hyp}{\alpha \to \beta}(z)
         &=
         \begin{cases}
             -\frac{1}{2} \coth \frac{z-m^{\alpha\to\beta}}{2}, & \alpha\to\beta, \\
             0, & \textup{otherwise},
         \end{cases} \\
-		G_\textup{hyp}^{\alpha = \beta}(z)
+		\sG{hyp}{\alpha = \beta}(z)
         &=
         \begin{cases}
             \coth \frac{z}{2} , \qquad \quad \ & \alpha=\beta, z \neq 0, \\
             0, & \textup{otherwise},
         \end{cases} \\
-		G_\textup{hyp}^{\alpha \leftarrow \beta}(z)
+		\sG{hyp}{\alpha \leftarrow \beta}(z)
         &= \begin{cases}
             -\frac{1}{2} \coth \frac{z-m^{\alpha\leftarrow\beta}}{2}, & \alpha\leftarrow\beta, \\
             0, & \textup{otherwise},
@@ -1123,19 +1123,19 @@ Physically speaking, the hyperbolic and elliptic deformations describe the Coulo
 	\end{align}
 	and
     \begin{align}
-		G_\textup{ell}^{\alpha \to \beta}(z)
+		\sG{ell}{\alpha \to \beta}(z)
         &=
         \begin{cases}
             -\frac{\vartheta'(z-m^{\alpha\to\beta})}{\vartheta(z-m^{\alpha\to\beta})}, & \alpha\to\beta, \\
             0, & \textup{otherwise},
         \end{cases} \\
-		G_\textup{ell}^{\alpha = \beta}(z)
+		\sG{ell}{\alpha = \beta}(z)
         &=
         \begin{cases}
             \frac{2\vartheta'(z)}{\vartheta(z)}, \qquad \ & \alpha=\beta, z \neq 0, \\
             0, & \textup{otherwise},
         \end{cases} \\
-		G_\textup{ell}^{\alpha \leftarrow \beta}(z)
+		\sG{ell}{\alpha \leftarrow \beta}(z)
         &= \begin{cases}
             -\frac{\vartheta'(z-m^{\alpha\leftarrow\beta})}{\vartheta(z-m^{\alpha\leftarrow\beta})}, & \alpha\leftarrow\beta, \\
             0, & \textup{otherwise},
@@ -1153,19 +1153,19 @@ Physically speaking, the hyperbolic and elliptic deformations describe the Coulo
 \begin{remark}
     In the $K$-theoretic and elliptic cases, it is useful to introduce the multiplicative variables $\mu^{\alpha\to\beta} \coloneq e^{m^{\alpha \to \beta}}$, $Q_i^\alpha \coloneq e^{\varphi_i^\alpha}$, and $Q \coloneq e^z$. For example, the hyperbolic structure functions become rational functions
     \begin{align}
-		G_\textup{hyp}^{\alpha \to \beta}(Q)
+		\sG{hyp}{\alpha \to \beta}(Q)
         &=
         \begin{cases}
             -\frac{1}{2} \frac{Q+\mu^{\alpha\to\beta}}{Q-\mu^{\alpha\to\beta}}, & \alpha\to\beta, \\
             0, & \textup{otherwise},
         \end{cases} \\
-		G_\textup{hyp}^{\alpha = \beta}(Q)
+		\sG{hyp}{\alpha = \beta}(Q)
         &=
         \begin{cases}
             \frac{Q+1}{Q-1}, \quad \quad \ & \alpha=\beta, Q \neq 1, \\
             0, & \textup{otherwise},
         \end{cases} \\
-		G_\textup{hyp}^{\alpha \leftarrow \beta}(Q)
+		\sG{hyp}{\alpha \leftarrow \beta}(Q)
         &= \begin{cases}
             -\frac{1}{2} \frac{Q+\mu^{\alpha\leftarrow\beta}}{Q-\mu^{\alpha\leftarrow\beta}}, & \alpha\leftarrow\beta, \\
             0, & \textup{otherwise}.
@@ -1174,25 +1174,25 @@ Physically speaking, the hyperbolic and elliptic deformations describe the Coulo
 \end{remark}
 
 \begin{remark}
-	Since the generators and relations of the Poisson algebras of the étale rational coordinates are local in the quiver, the Poisson algebras for linear quivers (finite type A) are easily generalized to necklace quivers (affine type A). In this thesis, we will assume that the description of classical and quantized $K$-theoretic and elliptic Coulomb branches of quivers of finite type ADE in terms of open zastavas and their étale rational coordinates extends to quivers of affine type A as in the rational case. We refer to them as the \emph{abelianized $K$-theoretic} and \emph{elliptic Coulomb branch algebras of the necklace quiver}, denoted by ${}^\textup{ab}\mathfrak{C}^K$ and ${}^\textup{ab}\mathfrak{C}^\textup{ell}$, respectively. In the $K$-theoretic case, we allow any rational function in $\mathcal{R}^K \coloneq \C((\mu^{\alpha \to \beta})^{1/2},(Q_i^\alpha)^{1/2})$. In the elliptic case, we allow any element of $\mathcal{R}^\textup{ell} \coloneq \C((\mu^{\alpha \to \beta})^{1/2},(Q_i^\alpha)^{1/2})\llbracket p \rrbracket$. The deformation quantization is then given by the following
+	Since the generators and relations of the Poisson algebras of the étale rational coordinates are local in the quiver, the Poisson algebras for linear quivers (finite type A) are easily generalized to necklace quivers (affine type A). In this thesis, we will assume that the description of classical and quantized $K$-theoretic and elliptic Coulomb branches of quivers of finite type ADE in terms of open zastavas and their étale rational coordinates extends to quivers of affine type A as in the rational case. We refer to them as the \emph{abelianized $K$-theoretic} and \emph{elliptic Coulomb branch algebras of the necklace quiver}, denoted by $\CB{hyp}{}{ab}$ and $\CB{ell}{}{ab}$, respectively. In the $K$-theoretic case, we allow any rational function in $\RF{hyp}{} \coloneq \C((\mu^{\alpha \to \beta})^{1/2},(Q_i^\alpha)^{1/2})$. In the elliptic case, we allow any element of $\RF{ell}{} \coloneq \C((\mu^{\alpha \to \beta})^{1/2},(Q_i^\alpha)^{1/2})\llbracket p \rrbracket$. The deformation quantization is then given by the following
 \end{remark}
 
 \begin{definition}
-    The \emph{abelianized quantized $K$-theoretic and elliptic Coulomb branch algebras of the necklace quiver}, respectively denoted by ${}^\textup{ab}\mathfrak{C}_q^K$ and ${}^\textup{ab}\mathfrak{C}_q^\textup{ell}$, are the algebras generated by $u_i^{\alpha\pm}$ and $\mathcal{R}_q^K \coloneq \C(q^{1/2},(\mu^{\alpha \to \beta})^{1/2},(Q_i^\alpha)^{1/2})$ or $\mathcal{R}_q^\textup{ell} \coloneq \C(q^{1/2},(\mu^{\alpha \to \beta})^{1/2},(Q_i^\alpha)^{1/2})\llbracket p \rrbracket$, respectively, subject to the relations \eqref{eq:QuantCBRel} except that the rational quantum structure functions $g_\textup{rat}^{\alpha \to \beta}(z)$, $g_\textup{rat}^{\alpha = \beta}(z)$, and $g_\textup{rat}^{\alpha \leftarrow \beta}(z)$ are replaced by their hyperbolic and elliptic analogs
+    The \emph{abelianized quantized $K$-theoretic and elliptic Coulomb branch algebras of the necklace quiver}, respectively denoted by $\CB{hyp}{q}{ab}$ and $\CB{ell}{q}{ab}$, are the algebras generated by $u_i^{\alpha\pm}$ and $\RF{hyp}{q} \coloneq \C(q^{1/2},(\mu^{\alpha \to \beta})^{1/2},(Q_i^\alpha)^{1/2})$ or $\RF{ell}{q} \coloneq \C(q^{1/2},(\mu^{\alpha \to \beta})^{1/2},(Q_i^\alpha)^{1/2})\llbracket p \rrbracket$, respectively, subject to the relations \eqref{eq:QuantCBRel} except that the rational quantum structure functions $\sg{rat}{\alpha \to \beta}(z)$, $\sg{rat}{\alpha = \beta}(z)$, and $\sg{rat}{\alpha \leftarrow \beta}(z)$ are replaced by their hyperbolic and elliptic analogs
     \begin{align}
-		g_\textup{hyp}^{\alpha \to \beta}(Q)
+		\sg{hyp}{\alpha \to \beta}(Q)
         &=
         \begin{cases}
             \frac{q^{-1/2} Q-q^{1/2} \mu^{\alpha\to\beta}}{Q-\mu^{\alpha\to\beta}}, & \alpha\to\beta, \\
             1, & \textup{otherwise},
         \end{cases} \\
-		g_\textup{hyp}^{\alpha = \beta}(Q)
+		\sg{hyp}{\alpha = \beta}(Q)
         &=
         \begin{cases}
             \frac{q Q-1}{Q-q}, \qquad \quad \ & \alpha=\beta, Q \neq 1, \\
             1, & \textup{otherwise},
         \end{cases} \\
-		g_\textup{hyp}^{\alpha \leftarrow \beta}(Q)
+		\sg{hyp}{\alpha \leftarrow \beta}(Q)
         &= \begin{cases}
             \frac{Q-\mu^{\alpha\leftarrow\beta}}{q^{1/2} Q-q^{-1/2} \mu^{\alpha\leftarrow\beta}}, & \alpha\leftarrow\beta, \\
             1, & \textup{otherwise},
@@ -1200,19 +1200,19 @@ Physically speaking, the hyperbolic and elliptic deformations describe the Coulo
 	\end{align}
     and
     \begin{align}
-		g_\textup{ell}^{\alpha \to \beta}(Q)
+		\sg{ell}{\alpha \to \beta}(Q)
         &=
         \begin{cases}
             \frac{\theta((\mu^{\alpha\to\beta})^{-1} q^{-1} Q)}{\theta((\mu^{\alpha\to\beta})^{-1} Q)}, & \alpha\to\beta, \\
             1, & \textup{otherwise},
         \end{cases} \\
-		g_\textup{ell}^{\alpha = \beta}(Q)
+		\sg{ell}{\alpha = \beta}(Q)
         &=
         \begin{cases}
             \frac{\theta(qQ)}{\theta(q^{-1} Q)}, \qquad & \alpha=\beta, Q \neq 1, \\
             1, & \textup{otherwise},
         \end{cases} \\
-		g_\textup{ell}^{\alpha \leftarrow \beta}(Q)
+		\sg{ell}{\alpha \leftarrow \beta}(Q)
         &= \begin{cases}
             \frac{\theta((\mu^{\alpha \leftarrow \beta})^{-1} Q)}{\theta(q (\mu^{\alpha \leftarrow \beta})^{-1} Q)}, & \alpha\leftarrow\beta, \\
             1, & \textup{otherwise},
@@ -1234,14 +1234,14 @@ Physically speaking, the hyperbolic and elliptic deformations describe the Coulo
 The quantized elliptic Coulomb branch algebra of the necklace quiver has a difference operator representation on functions in the coordinates $Q_i^\alpha$. In the rational and hyperbolic degenerations, this representation is nothing but the GKLO representation \cite{gerasimov_class_2005,gerasimov_class_2005-1} and was explicitly identified with the difference operator representation of the BFN Coulomb branch algebras described in proposition~\ref{prop:CB_GKLO} in \cite{braverman_coulomb_2018,finkelberg_multiplicative_2019,finkelberg_shifted_2019}.
 
 \begin{prop}[GKLO representation]\label{prop:ellGKLO}
-    Let $P_i^\alpha$ be the $q$-shift automorphism $Q_i^\alpha \mapsto q Q_i^\alpha$ of $\mathcal{R}_q^\textup{ell}$ and let
+    Let $P_i^\alpha$ be the $q$-shift automorphism $Q_i^\alpha \mapsto q Q_i^\alpha$ of $\RF{ell}{q}$ and let
     \begin{equation}
-        \mathcal{D}_q^\textup{ell} \coloneq \mathcal{R}_q^\textup{ell} \langle (P_i^\alpha)^{\pm 1} \mid i=1,\dots,N, \alpha \in \Z_\ell \rangle.
+        \DO{ell}{q} \coloneq \RF{ell}{q} \langle (P_i^\alpha)^{\pm 1} \mid i=1,\dots,N, \alpha \in \Z_\ell \rangle.
     \end{equation}
-    be the algebra of $q$-difference operators on $\mathcal{R}_q^\textup{ell}$. Then
+    be the algebra of $q$-difference operators on $\RF{ell}{q}$. Then
     \begin{equation}\label{eq:ell_GKLO_rep}
         \begin{aligned}
-            \rho_q^\textup{ell} \colon {}^\textup{ab} \mathfrak{C}_q^\textup{ell} &\to \mathcal{D}_q^\textup{ell}, \qquad f \in \mathcal{R}_q^\textup{ell} \mapsto f, \\
+            \pre{ell}{\rho}_q \colon {}^\textup{ab} \CB{ell}{q}{} &\to \DO{ell}{q}, \qquad f \in \RF{ell}{q} \mapsto f, \\
             u_i^{\alpha+} &\mapsto \frac{\prod_{k=1}^N \theta(\mu^{\alpha+1 \leftarrow \alpha} Q_i^\alpha/Q_k^{\alpha+1})}{\prod_{k(\neq i)} \theta(Q_i^\alpha/Q_k^\alpha)} P_i^\alpha, \\
             u_i^{\alpha-} &\mapsto -\frac{\prod_{k=1}^N \theta(\mu^{\alpha-1 \to \alpha} Q_i^\alpha/Q_k^{\alpha-1})}{\prod_{k(\neq i)} \theta(Q_i^\alpha/Q_k^\alpha)} (P_i^\alpha)^{-1},
         \end{aligned}
@@ -1250,7 +1250,7 @@ The quantized elliptic Coulomb branch algebra of the necklace quiver has a diffe
 \end{prop}
 
 \begin{remark}
-    The GKLO representation above has natural analogs for the abelianized ($K$-theoretic) Coulomb branch algebras ${}^\textup{ab} \mathfrak{C}_\hbar$ and ${}^\textup{ab} \mathfrak{C}_q^K$, which we denote by $\rho_\hbar \colon {}^\textup{ab} \mathfrak{C}_\hbar \to \mathcal{D}_\hbar$ and $\rho_q^K \colon {}^\textup{ab} \mathfrak{C}_q^K \to \mathcal{D}_q^K$, respectively. For completeness, we give the explicit commutation and Poisson relations between the generators of $\mathcal{D}_\hbar$, $\mathcal{D}_q^K$, and $\mathcal{D}_q^\textup{ell}$:
+    The GKLO representation above has natural analogs for the abelianized ($K$-theoretic) Coulomb branch algebras ${}^\textup{ab} \CB{rat}{\hbar}{}$ and ${}^\textup{ab} \CB{hyp}{q}{}$, which we denote by $\pre{rat}{\rho}_\hbar \colon {}^\textup{ab} \CB{rat}{\hbar}{} \to \DO{rat}{\hbar}$ and $\pre{hyp}{\rho}_q \colon {}^\textup{ab} \CB{hyp}{q}{} \to \DO{hyp}{q}$, respectively. For completeness, we give the explicit commutation and Poisson relations between the generators of $\DO{rat}{\hbar}$, $\DO{hyp}{q}$, and $\DO{ell}{q}$:
     \begin{equation}
         [\varphi_i^\alpha,\varphi_j^\beta] = 0, \qquad [P_i^\alpha,\varphi_j^\beta] = \hbar \delta_{ij} \delta^{\alpha\beta} P_i^\alpha, \qquad [P_i^\alpha,P_j^\beta] = 0.
     \end{equation}
@@ -1276,16 +1276,16 @@ The quantized elliptic Coulomb branch algebra of the necklace quiver has a diffe
 \begin{prop}
     Let $G,V$ be the complexified gauge group and matter representation for a quiver with dimension vector $N_\bullet$. The difference operator representation
     \begin{equation}
-        \mathfrak{C}_{q,\textup{loc}}^K = K_{\tilde G}(R_{G,V})_\textup{loc} \overset{\mathbf{z}^* (\iota_*)^{-1}}{\longrightarrow} K_{\tilde T}(R_{T,0})_\textup{loc} \hookrightarrow \mathcal{D}_q^K
+        \CB{hyp}{q}{loc} = K_{\tilde G}(R_{G,V})^\textup{loc} \overset{\mathbf{z}^* (\iota_*)^{-1}}{\longrightarrow} K_{\tilde T}(R_{T,0})^\textup{loc} \hookrightarrow \DO{hyp}{q}
     \end{equation}
     of proposition \ref{prop:CB_GKLO} factors through the following explicit map to the abelianized quantized $K$-theoretic Coulomb branch algebra
     \begin{equation}
         \begin{aligned}
-            \mathfrak{C}_{q,\textup{loc}}^K &\to {}^\textup{ab}\mathfrak{C}_q^K, \quad
-            f \in (\mathcal{R}_q^K)^W \mapsto f, \quad [R_{G,V}^{\square_\alpha^\pm}] \mapsto (-1)^{N_\alpha} \sum_{i=1}^{N_\alpha} u_i^{\alpha\pm}
+            \CB{hyp}{q}{loc} &\to \CB{hyp}{q}{ab}, \quad
+            f \in (\RF{hyp}{q})^W \mapsto f, \quad [R_{G,V}^{\square_\alpha^\pm}] \mapsto (-1)^{N_\alpha} \sum_{i=1}^{N_\alpha} u_i^{\alpha\pm}
         \end{aligned}
     \end{equation}
-    via the $K$-theoretic limit of the GKLO representation $\rho_q^\textup{ell}$ above, where $\square_\alpha^\pm$ denote the first fundamental and dual first fundamental coweights of the $\alpha$th factor $\mathrm{GL}_N$ of the complexified gauge group.
+    via the $K$-theoretic limit of the GKLO representation $\pre{ell}{\rho}_q$ above, where $\square_\alpha^\pm$ denote the first fundamental and dual first fundamental coweights of the $\alpha$th factor $\mathrm{GL}_N$ of the complexified gauge group.
 \end{prop}
 
 \begin{proof}
@@ -1326,15 +1326,15 @@ Throughout this subsection, we let $\ell \geq 2$ and $\alpha,\beta \in \Z_\ell$,
 \begin{equation}
     \kappa^{\alpha\beta} \coloneq 2\delta^{\alpha\beta} - \delta^{\alpha+1,\beta} - \delta^{\alpha,\beta+1}
 \end{equation}
-the Cartan matrix of the affine Lie algebra $\widehat{\mathfrak{sl}}_\ell$, so that $\kappa^{\alpha\beta} = -2$ for $\alpha \neq \beta$ if $\ell = 2$. The parameters of the affine Yangian are $\hbar$ and the masses $m^{\alpha\to\alpha+1}$ of the necklace quiver. They enter through the rational quantum structure functions $g_\textup{rat}^{\alpha\beta}(x)$ of the abelianized quantized Coulomb branch algebra~\eqref{eq:QuantCBRel}, which we write as
+the Cartan matrix of the affine Lie algebra $\widehat{\mathfrak{sl}}_\ell$, so that $\kappa^{\alpha\beta} = -2$ for $\alpha \neq \beta$ if $\ell = 2$. The parameters of the affine Yangian are $\hbar$ and the masses $m^{\alpha\to\alpha+1}$ of the necklace quiver. They enter through the rational quantum structure functions $\sg{rat}{\alpha\beta}(x)$ of the abelianized quantized Coulomb branch algebra~\eqref{eq:QuantCBRel}, which we write as
 \begin{equation}\label{eq:sigmaRat}
-    g_\textup{rat}^{\alpha\beta}(x) = \frac{\sigma_-^{\alpha\beta}(x)}{\sigma_+^{\alpha\beta}(x)}
+    \sg{rat}{\alpha\beta}(x) = \frac{\sigma_-^{\alpha\beta}(x)}{\sigma_+^{\alpha\beta}(x)}
 \end{equation}
 with coprime monic polynomials $\sigma_\pm^{\alpha\beta}(x)$. They have one linear factor for each arrow connecting $\alpha$ and $\beta$, and one for $\alpha = \beta$; for example, $\sigma_\pm^{\alpha\alpha}(x) = x \mp \hbar$. For $\ell = 2$ and $\alpha \neq \beta$, both arrows between $\alpha$ and $\beta$ contribute, so that $\sigma_\pm^{\alpha\beta}$ are quadratic. In this notation, the relations of definition~\ref{def:affineYangian} below between $e^\alpha(z)$ and $e^\beta(w)$, and between $f^\alpha(z)$ and $f^\beta(w)$, say that
 \begin{equation}
-    e^\alpha(z) e^\beta(w) \simeq g_\textup{rat}^{\alpha\beta}(z-w)^{-1} e^\beta(w) e^\alpha(z), \qquad f^\alpha(z) f^\beta(w) \simeq g_\textup{rat}^{\alpha\beta}(z-w) f^\beta(w) f^\alpha(z)
+    e^\alpha(z) e^\beta(w) \simeq \sg{rat}{\alpha\beta}(z-w)^{-1} e^\beta(w) e^\alpha(z), \qquad f^\alpha(z) f^\beta(w) \simeq \sg{rat}{\alpha\beta}(z-w) f^\beta(w) f^\alpha(z)
 \end{equation}
-up to terms which are polynomial in $z$ or in $w$, in parallel with the relations $u_i^{\alpha\pm} u_j^{\beta\pm} = g_\textup{rat}^{\alpha\beta}(\varphi_i^\alpha - \varphi_j^\beta)^{\mp 1} u_j^{\beta\pm} u_i^{\alpha\pm}$.
+up to terms which are polynomial in $z$ or in $w$, in parallel with the relations $u_i^{\alpha\pm} u_j^{\beta\pm} = \sg{rat}{\alpha\beta}(\varphi_i^\alpha - \varphi_j^\beta)^{\mp 1} u_j^{\beta\pm} u_i^{\alpha\pm}$.
 
 \begin{definition}[Drinfeld current presentation]\label{def:affineYangian}
     Let $N \geq 0$ be an integer. The \emph{affine Yangian} $Y_\hbar^N(\widehat{\mathfrak{gl}}_\ell)$ is the algebra over $\C[\hbar, m^{\alpha\to\alpha+1}]$ generated by $e_r^\alpha$, $f_r^\alpha$ for $r \geq 0$ and $\chi_r^\alpha$ for $r \geq 1$, with $\alpha \in \Z_\ell$, subject to the following relations for the generating series
@@ -1399,7 +1399,7 @@ up to terms which are polynomial in $z$ or in $w$, in parallel with the relation
     \end{equation}
     for all $r,s \geq 0$. If $\alpha$ and $\beta$ are not adjacent, then $\sigma_\pm^{\alpha\beta} = 1$ and (iv) says that $[e_r^\alpha, e_s^\beta] = [f_r^\alpha, f_s^\beta] = 0$.
 
-    Shifting the spectral parameter of $e^\alpha(z)$, $f^\alpha(z)$ and $\chi^\alpha(z)$ by a constant $s^\alpha$ shifts the mass $m^{\alpha\to\alpha+1}$ by $s^\alpha - s^{\alpha+1}$, so that up to isomorphism the algebra only depends on $\hbar$, $N$ and $\eta \coloneq \sum_{\alpha \in \Z_\ell} m^{\alpha\to\alpha+1}$. The shifts by $\hbar$ in~\eqref{eq:affineYangianCartan} and in $\sigma_\pm^{\alpha\beta}$ are adapted to the ordering of the abelianized quantized Coulomb branch algebra ${}^\textup{ab}\mathfrak{C}_\hbar$: the series $e^\alpha(z) = \sum_{i=1}^N u_i^{\alpha+} (z-\varphi_i^\alpha)^{-1}$, $f^\alpha(z) = \sum_{i=1}^N (z-\varphi_i^\alpha)^{-1} u_i^{\alpha-}$ and $\chi^\alpha(z) = \prod_{i=1}^N (z - \varphi_i^\alpha)$ satisfy all the relations of the $N$-truncated affine Yangian, including the case $\ell = 2$.
+    Shifting the spectral parameter of $e^\alpha(z)$, $f^\alpha(z)$ and $\chi^\alpha(z)$ by a constant $s^\alpha$ shifts the mass $m^{\alpha\to\alpha+1}$ by $s^\alpha - s^{\alpha+1}$, so that up to isomorphism the algebra only depends on $\hbar$, $N$ and $\eta \coloneq \sum_{\alpha \in \Z_\ell} m^{\alpha\to\alpha+1}$. The shifts by $\hbar$ in~\eqref{eq:affineYangianCartan} and in $\sigma_\pm^{\alpha\beta}$ are adapted to the ordering of the abelianized quantized Coulomb branch algebra $\CB{rat}{\hbar}{ab}$: the series $e^\alpha(z) = \sum_{i=1}^N u_i^{\alpha+} (z-\varphi_i^\alpha)^{-1}$, $f^\alpha(z) = \sum_{i=1}^N (z-\varphi_i^\alpha)^{-1} u_i^{\alpha-}$ and $\chi^\alpha(z) = \prod_{i=1}^N (z - \varphi_i^\alpha)$ satisfy all the relations of the $N$-truncated affine Yangian, including the case $\ell = 2$.
 \end{remark}
 
 \begin{remark}\label{rmk:truncatedAffineYangian}
@@ -1472,15 +1472,15 @@ Throughout this subsection, $\ell \geq 2$ and $\alpha,\beta \in \Z_\ell$, and $e
 
 \subsection{The quantum toroidal algebra}\label{sec:quantumToroidal}
 
-Throughout this subsection, we let $\ell \geq 2$ and $\alpha,\beta \in \Z_\ell$, and we use the Cartan matrix $\kappa^{\alpha\beta}$ of subsection~\ref{sec:affineYangian}. The parameters of the quantum toroidal algebra are $q$ and the multiplicative masses $\mu^{\alpha\to\alpha+1}$. They enter through the hyperbolic quantum structure functions $g_\textup{hyp}^{\alpha\beta}(Q)$ of the abelianized quantized $K$-theoretic Coulomb branch algebra ${}^\textup{ab}\mathfrak{C}_q^K$, which we write as
+Throughout this subsection, we let $\ell \geq 2$ and $\alpha,\beta \in \Z_\ell$, and we use the Cartan matrix $\kappa^{\alpha\beta}$ of subsection~\ref{sec:affineYangian}. The parameters of the quantum toroidal algebra are $q$ and the multiplicative masses $\mu^{\alpha\to\alpha+1}$. They enter through the hyperbolic quantum structure functions $\sg{hyp}{\alpha\beta}(Q)$ of the abelianized quantized $K$-theoretic Coulomb branch algebra $\CB{hyp}{q}{ab}$, which we write as
 \begin{equation}\label{eq:gammaHyp}
-    g_\textup{hyp}^{\alpha\beta}(z/w) = \frac{\gamma_+^{\alpha\beta}(z,w)}{\gamma_-^{\alpha\beta}(z,w)}
+    \sg{hyp}{\alpha\beta}(z/w) = \frac{\gamma_+^{\alpha\beta}(z,w)}{\gamma_-^{\alpha\beta}(z,w)}
 \end{equation}
 with coprime homogeneous polynomials $\gamma_\pm^{\alpha\beta}(z,w)$ of the same degree. They are determined up to a common constant factor, which does not affect the relations below; for example, $\gamma_+^{\alpha\alpha}(z,w) = z - q^{-1} w$ and $\gamma_-^{\alpha\alpha}(z,w) = q^{-1} z - w$. As in the rational case, they have one linear factor for each arrow connecting $\alpha$ and $\beta$, and one for $\alpha = \beta$, and the relations of definition~\ref{def:quantumToroidal} below between $e^\alpha(z)$ and $e^\beta(w)$, and between $f^\alpha(z)$ and $f^\beta(w)$, say that
 \begin{equation}
-    e^\alpha(z) e^\beta(w) = g_\textup{hyp}^{\alpha\beta}(z/w)^{-1} e^\beta(w) e^\alpha(z), \qquad f^\alpha(z) f^\beta(w) = g_\textup{hyp}^{\alpha\beta}(z/w) f^\beta(w) f^\alpha(z)
+    e^\alpha(z) e^\beta(w) = \sg{hyp}{\alpha\beta}(z/w)^{-1} e^\beta(w) e^\alpha(z), \qquad f^\alpha(z) f^\beta(w) = \sg{hyp}{\alpha\beta}(z/w) f^\beta(w) f^\alpha(z)
 \end{equation}
-after multiplication by the denominators, in parallel with the relations $u_i^{\alpha\pm} u_j^{\beta\pm} = g_\textup{hyp}^{\alpha\beta}(Q_i^\alpha/Q_j^\beta)^{\mp 1} u_j^{\beta\pm} u_i^{\alpha\pm}$. We denote by $\delta(z) \coloneq \sum_{n \in \Z} z^n$ the formal delta function.
+after multiplication by the denominators, in parallel with the relations $u_i^{\alpha\pm} u_j^{\beta\pm} = \sg{hyp}{\alpha\beta}(Q_i^\alpha/Q_j^\beta)^{\mp 1} u_j^{\beta\pm} u_i^{\alpha\pm}$. We denote by $\delta(z) \coloneq \sum_{n \in \Z} z^n$ the formal delta function.
 
 \begin{definition}[Drinfeld current presentation]\label{def:quantumToroidal}
     Let $N \geq 0$ be an integer. The \emph{quantum toroidal algebra} $U_{q,t}^N(\ddot{\mathfrak{gl}}_\ell)$ with trivial central charges is the algebra over the field $\C(q^{1/2}, (\mu^{\alpha\to\alpha+1})^{1/2})$ that is generated by $e_r^\alpha$, $f_r^\alpha$ for $r \in \Z$ and $\chi_{\pm r}^{\alpha\pm}$ for $r \geq 0$, with $\alpha \in \Z_\ell$, subject to the following relations for the generating series
@@ -1548,7 +1548,7 @@ after multiplication by the denominators, in parallel with the relations $u_i^{\
     \begin{equation}
         \chi^{\alpha\pm}(z) = \prod_{i=1}^N \Big( \big( z/Q_i^\alpha \big)^{1/2} - \big( Q_i^\alpha/z \big)^{1/2} \Big)
     \end{equation}
-    in the abelianized quantized $K$-theoretic Coulomb branch algebra ${}^\textup{ab}\mathfrak{C}_q^K$ satisfy all the relations of the $N$-truncated quantum toroidal algebra, including the case $\ell = 2$.
+    in the abelianized quantized $K$-theoretic Coulomb branch algebra $\CB{hyp}{q}{ab}$ satisfy all the relations of the $N$-truncated quantum toroidal algebra, including the case $\ell = 2$.
 \end{remark}
 
 \begin{remark}\label{rmk:truncatedToroidal}
