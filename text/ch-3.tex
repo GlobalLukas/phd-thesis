@@ -869,9 +869,9 @@ This section covers the content of the paper \cite{arutyunov_elliptic_2026-1}\fo
 \begin{equation}
     (\mathfrak{D} \otimes \mathfrak{S}) \hred L\mathrm{GL}_N,
 \end{equation}
-where $\mathfrak{D}$ is the Poisson algebra of the affine Heisenberg double \cite{arutyunov_elliptic_1997-1} and $\mathfrak{S}$ is the Poisson algebra of a suitable affine oscillator manifold, reproduces the same Poisson algebra as the one coming from the elliptic Coulomb branch of the necklace quiver described in section~\ref{sec:ellipticCB}, based on the chronologically earlier paper \cite{arutyunov_elliptic_2026}. Concretely, let $\mathfrak{A}^\textup{ell}$ denote the Poisson algebra of observables of the elliptic spin Ruijsenaars--Schneider model as presented in section~\ref{sec:ellipticCB}. We show that there exists a map of Poisson algebras, defined through a regularized localization of the spin variables in section~\ref{sec:finite_dim},
+where $\mathfrak{D}$ is the Poisson algebra of the affine Heisenberg double \cite{arutyunov_elliptic_1997-1} and $\mathfrak{S}$ is the Poisson algebra of a suitable affine oscillator manifold, reproduces the same Poisson algebra as the one coming from the elliptic Coulomb branch of the necklace quiver described in section~\ref{sec:ellipticCB}, based on the chronologically earlier paper \cite{arutyunov_elliptic_2026}. Concretely, let $\pre{ell}{\mathfrak{A}}$ denote the Poisson algebra of observables of the elliptic spin Ruijsenaars--Schneider model as presented in section~\ref{sec:ellipticCB}. We show that there exists a map of Poisson algebras, defined through a regularized localization of the spin variables in section~\ref{sec:finite_dim},
 \begin{equation}
-    \pi \colon (\mathfrak{D} \otimes \mathfrak{S}) \hred L\mathrm{GL}_N \to \mathfrak{A}^\textup{ell}.
+    \pi \colon (\mathfrak{D} \otimes \mathfrak{S}) \hred L\mathrm{GL}_N \to \pre{ell}{\mathfrak{A}}.
 \end{equation}
 
 The agreement of the Poisson brackets between the Poisson reduction discussed here and that of the elliptic Coulomb branch discussed in section~\ref{sec:ellipticCB} admits a gauge-theoretic interpretation in terms of the brane construction laid out in section~\ref{sec:branes}. Specifically, the agreement relates two moduli spaces associated with two theories: The (elliptic) Coulomb branch of the 5d $\mathcal N=1$ necklace quiver gauge theory on $\R^3 \times T^2$, with $\ell$ nodes of rank $N$, and the degree zero $t$-twisted subspace of the phase space of four-dimensional $\mathrm{PGL}_N$-Chern--Simons theory on $\R \times S^1 \times E$, with $\ell$ line defects extended along $\mathbb R$ and sitting at the points $\{ \Delta^\alpha \}_{\alpha\in\Z_\ell} \subseteq E$. Here $E = \C^\times/p^\Z$ is the elliptic curve with elliptic nome $p$.
@@ -1156,7 +1156,7 @@ which then satisfy
 While we have found a general solution to the momentum map equation, the reduced phase space still carries spectral-parameter-dependent spin variables $\mathbf{a}(z)$ and $\mathbf{c}(z)$ whose Laurent modes provide infinitely many a priori independent dynamical variables. In contrast, the spin Ruijsenaars--Schneider models introduced by Krichever and Zabrodin in~\cite{krichever_spin_1995} have a finite number of degrees of freedom ($2N\ell$ to be exact). On generators, the precise relation is given by the map
 \begin{equation}
     \begin{aligned}
-        \pi \colon (\mathfrak{D} \otimes \mathfrak{S}) \hred L\mathrm{GL}_N &\to \mathfrak{A}^\textup{ell} \\
+        \pi \colon (\mathfrak{D} \otimes \mathfrak{S}) \hred L\mathrm{GL}_N &\to \pre{ell}{\mathfrak{A}} \\
         Q_i &\mapsto Q_i, \\
         \mathbf{c}_i^\alpha(z) &\mapsto \mathbf{c}_i^\alpha \delta(z/\Delta^\alpha) = \mathbf{c}_i^\alpha \sum_{n \in \Z} z^n (\Delta^\alpha)^{-n}, \\
         \mathbf{a}_i^\alpha(z) &\mapsto \mathbf{a}_i^\alpha.
@@ -1530,7 +1530,7 @@ which tends to the value $f(\Delta)$ whenever the latter is defined. We denote b
     \begin{equation}
         Q_i \mapsto Q_i, \qquad \Delta^\alpha \mapsto \Delta^\alpha, \qquad \mathbf{a}_i^\alpha(z) \mapsto \mathbf{a}_i^\alpha, \qquad \mathbf{c}_i^\alpha(z) \mapsto \mathbf{c}_i^\alpha \delta_s(z/\Delta^\alpha),
     \end{equation}
-    with values in $\mathfrak{A}^\textup{ell}$ extended by $s$ and completed in the spectral parameters. Here $\mathfrak{A}^\textup{ell}$ is localized at the differences $\Delta^\alpha - \Delta^\beta$ for $\alpha \neq \beta$, i.e.\ the inhomogeneities are pairwise distinct.
+    with values in $\pre{ell}{\mathfrak{A}}$ extended by $s$ and completed in the spectral parameters. Here $\pre{ell}{\mathfrak{A}}$ is localized at the differences $\Delta^\alpha - \Delta^\beta$ for $\alpha \neq \beta$, i.e.\ the inhomogeneities are pairwise distinct.
 \end{definition}
 
 Since $\pi_s$ maps $\mathbf{a}_i^0(z)$ to the constant $\mathbf{a}_i^0 = 1$, it maps the derivative
@@ -1562,7 +1562,7 @@ These are elements of the (completed) reduced algebra, because the inhomogeneiti
 \end{proof}
 
 \begin{theorem}\label{thm:abel_localization}
-    Let $F$ and $G$ be any of the generators $\Delta^\alpha$, the modes of $\mathbf{c}_i^\alpha(z)$, and the regularized evaluations $\mathbf{a}_{i,s}^\alpha$, with their Poisson brackets in $(\mathfrak{D} \otimes \mathfrak{S}) \hred L\mathrm{GL}_N$ given by~\eqref{eq:aa_main_xD1_dyn}, \eqref{eq:ab_main_xD1_dyn} and~\eqref{eq:bb_main_xD1_dyn} and by the torus weights $\{ \Delta^\alpha, \mathbf{a}_i^\beta(z) \} = (\delta^{\alpha\beta}-\delta^{\alpha0}) \Delta^\alpha \mathbf{a}_i^\beta(z)$ and $\{ \Delta^\alpha, \mathbf{c}_i^\beta(z) \} = -(\delta^{\alpha\beta}-\delta^{\alpha0}) \Delta^\alpha \mathbf{c}_i^\beta(z)$, and with the kernels in the principal value prescription. Then the coefficients of $\pi_s(\{ F,G \})$ and of $\{ \pi_s(F), \pi_s(G) \}$ lie in $\mathcal{O}_1 \otimes \mathfrak{A}^\textup{ell}$, and
+    Let $F$ and $G$ be any of the generators $\Delta^\alpha$, the modes of $\mathbf{c}_i^\alpha(z)$, and the regularized evaluations $\mathbf{a}_{i,s}^\alpha$, with their Poisson brackets in $(\mathfrak{D} \otimes \mathfrak{S}) \hred L\mathrm{GL}_N$ given by~\eqref{eq:aa_main_xD1_dyn}, \eqref{eq:ab_main_xD1_dyn} and~\eqref{eq:bb_main_xD1_dyn} and by the torus weights $\{ \Delta^\alpha, \mathbf{a}_i^\beta(z) \} = (\delta^{\alpha\beta}-\delta^{\alpha0}) \Delta^\alpha \mathbf{a}_i^\beta(z)$ and $\{ \Delta^\alpha, \mathbf{c}_i^\beta(z) \} = -(\delta^{\alpha\beta}-\delta^{\alpha0}) \Delta^\alpha \mathbf{c}_i^\beta(z)$, and with the kernels in the principal value prescription. Then the coefficients of $\pi_s(\{ F,G \})$ and of $\{ \pi_s(F), \pi_s(G) \}$ lie in $\mathcal{O}_1 \otimes \pre{ell}{\mathfrak{A}}$, and
     \begin{equation}
         \operatorname{ev}_1 \pi_s(\{ F,G \}) = \operatorname{ev}_1 \{ \pi_s(F), \pi_s(G) \},
     \end{equation}
