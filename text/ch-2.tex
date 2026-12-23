@@ -1043,7 +1043,10 @@ We now restrict our attention to quiver gauge theories whose quiver is an ADE qu
     \end{equation}
     as well as\footnote{This relation is modified in the case where the quiver has a 1-cycle $\alpha \to \alpha$, which happens for our necklace quiver when $\ell=1$ (the spinless case).}
     \begin{equation}\label{eq:QuantCBRelPM}
-        u_i^{\alpha\pm} u_i^{\alpha\mp} = -\frac{\prod_{(k,\beta) \neq (i,\alpha)} \sg{rat}{\alpha\to\beta\,\mp}(\varphi_i^\alpha - \varphi_k^\beta) \, \sg{rat}{\alpha\leftarrow\beta\,\mp}(\varphi_i^\alpha - \varphi_k^\beta)}{\prod_{k(\neq i)} (\varphi_i^\alpha - \varphi_k^\alpha) (\varphi_i^\alpha - \varphi_k^\alpha \pm \hbar)}.
+        \begin{aligned}
+            u_i^{\alpha+} u_i^{\alpha-} &= -\frac{\prod_{\alpha^-\to\alpha} \prod_{k=1}^N (\varphi_i^\alpha - \varphi_k^{\alpha^-} + m^{\alpha^-\to\alpha} + \hbar) \prod_{\alpha\to\alpha^+} \prod_{k=1}^N (\varphi_i^\alpha - \varphi_k^{\alpha^+} - m^{\alpha\to\alpha^+})}{\prod_{k(\neq i)} (\varphi_i^\alpha - \varphi_k^\alpha + \hbar)(\varphi_i^\alpha - \varphi_k^\alpha)}, \\
+            u_i^{\alpha-} u_i^{\alpha+} &= -\frac{\prod_{\alpha^-\to\alpha} \prod_{k=1}^N (\varphi_i^\alpha - \varphi_k^{\alpha^-} + m^{\alpha^-\to\alpha}) \prod_{\alpha\to\alpha^+} \prod_{k=1}^N (\varphi_i^\alpha - \varphi_k^{\alpha^+} - m^{\alpha\to\alpha^+} - \hbar)}{\prod_{k(\neq i)} (\varphi_i^\alpha - \varphi_k^\alpha)(\varphi_i^\alpha - \varphi_k^\alpha - \hbar)}.
+        \end{aligned}
     \end{equation}
     Here the \emph{rational quantum structure function} decompose according to the adjacency of the nodes $\alpha$ and $\beta$ as
     \begin{equation}
