@@ -1043,7 +1043,10 @@ We now restrict our attention to quiver gauge theories whose quiver is an ADE qu
     \end{equation}
     as well as\footnote{This relation is modified in the case where the quiver has a 1-cycle $\alpha \to \alpha$, which happens for our necklace quiver when $\ell=1$ (the spinless case).}
     \begin{equation}\label{eq:QuantCBRelPM}
-        u_i^{\alpha\pm} u_i^{\alpha\mp} = -\frac{\prod_{(k,\beta) \neq (i,\alpha)} \sg{rat}{\alpha\to\beta\,\mp}(\varphi_i^\alpha - \varphi_k^\beta) \, \sg{rat}{\alpha\leftarrow\beta\,\mp}(\varphi_i^\alpha - \varphi_k^\beta)}{\prod_{k(\neq i)} (\varphi_i^\alpha - \varphi_k^\alpha) (\varphi_i^\alpha - \varphi_k^\alpha \pm \hbar)}.
+        \begin{aligned}
+            u_i^{\alpha+} u_i^{\alpha-} &= -\frac{\prod_{\alpha^-\to\alpha} \prod_{k=1}^N (\varphi_i^\alpha - \varphi_k^{\alpha^-} + m^{\alpha^-\to\alpha} + \hbar) \prod_{\alpha\to\alpha^+} \prod_{k=1}^N (\varphi_i^\alpha - \varphi_k^{\alpha^+} - m^{\alpha\to\alpha^+})}{\prod_{k(\neq i)} (\varphi_i^\alpha - \varphi_k^\alpha + \hbar)(\varphi_i^\alpha - \varphi_k^\alpha)}, \\
+            u_i^{\alpha-} u_i^{\alpha+} &= -\frac{\prod_{\alpha^-\to\alpha} \prod_{k=1}^N (\varphi_i^\alpha - \varphi_k^{\alpha^-} + m^{\alpha^-\to\alpha}) \prod_{\alpha\to\alpha^+} \prod_{k=1}^N (\varphi_i^\alpha - \varphi_k^{\alpha^+} - m^{\alpha\to\alpha^+} - \hbar)}{\prod_{k(\neq i)} (\varphi_i^\alpha - \varphi_k^\alpha)(\varphi_i^\alpha - \varphi_k^\alpha - \hbar)}.
+        \end{aligned}
     \end{equation}
     Here the \emph{rational quantum structure function} decompose according to the adjacency of the nodes $\alpha$ and $\beta$ as
     \begin{equation}
@@ -1142,7 +1145,7 @@ Physically speaking, the hyperbolic and elliptic deformations describe the Coulo
 \end{remark}
 
 \begin{remark}
-    In the $K$-theoretic and elliptic cases, we will make use of the multiplicative variables $\mu^{\alpha\to\beta} \coloneq e^{m^{\alpha \to \beta}}$, $Q_i^\alpha \coloneq e^{\varphi_i^\alpha}$, and $Q \coloneq e^z$. For example, the hyperbolic structure functions become rational functions in this notation:
+    In the $K$-theoretic and elliptic cases, we will make use of the multiplicative variables $\mu^{\alpha\to\beta} \coloneq e^{m^{\alpha \to \beta}} \eqcolon (\mu^{\beta\leftarrow\alpha})^{-1}$, $Q_i^\alpha \coloneq e^{\varphi_i^\alpha}$, and $Q \coloneq e^z$. For example, the hyperbolic structure functions become rational functions in this notation:
     \begin{align}
 		\sG{hyp}{\alpha \to \beta}(Q)
         &=
@@ -1179,21 +1182,18 @@ Physically speaking, the hyperbolic and elliptic deformations describe the Coulo
     \end{equation}
     as well as~\eqref{eq:QuantCBuuRel} and~\eqref{eq:QuantCBRelPM} except that all linear factors are replaced by their hyperbolic and elliptic analogs. In particular, the rational quantum structure functions $\sg{rat}{\alpha\beta\pm}(\varphi_i^\alpha-\varphi_j^\beta)$ are replaced by the \emph{hyperbolic} and \emph{elliptic quantum structure functions} $\sg{hyp}{\alpha\beta\pm}(Q_i^\alpha/Q_j^\beta)$ and $\sg{ell}{\alpha\beta\pm}(Q_i^\alpha/Q_j^\beta)$. Explicitly,
     \begin{equation}\label{eq:hypQSF}
-    \begin{alignedat}{2}
-        \sg{hyp}{\alpha\to\beta\,+}(Q) &= (Q/q\mu^{\alpha\to\beta})^{1/2} - (q\mu^{\alpha\to\beta}/Q)^{1/2}, &\qquad &\textup{if } \alpha\to\beta \\
-        \sg{hyp}{\alpha\to\beta\,-}(Q) &= (Q/\mu^{\alpha\to\beta})^{1/2} - (\mu^{\alpha\to\beta}/Q)^{1/2}, & & \\
-        \sg{hyp}{\alpha=\beta\,+}(Q) &= (qQ)^{1/2} - (qQ)^{-1/2}, & &\textup{if } \alpha=\beta \\
-        \sg{hyp}{\alpha=\beta\,-}(Q) &= (Q/q)^{1/2} - (q/Q)^{1/2}, & & \\
-        \sg{hyp}{\alpha\leftarrow\beta\,+}(Q) &= (Q/\mu^{\alpha\leftarrow\beta})^{1/2} - (\mu^{\alpha\leftarrow\beta}/Q)^{1/2}, & &\textup{if } \alpha\leftarrow\beta \\
-        \sg{hyp}{\alpha\leftarrow\beta\,-}(Q) &= (qQ/\mu^{\alpha\leftarrow\beta})^{1/2} - (\mu^{\alpha\leftarrow\beta}/qQ)^{1/2} & &
+    \begin{alignedat}{3}
+        \sg{hyp}{\alpha\to\beta\,+}(z) &= q^{-1/2} z - q^{1/2} \mu^{\alpha\to\beta}, &\qquad \sg{hyp}{\alpha\to\beta\,-}(z) &= z - \mu^{\alpha\to\beta} &\qquad &\textup{if } \alpha\to\beta, \\
+        \sg{hyp}{\alpha=\beta\,+}(z) &= q^{1/2} z - q^{-1/2}, & \sg{hyp}{\alpha=\beta\,-}(z) &= q^{-1/2} z - q^{1/2} & &\textup{if } \alpha=\beta, \\
+        \sg{hyp}{\alpha\leftarrow\beta\,+}(z) &= z - \mu^{\alpha\leftarrow\beta}, & \sg{hyp}{\alpha\leftarrow\beta\,-}(z) &= q^{1/2} z - q^{-1/2} \mu^{\alpha\leftarrow\beta} & &\textup{if } \alpha\leftarrow\beta,
     \end{alignedat}
     \end{equation}
     and
     \begin{equation}\label{eq:ellQSF}
     \begin{alignedat}{3}
-        \sg{ell}{\alpha\to\beta\,+}(Q) &= \theta(q^{-1} Q/\mu^{\alpha\to\beta}), &\qquad \sg{ell}{\alpha\to\beta\,-}(Q) &= \theta(Q/\mu^{\alpha\to\beta}) &\qquad &\textup{if } \alpha\to\beta, \\
-        \sg{ell}{\alpha=\beta\,+}(Q) &= \theta(qQ), & \sg{ell}{\alpha=\beta\,-}(Q) &= \theta(q^{-1}Q) & &\textup{if } \alpha=\beta, \\
-        \sg{ell}{\alpha\leftarrow\beta\,+}(Q) &= \theta(Q/\mu^{\alpha\leftarrow\beta}), & \sg{ell}{\alpha\leftarrow\beta\,-}(Q) &= \theta(qQ/\mu^{\alpha\leftarrow\beta}) & &\textup{if } \alpha\leftarrow\beta,
+        \sg{ell}{\alpha\to\beta\,+}(z) &= \theta(q^{-1} z/\mu^{\alpha\to\beta}), &\qquad \sg{ell}{\alpha\to\beta\,-}(z) &= \theta(z/\mu^{\alpha\to\beta}) &\qquad &\textup{if } \alpha\to\beta, \\
+        \sg{ell}{\alpha=\beta\,+}(z) &= \theta(qz), & \sg{ell}{\alpha=\beta\,-}(Q) &= \theta(q^{-1}z) & &\textup{if } \alpha=\beta, \\
+        \sg{ell}{\alpha\leftarrow\beta\,+}(z) &= \theta(z/\mu^{\alpha\leftarrow\beta}), & \sg{ell}{\alpha\leftarrow\beta\,-}(Q) &= \theta(qz/\mu^{\alpha\leftarrow\beta}) & &\textup{if } \alpha\leftarrow\beta,
     \end{alignedat}
     \end{equation}
     and all of them equal to $1$ otherwise.
@@ -1219,9 +1219,7 @@ The quantized elliptic Coulomb branch algebra of the necklace quiver has a diffe
     be the algebra of $q$-difference operators on $\RF{ell}{q}$. Then
     \begin{equation}\label{eq:ell_GKLO_rep}
         \begin{aligned}
-            \pre{ell}{\rho}_q \colon \CB{ell}{q}{ab} &\to \DO{ell}{q}, \qquad f \in \RF{ell}{q} \mapsto f, \\
-            u_i^{\alpha+} &\mapsto \frac{\prod_{k=1}^N \theta(\mu^{\alpha+1 \leftarrow \alpha} Q_i^\alpha/Q_k^{\alpha+1})}{\prod_{k(\neq i)} \theta(Q_i^\alpha/Q_k^\alpha)} P_i^\alpha, \\
-            u_i^{\alpha-} &\mapsto -\frac{\prod_{k=1}^N \theta(\mu^{\alpha-1 \to \alpha} Q_i^\alpha/Q_k^{\alpha-1})}{\prod_{k(\neq i)} \theta(Q_i^\alpha/Q_k^\alpha)} (P_i^\alpha)^{-1},
+            \pre{ell}{\rho}_q \colon \CB{ell}{q}{ab} &\to \DO{ell}{q}, \qquad f \in \RF{ell}{q} \mapsto f, \quad u_i^{\alpha\pm} \mapsto \frac{\prod_{k=1}^N \theta(\mu^{\alpha\pm1 \leftrightarrows \alpha} Q_i^\alpha/Q_k^{\alpha\pm1})}{\prod_{k(\neq i)} \theta(Q_i^\alpha/Q_k^\alpha)} (P_i^\alpha)^{\pm 1},
         \end{aligned}
     \end{equation}
     is an injective algebra homomorphism.
@@ -1270,12 +1268,12 @@ The quantized elliptic Coulomb branch algebra of the necklace quiver has a diffe
 \end{prop}
 
 \begin{proof}
-    This follows from explicit comparison between eqs. (8.1), (8.2) of \cite{finkelberg_multiplicative_2019} and the form of $\pre{hyp}{\rho}_q$, keeping in mind that we use the convention $\operatorname{eu}_T^K(L) = e^{x/2} - e^{-x/2}$, whereas \cite{finkelberg_multiplicative_2019} uses the convention $\operatorname{eu}_T^K(L) = 1 - e^{-x}$, where $L$ is a one-dimensional $T$-representation of weight $x$. The fact that the map is well-defined by the image of the monopole operators $[R_{G,V}^{\square_\alpha^\pm}]$ is owed to the fact that they are generators. In the rational limit, this was remark \ref{remark:generation_by_mono}, while in the $K$-theoretic case, \cite{finkelberg_shifted_2019} gave the proof of generation in type A, and \cite{weekes_generators_2019} says the $K$-theoretic statement should generalize to any quiver.
+    This follows from explicit comparison between eqs. (8.1), (8.2) of \cite{finkelberg_multiplicative_2019} and the form of $\pre{hyp}{\rho}_q$, keeping in mind that we use the $K$-theoretic Euler class convention $\operatorname{eu}_T^K(L) = \chi^{1/2} - \chi^{-1/2}$, whereas \cite{finkelberg_multiplicative_2019} uses the convention $\operatorname{eu}_T^K(L) = 1 - \chi^{-1}$, where $L$ is a one-dimensional $T$-representation with character $\chi$. The fact that the map is well-defined by the image of the monopole operators $[R_{G,V}^{\square_\alpha^\pm}]$ is owed to the fact that they are generators. In the rational limit, this was remark \ref{remark:generation_by_mono}, while in the $K$-theoretic case, \cite{finkelberg_shifted_2019} gave the proof of generation in type A, and \cite{weekes_generators_2019} says the $K$-theoretic statement should generalize to any quiver.
 \end{proof}
 
 \section{Special algebras}
 
-In this section, we recall the presentations of various algebras associated to $\mathfrak{gl}_\ell$. From the point of view of the spin Ruijsenaars--Schneider model, $\mathfrak{gl}_\ell$ is the spin rotation symmetry which acts on the spin indices $\alpha \in \Z_\ell$. We let $\ell \geq 2$, excluding the spinless case $\ell=1$. In the spinless case, the presentations of the affine Yangian and quantum toroidal algebra have to be modified.
+In this section, we recall the presentations of various algebras associated to $\mathfrak{gl}_\ell$. From the point of view of the spin Ruijsenaars--Schneider model, $\mathfrak{gl}_\ell$ is the spin rotation symmetry which acts on the spin indices $\alpha \in \Z_\ell$. We let $\ell \geq 2$, excluding the spinless case $\ell=1$. In the spinless case, the presentations of the affine Yangian and quantum toroidal algebra have to be modified in a non-trivial way, and we will not mention it here.
 
 \subsection{The Yangian of $\mathfrak{gl}_\ell$}\label{sec:Yangian}
 
@@ -1311,7 +1309,7 @@ We denote by
 \begin{equation}
     \kappa^{\alpha\beta} \coloneq 2\delta^{\alpha\beta} - \delta^{\alpha+1,\beta} - \delta^{\alpha,\beta+1}
 \end{equation}
-the Cartan matrix of the affine Lie algebra $\widehat{\mathfrak{sl}}_\ell$.
+the Cartan matrix of affine type $A_{\ell-1}^{(1)}$.
 
 \begin{definition}[Drinfeld current presentation]\label{def:affineYangian}
     Let $N \geq 0$ be an integer and $\eta \coloneq \sum_{\alpha \in \Z_\ell} m^{\alpha\to\alpha+1}$. The \emph{affine Yangian} $Y_{\hbar,\eta}(\dot{\mathfrak{gl}}_\ell)$ is the algebra over $\C[\hbar, m^{\alpha\to\alpha+1}]$ generated by $e_r^\alpha$, $f_r^\alpha$ for $r \geq 0$ and $\chi_r^\alpha$ for $r \geq 1$, with $\alpha \in \Z_\ell$, subject to the following relations for the generating series
