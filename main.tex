@@ -56,7 +56,7 @@
 \usepackage{mathtools} % for \prescript
 \newcommand{\pre}[2]{\prescript{\textup{#1}}{}{#2}}
 \newcommand{\ifemptyelse}[3]{\if\relax\detokenize{#1}\relax #2\else #3\fi}
-\newcommand{\CB}[3]{\pre{#1}{\mathfrak{C}}\ifemptyelse{#2}{}{_{#2}}\ifemptyelse{#3}{}{^{\textup{#3}}}} % Coulomb branch algebras
+\newcommand{\CB}[3]{\pre{#1}{\mathcal{C}}\ifemptyelse{#2}{}{_{#2}}\ifemptyelse{#3}{}{^{\textup{#3}}}} % Coulomb branch algebras
 \newcommand{\RF}[2]{\pre{#1}{\mathcal{R}}\ifemptyelse{#2}{}{_{#2}}} % coefficient fields
 \newcommand{\DO}[2]{\pre{#1}{\mathcal{D}}\ifemptyelse{#2}{}{_{#2}}} % difference operators
 \newcommand{\Zas}[1]{\pre{#1}{\mathring{Z}}_Q} % open zastava
