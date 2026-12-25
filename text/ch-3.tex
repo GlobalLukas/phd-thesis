@@ -993,13 +993,7 @@ The Poisson algebra of functions $\mathcal{O}(\mathrm{GL}_N[z^{\pm 1}]^*)$ shoul
             \{ M_1(z), B_2(w)\} ={}& {-[r_+(z/w) M_1(z), B_2(w) ]} + [M_1(z) r_-(z/w), B_2(w)].
         \end{split}
     \end{equation}
-    In particular, the momentum map satisfies the Semenov-Tian-Shansky bracket
-    \begin{equation}\label{eq:STSbracket}
-        \begin{aligned}
-        \{ M_1(z), M_2(w) \} ={}& {-r_+(z/w) M_1(z) M_2 (w)} - M_1(z) M_2 (w) r_-(z/w) \\
-        &+ M_1(z) r_-(z/w) M_2 (w) + M_2 (w) r_+(z/w) M_1(z).
-        \end{aligned}
-    \end{equation}
+    In particular, $M(z)$ satisfies the Semenov-Tian-Shansky bracket~\eqref{eq:STSloop}.
     \item The elements $\Tr M^k(z)$ Poisson-commute with $M(w)$, i.e.\ they are central in the image of the momentum map.
     \end{enumerate}
 \end{prop}
@@ -1023,7 +1017,7 @@ The Poisson algebra of functions $\mathcal{O}(\mathrm{GL}_N[z^{\pm 1}]^*)$ shoul
         \begin{equation}
             \{ M_1(z),M_2(w) \} = -[r_+(z/w) M_1(z) - M_1(z) r_-(z/w),M_2(w)],
         \end{equation}
-        which is~\eqref{eq:STSbracket}.
+        which is~\eqref{eq:STSloop} for $M(z)$.
         \item Since $\Tr_1 M_1^k(z) (r_+(z/w)-r_-(z/w)) = \delta(z/w) M_2^k(w)$, we have
         \begin{equation}
             \{ \Tr M^k(z), M(w) \} = -k \, \delta(z/w) [M^k(w),M(w)] = 0. \qedhere
@@ -1236,7 +1230,7 @@ The proof is based on the following lemma, which describes the variation of $T(z
 \end{definition}
 
 \begin{remark}
-    The inhomogeneities $\Delta^\alpha$ generate the action of the maximal torus of $\mathrm{GL}_\ell$ rescaling the spin index of $a(z)$ and $c(z)$. Concretely, the derivation $(\Delta^\alpha)^{-1} \{ \Delta^\alpha, - \}$ multiplies $a^\beta(z)$ and $c^\beta(z)$ by their weights $\delta^{\alpha\beta}$ and $-\delta^{\alpha\beta}$. Every term of~\eqref{eq:starting_osc_br} preserves these weights. Hence $(\Delta^\alpha)^{-1} \{ \Delta^\alpha, - \}$ is a Poisson derivation and~\eqref{eq:Delta_osc_br} is compatible with the Jacobi identity.
+    The derivations $(\Delta^\alpha)^{-1} \{ \Delta^\alpha, - \}$ generate the action of the maximal torus of $\mathrm{GL}_\ell$ rescaling the spin index: they multiply $a^\beta(z)$ and $c^\beta(z)$ by the weights $\delta^{\alpha\beta}$ and $-\delta^{\alpha\beta}$. Since every term of~\eqref{eq:starting_osc_br} preserves these weights, they are Poisson derivations, and~\eqref{eq:Delta_osc_br} is compatible with the Jacobi identity.
 \end{remark}
 
 \begin{prop}\label{prop:oscMomentMap}
@@ -1251,13 +1245,7 @@ The proof is based on the following lemma, which describes the variation of $T(z
             \{ \omega_1(z), c_2(w) \} &= -c_2(w) (r_+(z/w)\omega_1(z)-\omega_1(z)r_-(z/w)).
         \end{aligned}
     \end{equation}
-    In particular, $\omega(z)$ satisfies the Semenov-Tian-Shansky bracket with opposite sign
-    \begin{equation}\label{eq:Pois_br_mom_map}
-        \begin{aligned}
-            \{ \omega_1(z), \omega_2(w) \} ={}& r_+(z/w) \omega_1(z) \omega_2(w) + \omega_1(z) \omega_2(w) r_-(z/w) \\
-            &- \omega_1(z) r_-(z/w) \omega_2(w) - \omega_2(w) r_+(z/w) \omega_1(z).
-        \end{aligned}
-    \end{equation}
+    In particular, $\omega(z)$ satisfies the Semenov-Tian-Shansky bracket~\eqref{eq:STSloop} with opposite sign.
 \end{prop}
 
 \begin{proof}
@@ -1269,7 +1257,7 @@ The proof is based on the following lemma, which describes the variation of $T(z
     \begin{equation}
         \{ \omega_1(z),a_2(w) \} = \big( r_+(z/w) (\omega_1(z)-1) - (\omega_1(z)-1) r_-(z/w) + r_+(z/w) - r_-(z/w) \big) a_2(w).
     \end{equation}
-    The bracket with $c_2(w)$ follows in the same way using the lower signs. By the Leibniz rule, $\{ \omega_1(z),- \}$ then acts on $\omega_2(w)$ as the commutator with $r_+(z/w)\omega_1(z)-\omega_1(z)r_-(z/w)$, which is~\eqref{eq:Pois_br_mom_map}.
+    The bracket with $c_2(w)$ follows in the same way using the lower signs. By the Leibniz rule, $\{ \omega_1(z),\omega_2(w) \}$ is then the commutator of $r_+(z/w)\omega_1(z)-\omega_1(z)r_-(z/w)$ with $\omega_2(w)$.
 \end{proof}
 
 \subsubsection{Solving the momentum map equation}
@@ -1281,7 +1269,7 @@ We now describe the Poisson reduction of $D_+(\mathrm{GL}_N[z^{\pm1}]) \otimes \
         L(z) &\mapsto \mathcal{M}(z) \coloneq M(z) \star \omega(z)^{-1}.
     \end{aligned}
 \end{equation}
-We then reduce at the ideal $I = \ker \chi_t$, where $\chi_t \colon \mathcal{O}(\mathrm{GL}_N[z^{\pm1}]^*) \to \C$ evaluates at the constant diagonal matrix $L(z) = t \cdot 1$ with $t \in \C^\times \setminus \{ 1 \}$. In particular, it vanishes on any Poisson bracket, so that $\mathfrak{N}$ is the normalizer of $J$ by remark~\ref{rmk:reductionCharacter}. The constraint $\mathcal{M}(z) = t$ is equivalent to $M(z) = t \omega(z)$, which no longer involves the $\star$-product. We therefore make the following definition.
+We then reduce at the ideal $I = \ker \chi_t$, where $\chi_t \colon \mathcal{O}(\mathrm{GL}_N[z^{\pm1}]^*) \to \C$ evaluates at the constant diagonal matrix $L(z) = t \cdot 1$ with $t \in \C^\times \setminus \{ 1 \}$. Since $\chi_t$ vanishes on Poisson brackets, $\mathfrak{N}$ is the normalizer of $J$ by remark~\ref{rmk:reductionCharacter}, and the constraint $\mathcal{M}(z) = t$ is equivalent to $M(z) = t \omega(z)$, which no longer involves the $\star$-product.
 
 \begin{definition}
     Let $J \subseteq D_+(\mathrm{GL}_N[z^{\pm 1}]) \otimes \mathcal{S}_N^\ell$ be the closed ideal generated by the Laurent modes of $M(z) - t \omega(z)$, and let $\mathfrak{N} \coloneq \{ f \mid \{ J,f \} \subseteq J \}$ be its normalizer. The Poisson reduction is
@@ -1306,7 +1294,7 @@ We then reduce at the ideal $I = \ker \chi_t$, where $\chi_t \colon \mathcal{O}(
 \end{prop}
 
 \begin{proof}
-    Equation~\eqref{eq:zetaActionac} follows from~\eqref{eq:omega_ac}, since $t \omega(z) \equiv M(z)$ modulo $J$. Together with~\eqref{eq:STSbracket}, it implies
+    Equation~\eqref{eq:zetaActionac} follows from~\eqref{eq:omega_ac}, since $t \omega(z) \equiv M(z)$ modulo $J$. Together with~\eqref{eq:STSloop} for $M(z)$, it implies
     \begin{equation}
         \begin{aligned}
             &\{ M_1(z) - t \omega_1(z), M_2(w) - t \omega_2(w) \} \\
@@ -1379,50 +1367,7 @@ In the following, we work with $D_+'(\mathrm{GL}_N[z^{\pm 1}])$, exhibit element
     All prefactors are invertible, and the solution is given by the Kronecker series.
 \end{proof}
 
-In the case where we evaluate the first argument at the common point $u = \Delta^0$, we abbreviate the invariants as follows
-\begin{equation}\label{eq:gauge_a}
-    \begin{aligned}
-        \mathbf{a}_i^\alpha(z) &\coloneq \mathbf{a}_i^\alpha(\Delta^0, z), \qquad & \mathbf{c}_i^\alpha(z) &\coloneq \mathbf{c}_i^\alpha(\Delta^0, z), \\
-        \mathbf{L}_{ij}(z) &\coloneq \mathbf{L}_{ij}(\Delta^0,z), & f_{ij}(z) &\coloneq f_{ij}(\Delta^0,z),
-    \end{aligned}
-\end{equation}
-which then satisfy
-\begin{equation}\label{eq:Loperator_general_sol2}
-    \mathbf{L}_{ij}(z) = \oint \frac{dw}{2\pi\I w} \, \Phi(z/w, t^{-1} Q_i/Q_j) f_{ij}(w).
-\end{equation}
-
-\subsubsection{Finite dimensional representations for the oscillator algebra} \label{sec:finite_dim_osc_alg}
-
-While we have found a general solution to the momentum map equation, the Poisson reduction still carries spectral-parameter-dependent spin variables $\mathbf{a}(z)$ and $\mathbf{c}(z)$ whose Laurent modes provide infinitely many a priori independent dynamical variables. In contrast, the spin Ruijsenaars--Schneider models introduced by Krichever and Zabrodin in~\cite{krichever_spin_1995} have a finite number of degrees of freedom ($2N\ell$ to be exact). To make a rigorous comparison with the finite number of degrees of freedom, we localize the spin variables $\mathbf{c}^\alpha(z)$ at the inhomogeneities.
-
-\begin{definition}\label{def:regLocalization}
-    Let $s$ be a formal parameter, called the \emph{regulator}. The \emph{regularized localization} $\pi_s$ is the homomorphism of commutative algebras
-    \begin{equation}
-        \begin{aligned}
-            \pi_s \colon (D_+'(\mathrm{GL}_N[z^{\pm1}]) \otimes \mathcal{S}_N^\ell) \hred \mathrm{GL}_N[z^{\pm1}] &\to \pre{ell}{\mathcal{A}}_N^\ell \\
-            Q_i &\mapsto Q_i, \\
-            \Delta^\alpha &\mapsto \Delta^\alpha, \\
-            \mathbf{c}_i^\alpha(z) &\mapsto \mathbf{c}_i^\alpha \delta_s(z/\Delta^\alpha), \\
-            \mathbf{a}_i^\alpha(z) &\mapsto \mathbf{a}_i^\alpha,
-        \end{aligned}
-    \end{equation}
-    defined on the subalgebra generated by the invariants, where
-    \begin{equation}\label{eq:abel_delta}
-        \delta_s(z) \coloneq \sum_{n \in \Z} s^{|n|} z^n
-    \end{equation}
-    is the $s$-regularized formal $\delta$-series. Here $\pre{ell}{\mathcal{A}}_N^\ell$ is extended by $s$, completed in the spectral parameters, and localized at the differences $\Delta^\alpha - \Delta^\beta$ for $\alpha \neq \beta$, i.e.\ the inhomogeneities are pairwise distinct.
-\end{definition}
-
-\begin{remark}
-    \begin{enumerate}[label=(\roman*)]
-        \item The map $\pi_s$ is well-defined, since the only relation between the generators is the normalization $\mathbf{a}_i^0(\Delta^0) = 1$, which is respected by $\pi_s$ with $\mathbf{a}_i^0 = 1$. Indeed, in the completed sense, any $Q$, $\mathbf{a}(z)$ and $\mathbf{c}(z)$ satisfying this normalization, for which the solution $\mathbf{L}(z)$ of proposition~\ref{prop:solMomentMap} is invertible, are the invariants of $T(z) = 1$, $L(z) = \mathbf{L}(z)$, $a(z) = \mathbf{a}(z)$ and $c(z) = \mathbf{c}(z) \mathbf{L}(z)^{-1}$.
-        \item Applying $\pi_s$ to the solution of the momentum map equation~\eqref{eq:Loperator_general_sol2} and sending $s \to 1$ yields the total $L$-operator of section~\ref{sec:ellipticCB},
-        \begin{equation}\label{eq:Loperator_specific_sol}
-            \mathbf{L}_{ij}(z) = \sum_{\alpha \in \Z_\ell} \Phi(z/\Delta^\alpha, t^{-1} Q_i/Q_j) \mathbf{a}_i^\alpha \mathbf{c}_j^\alpha.
-        \end{equation}
-        \item The regularization is necessary to give rigorous meaning to the products of infinite series arising in the Poisson brackets. In section~\ref{sec:finite_dim}, we show that $\pi_s$ for $s \to 1$ is a map of Poisson algebras in a precise sense. For this to hold, it is essential that the inhomogeneities be dynamical variables, with the Poisson brackets~\eqref{eq:Delta_osc_br}.
-    \end{enumerate}
-\end{remark}
+For $u = \Delta^0$, we omit the first argument and write $\mathbf{a}_i^\alpha(z) \coloneq \mathbf{a}_i^\alpha(\Delta^0,z)$, $\mathbf{c}_i^\alpha(z) \coloneq \mathbf{c}_i^\alpha(\Delta^0,z)$, $\mathbf{L}_{ij}(z) \coloneq \mathbf{L}_{ij}(\Delta^0,z)$ and $f_{ij}(z) \coloneq f_{ij}(\Delta^0,z)$.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection{Poisson brackets of invariants}
@@ -1584,7 +1529,7 @@ In the following, we therefore omit the terms containing $\pi_1$ or $\pi_2$ in b
 
 \begin{remark}
     \begin{enumerate}[label=(\roman*)]
-        \item For arbitrary values of $u$ and $v$, the bracket~\eqref{eq:LL_bracket_with_index_arbitraryxz} does not close on the $\mathbf{L}$-operators. Its limit $u,v \to \Delta^0$ with constant $\Delta^0$ agrees with~\eqref{eq:LL_bracket_main}, since the derivative terms $\tau_j - \tau_i$ of corollary~\ref{cor:tt_bracket} cancel in the $\mathbf{L}$-$\mathbf{L}$ bracket.
+        \item For arbitrary values of $u$ and $v$, the bracket~\eqref{eq:LL_bracket_with_index_arbitraryxz} does not close on the $\mathbf{L}$-operators. Its limit $u,v \to \Delta^0$ with constant $\Delta^0$ agrees with~\eqref{eq:LL_bracket_main}, since the derivative terms of corollary~\ref{cor:tt_bracket} cancel.
         \item The $r$-matrices are the classical limits of the $R$-matrices of section~\ref{sec:ellLOpAlg},
         \begin{equation}
             \begin{gathered}
@@ -1602,27 +1547,26 @@ In the following, we therefore omit the terms containing $\pi_1$ or $\pi_2$ in b
     \begin{equation}
         H^+[n](z) \coloneq \Tr \mathbf{L}(z)^n
     \end{equation}
-    form a Poisson-commutative family of Hamiltonians for all positive integers $n$ and arbitrary values of the spectral parameter $z$.
+    Poisson-commute for all positive integers $n$ and arbitrary values of the spectral parameter $z$. In particular, they Poisson-commute with the Ruijsenaars--Schneider Hamiltonian
+    \begin{equation}\label{eq:ham_contour}
+        H \coloneq \oint \frac{dz}{2\pi\I z} \Tr \big( t^{-1} \mathbf{L}(pz) - \mathbf{L}(z) \big) = \sum_{i=1}^N \oint \frac{dz}{2\pi\I z} f_{ii}(z).
+    \end{equation}
+    With the convention $\dot F = \{ H,F \}$, we have
+    \begin{equation}
+        \dot Q_i = -Q_i \oint \frac{dz}{2\pi\I z} f_{ii}(z), \qquad \dot \Delta^\alpha = 0.
+    \end{equation}
 \end{corollary}
 
 \begin{proof}
-    The $r$-matrices satisfy
-    \begin{equation}
-        r(z/\Delta^0, w/\Delta^0) - \underline r(z/w) + \bar r_{21}(w/\Delta^0) - \bar r(z/\Delta^0) = 0.
-    \end{equation}
     Applying the Leibniz rule and cyclic property of the trace to~\eqref{eq:Poiss_bracket_inv_L_magic_limit}, we obtain
     \begin{equation}
         \begin{aligned}
-            &\{ H^+[n](z), H^+[m](w) \}
-            = nm \Tr_{12}
-            \mathbf{L}_1(z)^{n-1} \mathbf{L}_2(w)^{m-1} \{ \mathbf{L}_1(z), \mathbf{L}_2(w) \} \\
-            &= nm \Tr_{12}
-            (r(z/\Delta^0, w/\Delta^0) - \underline r(z/w) + \bar r_{21}(w/\Delta^0) - \bar r(z/\Delta^0)) \mathbf{L}_1(z)^n \mathbf{L}_2(w)^m = 0. \qedhere
+            &\{ H^+[n](z), H^+[m](w) \} \\
+            &\quad = nm \Tr_{12} \big( r(z/\Delta^0, w/\Delta^0) - \underline r(z/w) + \bar r_{21}(w/\Delta^0) - \bar r(z/\Delta^0) \big) \mathbf{L}_1(z)^n \mathbf{L}_2(w)^m,
         \end{aligned}
     \end{equation}
+    which vanishes, since the sum of the $r$-matrices is zero. The two expressions for $H$ agree by~\eqref{eq:mom_map_constr_L_comp}. Since $\mathbf{L}(pz)$ and $\mathbf{L}(z)$ have the same constant term, $H$ is $t^{-1}-1$ times the constant term of $H^+[1](z)$, and the equations of motion follow from $\{ Q_i,\mathbf{L}_{jj}(z) \} = \delta_{ij} Q_i \mathbf{L}_{jj}(z)$ and $\{ \Delta^\alpha,\mathbf{L}_{jj}(z) \} = 0$.
 \end{proof}
-
-The Ruijsenaars--Schneider Hamiltonian is expressed through $\mathbf{L}$ in~\eqref{eq:ham_contour} below.
 
 \subsubsection{Brackets of invariant spin variables}\label{sec:Brackets_inv_osc}
 
@@ -1687,36 +1631,40 @@ The Ruijsenaars--Schneider Hamiltonian is expressed through $\mathbf{L}$ in~\eqr
 \end{proof}
 
 \begin{remark}\label{rmk:dynamical}
-    To obtain a finite number of degrees of freedom for the oscillator brackets, it is fundamental that $\Delta^0$ is a dynamical variable. If $\Delta^0$ were constant, then the proof of proposition~\ref{prop:invSpinBrackets} with the first case of corollary~\ref{cor:tt_bracket} shows that the factors $\delta^{\alpha0}$ and $\delta^{\beta0}$ in front of the derivative terms would be replaced by $1$. If $\{\mathbf{a}, \mathbf{a}\}$ contains derivatives of the oscillators, say $\mathbf{a}'$, then the bracket $\{\mathbf{a}, \mathbf{a}'\}$ should also be considered and, in general, might produce second-order derivatives $\mathbf{a}''$. Higher-order derivatives then propagate in the brackets, and the oscillator brackets cannot be closed on a finite number of degrees of freedom. The brackets~\eqref{eq:D1_ab_comm_main} supply the chain-rule contributions needed to cancel the derivative terms when both spin indices differ from $0$. The remaining derivative terms for $\alpha$ or $\beta$ equal to $0$ are mapped to zero by the localization in the next section.
+    It is fundamental that $\Delta^0$ is a dynamical variable. If $\Delta^0$ were constant, then the first case of corollary~\ref{cor:tt_bracket} shows that the factors $\delta^{\alpha0}$ and $\delta^{\beta0}$ in front of the derivative terms would be replaced by $1$. The brackets of these derivatives would in general produce higher derivatives, and so on, so that the brackets could not be closed on a finite number of degrees of freedom. For dynamical $\Delta^0$, the derivative terms only remain for $\alpha$ or $\beta$ equal to $0$, where they are mapped to zero by the localization in the next section.
 \end{remark}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection{Finite dimensional realization of the invariant oscillators}
 \label{sec:finite_dim}
 
-In this section, we show that the regularized localization $\pi_s$ of definition~\ref{def:regLocalization} reproduces the Poisson brackets of proposition~\ref{prop:ellSpinPoisson} for $s \to 1$. Inserting the localization $\mathbf{c}^\alpha(z) \mapsto \mathbf{c}^\alpha \delta(z/\Delta^\alpha)$ without regularization directly into~\eqref{eq:aa_main_xD1_dyn}, \eqref{eq:ab_main_xD1_dyn} and~\eqref{eq:bb_main_xD1_dyn} produces products of distributions at coincident points, such as
+The Poisson reduction still carries spectral-parameter-dependent spin variables $\mathbf{a}(z)$ and $\mathbf{c}(z)$, whose Laurent modes provide infinitely many a priori independent dynamical variables. In contrast, the spin Ruijsenaars--Schneider models introduced by Krichever and Zabrodin in~\cite{krichever_spin_1995} have a finite number of degrees of freedom ($2N\ell$ to be exact). To compare the two, we localize the spin variables $\mathbf{c}^\alpha(z)$ at the inhomogeneities, $\mathbf{c}^\alpha(z) \mapsto \mathbf{c}^\alpha \delta(z/\Delta^\alpha)$. Inserting this directly into~\eqref{eq:aa_main_xD1_dyn}, \eqref{eq:ab_main_xD1_dyn} and~\eqref{eq:bb_main_xD1_dyn} produces products of distributions at coincident points, such as
 \begin{equation}
     \operatorname{p.v.} \frac{1}{2} \frac{z/w+1}{z/w-1} \, \delta(z/\Delta^\alpha) \delta(w/\Delta^\alpha), \qquad \operatorname{p.v.} \frac{1}{2} \frac{z+1}{z-1} \coloneq \frac{1}{2} \sum_{n \geq 1} (z^{-n}-z^n),
 \end{equation}
-which are not defined.
+which are not defined. We therefore use a regularization.
 
-\subsubsection{Regularized localization}
+\begin{definition}\label{def:regLocalization}
+    Let $s$ be a formal parameter, called the \emph{regulator}, and let
+    \begin{equation}\label{eq:abel_delta}
+        \delta_s(z) \coloneq \sum_{n \in \Z} s^{|n|} z^n.
+    \end{equation}
+    The \emph{regularized localization} $\pi_s$ is the homomorphism of commutative algebras
+    \begin{equation}
+        \begin{aligned}
+            \pi_s \colon (D_+'(\mathrm{GL}_N[z^{\pm1}]) \otimes \mathcal{S}_N^\ell) \hred \mathrm{GL}_N[z^{\pm1}] &\to \pre{ell}{\mathcal{A}}_N^\ell, \\
+            Q_i \mapsto Q_i, \qquad \Delta^\alpha &\mapsto \Delta^\alpha, \\
+            \mathbf{a}_i^\alpha(z) \mapsto \mathbf{a}_i^\alpha, \qquad \mathbf{c}_i^\alpha(z) &\mapsto \mathbf{c}_i^\alpha \delta_s(z/\Delta^\alpha),
+        \end{aligned}
+    \end{equation}
+    defined on the subalgebra generated by the invariants. Here $\mathbf{a}_i^\alpha$ and $\mathbf{c}_i^\alpha$ denote the generators $a_i^\alpha$ and $c_i^\alpha$ of $\pre{ell}{\mathcal{A}}_N^\ell$ as in proposition~\ref{prop:ellSpinPoisson}, with $\mathbf{a}_i^0 = 1$, and $\pre{ell}{\mathcal{A}}_N^\ell$ is extended by $s$, completed in the spectral parameters, and localized at the differences $\Delta^\alpha - \Delta^\beta$ for $\alpha \neq \beta$.
+\end{definition}
 
-The regularized delta function~\eqref{eq:abel_delta} is the expansion of a rational function,
-\begin{equation}
-    \delta_s(z/\Delta) = \frac{1}{1-s z/\Delta} - \frac{1}{1-s^{-1} z/\Delta} = \frac{1-s^2}{(1-s z/\Delta)(1-s \Delta/z)},
-\end{equation}
-where the first summand is expanded in non-negative powers of $z/\Delta$ and the second, written as $s\Delta z^{-1}(1-s\Delta/z)^{-1}$, in positive powers of $\Delta/z$. It replaces the pole of the formal delta function at $z = \Delta$ by the two poles $z = s\Delta$ and $z = s^{-1}\Delta$, and it tends to $\delta(z/\Delta)$ coefficientwise as $s \to 1$. Pairing a formal series $f(z)$ with $\delta_s(z/\Delta)$ gives the regularized mean
-\begin{equation}
-    \oint \frac{dz}{2\pi\I z} \, \delta_s(z/\Delta) f(z) = \sum_{n \in \Z} s^{|n|} f_n \Delta^n,
-\end{equation}
-which tends to the value $f(\Delta)$ whenever the latter is defined. We denote by $\mathcal{O}_1 \subseteq \C(s)$ the local ring of rational functions regular at $s = 1$, and by $\operatorname{ev}_1 \colon \mathcal{O}_1 \to \C$ the evaluation at $s = 1$, which is a homomorphism of rings. Both are extended to power series in $p$ coefficientwise. For a formal series $g(z) = \sum_{n \in \Z} g_n z^n$, we write $g_s(z) \coloneq \sum_{n \in \Z} s^{|n|} g_n z^n$.
+\begin{remark}
+    The map $\pi_s$ is well-defined, since the only relation between the generators is the normalization $\mathbf{a}_i^0(\Delta^0) = 1$. Indeed, in the completed sense, any $Q$, $\mathbf{a}(z)$ and $\mathbf{c}(z)$ satisfying this normalization, for which the solution $\mathbf{L}(z)$ of proposition~\ref{prop:solMomentMap} is invertible, are the invariants of $T(z) = 1$, $L(z) = \mathbf{L}(z)$, $a(z) = \mathbf{a}(z)$ and $c(z) = \mathbf{c}(z) \mathbf{L}(z)^{-1}$.
+\end{remark}
 
-Since $\pi_s$ maps $\mathbf{a}_i^0(z)$ to the constant $\mathbf{a}_i^0 = 1$, it maps the derivative
-\begin{equation}
-    \tau_i(\Delta^0) = u\partial_u \log t_i(u) \big|_{u=\Delta^0} = z\partial_z \mathbf{a}_i^0(\Delta^0,z) \big|_{z=\Delta^0}
-\end{equation}
-to zero. Hence the terms of~\eqref{eq:aa_main_xD1_dyn}, \eqref{eq:ab_main_xD1_dyn} and~\eqref{eq:bb_main_xD1_dyn} containing derivatives with respect to $u$ are mapped to zero. The elements whose images are the finite spin variables are the modes of $\mathbf{c}_i^\alpha(z)$ and the regularized evaluations
+We denote by $\mathcal{O}_1 \subseteq \C(s)$ the local ring of rational functions regular at $s = 1$, and by $\operatorname{ev}_1 \colon \mathcal{O}_1 \to \C$ the evaluation at $s = 1$. Both are extended to power series in $p$ coefficientwise. For a formal series $g(z) = \sum_{n \in \Z} g_n z^n$, we write $g_s(z) \coloneq \sum_{n \in \Z} s^{|n|} g_n z^n$. The elements whose images are the finite spin variables are the modes of $\mathbf{c}_i^\alpha(z)$ and the regularized evaluations
 \begin{equation}
     \mathbf{a}_{i,s}^\alpha \coloneq \oint \frac{dz}{2\pi\I z} \, \delta_s(z/\Delta^\alpha) \mathbf{a}_i^\alpha(z), \qquad \pi_s(\mathbf{a}_{i,s}^\alpha) = \mathbf{a}_i^\alpha.
 \end{equation}
@@ -1755,49 +1703,34 @@ to zero. Hence the terms of~\eqref{eq:aa_main_xD1_dyn}, \eqref{eq:ab_main_xD1_dy
 \end{proof}
 
 \begin{theorem}\label{thm:abel_localization}
-    Let $F$ and $G$ be any of the generators $Q_i$, $\Delta^\alpha$, the modes of $\mathbf{c}_i^\alpha(z)$, and the regularized evaluations $\mathbf{a}_{i,s}^\alpha$, with their Poisson brackets in $(D_+'(\mathrm{GL}_N[z^{\pm1}]) \otimes \mathcal{S}_N^\ell) \hred \mathrm{GL}_N[z^{\pm1}]$ given by proposition~\ref{prop:invSpinBrackets}. Then the coefficients of $\pi_s(\{ F,G \})$ and of $\{ \pi_s(F), \pi_s(G) \}$ lie in $\mathcal{O}_1 \otimes \pre{ell}{\mathcal{A}}_N^\ell$, and
+    Let $F$ and $G$ be any of the generators $Q_i$, $\Delta^\alpha$, the modes of $\mathbf{c}_i^\alpha(z)$, and the regularized evaluations $\mathbf{a}_{i,s}^\alpha$. Then the coefficients of $\pi_s(\{ F,G \})$ and of $\{ \pi_s(F), \pi_s(G) \}$ lie in $\mathcal{O}_1 \otimes \pre{ell}{\mathcal{A}}_N^\ell$, and
     \begin{equation}
         \operatorname{ev}_1 \pi_s(\{ F,G \}) = \operatorname{ev}_1 \{ \pi_s(F), \pi_s(G) \},
     \end{equation}
-    where the right-hand side is computed with the Poisson brackets
-    \begin{equation}
-    \label{eq:oscillator_final_inhom}
-    \begin{split}
-    \{ \mathbf{a}_i^\alpha, \mathbf{a}_j^\beta \} ={}&  (1+\delta^{\alpha\beta}) E_1(Q_i/Q_j)\,\mathbf{a}_i^\alpha \mathbf{a}_j^\beta - (1-\delta^{\alpha\beta})\Phi(\Delta^\beta/\Delta^\alpha, Q_j/Q_i)\,\mathbf{a}_j^\alpha \mathbf{a}_i^\beta  \\
-    &+ \Phi(\Delta^0/\Delta^\alpha, Q_j/Q_i)\,\mathbf{a}_j^\alpha \mathbf{a}_j^\beta - \Phi(\Delta^0/\Delta^\beta, Q_i/Q_j) \mathbf{a}_i^\alpha \mathbf{a}_i^\beta, \\
-    \{\mathbf{c}_i^\alpha, \mathbf{c}_j^\beta\} ={}& (1+\delta^{\alpha\beta}) E_1(Q_i/Q_j)\,\mathbf{c}_i^\alpha \mathbf{c}_j^\beta  +(1-\delta^{\alpha\beta}) \Phi(\Delta^\beta/\Delta^\alpha, Q_i/Q_j)\,\mathbf{c}_j^\alpha \mathbf{c}_i^\beta \\
-    &+\delta^{\alpha0} \mathbf{L}_{ji}(\Delta^0) \mathbf{c}_j^\beta -\delta^{\beta0} \mathbf{L}_{ij}(\Delta^0) \mathbf{c}_i^\alpha  , \\
-    \{ \mathbf{a}_i^\alpha, \mathbf{c}_j^\beta \} ={}& {-E_1(Q_i/Q_j)}\mathbf{a}_i^\alpha \mathbf{c}_j^\beta - \Phi(\Delta^0/\Delta^\alpha, Q_j/Q_i)\,\mathbf{a}_j^\alpha \mathbf{c}_j^\beta \\
-    &-\delta^{\alpha\beta} \mathbf{L}_{ij}(\Delta^\alpha) +\delta^{\beta0} \mathbf{L}_{ij}(\Delta^0) \mathbf{a}_i^\alpha,
-    \end{split}
-    \end{equation}
-    where
-    \begin{equation}
-        \mathbf{L}_{ij}(\Delta^\alpha) = \sum_{\mu \neq \alpha} \Phi(\Delta^\alpha/\Delta^\mu, t^{-1} Q_i/Q_j) \mathbf{a}_i^\mu \mathbf{c}_j^\mu + E_1(t^{-1} Q_i/Q_j) \mathbf{a}_i^\alpha \mathbf{c}_j^\alpha
-    \end{equation}
-    is the regular part of $\mathbf{L}_{ij}(z)$ at its pole $z=\Delta^\alpha$, together with
-    \begin{equation}
-    \label{eq:Delta_a_b_br}
-       \{ \Delta^\alpha, \mathbf{a}_i^\beta \} = (\delta^{\alpha\beta}-\delta^{\alpha0}) \Delta^\alpha \mathbf{a}_i^\beta, \qquad \{ \Delta^\alpha, \mathbf{c}_i^\beta \} = -(\delta^{\alpha\beta}-\delta^{\alpha0}) \Delta^\alpha \mathbf{c}_i^\beta \,, \qquad \{ \Delta^\alpha, \Delta^\beta \}=0 \,,
-    \end{equation}
-    and
-    \begin{equation}
-    \label{eq:bq_br}
-    \{Q_i, Q_j \} = \{Q_j, \mathbf{a}_k^\alpha \} =\{\Delta^\alpha, Q_j \} =0 \,, \qquad \{Q_j, \mathbf{c}_k^\alpha \} = \delta_{jk} Q_j \mathbf{c}_k^\alpha \,.
-    \end{equation}
-    Consequently, $\pi \coloneq \operatorname{ev}_1 \circ \pi_s$ intertwines the Poisson brackets of these generators, and hence, since $\pi_s$ is a homomorphism of algebras, of all polynomials in them.
+    where the left-hand side is given by proposition~\ref{prop:invSpinBrackets} and the right-hand side by proposition~\ref{prop:ellSpinPoisson}. Consequently, $\pi \coloneq \operatorname{ev}_1 \circ \pi_s$ intertwines the Poisson brackets of these generators, and hence, since $\pi_s$ is a homomorphism of algebras, of all polynomials in them.
 \end{theorem}
 
 \begin{proof}
-    The brackets with $Q_i$ and $\Delta^\alpha$ are immediate. The brackets of $\delta_s(z/\Delta^\alpha)$ in the definition of $\mathbf{a}_{i,s}^\alpha$ do not contribute, since $\pi_s(\mathbf{a}_i^\alpha(z))$ is constant in $z$ and $\oint \frac{dz}{2\pi\I z} z\partial_z \delta_s(z/\Delta^\alpha) = 0$. Hence the brackets of $\mathbf{a}_{i,s}^\alpha$ are obtained by pairing those of $\mathbf{a}_i^\alpha(z)$ with $\delta_s(z/\Delta^\alpha)$. By lemma~\ref{lemma:PhiSplit}, lemma~\ref{lemma:abel_sums} applies to every term, where $\Phi(z,x)$ is the sum of an expansion of $\frac{1}{2} \frac{z+1}{z-1}$ and a convergent series with value $E_1(x)$ at $z = 1$. The terms containing $\rho^{\alpha\beta,\beta\alpha}$ or $\rho_\pm^{\alpha\beta,\beta\alpha}$ for $\alpha \neq \beta$ are multiples of delta functions and vanish at $s = 1$ by lemma~\ref{lemma:abel_sums}~(i).
+    By proposition~\ref{prop:ellSpinPoisson} and $\Delta^0 = \prod_{\alpha \neq 0} (\Delta^\alpha)^{-1}$, the $\Delta^\alpha$ Poisson-commute in $\pre{ell}{\mathcal{A}}_N^\ell$ and satisfy
+    \begin{equation}
+    \label{eq:Delta_a_b_br}
+       \{ \Delta^\alpha, \mathbf{a}_i^\beta \} = (\delta^{\alpha\beta}-\delta^{\alpha0}) \Delta^\alpha \mathbf{a}_i^\beta, \qquad \{ \Delta^\alpha, \mathbf{c}_i^\beta \} = -(\delta^{\alpha\beta}-\delta^{\alpha0}) \Delta^\alpha \mathbf{c}_i^\beta,
+    \end{equation}
+    in agreement with~\eqref{eq:D1_ab_comm_main}, and the claim for the brackets with $Q_i$ and $\Delta^\alpha$ is immediate. For the remaining brackets, we note the following.
+    \begin{itemize}
+        \item The brackets of $\mathbf{a}_{i,s}^\alpha$ are obtained by pairing those of $\mathbf{a}_i^\alpha(z)$ with $\delta_s(z/\Delta^\alpha)$. The brackets of $\delta_s(z/\Delta^\alpha)$ do not contribute, since $\pi_s(\mathbf{a}_i^\alpha(z))$ is constant in $z$ and $\oint \frac{dz}{2\pi\I z} z\partial_z \delta_s(z/\Delta^\alpha) = 0$.
+        \item The terms containing derivatives with respect to $u$ are proportional to $\tau_i(\Delta^0) = z\partial_z \mathbf{a}_i^0(z) |_{z=\Delta^0}$, which is mapped to zero.
+        \item The terms containing $\rho^{\alpha\beta,\beta\alpha}$ or $\rho_\pm^{\alpha\beta,\beta\alpha}$ for $\alpha \neq \beta$ are multiples of delta functions and vanish at $s = 1$ by lemma~\ref{lemma:abel_sums}~(i).
+        \item By lemma~\ref{lemma:PhiSplit}, $\Phi(z,x)$ is the sum of an expansion of $\frac{1}{2} \frac{z+1}{z-1}$ and a convergent series with value $E_1(x)$ at $z = 1$, so that lemma~\ref{lemma:abel_sums} applies. We use the convention $\Phi(1,x) = E_1(x)$.
+    \end{itemize}
 
-    \emph{The bracket of $\mathbf{a}_{i,s}^\alpha$ with $\mathbf{a}_{j,s}^\beta$.} The first two terms of~\eqref{eq:aa_main_xD1_dyn} give $-\Phi(\Delta^\beta/\Delta^\alpha,Q_j/Q_i) \mathbf{a}_j^\alpha \mathbf{a}_i^\beta$ for $\alpha \neq \beta$ and $E_1(Q_i/Q_j) \mathbf{a}_i^\alpha \mathbf{a}_j^\alpha$ for $\alpha = \beta$, since the principal values cancel. In the same way, the third term gives $-\Phi(\Delta^0/\Delta^\beta,Q_i/Q_j) \mathbf{a}_i^\alpha \mathbf{a}_i^\beta$, where for $\beta = 0$ the principal value cancels against the term containing $\rho^{00,00}(\Delta^0/w)$, and similarly for the fourth term. Together with the fifth term, we obtain~\eqref{eq:oscillator_final_inhom}, which vanishes for $\alpha = 0$ or $\beta = 0$ in agreement with $\mathbf{a}_i^0 = 1$.
+    \emph{The bracket of $\mathbf{a}_{i,s}^\alpha$ with $\mathbf{a}_{j,s}^\beta$.} The first two terms of~\eqref{eq:aa_main_xD1_dyn} give $-\Phi(\Delta^\beta/\Delta^\alpha,Q_j/Q_i) \mathbf{a}_j^\alpha \mathbf{a}_i^\beta$, where the principal values cancel for $\alpha = \beta$. In the same way, the third term gives $-\Phi(\Delta^0/\Delta^\beta,Q_i/Q_j) \mathbf{a}_i^\alpha \mathbf{a}_i^\beta$, where the principal value cancels against the term containing $\rho^{00,00}(\Delta^0/w)$ for $\beta = 0$, and similarly for the fourth term. Together with the fifth term, this is the bracket of $\mathbf{a}_i^\alpha$ with $\mathbf{a}_j^\beta$, which vanishes for $\alpha = 0$ or $\beta = 0$ in agreement with $\mathbf{a}_i^0 = 1$.
 
-    \emph{The terms at the gauge point $\Delta^0$.} By~\eqref{eq:Loperator_general_sol2} and lemma~\ref{lemma:PhiSplit}, $\pi_s(\mathbf{L}_{ij}(w))$ is the sum over $\mu \in \Z_\ell$ of $\mathbf{a}_i^\mu \mathbf{c}_j^\mu$ times
+    \emph{The terms at the gauge point $\Delta^0$.} By~\eqref{eq:Loperator_general_sol}, $\pi_s(\mathbf{L}_{ij}(w))$ is the sum over $\mu \in \Z_\ell$ of $\mathbf{a}_i^\mu \mathbf{c}_j^\mu$ times
     \begin{equation}\label{eq:L_loc_reg}
         \Phi_s(w/\Delta^\mu,t^{-1} Q_i/Q_j) = \frac{1}{2} \sum_{n \geq 1} s^n \big( (\Delta^\mu/w)^n - (w/\Delta^\mu)^n \big) - \frac{1}{2} \delta_s(w/\Delta^\mu) + \dots,
     \end{equation}
-    where the dots denote a convergent series with value $E_1(t^{-1} Q_i/Q_j)$ at $w = \Delta^\mu$ and $s = 1$. The terms of~\eqref{eq:ab_main_xD1_dyn} proportional to $\delta^{\beta0}$ which do not contain derivatives are $\mathbf{a}_i^\alpha(z)$ times
+    where the dots denote a convergent series with value $E_1(t^{-1} Q_i/Q_j)$ at $w = \Delta^\mu$ and $s = 1$. The terms of~\eqref{eq:ab_main_xD1_dyn} proportional to $\delta^{\beta0}$ without derivatives are $\mathbf{a}_i^\alpha(z)$ times
     \begin{equation}
         \mathbf{L}_{ij}(w) \delta(w/\Delta^0) + \sum_{\mu \neq 0} \mathbf{a}_i^\mu(\Delta^0) \mathbf{c}_j^\mu(w) \delta(w/\Delta^0) + \Big( \frac{1}{2} + \sum_{n \geq 1} (\Delta^0/w)^n \Big) \mathbf{c}_j^0(w).
     \end{equation}
@@ -1807,9 +1740,9 @@ to zero. Hence the terms of~\eqref{eq:aa_main_xD1_dyn}, \eqref{eq:ab_main_xD1_dy
     \end{equation}
     The pole of $\delta_s(1) = \frac{1+s}{1-s}$ at $s = 1$ cancels against the one coming from~\eqref{eq:L_loc_reg} for $\mu = 0$ and $w = \Delta^0$. By lemma~\ref{lemma:abel_sums}, the value at $s = 1$ is
     \begin{equation}\label{eq:Lambda_loc}
-        \mathbf{L}_{ij}(\Delta^0) \delta(w/\Delta^0) - \mathbf{c}_j^0 \delta'(w/\Delta^0).
+        \mathbf{L}_{ij}(\Delta^0) \delta(w/\Delta^0) - \mathbf{c}_j^0 \delta'(w/\Delta^0),
     \end{equation}
-    The corresponding terms of~\eqref{eq:bb_main_xD1_dyn} have the same form.
+    where $\mathbf{L}_{ij}(\Delta^\alpha) \coloneq \sum_{\mu \in \Z_\ell} \Phi(\Delta^\alpha/\Delta^\mu,t^{-1} Q_i/Q_j) \mathbf{a}_i^\mu \mathbf{c}_j^\mu$. The corresponding terms of~\eqref{eq:bb_main_xD1_dyn} have the same form.
 
     \emph{The bracket of $\mathbf{a}_{i,s}^\alpha$ with $\mathbf{c}_j^\beta(w)$.} For $\alpha = \beta$, the first term of~\eqref{eq:ab_main_xD1_dyn} and the term $-\delta^{\alpha\beta} \mathbf{L}_{ij}(w) \delta(z/w)$ give, up to terms vanishing at $s=1$,
     \begin{equation}
@@ -1825,15 +1758,14 @@ to zero. Hence the terms of~\eqref{eq:aa_main_xD1_dyn}, \eqref{eq:ab_main_xD1_dy
     \end{equation}
     This is $\operatorname{ev}_1 \{ \mathbf{a}_i^\alpha,\mathbf{c}_j^\beta \delta_s(w/\Delta^\beta) \}$ by~\eqref{eq:Delta_a_b_br}.
 
-    \emph{The bracket of $\mathbf{c}_i^\alpha(z)$ with $\mathbf{c}_j^\beta(w)$.} For $\alpha \neq \beta$, the first two terms of~\eqref{eq:bb_main_xD1_dyn} give
+    \emph{The bracket of $\mathbf{c}_i^\alpha(z)$ with $\mathbf{c}_j^\beta(w)$.} The first two terms of~\eqref{eq:bb_main_xD1_dyn} give
     \begin{equation}
-        \Phi(\Delta^\beta/\Delta^\alpha,Q_i/Q_j) \mathbf{c}_j^\alpha \mathbf{c}_i^\beta \delta(z/\Delta^\alpha) \delta(w/\Delta^\beta).
+        \begin{aligned}
+            &\Phi(\Delta^\beta/\Delta^\alpha,Q_i/Q_j) \mathbf{c}_j^\alpha \mathbf{c}_i^\beta \delta(z/\Delta^\alpha) \delta(w/\Delta^\beta) \\
+            &\qquad + \delta^{\alpha\beta} \mathbf{c}_i^\alpha \mathbf{c}_j^\alpha \big( \delta'(z/\Delta^\alpha) \delta(w/\Delta^\alpha) - \delta(z/\Delta^\alpha) \delta'(w/\Delta^\alpha) \big),
+        \end{aligned}
     \end{equation}
-    For $\alpha = \beta$, the principal values add up, and by lemma~\ref{lemma:abel_sums}, we obtain
-    \begin{equation}
-        \mathbf{c}_i^\alpha \mathbf{c}_j^\alpha \big( \delta'(z/\Delta^\alpha) \delta(w/\Delta^\alpha) - \delta(z/\Delta^\alpha) \delta'(w/\Delta^\alpha) + E_1(Q_i/Q_j) \delta(z/\Delta^\alpha) \delta(w/\Delta^\alpha) \big).
-    \end{equation}
-    Together with~\eqref{eq:Lambda_loc} and the term containing $E_1$, we obtain
+    since the principal values add up for $\alpha = \beta$. Together with~\eqref{eq:Lambda_loc} and the term containing $E_1$, we obtain
     \begin{equation}
         \begin{aligned}
             \operatorname{ev}_1 \pi_s(\{ \mathbf{c}_i^\alpha(z),\mathbf{c}_j^\beta(w) \}) ={}& \{ \mathbf{c}_i^\alpha,\mathbf{c}_j^\beta \} \delta(z/\Delta^\alpha) \delta(w/\Delta^\beta) \\
@@ -1845,44 +1777,12 @@ to zero. Hence the terms of~\eqref{eq:aa_main_xD1_dyn}, \eqref{eq:ab_main_xD1_dy
 \end{proof}
 
 \begin{remark}
-    The regularization is a choice: other ways of splitting the localization point lead to different derivatives of delta functions in the individual brackets of $\mathbf{a}$ and $\mathbf{c}$. For the torus-invariant products $f_{ij}^\alpha(z) = \mathbf{a}_i^\alpha(z) \mathbf{c}_j^\alpha(z)$, however, the singular terms of the source brackets cancel among themselves, and the localization $f_{ij}^\alpha(z) \mapsto \mathbf{a}_i^\alpha \mathbf{c}_j^\alpha \delta(z/\Delta^\alpha)$ intertwines their Poisson brackets independently of the choice of regularization. We have checked this numerically for the regularization above as well as for Gaussian and one-sided regularizations. In particular, this applies to the $L$-operator $\mathbf{L}_{ij}(z) = \oint \frac{dw}{2\pi\I w} \, \Phi(z/w, t^{-1} Q_i/Q_j) \sum_\alpha f_{ij}^\alpha(w)$.
+    \begin{enumerate}[label=(\roman*)]
+        \item Applying $\pi$ to~\eqref{eq:Loperator_general_sol} and~\eqref{eq:ham_contour} yields the total $L$-operator and the Hamiltonian of section~\ref{sec:ellipticCB},
+        \begin{equation}\label{eq:Loperator_specific_sol}
+            \mathbf{L}_{ij}(z) = \sum_{\alpha \in \Z_\ell} \Phi(z/\Delta^\alpha, t^{-1} Q_i/Q_j) \mathbf{a}_i^\alpha \mathbf{c}_j^\alpha, \qquad H = \sum_{i=1}^N \sum_{\alpha \in \Z_\ell} \mathbf{a}_i^\alpha \mathbf{c}_i^\alpha.
+        \end{equation}
+        It is possible to check that this $\mathbf{L}$-operator satisfies~\eqref{eq:LL_bracket_main} using the brackets of proposition~\ref{prop:ellSpinPoisson}, which is a consistency check of our derivation.
+        \item The regularization is a choice: other ways of splitting the localization point lead to different derivatives of delta functions in the individual brackets of $\mathbf{a}$ and $\mathbf{c}$. For the products $f_{ij}^\alpha(z) \coloneq \mathbf{a}_i^\alpha(z) \mathbf{c}_j^\alpha(z)$, however, the singular terms cancel among themselves, and the localization $f_{ij}^\alpha(z) \mapsto \mathbf{a}_i^\alpha \mathbf{c}_j^\alpha \delta(z/\Delta^\alpha)$ intertwines their Poisson brackets independently of the choice of regularization. We have checked this numerically for the regularization above as well as for Gaussian and one-sided regularizations.
+    \end{enumerate}
 \end{remark}
-
-\subsubsection{Summary of the results}
-
-\begin{corollary}
-    With $\mathbf{a}_i^\alpha = a_i^\alpha$ and $\mathbf{c}_i^\alpha = c_i^\alpha$, the Poisson brackets~\eqref{eq:oscillator_final_inhom}, \eqref{eq:Delta_a_b_br} and~\eqref{eq:bq_br} coincide with those of proposition~\ref{prop:ellSpinPoisson}. Thus $\pi$ maps the Poisson brackets of the reduction to those of $\pre{ell}{\mathcal{A}}_N^\ell$ in the sense of theorem~\ref{thm:abel_localization}.
-\end{corollary}
-
-\begin{proof}
-    For $\alpha \neq \beta$, the brackets agree term by term. For $\alpha=\beta$, we use the convention $\Phi(1,x) = E_1(x)$ of appendix~\ref{app:ellipticFuncs}, which gives $-\Phi(1, Q_j/Q_i) = E_1(Q_i/Q_j)$.
-\end{proof}
-
-\begin{remark}
-    As already remarked, the spin indices $\alpha, \beta$ are assumed to be different from zero in the $\mathbf{a}$ oscillators, since $\mathbf{a}_i^0=1$. It is possible to check that replacing the localized oscillators into the $\mathbf{L}$ operator~\eqref{eq:Loperator_specific_sol}, and using the relations~\eqref{eq:oscillator_final_inhom}, we obtain the Poisson bracket~\eqref{eq:LL_bracket_main}. This is a self-consistent check of the correctness of our derivation.
-\end{remark}
-
-\begin{prop}
-    The Hamiltonian corresponding to that of~\cite{arutyunov_elliptic_2026},
-    \begin{equation}
-    H=\sum_{i=1}^{N}\sum_{\alpha \in \Z_\ell}
-    \mathbf a_i^\alpha\mathbf c_i^\alpha,
-    \end{equation}
-    can be expressed as a formal contour integral of the Lax matrix:
-    \begin{equation}\label{eq:ham_contour}
-    H=
-    \oint \frac{dz}{2\pi\I z}
-    \Tr \big( t^{-1} \mathbf{L}(pz) - \mathbf{L}(z) \big).
-    \end{equation}
-    With the convention $\dot{F}=\{H,F \}$, we have
-    \begin{equation}
-    \dot{Q}_i=- Q_i \sum_{\alpha \in \Z_\ell}
-    \mathbf{a}_i^\alpha\mathbf{c}_i^\alpha,
-    \qquad
-    \dot \Delta^\alpha=0.
-    \end{equation}
-\end{prop}
-
-\begin{proof}
-    By~\eqref{eq:Loperator_specific_sol} and~\eqref{eq:kroneckerDelta} with $w = t^{-1}$, the integrand is $\sum_i \sum_\alpha \mathbf{a}_i^\alpha \mathbf{c}_i^\alpha \delta(z/\Delta^\alpha)$, whose constant term is $H$. The equations of motion follow from~\eqref{eq:Delta_a_b_br} and~\eqref{eq:bq_br}.
-\end{proof}
