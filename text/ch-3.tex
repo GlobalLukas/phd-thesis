@@ -1074,11 +1074,10 @@ In other words, $\Phi(z,x)$ has the same expansion as $\frac{1}{2} \frac{z+1}{z-
 \end{equation}
 and denote by $r^Q_+(z/w)$ and $r^Q_-(z/w)$ its expansions in $w/z$ and $z/w$, respectively. Hence $r^Q_-(z/w)$ consists of Kronecker series, and we have $r^Q_+(z/w) - r^Q_-(z/w) = \delta(z/w) s$ and $r^Q_{\pm,21}(w/z) = -r^Q_\mp(z/w)$, just as for $r_\pm(z/w)$. Furthermore, for a matrix $K(z,w) = \sum_{i,j,k,l} K_{ij,kl}(z,w) \, e_{ij} \otimes e_{kl}$, we define
 \begin{equation}
-    \begin{gathered}
-        \mathcal{D}_1[K(z,w)] \coloneq \sum_{i,j,k,l=1}^N K_{ij,kl}(1,w) \, e_{ii} \otimes e_{kl}, \qquad
-        \mathcal{D}_2[K(z,w)] \coloneq \sum_{i,j,k,l=1}^N K_{ij,kl}(z,1) \, e_{ij} \otimes e_{kk}, \\
-        \pi[K(z,w)] \coloneq K(z,w) - \mathcal{D}_1[K(z,w)] - \mathcal{D}_2[K(z,w)] + \mathcal{D}_1 \mathcal{D}_2[K(z,w)].
-    \end{gathered}
+    \begin{aligned}
+        \pi_1[K(z,w)] &\coloneq \sum_{i,j,k,l=1}^N K_{ij,kl}(1,w) \, e_{ii} \otimes e_{kl}, \\
+        \pi_2[K(z,w)] &\coloneq \sum_{i,j,k,l=1}^N K_{ij,kl}(z,1) \, e_{ij} \otimes e_{kk}.
+    \end{aligned}
 \end{equation}
 
 \begin{lemma}\label{lemma:K}
@@ -1103,14 +1102,14 @@ and denote by $r^Q_+(z/w)$ and $r^Q_-(z/w)$ its expansions in $w/z$ and $z/w$, r
 \begin{prop}\label{prop:TT_bracket}
     There is a unique Poisson bracket on $D_+'(\mathrm{GL}_N[z^{\pm1}])$ such that~\eqref{eq:D_mathcalL_parameterization} is a map of Poisson algebras. It is given by
     \begin{equation}\label{eq:TT_bracket_K}
-        \{ T_1(z),T_2(w) \} = T_1(z) T_2(w) \, \pi[r^Q(z/w) - \mathfrak{r}(z,w)],
+        \{ T_1(z),T_2(w) \} = T_1(z) T_2(w) (1-\pi_1)(1-\pi_2)[r^Q(z/w) - \mathfrak{r}(z,w)],
     \end{equation}
     as well as
     \begin{equation}\label{eq:TL_bracket}
         \begin{aligned}
-            \{ T_1(z),L_2(w) \} ={}& T_1(z) (1-\mathcal{D}_1)\big[ [\mathcal{D}_2[r^Q(z/w)-\mathfrak{r}(z,w)],L_2(w)] - r^Q_+(z/w) L_2(w) \big], \\
-            \{ L_1(z),L_2(w) \} ={}& [r^Q_\pm(z/w),L_1(z) L_2(w)] - [L_1(z),[\mathcal{D}_1 \mathcal{D}_2[r^Q(z/w)-\mathfrak{r}(z,w)],L_2(w)]] \\
-            &+ [L_1(z),\mathcal{D}_1[r^Q_+(z/w)]] L_2(w) + [L_2(w),\mathcal{D}_2[r^Q_-(z/w)]] L_1(z),
+            \{ T_1(z),L_2(w) \} ={}& T_1(z) (1-\pi_1)\big[ [\pi_2[r^Q(z/w)-\mathfrak{r}(z,w)],L_2(w)] - r^Q_+(z/w) L_2(w) \big], \\
+            \{ L_1(z),L_2(w) \} ={}& [r^Q_\pm(z/w),L_1(z) L_2(w)] - [L_1(z),[\pi_1 \pi_2[r^Q(z/w)-\mathfrak{r}(z,w)],L_2(w)]] \\
+            &+ [L_1(z),\pi_1[r^Q_+(z/w)]] L_2(w) + [L_2(w),\pi_2[r^Q_-(z/w)]] L_1(z),
         \end{aligned}
     \end{equation}
     and
@@ -1126,7 +1125,7 @@ The proof is based on the following lemma, which describes the variation of $T(z
     \begin{equation}\label{eq:variation_dTD_dA_new}
         X(z) Q - Q X(pz) + \delta Q = T(z)^{-1} \delta A(z) T(pz)
     \end{equation}
-    with $\delta Q$ constant diagonal and $X(1) e = 0$. If $X'(z)$ and $\delta Q$ solve~\eqref{eq:variation_dTD_dA_new} without the condition $X'(1) e = 0$, then $X(z) = (1 - \mathcal{D})[X'(z)]$, where $\mathcal{D}[X'(z)]$ denotes the diagonal matrix of the row sums of $X'(1)$.
+    with $\delta Q$ constant diagonal and $X(1) e = 0$. If $X'(z)$ and $\delta Q$ solve~\eqref{eq:variation_dTD_dA_new} without the condition $X'(1) e = 0$, then $X(z) = (1 - \pi_1)[X'(z)]$, where $\pi_1[X'(z)] \coloneq \sum_{i,j=1}^N X_{ij}'(1) e_{ii}$ as above.
 \end{lemma}
 
 \begin{proof}
@@ -1147,9 +1146,9 @@ The proof is based on the following lemma, which describes the variation of $T(z
     in the second case. The terms involving $F(z)$ are solved by $X'(z) = F(z)$ and $\delta Q = 0$. By comparing Laurent modes, the delta term is solved by $-B_2(w) T_2(w) r^Q_+(z/w) T_2(w)^{-1}$ up to a constant diagonal matrix, and its diagonal zero modes yield $\delta Q$. We obtain
     \begin{equation}\label{eq:TA_bracket}
         \begin{aligned}
-            \{ T_1(z),A_2(w) \} ={}& T_1(z) (1-\mathcal{D}_1)\big[ A_2(w) T_1(z)^{-1} r_+(p^{-1}z/w) T_1(z) \\
+            \{ T_1(z),A_2(w) \} ={}& T_1(z) (1-\pi_1)\big[ A_2(w) T_1(z)^{-1} r_+(p^{-1}z/w) T_1(z) \\
             &\hspace{6em} - T_1(z)^{-1} r_-(z/w) T_1(z) A_2(w) \big], \\
-            \{ T_1(z),B_2(w) \} ={}& T_1(z) (1-\mathcal{D}_1)\big[ [B_2(w),T_1(z)^{-1} r_+(z/w) T_1(z)] \\
+            \{ T_1(z),B_2(w) \} ={}& T_1(z) (1-\pi_1)\big[ [B_2(w),T_1(z)^{-1} r_+(z/w) T_1(z)] \\
             &\hspace{6em} - B_2(w) T_2(w) r^Q_+(z/w) T_2(w)^{-1} \big],
         \end{aligned}
     \end{equation}
@@ -1158,49 +1157,50 @@ The proof is based on the following lemma, which describes the variation of $T(z
     \emph{Step 2: the bracket of $T(z)$ with $T(w)$ and $Q$.} We now solve~\eqref{eq:variation_dTD_dA_new} for $\delta = \{ T_1(z),- \}$ in the second tensor factor. By~\eqref{eq:TA_bracket}, the right-hand side is
     \begin{equation}
         \begin{aligned}
-            &T_2(w)^{-1} \{ T_1(z),A_2(w) \} T_2(pw) = T_1(z) (1-\mathcal{D}_1)\big[ Q_2 \mathfrak{r}_+(z,pw) - \mathfrak{r}_-(z,w) Q_2 \big] \\
-            &\qquad = T_1(z) (1-\mathcal{D}_1)\big[ {-(\mathfrak{r}_-(z,w) Q_2 - Q_2 \mathfrak{r}_-(z,pw))} + \delta(p^{-1}z/w) \, Q_2 s \big].
+            &T_2(w)^{-1} \{ T_1(z),A_2(w) \} T_2(pw) = T_1(z) (1-\pi_1)\big[ Q_2 \mathfrak{r}_+(z,pw) - \mathfrak{r}_-(z,w) Q_2 \big] \\
+            &\qquad = T_1(z) (1-\pi_1)\big[ {-(\mathfrak{r}_-(z,w) Q_2 - Q_2 \mathfrak{r}_-(z,pw))} + \delta(p^{-1}z/w) \, Q_2 s \big].
         \end{aligned}
     \end{equation}
-    The first term in the bracket is solved by $-\mathfrak{r}_-(z,w)$. For the coefficient of $e_{ij} \otimes e_{ji}$ in the second term, the series $\sum_{n \in \Z} x_n (z/w)^n$ is a solution if $x_n (Q_i - p^{-n} Q_j) = p^{-n} Q_j$, i.e.\ $x_n = (p^n Q_i/Q_j-1)^{-1}$, for $i \neq j$ or $n \neq 0$. Hence it is solved by $r^Q_-(z/w)$. The remaining diagonal zero modes are $T_1(z) (1-\mathcal{D}_1)[\sum_i Q_i e_{ii} \otimes e_{ii}] = 0$, so that $\{ T(z),Q_i \} = 0$. In total, a solution is $T_1(z) (1-\mathcal{D}_1)[r^Q(z/w) - \mathfrak{r}(z,w)]$. By lemma~\ref{lemma:K}, it may be evaluated at $w = 1$, and applying $1 - \mathcal{D}_2$ yields~\eqref{eq:TT_bracket_K}, since $\pi = (1-\mathcal{D}_1)(1-\mathcal{D}_2)$. It is skew-symmetric, since $r_{\pm,21}(w/z) = -r_\mp(z/w)$ and $r^Q_{\pm,21}(w/z) = -r^Q_\mp(z/w)$.
+    The first term in the bracket is solved by $-\mathfrak{r}_-(z,w)$. For the coefficient of $e_{ij} \otimes e_{ji}$ in the second term, the series $\sum_{n \in \Z} x_n (z/w)^n$ is a solution if $x_n (Q_i - p^{-n} Q_j) = p^{-n} Q_j$, i.e.\ $x_n = (p^n Q_i/Q_j-1)^{-1}$, for $i \neq j$ or $n \neq 0$. Hence it is solved by $r^Q_-(z/w)$. The remaining diagonal zero modes are $T_1(z) (1-\pi_1)[\sum_i Q_i e_{ii} \otimes e_{ii}] = 0$, so that $\{ T(z),Q_i \} = 0$. In total, a solution is $T_1(z) (1-\pi_1)[r^Q(z/w) - \mathfrak{r}(z,w)]$. By lemma~\ref{lemma:K}, it may be evaluated at $w = 1$, and applying $1 - \pi_2$ yields~\eqref{eq:TT_bracket_K}. It is skew-symmetric, since $r_{\pm,21}(w/z) = -r_\mp(z/w)$ and $r^Q_{\pm,21}(w/z) = -r^Q_\mp(z/w)$.
 
     \emph{Step 3: the brackets of $L(z)$.} By $L(w) = T(w)^{-1} B(w) T(w)$ and $r^Q_+(z/w) = (r^Q(z/w) - \mathfrak{r}(z,w)) + \mathfrak{r}_+(z,w)$, equations~\eqref{eq:TT_bracket_K} and~\eqref{eq:TA_bracket} yield the first line of~\eqref{eq:TL_bracket}, and $\{ Q_i,L(w) \} = Q_i L(w) e_{ii}$ follows from Step 1. By skew-symmetry, \eqref{eq:TA_bracket} also gives
     \begin{equation}
         \begin{aligned}
             &T_1(z)^{-1} T_2(w)^{-1} \{ B_1(z),T_2(w) \} T_1(z) \\
-            &\qquad = -(1-\mathcal{D}_2)\big[ L_1(z) (r^Q(z/w) - \mathfrak{r}(z,w)) + \mathfrak{r}_-(z,w) L_1(z) \big].
+            &\qquad = -(1-\pi_2)\big[ L_1(z) (r^Q(z/w) - \mathfrak{r}(z,w)) + \mathfrak{r}_-(z,w) L_1(z) \big].
         \end{aligned}
     \end{equation}
     Using this and~\eqref{eq:affineHD}, we obtain
     \begin{equation}
         \begin{aligned}
             \{ L_1(z),L_2(w) \} ={}& [L_1(z),T_1(z)^{-1} \{ T_1(z),L_2(w) \}] \\
-            &- \big[ L_2(w),(1-\mathcal{D}_2)[L_1(z) (r^Q(z/w) - \mathfrak{r}(z,w)) + \mathfrak{r}_-(z,w) L_1(z)] \big] \\
+            &- \big[ L_2(w),(1-\pi_2)[L_1(z) (r^Q(z/w) - \mathfrak{r}(z,w)) + \mathfrak{r}_-(z,w) L_1(z)] \big] \\
             &- \mathfrak{r}_-(z,w) L_1(z) L_2(w) - L_1(z) L_2(w) \mathfrak{r}_+(z,w) \\
             &+ L_1(z) \mathfrak{r}_+(z,w) L_2(w) + L_2(w) \mathfrak{r}_-(z,w) L_1(z).
         \end{aligned}
     \end{equation}
-    The terms without $\mathcal{D}_1$ and $\mathcal{D}_2$ add up to $[r^Q_+(z/w),L_1(z) L_2(w)]$, where $r^Q_+(z/w)$ may be replaced by $r^Q_-(z/w)$ because of $\delta(z/w) [s,L_1(z) L_2(w)] = 0$. The terms containing only $\mathcal{D}_2[r^Q(z/w)-\mathfrak{r}(z,w)]$ cancel by the Jacobi identity for matrix commutators, and the remaining terms are those in~\eqref{eq:TL_bracket}.
+    The terms without $\pi_1$ and $\pi_2$ add up to $[r^Q_+(z/w),L_1(z) L_2(w)]$, where $r^Q_+(z/w)$ may be replaced by $r^Q_-(z/w)$ because of $\delta(z/w) [s,L_1(z) L_2(w)] = 0$. The terms containing only $\pi_2[r^Q(z/w)-\mathfrak{r}(z,w)]$ cancel by the Jacobi identity for matrix commutators, and the remaining terms are those in~\eqref{eq:TL_bracket}.
 \end{proof}
 
 \begin{remark}
     \begin{enumerate}[label=(\roman*)]
-        \item Applying $\pi$ separately to the two terms in~\eqref{eq:TT_bracket_K}, where the values at $z=w=1$ are defined by the regular parts $\Phi(1,x) = E_1(x)$ and $\mathfrak{r}(1,1) = \frac{1}{2} T_1(1)^{-1} T_2(1)^{-1} r T_1(1) T_2(1)$, we obtain by~\eqref{eq:K11}
+        \item Applying $(1-\pi_1)(1-\pi_2)$ separately to the two terms in~\eqref{eq:TT_bracket_K}, where the values at $z=w=1$ are defined by the regular parts $\Phi(1,x) = E_1(x)$ and $\mathfrak{r}(1,1) = \frac{1}{2} T_1(1)^{-1} T_2(1)^{-1} r T_1(1) T_2(1)$, we obtain by~\eqref{eq:K11}
         \begin{equation}\label{eq:brackets_TT_final}
             \begin{aligned}
-                \{ T_1(z),T_2(w) \} = T_1(z) T_2(w) \bigg( &\pi[r^Q(z/w)] - \pi[\mathfrak{r}(z,w)] \\
+                \{ T_1(z),T_2(w) \} = T_1(z) T_2(w) \bigg( &(1-\pi_1)(1-\pi_2)[r^Q(z/w)] \\
+                &- (1-\pi_1)(1-\pi_2)[\mathfrak{r}(z,w)] \\
                 &- \sum_{i,j,k=1}^N (\mathsf{X}_{jk}-\mathsf{X}_{ik}) e_{ii} \otimes e_{jj} \bigg)
             \end{aligned}
         \end{equation}
         with
         \begin{equation}
             \begin{aligned}
-                \pi[r^Q(z/w)] = \sum_{i,j=1}^N \big( &\Phi(z/w,Q_i/Q_j) e_{ij} \otimes e_{ji} - \Phi(w^{-1},Q_i/Q_j) e_{ii} \otimes e_{ji} \\
+                (1-\pi_1)(1-\pi_2)[r^Q(z/w)] = \sum_{i,j=1}^N \big( &\Phi(z/w,Q_i/Q_j) e_{ij} \otimes e_{ji} - \Phi(w^{-1},Q_i/Q_j) e_{ii} \otimes e_{ji} \\
                 &- \Phi(z,Q_i/Q_j) e_{ij} \otimes e_{jj} + E_1(Q_i/Q_j) e_{ii} \otimes e_{jj} \big).
             \end{aligned}
         \end{equation}
         In \cite{arutyunov_elliptic_2026-1}, the derivative terms $\mathsf{X}$ appear as residues at double poles in a contour integral.
-        \item The matrix $r_{12}(z,w) \coloneq \pi[r^Q(z/w)]$ satisfies the shifted classical Yang--Baxter equation
+        \item The matrix $r_{12}(z,w) \coloneq (1-\pi_1)(1-\pi_2)[r^Q(z/w)]$ satisfies the shifted classical Yang--Baxter equation
         \begin{equation}
             \begin{split}
                 [r_{13}&(z_1, z_3), r_{12}(z_1, z_2)] + [r_{23}(z_2, z_3), r_{13}(z_1, z_3)] + [r_{23}(z_2, z_3), r_{12}(z_1, z_2)] \\
@@ -1432,7 +1432,7 @@ In this section, we derive the Poisson brackets of the invariant $\mathbf{L}$-op
 
 \subsubsection{Poisson brackets of $A(z)$ and $C(z)$}
 
-The terms of the brackets in proposition~\ref{prop:TT_bracket} involving $\mathcal{D}_1$ and $\mathcal{D}_2$ stem from the mirabolic condition~\eqref{eq:app_mirabolic_condition_T}. They do not contribute to the brackets of the invariants. To see this, we write
+The terms of the brackets in proposition~\ref{prop:TT_bracket} involving $\pi_1$ and $\pi_2$ stem from the mirabolic condition~\eqref{eq:app_mirabolic_condition_T}. They do not contribute to the brackets of the invariants. To see this, we write
 \begin{equation}
     A(z) \coloneq T(z)^{-1} a(z), \qquad C(z) \coloneq c(z) T(z) L(z),
 \end{equation}
@@ -1448,18 +1448,18 @@ induced by $T(z) \mapsto T(z) h$ for constant diagonal $h$.
         \begin{equation}\label{eq:reducedBrackets}
             \begin{aligned}
                 \{ A_1(z),A_2(w) \} ={}& r^Q_\pm(z/w) A_1(z) A_2(w) - A_1(z) A_2(w) \rho_\pm(z/w) \\
-                &- (\mathcal{D}_1 + \mathcal{D}_2 - \mathcal{D}_1 \mathcal{D}_2)[r^Q(z/w)-\mathfrak{r}(z,w)] A_1(z) A_2(w), \\
+                &- (\pi_1 + \pi_2 - \pi_1 \pi_2)[r^Q(z/w)-\mathfrak{r}(z,w)] A_1(z) A_2(w), \\
                 \{ C_1(z),C_2(w) \} ={}& {-C_1(z) C_2(w) r^Q_\pm(z/w)} - \rho_\mp(z/w) C_1(z) C_2(w) \\
-                &+ C_1(z) C_2(w) \big( \mathcal{D}_1 \mathcal{D}_2[r^Q(z/w)-\mathfrak{r}(z,w)] \\
-                &\quad + L_1(z)^{-1} \mathcal{D}_2[\mathfrak{r}_-(z,w)] L_1(z) + L_2(w)^{-1} \mathcal{D}_1[\mathfrak{r}_+(z,w)] L_2(w) \big), \\
+                &+ C_1(z) C_2(w) \big( \pi_1 \pi_2[r^Q(z/w)-\mathfrak{r}(z,w)] \\
+                &\quad + L_1(z)^{-1} \pi_2[\mathfrak{r}_-(z,w)] L_1(z) + L_2(w)^{-1} \pi_1[\mathfrak{r}_+(z,w)] L_2(w) \big), \\
                 \{ C_1(z),A_2(w) \} ={}& A_2(w) \rho_+(z/w) C_1(z) + C_{21}^{\textup{rec}} L_1(z) \delta(z/w) \\
-                &+ C_1(z) \big( (\mathcal{D}_1 - \mathcal{D}_1 \mathcal{D}_2)[r^Q(z/w)-\mathfrak{r}(z,w)] \\
-                &\quad - L_1(z)^{-1} \mathcal{D}_2[\mathfrak{r}_-(z,w)] L_1(z) \big) A_2(w), \\
-                \{ A_1(z),L_2(w) \} ={}& r^Q_+(z/w) A_1(z) L_2(w) - \mathcal{D}_1[r^Q_+(z/w)] A_1(z) L_2(w) \\
-                &- [(\mathcal{D}_2 - \mathcal{D}_1 \mathcal{D}_2)[r^Q(z/w)-\mathfrak{r}(z,w)],L_2(w)] A_1(z), \\
-                \{ C_1(z),L_2(w) \} ={}& {-C_1(z) L_2(w) r^Q_+(z/w)} + C_1(z) \mathcal{D}_1[r^Q_+(z/w)] L_2(w) \\
-                &- C_1(z) \big[ \mathcal{D}_1 \mathcal{D}_2[r^Q(z/w)-\mathfrak{r}(z,w)] \\
-                &\quad + L_1(z)^{-1} \mathcal{D}_2[\mathfrak{r}_-(z,w)] L_1(z),L_2(w) \big],
+                &+ C_1(z) \big( (\pi_1 - \pi_1 \pi_2)[r^Q(z/w)-\mathfrak{r}(z,w)] \\
+                &\quad - L_1(z)^{-1} \pi_2[\mathfrak{r}_-(z,w)] L_1(z) \big) A_2(w), \\
+                \{ A_1(z),L_2(w) \} ={}& r^Q_+(z/w) A_1(z) L_2(w) - \pi_1[r^Q_+(z/w)] A_1(z) L_2(w) \\
+                &- [(\pi_2 - \pi_1 \pi_2)[r^Q(z/w)-\mathfrak{r}(z,w)],L_2(w)] A_1(z), \\
+                \{ C_1(z),L_2(w) \} ={}& {-C_1(z) L_2(w) r^Q_+(z/w)} + C_1(z) \pi_1[r^Q_+(z/w)] L_2(w) \\
+                &- C_1(z) \big[ \pi_1 \pi_2[r^Q(z/w)-\mathfrak{r}(z,w)] \\
+                &\quad + L_1(z)^{-1} \pi_2[\mathfrak{r}_-(z,w)] L_1(z),L_2(w) \big],
             \end{aligned}
         \end{equation}
         together with
@@ -1470,7 +1470,7 @@ induced by $T(z) \mapsto T(z) h$ for constant diagonal $h$.
             \end{gathered}
         \end{equation}
         and the brackets of $L(z)$ and $Q_i$ in proposition~\ref{prop:TT_bracket}.
-        \item The terms containing $\mathcal{D}_1$ or $\mathcal{D}_2$ do not contribute to the brackets of torus-invariant functions.
+        \item The terms containing $\pi_1$ or $\pi_2$ do not contribute to the brackets of torus-invariant functions.
     \end{enumerate}
 \end{prop}
 
@@ -1478,30 +1478,30 @@ induced by $T(z) \mapsto T(z) h$ for constant diagonal $h$.
     From~\eqref{eq:TT_bracket_K} and~\eqref{eq:TL_bracket}, we obtain by the Leibniz rule
     \begin{equation}
         \begin{aligned}
-            \{ T_1(z) L_1(z),T_2(w) \} ={}& T_1(z) T_2(w) \big( {-\mathfrak{r}_-(z,w)} L_1(z) + \mathcal{D}_2[\mathfrak{r}_-(z,w)] L_1(z) \\
-            &\quad - L_1(z) (\mathcal{D}_1 - \mathcal{D}_1 \mathcal{D}_2)[r^Q(z/w)-\mathfrak{r}(z,w)] \big), \\
-            \{ T_1(z) L_1(z),L_2(w) \} ={}& T_1(z) \big( {-L_1(z)} L_2(w) r^Q_+(z/w) + L_1(z) \mathcal{D}_1[r^Q_+(z/w)] L_2(w) \\
-            &\quad - L_1(z) [\mathcal{D}_1 \mathcal{D}_2[r^Q(z/w)-\mathfrak{r}(z,w)],L_2(w)] \\
-            &\quad - [\mathcal{D}_2[\mathfrak{r}_-(z,w)],L_2(w)] L_1(z) \big), \\
+            \{ T_1(z) L_1(z),T_2(w) \} ={}& T_1(z) T_2(w) \big( {-\mathfrak{r}_-(z,w)} L_1(z) + \pi_2[\mathfrak{r}_-(z,w)] L_1(z) \\
+            &\quad - L_1(z) (\pi_1 - \pi_1 \pi_2)[r^Q(z/w)-\mathfrak{r}(z,w)] \big), \\
+            \{ T_1(z) L_1(z),L_2(w) \} ={}& T_1(z) \big( {-L_1(z)} L_2(w) r^Q_+(z/w) + L_1(z) \pi_1[r^Q_+(z/w)] L_2(w) \\
+            &\quad - L_1(z) [\pi_1 \pi_2[r^Q(z/w)-\mathfrak{r}(z,w)],L_2(w)] \\
+            &\quad - [\pi_2[\mathfrak{r}_-(z,w)],L_2(w)] L_1(z) \big), \\
             \{ T_1(z) L_1(z),T_2(w) L_2(w) \} ={}& T_1(z) T_2(w) \big( {-\mathfrak{r}_-(z,w)} L_1(z) L_2(w) - L_1(z) L_2(w) r^Q_+(z/w) \\
-            &\quad + L_2(w) \mathcal{D}_2[\mathfrak{r}_-(z,w)] L_1(z) + L_1(z) \mathcal{D}_1[\mathfrak{r}_+(z,w)] L_2(w) \\
-            &\quad + L_1(z) L_2(w) \mathcal{D}_1 \mathcal{D}_2[r^Q(z/w)-\mathfrak{r}(z,w)] \big).
+            &\quad + L_2(w) \pi_2[\mathfrak{r}_-(z,w)] L_1(z) + L_1(z) \pi_1[\mathfrak{r}_+(z,w)] L_2(w) \\
+            &\quad + L_1(z) L_2(w) \pi_1 \pi_2[r^Q(z/w)-\mathfrak{r}(z,w)] \big).
         \end{aligned}
     \end{equation}
-    Combining this with~\eqref{eq:starting_osc_br} yields~\eqref{eq:reducedBrackets}, where the terms containing $\mathfrak{r}_\pm(z,w)$ without $\mathcal{D}_1$ or $\mathcal{D}_2$ cancel against those containing $r_\pm(z/w)$, and where
+    Combining this with~\eqref{eq:starting_osc_br} yields~\eqref{eq:reducedBrackets}, where the terms containing $\mathfrak{r}_\pm(z,w)$ without $\pi_1$ or $\pi_2$ cancel against those containing $r_\pm(z/w)$, and where
     \begin{equation}
         T_2(w)^{-1} C_{21}^{\textup{rec}} T_1(z) \delta(z/w) = C_{21}^{\textup{rec}} \delta(z/w).
     \end{equation}
     The choices of signs are irrelevant, since both $r^Q_\pm(z/w)$ and $\rho_\pm(z/w)$ differ by $\delta(z/w)$ times the respective flip. Equation~\eqref{eq:Delta_hat} follows from~\eqref{eq:Q_brackets} and~\eqref{eq:Delta_osc_br}.
 
-    For part (ii), note that each term containing $\mathcal{D}_1$ or $\mathcal{D}_2$ is obtained from one of the two arguments of the bracket by an infinitesimal residual gauge transformation
+    For part (ii), note that each term containing $\pi_1$ or $\pi_2$ is obtained from one of the two arguments of the bracket by an infinitesimal residual gauge transformation
     \begin{equation}
         A(z) \mapsto -\xi A(z), \qquad C(z) \mapsto C(z) \xi, \qquad L(z) \mapsto [L(z),\xi]
     \end{equation}
-    with $\xi$ constant diagonal, where $\xi$ only depends on the other argument. For instance, the term containing only $\mathcal{D}_2$ in the brackets of $A_1(z)$ with $A_2(w)$ and $L_2(w)$ corresponds to $\xi_2 = \mathcal{D}_2[r^Q(z/w)-\mathfrak{r}(z,w)]$. By the Leibniz rule, the contribution of these terms to $\{ F,G \}$ is a linear combination of infinitesimal residual gauge transformations of $F$ and $G$, which vanish if $F$ and $G$ are torus-invariant.
+    with $\xi$ constant diagonal, where $\xi$ only depends on the other argument. For instance, the term containing only $\pi_2$ in the brackets of $A_1(z)$ with $A_2(w)$ and $L_2(w)$ corresponds to $\xi_2 = \pi_2[r^Q(z/w)-\mathfrak{r}(z,w)]$. By the Leibniz rule, the contribution of these terms to $\{ F,G \}$ is a linear combination of infinitesimal residual gauge transformations of $F$ and $G$, which vanish if $F$ and $G$ are torus-invariant.
 \end{proof}
 
-In the following, we therefore omit the terms containing $\mathcal{D}_1$ or $\mathcal{D}_2$ in brackets of functions which are not torus-invariant, and indicate them by dots.
+In the following, we therefore omit the terms containing $\pi_1$ or $\pi_2$ in brackets of functions which are not torus-invariant, and indicate them by dots.
 
 \begin{corollary}\label{cor:tt_bracket}
     Let $\tau_i(u) \coloneq u\partial_u \log t_i(u)$. For $u,v \in \C^\times$ with $u \neq v$, we have
@@ -1527,17 +1527,20 @@ In the following, we therefore omit the terms containing $\mathcal{D}_1$ or $\ma
 \begin{prop}\label{prop:LL_bracket}
     \begin{enumerate}[label=(\roman*)]
         \item For $u,v \in \C^\times$ with $u \neq v$, the invariant $\mathbf{L}$-operators satisfy
-        \begin{equation}
-        \label{eq:LL_bracket_with_index_arbitraryxz}
-        \begin{split}
-        \{ &\mathbf{L}_{ij}(u,z), \mathbf{L}_{kl}(v,w) \} =\\
-        &\scriptstyle{-\mathbf{L}_{ij}(u,z) \mathbf{L}_{kl}(v,w) (t_j(u)^{-1} t_l(v)^{-1} \Phi(v/u, Q_l/Q_j) t_l(u) t_j(v) + t_i(u)^{-1} t_k(v)^{-1} \Phi(v/u, Q_k/Q_i) t_k(u) t_i(v) )} \\
-        &\scriptstyle{+\mathbf{L}_{ij}(u,z) \mathbf{L}_{kl}(v,w) (t_j(u)^{-1} t_k(v)^{-1} \Phi(v/u, Q_k/Q_j) t_k(u) t_j(v) - t_i(u)^{-1} t_l(v)^{-1} \Phi(u/v, Q_i/Q_l) t_l(u) t_i(v) )}\\
-        &\scriptstyle{- \mathbf{L}_{il}(u,z)\mathbf{L}_{kj}(v,w)  t_l(u)^{-1} t_j(v)^{-1}  \ \Phi(z/w, Q_l/Q_j) t_{j}(u) t_{l}(v)-\mathbf{L}_{kj}(u,z)\mathbf{L}_{il}(v,w)
-                 t_i(u)^{-1} t_k(v)^{-1} \Phi(w/z, Q_k/Q_i) t_{k}(u) t_{i}(v)} \\
-        &\scriptstyle{-\mathbf{L}_{ij}(u,z) \mathbf{L}_{jl}(v,w) t_j(u)^{-1} t_k(v)^{-1} \Phi(w/u, Q_k/Q_j)  t_k(u) t_j(v) +\mathbf{L}_{ij}(u,z) \mathbf{L}_{il}(v,w)   t_i(u)^{-1} t_k(v)^{-1}  \Phi(w/u, Q_k/Q_i)  t_k(u) t_i(v)   } \\
-        &\scriptstyle{- \mathbf{L}_{kj}(u,z) \mathbf{L}_{kl}(v,w)  t_i(u)^{-1} t_k(v)^{-1} \Phi(z/v, Q_i/Q_k) t_i(v) t_k(u)   +\mathbf{L}_{lj}(u,z) \mathbf{L}_{kl}(v,w) t_i(u)^{-1} t_l(v)^{-1} \Phi(z/v, Q_i/Q_l) t_i(v) t_l(u)  }\,.
-          \end{split}
+        \begin{equation}\label{eq:LL_bracket_with_index_arbitraryxz}
+            \begin{aligned}
+                &\{ \mathbf{L}_{ij}(u,z), \mathbf{L}_{kl}(v,w) \} \\
+                &\quad = \mathbf{L}_{ij}(u,z) \mathbf{L}_{kl}(v,w) \bigg( {-\Phi(v/u, Q_l/Q_j)} \frac{t_l(u) t_j(v)}{t_j(u) t_l(v)} \\
+                &\hspace{5em} - \Phi(v/u, Q_k/Q_i) \frac{t_k(u) t_i(v)}{t_i(u) t_k(v)} \\
+                &\hspace{5em} + \Phi(v/u, Q_k/Q_j) \frac{t_k(u) t_j(v)}{t_j(u) t_k(v)} \\
+                &\hspace{5em} - \Phi(u/v, Q_i/Q_l) \frac{t_l(u) t_i(v)}{t_i(u) t_l(v)} \bigg) \\
+                &\qquad - \mathbf{L}_{il}(u,z) \mathbf{L}_{kj}(v,w) \Phi(z/w, Q_l/Q_j) \frac{t_j(u) t_l(v)}{t_l(u) t_j(v)} \\
+                &\qquad - \mathbf{L}_{kj}(u,z) \mathbf{L}_{il}(v,w) \Phi(w/z, Q_k/Q_i) \frac{t_k(u) t_i(v)}{t_i(u) t_k(v)} \\
+                &\qquad - \mathbf{L}_{ij}(u,z) \mathbf{L}_{jl}(v,w) \Phi(w/u, Q_k/Q_j) \frac{t_k(u) t_j(v)}{t_j(u) t_k(v)} \\
+                &\qquad + \mathbf{L}_{ij}(u,z) \mathbf{L}_{il}(v,w) \Phi(w/u, Q_k/Q_i) \frac{t_k(u) t_i(v)}{t_i(u) t_k(v)} \\
+                &\qquad - \mathbf{L}_{kj}(u,z) \mathbf{L}_{kl}(v,w) \Phi(z/v, Q_i/Q_k) \frac{t_k(u) t_i(v)}{t_i(u) t_k(v)} \\
+                &\qquad + \mathbf{L}_{lj}(u,z) \mathbf{L}_{kl}(v,w) \Phi(z/v, Q_i/Q_l) \frac{t_l(u) t_i(v)}{t_i(u) t_l(v)}.
+            \end{aligned}
         \end{equation}
         \item At $u = v = \Delta^0$, the bracket closes on the $\mathbf{L}$-operators,
         \begin{equation}\label{eq:LL_bracket_main}
