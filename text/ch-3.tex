@@ -1006,7 +1006,10 @@ The Poisson algebra of functions $\mathcal{O}(\mathrm{GL}_N[z^{\pm 1}]^*)$ shoul
 
 \begin{proof}
     \begin{enumerate}[label=(\roman*)]
-        \item Substituting~\eqref{eq:group_action} into~\eqref{eq:affineHD}, each of the four terms on the right-hand side changes by a commutator with $r_\pm(z/w)$, which is accounted for by the Sklyanin bracket $\{ h_1(z), h_2(w) \} = -[r_\pm(z/w), h_1(z) h_2(w)]$. For instance, the first term contributes $-r_\mp(z/w) h_1(z) h_2(w) = -h_1(z) h_2(w) r_\mp(z/w) - [r_\mp(z/w),h_1(z) h_2(w)]$.
+        \item Substituting~\eqref{eq:group_action} into~\eqref{eq:affineHD}, each of the four terms on the right-hand side changes by a commutator with $r_\pm(z/w)$, which is accounted for by the Sklyanin bracket $\{ h_1(z), h_2(w) \} = -[r_\pm(z/w), h_1(z) h_2(w)]$. For instance, the first term contributes
+        \begin{equation}
+            -r_\mp(z/w) h_1(z) h_2(w) = -h_1(z) h_2(w) r_\mp(z/w) - [r_\mp(z/w),h_1(z) h_2(w)].
+        \end{equation}
         \item By the Leibniz rule,
         \begin{equation}
             \begin{aligned}
@@ -1427,7 +1430,7 @@ While we have found a general solution to the momentum map equation, the Poisson
 
 In this section, we derive the Poisson brackets of the invariant $\mathbf{L}$-operator and the invariant spin variables.
 
-\subsubsection{Brackets of torus-invariant functions}
+\subsubsection{Poisson brackets of $A(z)$ and $C(z)$}
 
 The terms of the brackets in proposition~\ref{prop:TT_bracket} involving $\mathcal{D}_1$ and $\mathcal{D}_2$ stem from the mirabolic condition~\eqref{eq:app_mirabolic_condition_T}. They do not contribute to the brackets of the invariants. To see this, we write
 \begin{equation}
@@ -1440,68 +1443,83 @@ so that $t_i(u) = A_i^0(u)$. Here and in the following, $A(z)$ is not to be conf
 induced by $T(z) \mapsto T(z) h$ for constant diagonal $h$.
 
 \begin{prop}\label{prop:torusInvBrackets}
-    Let $F$ and $G$ be torus-invariant. Then $\{ F,G \} = \{ F,G \}'$, where $\{ -,- \}'$ denotes the skew-symmetric biderivation defined by
-    \begin{equation}\label{eq:reducedBrackets}
-        \begin{aligned}
-            \{ L_1(z),L_2(w) \}' &= [r^Q_\pm(z/w), L_1(z) L_2(w)], \\
-            \{ A_1(z),L_2(w) \}' &= r^Q_+(z/w) A_1(z) L_2(w), \\
-            \{ C_1(z),L_2(w) \}' &= -C_1(z) L_2(w) r^Q_+(z/w), \\
-            \{ A_1(z),A_2(w) \}' &= r^Q_\pm(z/w) A_1(z) A_2(w) - A_1(z) A_2(w) \rho_\pm(z/w), \\
-            \{ C_1(z),C_2(w) \}' &= -C_1(z) C_2(w) r^Q_\pm(z/w) - \rho_\mp(z/w) C_1(z) C_2(w), \\
-            \{ C_1(z),A_2(w) \}' &= A_2(w) \rho_+(z/w) C_1(z) + C_{21}^{\textup{rec}} L_1(z) \delta(z/w),
-        \end{aligned}
-    \end{equation}
-    together with
-    \begin{equation}\label{eq:Delta_hat}
-        \begin{gathered}
-            \{ Q_i,L(w) \}' = Q_i L(w) e_{ii}, \qquad \{ Q_i,C(w) \}' = Q_i C(w) e_{ii}, \\
-            \{ \Delta^\alpha, A^\beta(z) \}' = \delta^{\alpha\beta} \Delta^\alpha A^\beta(z), \qquad \{ \Delta^\alpha, C^\beta(z) \}' = -\delta^{\alpha\beta} \Delta^\alpha C^\beta(z),
-        \end{gathered}
-    \end{equation}
-    and all other brackets of $Q_i$ and $\Delta^\alpha$ equal to zero.
+    \begin{enumerate}[label=(\roman*)]
+        \item We have
+        \begin{equation}\label{eq:reducedBrackets}
+            \begin{aligned}
+                \{ A_1(z),A_2(w) \} ={}& r^Q_\pm(z/w) A_1(z) A_2(w) - A_1(z) A_2(w) \rho_\pm(z/w) \\
+                &- (\mathcal{D}_1 + \mathcal{D}_2 - \mathcal{D}_1 \mathcal{D}_2)[r^Q(z/w)-\mathfrak{r}(z,w)] A_1(z) A_2(w), \\
+                \{ C_1(z),C_2(w) \} ={}& {-C_1(z) C_2(w) r^Q_\pm(z/w)} - \rho_\mp(z/w) C_1(z) C_2(w) \\
+                &+ C_1(z) C_2(w) \big( \mathcal{D}_1 \mathcal{D}_2[r^Q(z/w)-\mathfrak{r}(z,w)] \\
+                &\quad + L_1(z)^{-1} \mathcal{D}_2[\mathfrak{r}_-(z,w)] L_1(z) + L_2(w)^{-1} \mathcal{D}_1[\mathfrak{r}_+(z,w)] L_2(w) \big), \\
+                \{ C_1(z),A_2(w) \} ={}& A_2(w) \rho_+(z/w) C_1(z) + C_{21}^{\textup{rec}} L_1(z) \delta(z/w) \\
+                &+ C_1(z) \big( (\mathcal{D}_1 - \mathcal{D}_1 \mathcal{D}_2)[r^Q(z/w)-\mathfrak{r}(z,w)] \\
+                &\quad - L_1(z)^{-1} \mathcal{D}_2[\mathfrak{r}_-(z,w)] L_1(z) \big) A_2(w), \\
+                \{ A_1(z),L_2(w) \} ={}& r^Q_+(z/w) A_1(z) L_2(w) - \mathcal{D}_1[r^Q_+(z/w)] A_1(z) L_2(w) \\
+                &- [(\mathcal{D}_2 - \mathcal{D}_1 \mathcal{D}_2)[r^Q(z/w)-\mathfrak{r}(z,w)],L_2(w)] A_1(z), \\
+                \{ C_1(z),L_2(w) \} ={}& {-C_1(z) L_2(w) r^Q_+(z/w)} + C_1(z) \mathcal{D}_1[r^Q_+(z/w)] L_2(w) \\
+                &- C_1(z) \big[ \mathcal{D}_1 \mathcal{D}_2[r^Q(z/w)-\mathfrak{r}(z,w)] \\
+                &\quad + L_1(z)^{-1} \mathcal{D}_2[\mathfrak{r}_-(z,w)] L_1(z),L_2(w) \big],
+            \end{aligned}
+        \end{equation}
+        together with
+        \begin{equation}\label{eq:Delta_hat}
+            \begin{gathered}
+                \{ Q_i,A(w) \} = 0, \qquad \{ Q_i,C(w) \} = Q_i C(w) e_{ii}, \qquad \{ \Delta^\alpha,L(z) \} = 0, \\
+                \{ \Delta^\alpha, A^\beta(z) \} = \delta^{\alpha\beta} \Delta^\alpha A^\beta(z), \qquad \{ \Delta^\alpha, C^\beta(z) \} = -\delta^{\alpha\beta} \Delta^\alpha C^\beta(z),
+            \end{gathered}
+        \end{equation}
+        and the brackets of $L(z)$ and $Q_i$ in proposition~\ref{prop:TT_bracket}.
+        \item The terms containing $\mathcal{D}_1$ or $\mathcal{D}_2$ do not contribute to the brackets of torus-invariant functions.
+    \end{enumerate}
 \end{prop}
 
 \begin{proof}
-    View $F$ and $G$ as functions of $T(z)$, $L(z)$, $a(z)$, $c(z)$, $Q_i$ and $\Delta^\alpha$. By torus-invariance, their derivatives in the direction $T(z) \mapsto T(z) h$, $L(z) \mapsto h^{-1} L(z) h$ vanish. In~\eqref{eq:TT_bracket_K} and~\eqref{eq:TL_bracket}, the terms containing $\mathcal{D}_1$ act on the first argument in this direction, and those containing $\mathcal{D}_2$ act on the second argument in this direction. Hence we may replace these brackets by
+    From~\eqref{eq:TT_bracket_K} and~\eqref{eq:TL_bracket}, we obtain by the Leibniz rule
     \begin{equation}
         \begin{aligned}
-            \{ T_1(z),T_2(w) \}' &= T_1(z) T_2(w) (r^Q(z/w) - \mathfrak{r}(z,w)), \\
-            \{ T_1(z),L_2(w) \}' &= -T_1(z) r^Q_+(z/w) L_2(w), \\
-            \{ L_1(z),L_2(w) \}' &= [r^Q_\pm(z/w),L_1(z) L_2(w)].
+            \{ T_1(z) L_1(z),T_2(w) \} ={}& T_1(z) T_2(w) \big( {-\mathfrak{r}_-(z,w)} L_1(z) + \mathcal{D}_2[\mathfrak{r}_-(z,w)] L_1(z) \\
+            &\quad - L_1(z) (\mathcal{D}_1 - \mathcal{D}_1 \mathcal{D}_2)[r^Q(z/w)-\mathfrak{r}(z,w)] \big), \\
+            \{ T_1(z) L_1(z),L_2(w) \} ={}& T_1(z) \big( {-L_1(z)} L_2(w) r^Q_+(z/w) + L_1(z) \mathcal{D}_1[r^Q_+(z/w)] L_2(w) \\
+            &\quad - L_1(z) [\mathcal{D}_1 \mathcal{D}_2[r^Q(z/w)-\mathfrak{r}(z,w)],L_2(w)] \\
+            &\quad - [\mathcal{D}_2[\mathfrak{r}_-(z,w)],L_2(w)] L_1(z) \big), \\
+            \{ T_1(z) L_1(z),T_2(w) L_2(w) \} ={}& T_1(z) T_2(w) \big( {-\mathfrak{r}_-(z,w)} L_1(z) L_2(w) - L_1(z) L_2(w) r^Q_+(z/w) \\
+            &\quad + L_2(w) \mathcal{D}_2[\mathfrak{r}_-(z,w)] L_1(z) + L_1(z) \mathcal{D}_1[\mathfrak{r}_+(z,w)] L_2(w) \\
+            &\quad + L_1(z) L_2(w) \mathcal{D}_1 \mathcal{D}_2[r^Q(z/w)-\mathfrak{r}(z,w)] \big).
         \end{aligned}
     \end{equation}
-    By skew-symmetry, the second line gives $\{ L_1(z),T_2(w) \}' = -T_2(w) r^Q_-(z/w) L_1(z)$, and it follows that
+    Combining this with~\eqref{eq:starting_osc_br} yields~\eqref{eq:reducedBrackets}, where the terms containing $\mathfrak{r}_\pm(z,w)$ without $\mathcal{D}_1$ or $\mathcal{D}_2$ cancel against those containing $r_\pm(z/w)$, and where
     \begin{equation}
-        \begin{aligned}
-            \{ T_1(z) L_1(z),L_2(w) \}' &= -T_1(z) L_1(z) L_2(w) r^Q_+(z/w), \\
-            \{ T_1(z) L_1(z),T_2(w) \}' &= -T_1(z) T_2(w) \mathfrak{r}_-(z,w) L_1(z), \\
-            \{ T_1(z) L_1(z),T_2(w) L_2(w) \}' &= -T_1(z) T_2(w) \big( \mathfrak{r}_-(z,w) L_1(z) L_2(w) + L_1(z) L_2(w) r^Q_+(z/w) \big).
-        \end{aligned}
+        T_2(w)^{-1} C_{21}^{\textup{rec}} T_1(z) \delta(z/w) = C_{21}^{\textup{rec}} \delta(z/w).
     \end{equation}
-    Combining this with~\eqref{eq:starting_osc_br} yields~\eqref{eq:reducedBrackets}, where all terms containing $\mathfrak{r}(z,w)$ cancel against those containing $r_\pm(z/w)$, and where
+    The choices of signs are irrelevant, since both $r^Q_\pm(z/w)$ and $\rho_\pm(z/w)$ differ by $\delta(z/w)$ times the respective flip. Equation~\eqref{eq:Delta_hat} follows from~\eqref{eq:Q_brackets} and~\eqref{eq:Delta_osc_br}.
+
+    For part (ii), note that each term containing $\mathcal{D}_1$ or $\mathcal{D}_2$ is obtained from one of the two arguments of the bracket by an infinitesimal residual gauge transformation
     \begin{equation}
-        T_2(w)^{-1} C_{21}^{\textup{rec}} T_1(z) \delta(z/w) = C_{21}^{\textup{rec}} \delta(z/w)
+        A(z) \mapsto -\xi A(z), \qquad C(z) \mapsto C(z) \xi, \qquad L(z) \mapsto [L(z),\xi]
     \end{equation}
-    in the last line. The choices of signs are irrelevant, since both $r^Q_\pm(z/w)$ and $\rho_\pm(z/w)$ differ by $\delta(z/w)$ times the respective flip. Finally, \eqref{eq:Delta_hat} follows from~\eqref{eq:Q_brackets} and~\eqref{eq:Delta_osc_br}.
+    with $\xi$ constant diagonal, where $\xi$ only depends on the other argument. For instance, the term containing only $\mathcal{D}_2$ in the brackets of $A_1(z)$ with $A_2(w)$ and $L_2(w)$ corresponds to $\xi_2 = \mathcal{D}_2[r^Q(z/w)-\mathfrak{r}(z,w)]$. By the Leibniz rule, the contribution of these terms to $\{ F,G \}$ is a linear combination of infinitesimal residual gauge transformations of $F$ and $G$, which vanish if $F$ and $G$ are torus-invariant.
 \end{proof}
+
+In the following, we therefore omit the terms containing $\mathcal{D}_1$ or $\mathcal{D}_2$ in brackets of functions which are not torus-invariant, and indicate them by dots.
 
 \begin{corollary}\label{cor:tt_bracket}
     Let $\tau_i(u) \coloneq u\partial_u \log t_i(u)$. For $u,v \in \C^\times$ with $u \neq v$, we have
     \begin{equation}\label{eq:log_tt}
-        \{ \log t_i(u),\log t_j(v) \}' = \Phi(u/v,Q_i/Q_j) \frac{t_j(u) t_i(v)}{t_i(u) t_j(v)} - \frac{1}{2} \frac{u+v}{u-v}.
+        \{ \log t_i(u),\log t_j(v) \} = \Phi(u/v,Q_i/Q_j) \frac{t_j(u) t_i(v)}{t_i(u) t_j(v)} - \frac{1}{2} \frac{u+v}{u-v} + \dots.
     \end{equation}
-    The right-hand side is regular at $u = v$ with value $E_1(Q_i/Q_j) + \tau_j(u) - \tau_i(u)$. For $u = v = \Delta^0$, on the other hand,
+    The displayed terms are regular at $u = v$ with value $E_1(Q_i/Q_j) + \tau_j(u) - \tau_i(u)$. For $u = v = \Delta^0$, on the other hand,
     \begin{equation}\label{eq:log_tt_Delta}
-        \{ \log t_i(\Delta^0),\log t_j(\Delta^0) \}' = E_1(Q_i/Q_j).
+        \{ \log t_i(\Delta^0),\log t_j(\Delta^0) \} = E_1(Q_i/Q_j) + \dots.
     \end{equation}
 \end{corollary}
 
 \begin{proof}
     By~\eqref{eq:reducedBrackets}, we have, as an identity of formal series in $u$ and $v$,
     \begin{equation}
-        \{ t_i(u),t_j(v) \}' = \Phi(u/v,Q_i/Q_j) t_j(u) t_i(v) - \frac{1}{2} \frac{u+v}{u-v} t_i(u) t_j(v),
+        \{ t_i(u),t_j(v) \} = \Phi(u/v,Q_i/Q_j) t_j(u) t_i(v) - \frac{1}{2} \frac{u+v}{u-v} t_i(u) t_j(v) + \dots,
     \end{equation}
-    where both functions are expanded in the same domain. By the same argument as in lemma~\ref{lemma:K}, the right-hand side converges and may be evaluated at $u$ and $v$. For $u = v$, lemma~\ref{lemma:PhiSplit} gives the stated value. For $u = v = \Delta^0$, the dependence of $t_i(\Delta^0)$ on $\Delta^0$ gives the additional terms $\tau_i(\Delta^0) - \tau_j(\Delta^0)$ by~\eqref{eq:Delta_hat}, which cancel the derivative terms.
+    where both functions are expanded in the same domain. By the same argument as in lemma~\ref{lemma:K}, the displayed terms converge and may be evaluated at $u$ and $v$. For $u = v$, lemma~\ref{lemma:PhiSplit} gives the stated value. For $u = v = \Delta^0$, the dependence of $t_i(\Delta^0)$ on $\Delta^0$ gives the additional terms $\tau_i(\Delta^0) - \tau_j(\Delta^0)$ by~\eqref{eq:Delta_hat}, which cancel the derivative terms.
 \end{proof}
 
 \subsubsection{Poisson brackets of $\mathbf{L}(z)$}
@@ -1551,14 +1569,14 @@ induced by $T(z) \mapsto T(z) h$ for constant diagonal $h$.
 \end{prop}
 
 \begin{proof}
-    By proposition~\ref{prop:torusInvBrackets}, we may compute with the brackets~\eqref{eq:reducedBrackets}. In components, they give
+    In components, \eqref{eq:TL_bracket} and~\eqref{eq:reducedBrackets} give
     \begin{equation}
         \begin{aligned}
-            \{ L_{ij}(z),L_{kl}(w) \}' &= \Phi(z/w,Q_i/Q_k) L_{kj}(z) L_{il}(w) - \Phi(z/w,Q_l/Q_j) L_{il}(z) L_{kj}(w), \\
-            \{ t_i(u),L_{kl}(w) \}' &= -\Phi(w/u,Q_k/Q_i) t_k(u) L_{il}(w).
+            \{ L_{ij}(z),L_{kl}(w) \} &= \Phi(z/w,Q_i/Q_k) L_{kj}(z) L_{il}(w) - \Phi(z/w,Q_l/Q_j) L_{il}(z) L_{kj}(w) + \dots, \\
+            \{ t_i(u),L_{kl}(w) \} &= -\Phi(w/u,Q_k/Q_i) t_k(u) L_{il}(w) + \dots.
         \end{aligned}
     \end{equation}
-    The second line also holds for $u = \Delta^0$, since $\{ \Delta^0,L(w) \}' = 0$. Together with corollary~\ref{cor:tt_bracket}, the Leibniz rule for $\mathbf{L}_{ij}(u,z) = t_i(u)^{-1} L_{ij}(z) t_j(u)$ yields (i) and (ii), where the terms $\frac{1}{2} \frac{u+v}{u-v}$ of~\eqref{eq:log_tt} cancel. Part (iii) follows by comparing components.
+    The second line also holds for $u = \Delta^0$, since $\{ \Delta^0,L(w) \} = 0$. By proposition~\ref{prop:torusInvBrackets}, the omitted terms do not contribute to the brackets of the $\mathbf{L}$-operators. Together with corollary~\ref{cor:tt_bracket}, the Leibniz rule for $\mathbf{L}_{ij}(u,z) = t_i(u)^{-1} L_{ij}(z) t_j(u)$ yields (i) and (ii), where the terms $\frac{1}{2} \frac{u+v}{u-v}$ of~\eqref{eq:log_tt} cancel. Part (iii) follows by comparing components.
 \end{proof}
 
 \begin{remark}
@@ -1651,15 +1669,15 @@ The Ruijsenaars--Schneider Hamiltonian is expressed through $\mathbf{L}$ in~\eqr
 \end{prop}
 
 \begin{proof}
-    By proposition~\ref{prop:torusInvBrackets}, we may compute with the brackets~\eqref{eq:reducedBrackets}. The brackets~\eqref{eq:D1_ab_comm_main} and~\eqref{eq:Q_ac_brackets} are immediate from $\mathbf{a}_i^\alpha(z) = t_i(\Delta^0)^{-1} A_i^\alpha(z)$ and $\mathbf{c}_i^\alpha(z) = C_i^\alpha(z) t_i(\Delta^0)$. In components, \eqref{eq:reducedBrackets} gives
+    The brackets~\eqref{eq:D1_ab_comm_main} and~\eqref{eq:Q_ac_brackets} are immediate from $\mathbf{a}_i^\alpha(z) = t_i(\Delta^0)^{-1} A_i^\alpha(z)$ and $\mathbf{c}_i^\alpha(z) = C_i^\alpha(z) t_i(\Delta^0)$. In components, \eqref{eq:reducedBrackets} gives
     \begin{equation}
         \begin{aligned}
-            \{ A_i^\alpha(z),A_j^\beta(w) \}' ={}& \Phi(z/w,Q_i/Q_j) A_j^\alpha(z) A_i^\beta(w) - \rho^{\beta\alpha,\alpha\beta}(z/w) A_i^\beta(z) A_j^\alpha(w), \\
-            \{ C_i^\alpha(z),C_j^\beta(w) \}' ={}& -\Phi(z/w,Q_j/Q_i) C_j^\alpha(z) C_i^\beta(w) - \rho^{\alpha\beta,\beta\alpha}(z/w) C_i^\beta(z) C_j^\alpha(w), \\
-            \{ A_i^\alpha(z),C_j^\beta(w) \}' ={}& \sum_{\mu \in \Z_\ell} \rho_-^{\mu\alpha,\beta\mu}(z/w) A_i^\mu(z) C_j^\mu(w) - \delta^{\alpha\beta} L_{ij}(w) \delta(z/w).
+            \{ A_i^\alpha(z),A_j^\beta(w) \} ={}& \Phi(z/w,Q_i/Q_j) A_j^\alpha(z) A_i^\beta(w) - \rho^{\beta\alpha,\alpha\beta}(z/w) A_i^\beta(z) A_j^\alpha(w) + \dots, \\
+            \{ C_i^\alpha(z),C_j^\beta(w) \} ={}& {-\Phi(z/w,Q_j/Q_i)} C_j^\alpha(z) C_i^\beta(w) - \rho^{\alpha\beta,\beta\alpha}(z/w) C_i^\beta(z) C_j^\alpha(w) + \dots, \\
+            \{ A_i^\alpha(z),C_j^\beta(w) \} ={}& \sum_{\mu \in \Z_\ell} \rho_-^{\mu\alpha,\beta\mu}(z/w) A_i^\mu(z) C_j^\mu(w) - \delta^{\alpha\beta} L_{ij}(w) \delta(z/w) + \dots.
         \end{aligned}
     \end{equation}
-    The brackets of $t_i(\Delta^0) = A_i^0(\Delta^0)$ are obtained by setting $\alpha = 0$ and $z = \Delta^0$ and adding the terms $\tau_i(\Delta^0) t_i(\Delta^0) \{ \log \Delta^0,- \}'$, which are given by~\eqref{eq:Delta_hat} and proportional to $\delta^{\beta0}$. Moreover, $\{ \log t_i(\Delta^0),\log t_j(\Delta^0) \}' = E_1(Q_i/Q_j)$ by corollary~\ref{cor:tt_bracket}. The claim now follows from the Leibniz rule, using the oddness of $\Phi$, $\rho$ and $E_1$ as well as
+    The brackets of $t_i(\Delta^0) = A_i^0(\Delta^0)$ are obtained by setting $\alpha = 0$ and $z = \Delta^0$ and adding the terms $\tau_i(\Delta^0) t_i(\Delta^0) \{ \log \Delta^0,- \}$, which are given by~\eqref{eq:Delta_hat} and proportional to $\delta^{\beta0}$. Moreover, $\{ \log t_i(\Delta^0),\log t_j(\Delta^0) \} = E_1(Q_i/Q_j) + \dots$ by corollary~\ref{cor:tt_bracket}. The claim now follows from the Leibniz rule and proposition~\ref{prop:torusInvBrackets}~(ii), using the oddness of $\Phi$, $\rho$ and $E_1$ as well as
     \begin{equation}
         u\partial_u \mathbf{a}_i^\alpha(u,z)|_{u=\Delta^0} = -\tau_i(\Delta^0) \mathbf{a}_i^\alpha(z), \qquad u\partial_u \mathbf{c}_i^\alpha(u,z)|_{u=\Delta^0} = \tau_i(\Delta^0) \mathbf{c}_i^\alpha(z). \qedhere
     \end{equation}
