@@ -6,11 +6,27 @@
 
 \chapter{Elliptic functions}\label{app:ellipticFuncs}
 
-Throughout this thesis, the \emph{nome} $p$ is a formal variable, and elliptic functions are taken to be formal power series in $p$. We work multiplicatively, with formal variables $z, w, \dots$ playing the role of coordinates on the cover $\C^\times$ of the elliptic curve
-\begin{equation}
-	E_p \coloneq \C^\times / p^\Z.
-\end{equation}
-Concretely, we consider elliptic functions as elements of the ring $\C((z))\llbracket p \rrbracket$ and adjoin square roots of $z$ or $p$ whenever needed. We will often use the annulus
+Throughout this thesis, the elliptic nome $p$ of the elliptic curve $E_p = \C^\times / p^\Z$ is a formal variable, and elliptic functions are taken to be formal power series in $p$. Therefore many statements in this thesis are phrased over $\C\llbracket p \rrbracket$.
+
+\begin{definition}
+    Let $\mathcal{M}$ be a module over $\C\llbracket p \rrbracket$.
+    \begin{enumerate}[label=(\roman*)]
+        \item We may equip $\mathcal{M}$ with the \emph{$p$-adic topology}, where a basis of open subsets around a point $m \in \mathcal{M}$ is given by the sets $m + p^k \mathcal{M}$ for $k > 0$.
+
+        \item The \emph{$p$-adic completion} of $\mathcal{M}$ is
+        \begin{equation}
+            \widehat{\mathcal{M}} \coloneq \varprojlim_{k > 0} \mathcal{M}/p^k \mathcal{M}.
+        \end{equation}
+
+        \item The module $\mathcal{M}$ is \emph{$p$-adically complete} if the natural map $\mathcal{M} \to \widehat{\mathcal{M}}$ is an isomorphism.
+        
+        \item A sequence $(m_n)_{n \geq 0}$ in a $p$-adically complete module $\mathcal{M}$ \emph{converges to zero $p$-adically} if for every $k > 0$ there exists an $n_0$ such that $m_n \in p^k \mathcal{M}$ for all $n \geq n_0$.
+
+        \item A series $\sum_{n \in \Z} m_n z^n \in \mathcal{M}\llbracket z^{\pm 1} \rrbracket$ with coefficients in a $p$-adically complete module $\mathcal{M}$ \emph{converges $p$-adically} if the sequences $(f_n)$ and $(f_{-n})$ converge to zero $p$-adically.
+    \end{enumerate}
+\end{definition}
+
+We work multiplicatively, with formal variables $z, w, \dots$ playing the role of coordinates on the cover $\C^\times$ of $E_p$. Concretely, we consider elliptic functions as elements of the ring $\C((z))\llbracket p \rrbracket$ and adjoin square roots of $z$ or $p$ whenever needed. We will often use the annulus
 \begin{equation}
     A \coloneq \{ z \in \C^\times \mid |p| < |z| < 1 \}
 \end{equation}

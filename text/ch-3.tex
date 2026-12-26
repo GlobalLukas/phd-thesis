@@ -869,11 +869,11 @@ This section covers the content of the paper \cite{arutyunov_elliptic_2026-1}\fo
 \begin{equation}
     \pi \colon (D_+(\mathrm{GL}_N[z^{\pm 1}]) \otimes \mathcal{S}_N^\ell) \hred \mathrm{GL}_N[z^{\pm 1}] \to \pre{ell}{\mathcal{A}}_N^\ell
 \end{equation}
-which intertwines the Poisson brackets of the finite spin variables in the sense of theorem~\ref{thm:abel_localization}.
+which intertwines the Poisson brackets of the finite spin variables in the regularized sense of theorem~\ref{thm:abel_localization}.
 
 The agreement of the Poisson brackets between the Poisson reduction discussed here and that of the elliptic Coulomb branch discussed in section~\ref{sec:ellipticCB} admits a gauge-theoretic interpretation in terms of the brane construction laid out in section~\ref{sec:branes}. Specifically, the agreement relates two moduli spaces associated with two theories: The (elliptic) Coulomb branch of the 5d $\mathcal N=1$ necklace quiver gauge theory on $\R^3 \times T^2$, with $\ell$ nodes of rank $N$, and the degree-zero $\mathcal{L}_t$-twisted subspace of the phase space of four-dimensional Chern--Simons theory on $\R \times S^1 \times E_p$ with complexified gauge group $\mathrm{PGL}_N$ and $\ell$ line defects extended along $\mathbb R$ and sitting at the points $\Delta^0,\dots,\Delta^{\ell-1} \in E_p$. Here $E_p = \C^\times/p^\Z$ is the elliptic curve with elliptic nome $p$.
 
-To explain this relation, recall from section \ref{sec:4dCS} that the phase space of four-dimensional Chern--Simons theory in this case is given by the moduli space of multiplicative $\mathrm{PGL}_N$-Higgs bundles with simple poles at $\Delta^0,\cdots,\Delta^{\ell-1}$ with rank-one residues. We consider the subspace of degree-zero $\mathcal{L}_t$-twisted multiplicative Higgs bundles. A point in this moduli space consists of a rank-$N$ holomorphic vector bundle $\mathscr V \to E_p$ and an isomorphism
+To explain this relation, recall from section \ref{sec:4dCS} that the phase space of four-dimen\-sional Chern--Simons theory in this case is given by the moduli space of multiplicative $\mathrm{PGL}_N$-Higgs bundles with simple poles at $\Delta^0,\cdots,\Delta^{\ell-1}$ with rank-one residues. We consider the subspace of degree-zero $\mathcal{L}_t$-twisted multiplicative Higgs bundles. A point in this moduli space consists of a rank-$N$ holomorphic vector bundle $\mathscr V \to E_p$ and an isomorphism
 \begin{equation}
     B(z) \colon \mathscr V\longrightarrow\mathscr V\otimes \mathcal L_t
 \end{equation}
@@ -881,11 +881,11 @@ with simple poles at $\Delta^\alpha$ with rank-one residue. We describe $E_p$ by
 \begin{equation}
     \{ z \in \C^\times \mid |p| \leq |z| \leq 1 \},
 \end{equation}
-whose two boundary circles $|z| = 1$ and $|z| = |p|$ are identified by $z \mapsto pz$. The bundle $\mathscr V$ is then described by a clutching function $A(z)$ on the circle $|z| = 1$, which glues the fibre over $z$ to the fibre over $pz$, and $B(z)$ is a meromorphic matrix-valued function on the annulus. The matrices $A(z)$ and $B(z)$ will be identified with the generators of $D_+(\mathrm{GL}_N[z^{\pm 1}])$. On the generic locus considered here, diagonalizing the clutching data gives
+whose two boundary circles $|z| = 1$ and $|z| = |p|$ are identified by $z \mapsto pz$. The bundle $\mathscr V$ is then described by a clutching function $A(z)$ on the circle $|z| = 1$, which glues the fibre over $z$ to the fibre over $pz$, and $B(z)$ is a meromorphic matrix-valued function on the annulus. The matrices $A(z)$ and $B(z)$ will be identified with the generators of $D_+(\mathrm{GL}_N[z^{\pm 1}])$. In the generic case, the clutching data can be diagonalized, giving
 \begin{equation}
     \mathscr V \cong \bigoplus_{i=1}^{N} \mathcal L_{Q_i^{-1}}.
 \end{equation}
-which corresponds to the parametrization $A(z) = T(z) Q T^{-1}(pz)$ with constant diagonal $Q = \operatorname{diag}(Q_1,\dots,Q_N)$. In this decomposition, the clutching data $Q_i$ become the particle coordinates and the map $B(z)$ is represented by the Lax matrix $\mathbf L(z)$ of the elliptic spin Ruijsenaars--Schneider model. The momentum map equation in our Poisson reduction shows that the entries $\mathbf L_{ij}(z)$ are sections of $\mathcal L_{t Q_j/Q_i}$ and that the spin variables parametrize the rank-one residues. Taking the quotient by changes of trivialization then yields the Poisson reduction studied in this section.
+which corresponds to the parametrization $A(z) = T(z) Q T^{-1}(pz)$ with constant diagonal $Q = \operatorname{diag}(Q_1,\dots,Q_N)$. The diagonalized clutching data $Q_i$ then become the particle coordinates and the map $B(z)$ becomes the Lax matrix $\mathbf L(z)$ of the elliptic spin Ruijsenaars--Schneider model. Indeed, the momentum map equation in our Poisson reduction shows that the entries $\mathbf L_{ij}(z)$ are sections of $\mathcal L_{t Q_j/Q_i}$ and that the spin variables parametrize its rank-one residues. Taking the quotient by changes of trivialization then yields the Poisson reduction studied in this section.
 
 \subsection{Affine Heisenberg double and oscillators}\label{sec:AffineHD_osc}
 
@@ -911,11 +911,11 @@ The combinations $r_\pm(z/w) = \frac{1}{2}(r(z/w) \pm s(z/w))$ are the expansion
 \begin{equation}
     \tilde r(z/w) = \frac{1}{2} r + \frac{1}{2} \frac{z+w}{z-w} s
 \end{equation}
-in $\C\llbracket w/z \rrbracket$ and $\C\llbracket z/w \rrbracket$, respectively. In the ind-algebraic case, $r_\pm(z/w)$ and $s(z/w)$ define maps into the completion of $\mathfrak{gl}_N[z^{\pm1}]$:
+in $\C\llbracket w/z \rrbracket$ and $\C\llbracket z/w \rrbracket$, respectively. Then $r_\pm(z/w)$ and $s(z/w)$ define maps into the completion of $\mathfrak{gl}_N[z^{\pm1}]$:
 \begin{equation}
     r_\pm(z/w)^\sharp \colon \mathfrak{gl}_N[z^{\pm1}]^* \to \mathfrak{gl}_N\llbracket z^{\pm1}\rrbracket, \qquad s(z/w)^\sharp \colon \mathfrak{gl}_N[z^{\pm1}]^* \to \mathfrak{gl}_N\llbracket z^{\pm1}\rrbracket
 \end{equation}
-The images under $r_\pm(z/w)^\sharp$ are given by the Iwahori subalgebras
+The images under $r_\pm(z/w)^\sharp$ are given by the two opposite Iwahori subalgebras
 \begin{equation}
     \mathfrak{i}_\pm = \mathfrak{b}_\pm \oplus z^{\pm 1} \mathfrak{gl}_N\llbracket z^{\pm 1} \rrbracket,
 \end{equation}
@@ -934,7 +934,7 @@ However, the product $L(z) \coloneq L_+(z) L_-(z)^{-1}$ is not well-defined in g
         &+ L_1(z) r_-(z/w) L_2(w) + L_2(w) r_+(z/w) L_1(z).
     \end{aligned}
 \end{equation}
-The Poisson algebra of functions $\mathcal{O}(\mathrm{GL}_N[z^{\pm 1}]^*)$ should then be understood as the algebra of Laurent modes of $L(z)$ satisfying the Semenov-Tian-Shansky bracket \eqref{eq:STSloop}.
+The Poisson algebra of functions $\mathcal{O}(\mathrm{GL}_N[z^{\pm 1}]^*)$ should then be understood as the algebra of Laurent modes of $L(z)$ satisfying the Semenov-Tian-Shansky bracket \eqref{eq:STSloop}. Note that the elements $\Tr L^k(z)$ are central in $\mathcal{O}(\mathrm{GL}_N[z^{\pm 1}]^*)$.
 
 \subsubsection{Affine Heisenberg double}
 
@@ -995,36 +995,8 @@ The Poisson algebra of functions $\mathcal{O}(\mathrm{GL}_N[z^{\pm 1}]^*)$ shoul
         \end{split}
     \end{equation}
     In particular, $M(z)$ satisfies the Semenov-Tian-Shansky bracket~\eqref{eq:STSloop}.
-    \item The elements $\Tr M^k(z)$ Poisson-commute with $M(w)$, i.e.\ they are central in the image of the momentum map.
     \end{enumerate}
 \end{prop}
-
-\begin{proof}
-    \begin{enumerate}[label=(\roman*)]
-        \item Substituting~\eqref{eq:group_action} into~\eqref{eq:affineHD}, each of the four terms on the right-hand side changes by a commutator with $r_\pm(z/w)$, which is accounted for by the Sklyanin bracket $\{ h_1(z), h_2(w) \} = -[r_\pm(z/w), h_1(z) h_2(w)]$. For instance, the first term contributes
-        \begin{equation}
-            -r_\mp(z/w) h_1(z) h_2(w) = -h_1(z) h_2(w) r_\mp(z/w) - [r_\mp(z/w),h_1(z) h_2(w)].
-        \end{equation}
-        \item By the Leibniz rule,
-        \begin{equation}
-            \begin{aligned}
-                \{ M_1(z),A_2(w) \} ={}& \{ A_1(z),A_2(w) \} B_1(pz) A_1(z)^{-1} B_1(z)^{-1} \\
-                &+ A_1(z) \{ B_1(pz),A_2(w) \} A_1(z)^{-1} B_1(z)^{-1} \\
-                &- A_1(z) B_1(pz) A_1(z)^{-1} \{ A_1(z),A_2(w) \} A_1(z)^{-1} B_1(z)^{-1} \\
-                &- M_1(z) \{ B_1(z),A_2(w) \} B_1(z)^{-1}.
-            \end{aligned}
-        \end{equation}
-        Inserting~\eqref{eq:affineHD} with the lower signs in the first line and the upper signs in the third line, all terms cancel in pairs except for those in~\eqref{eq:Pois_Mx_My_to_be_checked}. The bracket with $B_2(w)$ is obtained in the same way, using the lower signs for $\{ B_1(pz),B_2(w) \}$ and the upper signs for $\{ B_1(z),B_2(w) \}$. Equation~\eqref{eq:Pois_Mx_My_to_be_checked} is the infinitesimal form of~\eqref{eq:group_action} and implies
-        \begin{equation}
-            \{ M_1(z),M_2(w) \} = -[r_+(z/w) M_1(z) - M_1(z) r_-(z/w),M_2(w)],
-        \end{equation}
-        which is~\eqref{eq:STSloop} for $M(z)$.
-        \item Since $\Tr_1 M_1^k(z) (r_+(z/w)-r_-(z/w)) = \delta(z/w) M_2^k(w)$, we have
-        \begin{equation}
-            \{ \Tr M^k(z), M(w) \} = -k \, \delta(z/w) [M^k(w),M(w)] = 0. \qedhere
-        \end{equation}
-    \end{enumerate}
-\end{proof}
 
 \subsubsection{The Poisson algebra $D_+'(\mathrm{GL}_N[z^{\pm1}])$}\label{sec:variations_and_Green_elliptic}
 
@@ -1070,8 +1042,8 @@ In other words, $\Phi(z,x)$ has the same expansion as $\frac{1}{2} \frac{z+1}{z-
 and denote by $r^Q_+(z/w)$ and $r^Q_-(z/w)$ its expansions in $w/z$ and $z/w$, respectively. Hence $r^Q_-(z/w)$ consists of Kronecker series, and we have $r^Q_+(z/w) - r^Q_-(z/w) = \delta(z/w) s$ and $r^Q_{\pm,21}(w/z) = -r^Q_\mp(z/w)$, just as for $r_\pm(z/w)$. Furthermore, for a matrix $K(z,w) = \sum_{i,j,k,l} K_{ij,kl}(z,w) \, e_{ij} \otimes e_{kl}$, we define
 \begin{equation}
     \begin{aligned}
-        \pi_1[K(z,w)] &\coloneq \sum_{i,j,k,l=1}^N K_{ij,kl}(1,w) \, e_{ii} \otimes e_{kl}, \\
-        \pi_2[K(z,w)] &\coloneq \sum_{i,j,k,l=1}^N K_{ij,kl}(z,1) \, e_{ij} \otimes e_{kk}.
+        \pi_1[K(z,w)] \coloneq \sum_{i,j,k,l=1}^N K_{ij,kl}(1,w) \, e_{ii} \otimes e_{kl}, \quad
+        \pi_2[K(z,w)] \coloneq \sum_{i,j,k,l=1}^N K_{ij,kl}(z,1) \, e_{ij} \otimes e_{kk}.
     \end{aligned}
 \end{equation}
 
@@ -1095,14 +1067,14 @@ and denote by $r^Q_+(z/w)$ and $r^Q_-(z/w)$ its expansions in $w/z$ and $z/w$, r
 \end{proof}
 
 \begin{prop}\label{prop:TT_bracket}
-    There is a unique Poisson bracket on $D_+'(\mathrm{GL}_N[z^{\pm1}])$ such that~\eqref{eq:D_mathcalL_parameterization} is a map of Poisson algebras. It is given by
+    There is a unique Poisson bracket on $D_+'(\mathrm{GL}_N[z^{\pm1}])$ such that~\eqref{eq:D_mathcalL_parameterization} is a map of Poisson algebras, given by
     \begin{equation}\label{eq:TT_bracket_K}
         \{ T_1(z),T_2(w) \} = T_1(z) T_2(w) (1-\pi_1)(1-\pi_2)[r^Q(z/w) - \mathfrak{r}(z,w)],
     \end{equation}
     as well as
     \begin{equation}\label{eq:TL_bracket}
         \begin{aligned}
-            \{ T_1(z),L_2(w) \} ={}& T_1(z) (1-\pi_1)\big[ [\pi_2[r^Q(z/w)-\mathfrak{r}(z,w)],L_2(w)] - r^Q_+(z/w) L_2(w) \big], \\
+            \{ T_1(z),L_2(w) \} ={}& T_1(z) (1-\pi_1)[[\pi_2[r^Q(z/w)-\mathfrak{r}(z,w)],L_2(w)] - r^Q_+(z/w) L_2(w)], \\
             \{ L_1(z),L_2(w) \} ={}& [r^Q_\pm(z/w),L_1(z) L_2(w)] - [L_1(z),[\pi_1 \pi_2[r^Q(z/w)-\mathfrak{r}(z,w)],L_2(w)]] \\
             &+ [L_1(z),\pi_1[r^Q_+(z/w)]] L_2(w) + [L_2(w),\pi_2[r^Q_-(z/w)]] L_1(z),
         \end{aligned}
@@ -1128,9 +1100,9 @@ The proof is based on the following lemma, which describes the variation of $T(z
 \end{proof}
 
 \begin{proof}[Proof of proposition~\ref{prop:TT_bracket}]
-    By lemma~\ref{lemma:variation}, a derivation $\delta$ of $D_+'(\mathrm{GL}_N[z^{\pm1}])$ is uniquely determined by $\delta A(z)$ and $\delta B(z)$. Hence there is at most one biderivation which is compatible with~\eqref{eq:D_mathcalL_parameterization}. If it exists, it satisfies the Jacobi identity, because $\{ F,\{ G,H \} \} + \{ G,\{ H,F \} \} + \{ H,\{ F,G \} \}$ is a derivation in each argument and vanishes on $A(z)$ and $B(z)$. We construct the biderivation by solving~\eqref{eq:variation_dTD_dA_new} twice.
+    By lemma~\ref{lemma:variation}, a derivation $\delta$ of $D_+'(\mathrm{GL}_N[z^{\pm1}])$ is uniquely determined by $\delta A(z)$ and $\delta B(z)$. Hence there is at most one biderivation which is compatible with the mapping~\eqref{eq:D_mathcalL_parameterization}. If it exists, it satisfies the Jacobi identity, because the Jacobiator is a derivation in each argument and vanishes on $A(z)$ and $B(z)$. We construct the biderivation by solving~\eqref{eq:variation_dTD_dA_new} twice.
 
-    \emph{Step 1: the brackets of $T(z)$ and $Q$ with $A(w)$ and $B(w)$.} We insert~\eqref{eq:affineHD} with the upper signs into the right-hand side of~\eqref{eq:variation_dTD_dA_new} for $\delta = \{ -,A_2(w) \}$ and $\delta = \{ -,B_2(w) \}$ in the first tensor factor. Using $A(z) T(pz) = T(z) Q$ and $T(z)^{-1} A(z) = Q T(pz)^{-1}$, as well as $r_-(pz/w) = r_+(pz/w) - \delta(pz/w) s$ in the second case, it becomes $F(z) Q_1 - Q_1 F(pz)$ with
+    \noindent\emph{Step 1: the brackets of $T(z)$ and $Q$ with $A(w)$ and $B(w)$.} We insert~\eqref{eq:affineHD} with the upper signs into the right-hand side of~\eqref{eq:variation_dTD_dA_new} for $\delta = \{ -,A_2(w) \}$ and $\delta = \{ -,B_2(w) \}$ in the first tensor factor. Using $A(z) T(pz) = T(z) Q$ and $T(z)^{-1} A(z) = Q T(pz)^{-1}$, as well as $r_-(pz/w) = r_+(pz/w) - \delta(pz/w) s$ in the second case, it becomes $F(z) Q_1 - Q_1 F(pz)$ with
     \begin{equation}
         F(z) = A_2(w) T_1(z)^{-1} r_+(p^{-1}z/w) T_1(z) - T_1(z)^{-1} r_-(z/w) T_1(z) A_2(w)
     \end{equation}
@@ -1141,24 +1113,24 @@ The proof is based on the following lemma, which describes the variation of $T(z
     in the second case. The terms involving $F(z)$ are solved by $X'(z) = F(z)$ and $\delta Q = 0$. By comparing Laurent modes, the delta term is solved by $-B_2(w) T_2(w) r^Q_+(z/w) T_2(w)^{-1}$ up to a constant diagonal matrix, and its diagonal zero modes yield $\delta Q$. We obtain
     \begin{equation}\label{eq:TA_bracket}
         \begin{aligned}
-            \{ T_1(z),A_2(w) \} ={}& T_1(z) (1-\pi_1)\big[ A_2(w) T_1(z)^{-1} r_+(p^{-1}z/w) T_1(z) \\
-            &\hspace{6em} - T_1(z)^{-1} r_-(z/w) T_1(z) A_2(w) \big], \\
-            \{ T_1(z),B_2(w) \} ={}& T_1(z) (1-\pi_1)\big[ [B_2(w),T_1(z)^{-1} r_+(z/w) T_1(z)] \\
-            &\hspace{6em} - B_2(w) T_2(w) r^Q_+(z/w) T_2(w)^{-1} \big],
+            \{ T_1(z),A_2(w) \} ={}& T_1(z) (1-\pi_1)[ A_2(w) T_1(z)^{-1} r_+(p^{-1}z/w) T_1(z) \\
+            &\hspace{6em} - T_1(z)^{-1} r_-(z/w) T_1(z) A_2(w) ], \\
+            \{ T_1(z),B_2(w) \} ={}& T_1(z) (1-\pi_1)[ [B_2(w),T_1(z)^{-1} r_+(z/w) T_1(z)] \\
+            &\hspace{6em} - B_2(w) T_2(w) r^Q_+(z/w) T_2(w)^{-1} ],
         \end{aligned}
     \end{equation}
     together with $\{ Q_i,A(w) \} = 0$ and $\{ Q_i,B(w) \} = Q_i B(w) T(w) e_{ii} T(w)^{-1}$.
 
-    \emph{Step 2: the bracket of $T(z)$ with $T(w)$ and $Q$.} We now solve~\eqref{eq:variation_dTD_dA_new} for $\delta = \{ T_1(z),- \}$ in the second tensor factor. By~\eqref{eq:TA_bracket}, the right-hand side is
+    \noindent\emph{Step 2: the bracket of $T(z)$ with $T(w)$ and $Q$.} We now solve~\eqref{eq:variation_dTD_dA_new} for $\delta = \{ T_1(z),- \}$ in the second tensor factor. By~\eqref{eq:TA_bracket}, the right-hand side is
     \begin{equation}
         \begin{aligned}
-            &T_2(w)^{-1} \{ T_1(z),A_2(w) \} T_2(pw) = T_1(z) (1-\pi_1)\big[ Q_2 \mathfrak{r}_+(z,pw) - \mathfrak{r}_-(z,w) Q_2 \big] \\
-            &\qquad = T_1(z) (1-\pi_1)\big[ {-(\mathfrak{r}_-(z,w) Q_2 - Q_2 \mathfrak{r}_-(z,pw))} + \delta(p^{-1}z/w) \, Q_2 s \big].
+            &T_2(w)^{-1} \{ T_1(z),A_2(w) \} T_2(pw) = T_1(z) (1-\pi_1)[ Q_2 \mathfrak{r}_+(z,pw) - \mathfrak{r}_-(z,w) Q_2 ] \\
+            &\qquad = T_1(z) (1-\pi_1)[ {-(\mathfrak{r}_-(z,w) Q_2 - Q_2 \mathfrak{r}_-(z,pw))} + \delta(p^{-1}z/w) \, Q_2 s ].
         \end{aligned}
     \end{equation}
     The first term in the bracket is solved by $-\mathfrak{r}_-(z,w)$. For the coefficient of $e_{ij} \otimes e_{ji}$ in the second term, the series $\sum_{n \in \Z} x_n (z/w)^n$ is a solution if $x_n (Q_i - p^{-n} Q_j) = p^{-n} Q_j$, i.e.\ $x_n = (p^n Q_i/Q_j-1)^{-1}$, for $i \neq j$ or $n \neq 0$. Hence it is solved by $r^Q_-(z/w)$. The remaining diagonal zero modes are $T_1(z) (1-\pi_1)[\sum_i Q_i e_{ii} \otimes e_{ii}] = 0$, so that $\{ T(z),Q_i \} = 0$. In total, a solution is $T_1(z) (1-\pi_1)[r^Q(z/w) - \mathfrak{r}(z,w)]$. By lemma~\ref{lemma:K}, it may be evaluated at $w = 1$, and applying $1 - \pi_2$ yields~\eqref{eq:TT_bracket_K}. It is skew-symmetric, since $r_{\pm,21}(w/z) = -r_\mp(z/w)$ and $r^Q_{\pm,21}(w/z) = -r^Q_\mp(z/w)$.
 
-    \emph{Step 3: the brackets of $L(z)$.} By $L(w) = T(w)^{-1} B(w) T(w)$ and $r^Q_+(z/w) = (r^Q(z/w) - \mathfrak{r}(z,w)) + \mathfrak{r}_+(z,w)$, equations~\eqref{eq:TT_bracket_K} and~\eqref{eq:TA_bracket} yield the first line of~\eqref{eq:TL_bracket}, and $\{ Q_i,L(w) \} = Q_i L(w) e_{ii}$ follows from Step 1. By skew-symmetry, \eqref{eq:TA_bracket} also gives
+    \noindent\emph{Step 3: the brackets of $L(z)$.} By $L(w) = T(w)^{-1} B(w) T(w)$ and $r^Q_+(z/w) = (r^Q(z/w) - \mathfrak{r}(z,w)) + \mathfrak{r}_+(z,w)$, equations~\eqref{eq:TT_bracket_K} and~\eqref{eq:TA_bracket} yield the first line of~\eqref{eq:TL_bracket}, and $\{ Q_i,L(w) \} = Q_i L(w) e_{ii}$ follows from Step 1. By skew-symmetry, \eqref{eq:TA_bracket} also gives
     \begin{equation}
         \begin{aligned}
             &T_1(z)^{-1} T_2(w)^{-1} \{ B_1(z),T_2(w) \} T_1(z) \\
@@ -1169,7 +1141,7 @@ The proof is based on the following lemma, which describes the variation of $T(z
     \begin{equation}
         \begin{aligned}
             \{ L_1(z),L_2(w) \} ={}& [L_1(z),T_1(z)^{-1} \{ T_1(z),L_2(w) \}] \\
-            &- \big[ L_2(w),(1-\pi_2)[L_1(z) (r^Q(z/w) - \mathfrak{r}(z,w)) + \mathfrak{r}_-(z,w) L_1(z)] \big] \\
+            &- [ L_2(w),(1-\pi_2)[L_1(z) (r^Q(z/w) - \mathfrak{r}(z,w)) + \mathfrak{r}_-(z,w) L_1(z)] ] \\
             &- \mathfrak{r}_-(z,w) L_1(z) L_2(w) - L_1(z) L_2(w) \mathfrak{r}_+(z,w) \\
             &+ L_1(z) \mathfrak{r}_+(z,w) L_2(w) + L_2(w) \mathfrak{r}_-(z,w) L_1(z).
         \end{aligned}
@@ -1177,34 +1149,34 @@ The proof is based on the following lemma, which describes the variation of $T(z
     The terms without $\pi_1$ and $\pi_2$ add up to $[r^Q_+(z/w),L_1(z) L_2(w)]$, where $r^Q_+(z/w)$ may be replaced by $r^Q_-(z/w)$ because of $\delta(z/w) [s,L_1(z) L_2(w)] = 0$. The terms containing only $\pi_2[r^Q(z/w)-\mathfrak{r}(z,w)]$ cancel by the Jacobi identity for matrix commutators, and the remaining terms are those in~\eqref{eq:TL_bracket}.
 \end{proof}
 
-\begin{remark}
-    \begin{enumerate}[label=(\roman*)]
-        \item Applying $(1-\pi_1)(1-\pi_2)$ separately to the two terms in~\eqref{eq:TT_bracket_K}, where the values at $z=w=1$ are defined by the regular parts $\Phi(1,x) = E_1(x)$ and $\mathfrak{r}(1,1) = \frac{1}{2} T_1(1)^{-1} T_2(1)^{-1} r T_1(1) T_2(1)$, we obtain by~\eqref{eq:K11}
-        \begin{equation}\label{eq:brackets_TT_final}
-            \begin{aligned}
-                \{ T_1(z),T_2(w) \} = T_1(z) T_2(w) \bigg( &(1-\pi_1)(1-\pi_2)[r^Q(z/w)] \\
-                &- (1-\pi_1)(1-\pi_2)[\mathfrak{r}(z,w)] \\
-                &- \sum_{i,j,k=1}^N (\mathsf{X}_{jk}-\mathsf{X}_{ik}) e_{ii} \otimes e_{jj} \bigg)
-            \end{aligned}
-        \end{equation}
-        with
-        \begin{equation}
-            \begin{aligned}
-                (1-\pi_1)(1-\pi_2)[r^Q(z/w)] = \sum_{i,j=1}^N \big( &\Phi(z/w,Q_i/Q_j) e_{ij} \otimes e_{ji} - \Phi(w^{-1},Q_i/Q_j) e_{ii} \otimes e_{ji} \\
-                &- \Phi(z,Q_i/Q_j) e_{ij} \otimes e_{jj} + E_1(Q_i/Q_j) e_{ii} \otimes e_{jj} \big).
-            \end{aligned}
-        \end{equation}
-        In \cite{arutyunov_elliptic_2026-1}, the derivative terms $\mathsf{X}$ appear as residues at double poles in a contour integral.
-        \item The matrix $r_{12}(z,w) \coloneq (1-\pi_1)(1-\pi_2)[r^Q(z/w)]$ satisfies the shifted classical Yang--Baxter equation
-        \begin{equation}
-            \begin{split}
-                [r_{13}&(z_1, z_3), r_{12}(z_1, z_2)] + [r_{23}(z_2, z_3), r_{13}(z_1, z_3)] + [r_{23}(z_2, z_3), r_{12}(z_1, z_2)] \\
-                &= -(z_1 \partial_{z_1} + z_3 \partial_{z_3}) r_{13}(z_1, z_3) + (z_1 \partial_{z_1} + z_2 \partial_{z_2}) r_{12}(z_1, z_2) \\
-                &\hspace{3em} + (z_2 \partial_{z_2} + z_3 \partial_{z_3}) r_{23}(z_2, z_3).
-            \end{split}
-        \end{equation}
-    \end{enumerate}
-\end{remark}
+% \begin{remark}
+%     \begin{enumerate}[label=(\roman*)]
+%         \item Applying $(1-\pi_1)(1-\pi_2)$ separately to the two terms in~\eqref{eq:TT_bracket_K}, where the values at $z=w=1$ are defined by the regular parts $\Phi(1,x) = E_1(x)$ and $\mathfrak{r}(1,1) = \frac{1}{2} T_1(1)^{-1} T_2(1)^{-1} r T_1(1) T_2(1)$, we obtain by~\eqref{eq:K11}
+%         \begin{equation}\label{eq:brackets_TT_final}
+%             \begin{aligned}
+%                 \{ T_1(z),T_2(w) \} = T_1(z) T_2(w) \bigg( &(1-\pi_1)(1-\pi_2)[r^Q(z/w)] \\
+%                 &- (1-\pi_1)(1-\pi_2)[\mathfrak{r}(z,w)] \\
+%                 &- \sum_{i,j,k=1}^N (\mathsf{X}_{jk}-\mathsf{X}_{ik}) e_{ii} \otimes e_{jj} \bigg)
+%             \end{aligned}
+%         \end{equation}
+%         with
+%         \begin{equation}
+%             \begin{aligned}
+%                 (1-\pi_1)(1-\pi_2)[r^Q(z/w)] = \sum_{i,j=1}^N \big( &\Phi(z/w,Q_i/Q_j) e_{ij} \otimes e_{ji} - \Phi(w^{-1},Q_i/Q_j) e_{ii} \otimes e_{ji} \\
+%                 &- \Phi(z,Q_i/Q_j) e_{ij} \otimes e_{jj} + E_1(Q_i/Q_j) e_{ii} \otimes e_{jj} \big).
+%             \end{aligned}
+%         \end{equation}
+%         In \cite{arutyunov_elliptic_2026-1}, the derivative terms $\mathsf{X}$ appear as residues at double poles in a contour integral.
+%         \item The matrix $r_{12}(z,w) \coloneq (1-\pi_1)(1-\pi_2)[r^Q(z/w)]$ satisfies the shifted classical Yang--Baxter equation
+%         \begin{equation}
+%             \begin{split}
+%                 [r_{13}&(z_1, z_3), r_{12}(z_1, z_2)] + [r_{23}(z_2, z_3), r_{13}(z_1, z_3)] + [r_{23}(z_2, z_3), r_{12}(z_1, z_2)] \\
+%                 &= -(z_1 \partial_{z_1} + z_3 \partial_{z_3}) r_{13}(z_1, z_3) + (z_1 \partial_{z_1} + z_2 \partial_{z_2}) r_{12}(z_1, z_2) \\
+%                 &\hspace{3em} + (z_2 \partial_{z_2} + z_3 \partial_{z_3}) r_{23}(z_2, z_3).
+%             \end{split}
+%         \end{equation}
+%     \end{enumerate}
+% \end{remark}
 
 %%%%%%%%%%%%%%%%%
 \subsubsection{Affine oscillators}
@@ -1249,17 +1221,17 @@ The proof is based on the following lemma, which describes the variation of $T(z
     In particular, $\omega(z)$ satisfies the Semenov-Tian-Shansky bracket~\eqref{eq:STSloop} with opposite sign.
 \end{prop}
 
-\begin{proof}
-    We insert~\eqref{eq:starting_osc_br} with the upper signs into
-    \begin{equation}
-        \{ \omega_1(z),a_2(w) \} = \{ a_1(z),a_2(w) \} c_1(z) + a_1(z) \{ c_1(z),a_2(w) \}.
-    \end{equation}
-    The terms containing $\rho_+(z/w)$ cancel, and the last term gives $a_1(z) C_{21}^\textup{rec} \delta(z/w) = \delta(z/w) s \, a_2(w) = (r_+(z/w)-r_-(z/w)) a_2(w)$, so that
-    \begin{equation}
-        \{ \omega_1(z),a_2(w) \} = \big( r_+(z/w) (\omega_1(z)-1) - (\omega_1(z)-1) r_-(z/w) + r_+(z/w) - r_-(z/w) \big) a_2(w).
-    \end{equation}
-    The bracket with $c_2(w)$ follows in the same way using the lower signs. By the Leibniz rule, $\{ \omega_1(z),\omega_2(w) \}$ is then the commutator of $r_+(z/w)\omega_1(z)-\omega_1(z)r_-(z/w)$ with $\omega_2(w)$.
-\end{proof}
+% \begin{proof}
+%     We insert~\eqref{eq:starting_osc_br} with the upper signs into
+%     \begin{equation}
+%         \{ \omega_1(z),a_2(w) \} = \{ a_1(z),a_2(w) \} c_1(z) + a_1(z) \{ c_1(z),a_2(w) \}.
+%     \end{equation}
+%     The terms containing $\rho_+(z/w)$ cancel, and the last term gives $a_1(z) C_{21}^\textup{rec} \delta(z/w) = \delta(z/w) s \, a_2(w) = (r_+(z/w)-r_-(z/w)) a_2(w)$, so that
+%     \begin{equation}
+%         \{ \omega_1(z),a_2(w) \} = \big( r_+(z/w) (\omega_1(z)-1) - (\omega_1(z)-1) r_-(z/w) + r_+(z/w) - r_-(z/w) \big) a_2(w).
+%     \end{equation}
+%     The bracket with $c_2(w)$ follows in the same way using the lower signs. By the Leibniz rule, $\{ \omega_1(z),\omega_2(w) \}$ is then the commutator of $r_+(z/w)\omega_1(z)-\omega_1(z)r_-(z/w)$ with $\omega_2(w)$.
+% \end{proof}
 
 \subsubsection{Solving the momentum map equation}
 
@@ -1306,7 +1278,7 @@ We then reduce at the ideal $I = \ker \chi_t$, where $\chi_t \colon \mathcal{O}(
 \end{proof}
 
 \begin{remark}
-    Equations~\eqref{eq:Pois_Mx_My_to_be_checked} and~\eqref{eq:zetaActionac} say that, after imposing the momentum map equation, the Poisson action of $\mathrm{GL}_N[z^{\pm 1}]$ on the oscillators reduces to the simple action
+    Equation~\eqref{eq:zetaActionac} says that, after imposing the momentum map equation, the Poisson action of $\mathrm{GL}_N[z^{\pm 1}]$ on the oscillators reduces to the simple action
     \begin{equation}\label{eq:simpleAction}
         a(z) \mapsto h(z) a(z), \qquad c(z) \mapsto c(z) h(z)^{-1}.
     \end{equation}
@@ -1475,17 +1447,17 @@ In the following, we therefore omit the terms containing $\pi_1$ or $\pi_2$ in b
         \item For $u,v \in \C^\times$ with $u \neq v$, the invariant $\mathbf{L}$-operators satisfy
         \begin{equation}\label{eq:LL_bracket_with_index_arbitraryxz}
             \begin{aligned}
-                &\{ \mathbf{L}_{ij}(u,z), \mathbf{L}_{kl}(v,w) \} \\
-                &\quad = \mathbf{L}_{ij}(u,z) \mathbf{L}_{kl}(v,w) \bigg( {-\Phi(v/u, Q_l/Q_j)} \frac{t_l(u) t_j(v)}{t_j(u) t_l(v)} \\
-                &\hspace{5em} - \Phi(v/u, Q_k/Q_i) \frac{t_k(u) t_i(v)}{t_i(u) t_k(v)} \\
-                &\hspace{5em} + \Phi(v/u, Q_k/Q_j) \frac{t_k(u) t_j(v)}{t_j(u) t_k(v)} \\
-                &\hspace{5em} - \Phi(u/v, Q_i/Q_l) \frac{t_l(u) t_i(v)}{t_i(u) t_l(v)} \bigg) \\
-                &\qquad - \mathbf{L}_{il}(u,z) \mathbf{L}_{kj}(v,w) \Phi(z/w, Q_l/Q_j) \frac{t_j(u) t_l(v)}{t_l(u) t_j(v)} \\
-                &\qquad - \mathbf{L}_{kj}(u,z) \mathbf{L}_{il}(v,w) \Phi(w/z, Q_k/Q_i) \frac{t_k(u) t_i(v)}{t_i(u) t_k(v)} \\
-                &\qquad - \mathbf{L}_{ij}(u,z) \mathbf{L}_{jl}(v,w) \Phi(w/u, Q_k/Q_j) \frac{t_k(u) t_j(v)}{t_j(u) t_k(v)} \\
-                &\qquad + \mathbf{L}_{ij}(u,z) \mathbf{L}_{il}(v,w) \Phi(w/u, Q_k/Q_i) \frac{t_k(u) t_i(v)}{t_i(u) t_k(v)} \\
-                &\qquad - \mathbf{L}_{kj}(u,z) \mathbf{L}_{kl}(v,w) \Phi(z/v, Q_i/Q_k) \frac{t_k(u) t_i(v)}{t_i(u) t_k(v)} \\
-                &\qquad + \mathbf{L}_{lj}(u,z) \mathbf{L}_{kl}(v,w) \Phi(z/v, Q_i/Q_l) \frac{t_l(u) t_i(v)}{t_i(u) t_l(v)}.
+                \{ \mathbf{L}_{ij}(u,z), \mathbf{L}_{kl}(v,w) \}
+                ={}& {-\mathbf{L}_{ij}(u,z)} \mathbf{L}_{kl}(v,w) \Phi(v/u, Q_l/Q_j) \frac{t_l(u) t_j(v)}{t_j(u) t_l(v)} \\
+                &- \mathbf{L}_{ij}(u,z) \mathbf{L}_{kl}(v,w) \Phi(v/u, Q_k/Q_i) \frac{t_k(u) t_i(v)}{t_i(u) t_k(v)} \\
+                &+ \mathbf{L}_{ij}(u,z) \mathbf{L}_{kl}(v,w) \Phi(v/u, Q_k/Q_j) \frac{t_k(u) t_j(v)}{t_j(u) t_k(v)} \\
+                &- \mathbf{L}_{ij}(u,z) \mathbf{L}_{kl}(v,w) \Phi(u/v, Q_i/Q_l) \frac{t_l(u) t_i(v)}{t_i(u) t_l(v)} \\
+                &-\mathbf{L}_{il}(u,z) \mathbf{L}_{kj}(v,w) \Phi(z/w, Q_l/Q_j) \frac{t_j(u) t_l(v)}{t_l(u) t_j(v)} \\
+                &-\mathbf{L}_{kj}(u,z) \mathbf{L}_{il}(v,w) \Phi(w/z, Q_k/Q_i) \frac{t_k(u) t_i(v)}{t_i(u) t_k(v)} \\
+                &-\mathbf{L}_{ij}(u,z) \mathbf{L}_{jl}(v,w) \Phi(w/u, Q_k/Q_j) \frac{t_k(u) t_j(v)}{t_j(u) t_k(v)} \\
+                &+\mathbf{L}_{ij}(u,z) \mathbf{L}_{il}(v,w) \Phi(w/u, Q_k/Q_i) \frac{t_k(u) t_i(v)}{t_i(u) t_k(v)} \\
+                &-\mathbf{L}_{kj}(u,z) \mathbf{L}_{kl}(v,w) \Phi(z/v, Q_i/Q_k) \frac{t_k(u) t_i(v)}{t_i(u) t_k(v)} \\
+                &+\mathbf{L}_{lj}(u,z) \mathbf{L}_{kl}(v,w) \Phi(z/v, Q_i/Q_l) \frac{t_l(u) t_i(v)}{t_i(u) t_l(v)}.
             \end{aligned}
         \end{equation}
         \item At $u = v = \Delta^0$, the bracket closes on the $\mathbf{L}$-operators,
@@ -1497,11 +1469,12 @@ In the following, we therefore omit the terms containing $\pi_1$ or $\pi_2$ in b
                 &+ \Phi(w/\Delta^0, Q_k/Q_i) \mathbf{L}_{ij}(z) \mathbf{L}_{il}(w) - \Phi(w/\Delta^0, Q_k/Q_j) \mathbf{L}_{ij}(z) \mathbf{L}_{jl}(w).
             \end{aligned}
         \end{equation}
-        \item The bracket~\eqref{eq:LL_bracket_main} can be reformulated with the help of $r$-matrices
-        \begin{equation}\label{eq:Poiss_bracket_inv_L_magic_limit}
+        \item The bracket~\eqref{eq:LL_bracket_main} can be written as
+        \begin{equation}
+        \label{eq:Poiss_bracket_inv_L_magic_limit}
             \begin{aligned}
-                \{ \mathbf{L}_1(z), \mathbf{L}_2(w) \} ={}& r_{12}(z/\Delta^0, w/\Delta^0) \mathbf{L}_1(z) \mathbf{L}_2(w) - \mathbf{L}_1(z) \mathbf{L}_2(w) \underline r_{12}(z/w) \\
-                &+ \mathbf{L}_1(z) \bar r_{21}(w/\Delta^0) \mathbf{L}_2(w) - \mathbf{L}_2(w) \bar r_{12}(z/\Delta^0) \mathbf{L}_1(z),
+                \{ \mathbf{L}_1(z), \mathbf{L}_2(w) \} ={}& r(z/\Delta^0, w/\Delta^0) \mathbf{L}_1(z) \mathbf{L}_2(w) - \mathbf{L}_1(z) \mathbf{L}_2(w) \underline r(z/w) \\
+                &+ \mathbf{L}_1(z) \bar r_{21}(w/\Delta^0) \mathbf{L}_2(w) - \mathbf{L}_2(w) \bar r(z/\Delta^0) \mathbf{L}_1(z),
             \end{aligned}
         \end{equation}
         with the $r$-matrices
@@ -1533,28 +1506,24 @@ In the following, we therefore omit the terms containing $\pi_1$ or $\pi_2$ in b
         \item For arbitrary values of $u$ and $v$, the bracket~\eqref{eq:LL_bracket_with_index_arbitraryxz} does not close on the $\mathbf{L}$-operators. Its limit $u,v \to \Delta^0$ with constant $\Delta^0$ agrees with~\eqref{eq:LL_bracket_main}, since the derivative terms of corollary~\ref{cor:tt_bracket} cancel.
         \item The $r$-matrices are the classical limits of the $R$-matrices of section~\ref{sec:ellLOpAlg},
         \begin{equation}
-            \begin{gathered}
-                R^{00}(z, w;q) = 1 + \hbar r(z, w) + O(\hbar^2), \\
-                \bar R^{00}(z;q) = 1 + \hbar \bar r(z) + O(\hbar^2), \qquad
-                \underline R^{00}(z;q) = 1 + \hbar \underline r(z) + O(\hbar^2)
-            \end{gathered}
+            \begin{aligned}
+                R^{00}(z, w;q) &= 1 + (q-1) r(z, w) + O((q-1)^2), \\
+                \bar R^{00}(z;q) &= 1 + (q-1) \bar r(z) + O((q-1)^2), \\
+                \underline R^{00}(z;q) &= 1 + (q-1) \underline r(z) + O((q-1)^2)
+            \end{aligned}
         \end{equation}
-        for $q = e^\hbar$, with $Q_i^0 = Q_i$, so that \eqref{eq:Poiss_bracket_inv_L_magic_limit} is the classical limit of \eqref{eq:ellTotalAlg}.
+        with $Q_i^0 = Q_i$, so that \eqref{eq:Poiss_bracket_inv_L_magic_limit} is the classical limit of \eqref{eq:ellTotalAlg}.
     \end{enumerate}
 \end{remark}
 
 \begin{corollary}
-    The functions
+    The coefficients of the series
     \begin{equation}
         H^+[n](z) \coloneq \Tr \mathbf{L}(z)^n
     \end{equation}
-    Poisson-commute for all positive integers $n$ and arbitrary values of the spectral parameter $z$. In particular, they Poisson-commute with the Ruijsenaars--Schneider Hamiltonian
+    Poisson-commute for all $n > 0$. In particular, they Poisson-commute with the elliptic spin Ruijsenaars--Schneider Hamiltonian
     \begin{equation}\label{eq:ham_contour}
         H \coloneq \oint \frac{dz}{2\pi\I z} \Tr \big( t^{-1} \mathbf{L}(pz) - \mathbf{L}(z) \big) = \sum_{i=1}^N \oint \frac{dz}{2\pi\I z} f_{ii}(z).
-    \end{equation}
-    With the convention $\dot F = \{ H,F \}$, we have
-    \begin{equation}
-        \dot Q_i = -Q_i \oint \frac{dz}{2\pi\I z} f_{ii}(z), \qquad \dot \Delta^\alpha = 0.
     \end{equation}
 \end{corollary}
 
@@ -1563,7 +1532,7 @@ In the following, we therefore omit the terms containing $\pi_1$ or $\pi_2$ in b
     \begin{equation}
         \begin{aligned}
             &\{ H^+[n](z), H^+[m](w) \} \\
-            &\quad = nm \Tr_{12} \big( r(z/\Delta^0, w/\Delta^0) - \underline r(z/w) + \bar r_{21}(w/\Delta^0) - \bar r(z/\Delta^0) \big) \mathbf{L}_1(z)^n \mathbf{L}_2(w)^m,
+            &\quad = nm \Tr_{12} ( r(z/\Delta^0, w/\Delta^0) - \underline r(z/w) + \bar r_{21}(w/\Delta^0) - \bar r(z/\Delta^0) ) \mathbf{L}_1(z)^n \mathbf{L}_2(w)^m,
         \end{aligned}
     \end{equation}
     which vanishes, since the sum of the $r$-matrices is zero. The two expressions for $H$ agree by~\eqref{eq:mom_map_constr_L_comp}. Since $\mathbf{L}(pz)$ and $\mathbf{L}(z)$ have the same constant term, $H$ is $t^{-1}-1$ times the constant term of $H^+[1](z)$, and the equations of motion follow from $\{ Q_i,\mathbf{L}_{jj}(z) \} = \delta_{ij} Q_i \mathbf{L}_{jj}(z)$ and $\{ \Delta^\alpha,\mathbf{L}_{jj}(z) \} = 0$.
@@ -1654,8 +1623,8 @@ which are not defined. We therefore use a regularization.
     \begin{equation}
         \begin{aligned}
             \pi_s \colon (D_+'(\mathrm{GL}_N[z^{\pm1}]) \otimes \mathcal{S}_N^\ell) \hred \mathrm{GL}_N[z^{\pm1}] &\to \pre{ell}{\mathcal{A}}_N^\ell, \\
-            Q_i \mapsto Q_i, \qquad \Delta^\alpha &\mapsto \Delta^\alpha, \\
-            \mathbf{a}_i^\alpha(z) \mapsto \mathbf{a}_i^\alpha, \qquad \mathbf{c}_i^\alpha(z) &\mapsto \mathbf{c}_i^\alpha \delta_s(z/\Delta^\alpha),
+            Q_i &\mapsto Q_i, \\ \Delta^\alpha &\mapsto \Delta^\alpha, \\
+            \mathbf{a}_i^\alpha(z) &\mapsto \mathbf{a}_i^\alpha, \\ \mathbf{c}_i^\alpha(z) &\mapsto \mathbf{c}_i^\alpha \delta_s(z/\Delta^\alpha),
         \end{aligned}
     \end{equation}
     defined on the subalgebra generated by the invariants. Here $\mathbf{a}_i^\alpha$ and $\mathbf{c}_i^\alpha$ denote the generators $a_i^\alpha$ and $c_i^\alpha$ of $\pre{ell}{\mathcal{A}}_N^\ell$ as in proposition~\ref{prop:ellSpinPoisson}, with $\mathbf{a}_i^0 = 1$, and $\pre{ell}{\mathcal{A}}_N^\ell$ is extended by $s$, completed in the spectral parameters, and localized at the differences $\Delta^\alpha - \Delta^\beta$ for $\alpha \neq \beta$.
