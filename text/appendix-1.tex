@@ -22,7 +22,7 @@ Throughout this thesis, the elliptic nome $p$ of the elliptic curve $E_p = \C^\t
         
         \item A sequence $(m_n)_{n \geq 0}$ in a $p$-adically complete module $\mathcal{M}$ \emph{converges to zero $p$-adically} if for every $k > 0$ there exists an $n_0$ such that $m_n \in p^k \mathcal{M}$ for all $n \geq n_0$.
 
-        \item A series $\sum_{n \in \Z} m_n z^n \in \mathcal{M}\llbracket z^{\pm 1} \rrbracket$ with coefficients in a $p$-adically complete module $\mathcal{M}$ \emph{converges $p$-adically} if the sequences $(f_n)$ and $(f_{-n})$ converge to zero $p$-adically.
+        \item A series $\sum_{n \in \Z} m_n z^n \in \mathcal{M}\llbracket z^{\pm 1} \rrbracket$ with coefficients in a $p$-adically complete module $\mathcal{M}$ \emph{converges $p$-adically} if the sequences $(m_n)$ and $(m_{-n})$ converge to zero $p$-adically.
     \end{enumerate}
 \end{definition}
 
@@ -125,6 +125,20 @@ We make use of the following elements of $\C((z^{1/2}))\llbracket p \rrbracket$:
 		\end{equation}
 	\end{enumerate}
 \end{lemma}
+
+\begin{lemma}\label{lemma:PhiSplit}
+	Let $x$ be an invertible element of a commutative $\C$-algebra such that $x = 1$ or $x-1$ is invertible. Then the series $\Phi(z,x) + \frac{1}{2} + \sum_{n \geq 1} z^n$ obtained from the Kronecker series~\eqref{eq:kroneckerSeries} converges $p$-adically, and it takes the value $E_1(x)$ at $z = 1$.
+\end{lemma}
+
+\begin{proof}
+	For $n > 0$, the coefficients $(p^n x-1)^{-1}$ and $(p^{-n} x-1)^{-1}$ of the Kronecker series are congruent to $-1$ and $0$ modulo $p^n$, respectively, which proves convergence. For $x \neq 1$, the value at $z = 1$ is
+	\begin{equation}
+		\frac{1}{2} + \frac{1}{x-1} - \sum_{n \geq 1} \frac{p^n x}{1-p^n x} + \sum_{n \geq 1} \frac{p^n x^{-1}}{1-p^n x^{-1}} = E_1(x)
+	\end{equation}
+	by taking the logarithmic derivative of~\eqref{eq:oddTheta}. For $x = 1$, the constant term of $\Phi(z,1) = E_1(z)$ is $-\frac{1}{2}$, and all terms cancel in accordance with $E_1(1) = 0$.
+\end{proof}
+
+In other words, $\Phi(z,x)$ has the same expansion as $\frac{1}{2} \frac{z+1}{z-1}$ up to a convergent series.
 
 %\begin{remark}\label{rmk:specialization}
 %	All statements of this appendix are identities of formal power series in $p$ whose coefficients are Laurent polynomials or rational functions. When $p = e^{2\pi\I\tau}$ is specialized to a complex number with $\operatorname{Im} \tau > 0$, i.e.\ $0 < |p| < 1$, all these series converge, the Tate curve becomes the complex elliptic curve $\C^\times/p^\Z \cong \C/(2\pi\I\Z + 2\pi\I\tau\Z)$, the functions $\theta$, $E_1$, $\Phi$ and $\wp$ become meromorphic, and the Kronecker series becomes the Laurent expansion of $\Phi(z,w)$ in the annulus $|p| < |z| < 1$. In terms of the first Jacobi theta function $\theta_1(\zeta;q) = -\I \sum_{n \in \Z} (-1)^n q^{(n+1/2)^2} e^{\I(2n+1)\zeta}$ of an additive complex variable $\zeta$ with $q = e^{\I\pi\tau}$, we then have $\theta_1(\pi\zeta;q) = -\I p^{1/8} (p;p)_\infty \vartheta(e^{2\pi\I \zeta})$, so that $\theta(e^{2\pi\I \zeta})/(2\pi\I)$ is the odd Jacobi theta function with periods $1$ and $\tau$ normalized to have derivative $1$ at $\zeta = 0$, and the zeros of $\theta$ are simple and located at $z \in p^\Z$. Conversely, an identity between such formal series holds as soon as it holds for all complex $p$ in a neighbourhood of $0$, by the uniqueness of power series coefficients. Hence the classical analytic proofs of the identities of this appendix, for instance of the Fay identity via ellipticity and the comparison of poles, also prove the corresponding formal identities.
