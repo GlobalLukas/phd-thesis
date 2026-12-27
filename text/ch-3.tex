@@ -865,13 +865,21 @@ However, the action of the full $\mathfrak{gl}_\ell$ contains extra terms involv
 
 \section{Elliptic spin Ruijsenaars--Schneider models from Poisson reduction}\label{sec:Elliptic_Poisson_Red}
 
-This section covers the content of the paper \cite{arutyunov_elliptic_2026-1}\footnote{Note that \cite{arutyunov_elliptic_2026-1} contains large appendices of detailed supporting calculations. Many of these calculations were carried out by my collaborator Davide Polvara, and I will not include them in this thesis in order not to over-claim credit. The reader interested in a detailed account of the calculations is referred to the appendices of \cite{arutyunov_elliptic_2026-1}.}, where we derived the Poisson algebra of observables of the elliptic spin Ruijsenaars--Schneider model from a certain Poisson reduction. In the hyperbolic case, this was done earlier in \cite{arutyunov_hyperbolic_2020}. Let $\mathrm{GL}_N[z^{\pm 1}]$ be the ind-algebraic group of polynomials loops and $D_+(\mathrm{GL}_N[z^{\pm 1}])$ be its Heisenberg double \cite{arutyunov_elliptic_1997-1}. The main result of this section is that the Poisson reduction of $(D_+(\mathrm{GL}_N[z^{\pm 1}]) \otimes \mathcal{S}_{N,\ell})$ by $\mathrm{GL}_N[z^{\pm 1}]$, where $\mathcal{S}_{N,\ell}$ is a suitable Poisson algebra of oscillators, reproduces the Poisson algebra coming from the elliptic Coulomb branch of the necklace quiver described in section~\ref{sec:ellipticCB}, based on the chronologically earlier paper \cite{arutyunov_elliptic_2026}. To be more concrete, let $\pre{ell}{\mathcal{A}}_{N,\ell}^0$ denote the Poisson algebra of observables of the elliptic spin Ruijsenaars--Schneider model as presented in section~\ref{sec:ellipticCB}. We show that, after a suitable completion of the Poisson reduction, there exists a surjective map $\pi$ of Poisson algebras from a Poisson subalgebra $\pre{ell}{\smash{\hat{\mathcal{A}}}}_{N,\ell}^0$ of it to $\pre{ell}{\mathcal{A}}_{N,\ell}^0$, given by localizing the oscillators at the inhomogeneities. The precise statement is theorem~\ref{thm:localization}.
+This section covers the content of the paper \cite{arutyunov_elliptic_2026-1}\footnote{Note that \cite{arutyunov_elliptic_2026-1} contains large appendices of detailed supporting calculations. Many of these calculations were carried out by my collaborator Davide Polvara, and I will not include them in this thesis in order not to over-claim credit. The reader interested in a detailed account of the calculations is referred to the appendices of \cite{arutyunov_elliptic_2026-1}.}, where we derived the Poisson algebra of observables of the elliptic spin Ruijsenaars--Schneider model from a certain Poisson reduction. In the hyperbolic case, this was done earlier in \cite{arutyunov_hyperbolic_2020}. Let $\mathrm{GL}_N[z^{\pm 1}]$ be the ind-algebraic group of polynomials loops and $D_+(\mathrm{GL}_N[z^{\pm 1}])$ be its Heisenberg double \cite{arutyunov_elliptic_1997-1}. The main result of this section is that the Poisson reduction
+\begin{equation}
+    (D_+(\mathrm{GL}_N[z^{\pm 1}]) \otimes \mathcal{S}_{N,\ell}) \hred \mathrm{GL}_N[z^{\pm 1}],
+\end{equation}
+where $\mathcal{S}_{N,\ell}$ is a suitable Poisson algebra of oscillators, reproduces the Poisson algebra coming from the elliptic Coulomb branch of the necklace quiver described in section~\ref{sec:ellipticCB}, based on the chronologically earlier paper \cite{arutyunov_elliptic_2026}. To be more concrete, let $\pre{ell}{\mathcal{A}}_{N,\ell}^0$ denote the Poisson algebra of observables of the elliptic spin Ruijsenaars--Schneider model as presented in section~\ref{sec:ellipticCB}. We show that a subalgebra $\pre{ell}{\smash{\hat{\mathcal{A}}}}_{N,\ell}^0$ of a completion of the Poisson reduction has a surjective map
+\begin{equation}
+    \pi\colon \pre{ell}{\smash{\hat{\mathcal{A}}}}_{N,\ell}^0 \longrightarrow \pre{ell}{\mathcal{A}}_{N,\ell}^0
+\end{equation}
+given by localizing the oscillators at the inhomogeneities. The precise statement is theorem~\ref{thm:localization}.
 
 The agreement of the Poisson brackets between the Poisson reduction discussed here and that of the elliptic Coulomb branch discussed in section~\ref{sec:ellipticCB} admits a gauge-theoretic interpretation in terms of the brane construction laid out in section~\ref{sec:branes}. Specifically, the agreement relates two moduli spaces associated with two theories: The (elliptic) Coulomb branch of the 5d $\mathcal N=1$ necklace quiver gauge theory on $\R^3 \times T^2$, with $\ell$ nodes of rank $N$, and the degree-zero $\mathcal{L}_t$-twisted subspace of the phase space of four-dimensional Chern--Simons theory on $\R \times S^1 \times E_p$ with complexified gauge group $\mathrm{PGL}_N$ and $\ell$ line defects extended along $\mathbb R$ and sitting at the points $\Delta^0,\dots,\Delta^{\ell-1} \in E_p$. Here $E_p = \C^\times/p^\Z$ is the elliptic curve with elliptic nome $p$.
 
 To explain this relation, recall from section \ref{sec:4dCS} that the phase space of four-dimen\-sional Chern--Simons theory in this case is given by the moduli space of multiplicative $\mathrm{PGL}_N$-Higgs bundles with simple poles at $\Delta^0,\cdots,\Delta^{\ell-1}$ with rank-one residues. We consider the subspace of degree-zero $\mathcal{L}_t$-twisted multiplicative Higgs bundles. A point in this moduli space consists of a rank-$N$ holomorphic vector bundle $\mathscr V \to E_p$ and an isomorphism
 \begin{equation}
-    B(z) \colon \mathscr V\longrightarrow\mathscr V\otimes \mathcal L_t
+    B(z) \colon \mathscr V \overset \sim \longrightarrow \mathscr V \otimes \mathcal L_t
 \end{equation}
 with simple poles at $\Delta^\alpha$ with rank-one residue. We describe $E_p$ by the closed annulus
 \begin{equation}
@@ -881,13 +889,11 @@ whose two boundary circles $|z| = 1$ and $|z| = |p|$ are identified by $z \mapst
 \begin{equation}
     \mathscr V \cong \bigoplus_{i=1}^{N} \mathcal L_{Q_i^{-1}}.
 \end{equation}
-which corresponds to the parametrization $A(z) = T(z) Q T^{-1}(pz)$ with constant diagonal $Q = \operatorname{diag}(Q_1,\dots,Q_N)$. The diagonalized clutching data $Q_i$ then become the particle coordinates and the map $B(z)$ becomes the Lax matrix $L^{\textup{tot}+}(z)$ of the elliptic spin Ruijsenaars--Schneider model. Indeed, the momentum map equation in our Poisson reduction shows that the entries $L_{ij}^{\textup{tot}+}(z)$ are sections of $\mathcal L_{t Q_j/Q_i}$ and that the spin variables parametrize its rank-one residues. Taking the quotient by changes of trivialization then yields the Poisson reduction studied in this section.
+which corresponds to the parametrization $A(z) = T(z) Q T^{-1}(pz)$ with constant diagonal $Q = \operatorname{diag}(Q_1,\dots,Q_N)$. The diagonalized clutching data $Q_i$ then become the particle coordinates and the map $B(z)$ becomes the Lax matrix $L^{\textup{tot}+}(z)$. Indeed, the momentum map equation in our Poisson reduction shows that the entries $L_{ij}^{\textup{tot}+}(z)$ are sections of $\mathcal L_{t Q_j/Q_i}$ and that the spin variables parametrize its rank-one residues. Taking the quotient by changes of trivialization then yields the Poisson reduction studied in this section.
 
 \subsection{Affine Heisenberg double and oscillators}\label{sec:AffineHD_osc}
 
-In this subsection, we give the definition of the Poisson algebras on which we perform our Poisson reduction. These are the affine Heisenberg double $D_+(\mathrm{GL}_N[z^{\pm1}])$ and the affine oscillator Poisson algebra $\mathcal{S}_{N,\ell}$, which carry an action by the group $\mathrm{GL}_N[z^{\pm 1}]$ of polynomial loops.
-
-Throughout, we use the algebras of Laurent modes defined in appendix~\ref{app:laurentModes}, with coefficients in $\C((p))$ unless stated otherwise.
+In this subsection, we give the definition of the Poisson algebras on which we perform our Poisson reduction. These are the affine Heisenberg double $D_+(\mathrm{GL}_N[z^{\pm1}])$ and the affine oscillator Poisson algebra $\mathcal{S}_{N,\ell}$, which carry an action by the group $\mathrm{GL}_N[z^{\pm 1}]$ of polynomial loops. Throughout, we use the algebras of Laurent modes defined in appendix~\ref{app:laurentModes}, with coefficients in $\C((p))$ unless stated otherwise.
 
 \subsubsection{The (ind-)Poisson--Lie group $\mathrm{GL}_N[z^{\pm 1}]$}
 
@@ -895,15 +901,15 @@ We examine the Poisson--Lie structure of the ind-algebraic group $\mathrm{GL}_N[
 \begin{equation}
     r(z/w) = r + \sum_{n \geq 1} ( (w/z)^n - (z/w)^n) s, \qquad s(z/w) = \delta(z/w) s,
 \end{equation}
-with $r$ and $s$ as in example \ref{ex:PoissonLieGroup} \ref{ex:GL}. Note that $r(z/w)$ and $s(z/w)$ lie in the completed tensor product $\mathfrak{gl}_N[z^{\pm1}] \operatorname{\hat\otimes} \mathfrak{gl}_N[w^{\pm1}]$ and satisfy the modified classical Yang--Baxter equation in the appropriate completion. This equips $\mathrm{GL}_N[z^{\pm1}]$ with the Sklyanin bracket
+with $r$ and $s$ as in example \ref{ex:PoissonLieGroup} \ref{ex:GL}. Note that $r(z/w)$ and $s(z/w)$ lie in the completed tensor product $\mathfrak{gl}_N[z^{\pm1}] \operatorname{\hat\otimes} \mathfrak{gl}_N[w^{\pm1}]$ and satisfy the modified classical Yang--Baxter equation in the appropriate completion. This equips the pro-algebra of functions $\mathcal{O}(\mathrm{GL}_N[z^{\pm1}])$ with the Sklyanin bracket
 \begin{equation}
     \{ g_1(z), h_2(w) \} = -\frac{1}{2} [r(z/w),g_1(z) h_2(w)].
 \end{equation}
-The combinations $r_\pm(z/w) = \frac{1}{2}(r(z/w) \pm s(z/w))$ are the expansions of the $r$-matrix
+The combinations $r_\pm(z/w) = \frac{1}{2}(r(z/w) \pm s(z/w))$ can be viewed as the expansions of the $r$-matrix
 \begin{equation}
     \tilde r(z/w) = \frac{1}{2} r + \frac{1}{2} \frac{z+w}{z-w} s
 \end{equation}
-in $\C\llbracket w/z \rrbracket$ and $\C\llbracket z/w \rrbracket$, respectively. Then $r_\pm(z/w)$ and $s(z/w)$ define maps into the completion of $\mathfrak{gl}_N[z^{\pm1}]$:
+in $\C\llbracket w/z \rrbracket$ and $\C\llbracket z/w \rrbracket$, respectively. In opposition with the non-affine case of example \ref{ex:PoissonLieGroup} \ref{ex:GL}, $r_\pm(z/w)$ and $s(z/w)$ define maps into the \emph{completion} of $\mathfrak{gl}_N[z^{\pm1}]$:
 \begin{equation}
     r_\pm(z/w)^\sharp \colon \mathfrak{gl}_N[z^{\pm1}]^* \to \mathfrak{gl}_N\llbracket z^{\pm1}\rrbracket, \qquad s(z/w)^\sharp \colon \mathfrak{gl}_N[z^{\pm1}]^* \to \mathfrak{gl}_N\llbracket z^{\pm1}\rrbracket
 \end{equation}
@@ -917,16 +923,16 @@ where $\mathfrak{b}_\pm$ are the upper and lower triangular Borel subalgebras of
 \end{equation}
 and the naive dual (pro-)Poisson--Lie group becomes
 \begin{equation}
-    \mathrm{GL}_N[z^{\pm 1}]^* \coloneq \{ (L_+(z),L_-(z)) \in I_+ \times I_- \mid \operatorname{diag} L_+(0) \operatorname{diag} L_-(\infty) = 1 \}.
+    \{ (L_+(z),L_-(z)) \in I_+ \times I_- \mid \operatorname{diag} L_+(0) \operatorname{diag} L_-(\infty) = 1 \}.
 \end{equation}
-However, the product $L(z) \coloneq L_+(z) L_-(z)^{-1}$ is not well-defined in general. It formally satisfies the Semenov-Tian-Shansky bracket
+Recall that, in the non-loop case, $\mathrm{GL}_N$ can be used as a model for its dual Poisson--Lie group by imposing the Semenov-Tian-Shansky bracket on the product $L = L_+ L_-^{-1}$. However, in the loop case, the product $L(z) \coloneq L_+(z) L_-(z)^{-1}$ is not well-defined in general, and even though it formally satisfies the Semenov-Tian-Shansky bracket
 \begin{equation}\label{eq:STSloop}
     \begin{aligned}
         \{ L_1(z), L_2(w) \} ={}& {-r_+(z/w)} L_1(z) L_2(w) - L_1(z) L_2(w) r_-(z/w) \\
-        &+ L_1(z) r_-(z/w) L_2(w) + L_2(w) r_+(z/w) L_1(z).
+        &+ L_1(z) r_-(z/w) L_2(w) + L_2(w) r_+(z/w) L_1(z),
     \end{aligned}
 \end{equation}
-The Poisson algebra of functions $\mathcal{O}^\flat(\mathrm{GL}_N[z^{\pm 1}]^*)$ should then be understood as the algebra of Laurent modes of $\mathcal{O}(\mathrm{GL}_N)$, generated by the modes of $L(z)^{\pm1}$, with the Semenov-Tian-Shansky bracket \eqref{eq:STSloop}.
+this bracket is not well-defined. Instead, the Poisson algebra of functions on the dual Poisson--Lie group $\mathcal{O}^\flat(\mathrm{GL}_N[z^{\pm 1}]^*)$ should be understood as the algebra of Laurent modes\footnote{The definition of algebras of Laurent modes can be found in appendix~\ref{app:laurentModes}.} of $\mathcal{O}(\mathrm{GL}_N)$ with the Semenov-Tian-Shansky bracket \eqref{eq:STSloop}.
 
 \subsubsection{Affine Heisenberg double}
 
@@ -1006,13 +1012,13 @@ becomes a map of Poisson algebras. We denote the images of $A(z)$ and $B(z)$ by 
 \begin{equation}\label{eq:residualTorus}
     T(z) \mapsto T(z) h^{-1}, \qquad L(z) \mapsto h L(z) h^{-1}
 \end{equation}
-for a constant invertible diagonal matrix $h$. Correspondingly, $D_+'(\mathrm{GL}_N[z^{\pm1}])$ is $\Z^N$-graded: with $e_1,\dots,e_N$ the standard basis of $\Z^N$, the degree of $T_{ij}(z)$ is $-e_j$, the degree of $L_{ij}(z)$ is $e_i-e_j$ and the degree of $Q_i$ is $0$. We denote the subalgebra of elements of degree $0$ by $D_+'(\mathrm{GL}_N[z^{\pm1}])^0$, and similarly for other $\Z^N$-graded algebras. It contains the image of~\eqref{eq:D_mathcalL_parameterization}.
+for a constant invertible diagonal matrix $h$. Correspondingly, $D_+'(\mathrm{GL}_N[z^{\pm1}])$ is $\Z^N$-graded. The degree of $T_{ij}(z)$ is $-e_j$, the degree of $L_{ij}(z)$ is $e_i-e_j$ and the degree of $Q_i$ is $0$. We denote the subalgebra of elements of degree $0$ by $D_+'(\mathrm{GL}_N[z^{\pm1}])^0$, and similarly for other $\Z^N$-graded algebras. Note that $D_+'(\mathrm{GL}_N[z^{\pm1}])^0$ contains the image of the mapping~\eqref{eq:D_mathcalL_parameterization}.
 
-We define
+To describe the Poisson bracket, we define
 \begin{equation}
-    r^Q(z/w) \coloneq \sum_{i,j=1}^N \Phi(z/w,Q_i/Q_j) \, e_{ij} \otimes e_{ji}
+    r^Q(z/w) \coloneq \sum_{i,j=1}^N \Phi(z/w,Q_i/Q_j) e_{ij} \otimes e_{ji}
 \end{equation}
-and denote by $r^Q_+(z/w)$ and $r^Q_-(z/w)$ its expansions in $w/z$ and $z/w$, respectively. Hence $r^Q_-(z/w)$ consists of the Kronecker series~\eqref{eq:kroneckerSeries}, where the constant term of $\Phi(z,1) = E_1(z)$ is $-\frac{1}{2}$, and we have $r^Q_+(z/w) - r^Q_-(z/w) = \delta(z/w) s$ and $r^Q_{\pm,21}(w/z) = -r^Q_\mp(z/w)$, just as for $r_\pm(z/w)$.
+and denote by $r^Q_+(z/w)$ and $r^Q_-(z/w)$ its expansions in $\C\llbracket w/z \rrbracket$ and $\C\llbracket z/w \rrbracket$, respectively. Hence $r^Q_-(z/w)$ consists of the Kronecker series~\eqref{eq:kroneckerSeries}, where the constant term of $\Phi(z,1) = E_1(z)$ is $-\frac{1}{2}$, and we have $r^Q_+(z/w) - r^Q_-(z/w) = \delta(z/w) s$ and $r^Q_{\pm,21}(w/z) = -r^Q_\mp(z/w)$, just as for $r_\pm(z/w)$.
 
 \begin{prop}\label{prop:TT_bracket}
     There is a Poisson bracket on $D_+'(\mathrm{GL}_N[z^{\pm1}])^0$ such that~\eqref{eq:D_mathcalL_parameterization} is a map of Poisson algebras. It is computed by the Leibniz rule from
@@ -1029,78 +1035,101 @@ and denote by $r^Q_+(z/w)$ and $r^Q_-(z/w)$ its expansions in $w/z$ and $z/w$, r
     \end{equation}
 \end{prop}
 
-Note that~\eqref{eq:TL_bracket} does not satisfy the Jacobi identity for elements which are not of degree $0$. The proof is based on the following lemma, which describes the variation of $T(z)$ and $Q$ under a variation of $A(z)$.
+\begin{remark}
+    Importantly, note that the bracket~\eqref{eq:TL_bracket} only satisfy the Jacobi identity for elements which are of degree $0$. The proof is based on the following lemma, which describes the variation of $T(z)$, $L(z)$, and $Q$ under a variation of $A(z)$ and $B(z)$.
+\end{remark}
 
 \begin{lemma}\label{lemma:variation}
-    For a continuous derivation $\delta$ of $D_+'(\mathrm{GL}_N[z^{\pm1}])$, let $X(z) \coloneq T(z)^{-1} \delta T(z)$. We have
-    \begin{equation}\label{eq:variation_dTD_dA_new}
-        X(z) Q - Q X(pz) + \delta Q = T(z)^{-1} \delta A(z) T(pz).
-    \end{equation}
-    For given $\delta A(z)$, the solution of this equation with $\delta Q$ constant and diagonal is unique up to adding a constant diagonal matrix to $X(z)$. In particular, the restriction of $\delta$ to $D_+'(\mathrm{GL}_N[z^{\pm1}])^0$ is uniquely determined by $\delta A(z)$ and $\delta B(z)$.
+    For a continuous\footnote{The definition of \emph{continuous} can be found in appendix~\ref{app:laurentModes}} derivation $\delta$ of $D_+'(\mathrm{GL}_N[z^{\pm1}])$, the restriction of $\delta$ to $D_+'(\mathrm{GL}_N[z^{\pm1}])^0$ is uniquely determined by $\delta A(z)$ and $\delta B(z)$.
 \end{lemma}
 
 \begin{proof}
-    Applying $\delta$ to $A(z) = T(z) Q T(pz)^{-1}$ yields~\eqref{eq:variation_dTD_dA_new}. In Laurent modes $X(z) = \sum_{n \in \Z} X_n z^n$, the coefficient of $e_{ij} z^n$ on the left-hand side is $(Q_j - p^n Q_i) X_{ij,n} + \delta_{ij} \delta_{n0} \delta Q_i$. Since $Q_j - p^n Q_i$ is invertible in the coefficient ring unless $i = j$ and $n = 0$, the solution is unique up to adding a constant diagonal matrix to $X(z)$. Furthermore, we have $\delta L(z) = T(z)^{-1} \delta B(z) T(z) - [X(z),L(z)]$. Adding a constant diagonal matrix to $X(z)$ changes $\delta$ by the infinitesimal form of~\eqref{eq:residualTorus}, which vanishes on elements of degree $0$.
+    Let $X(z) \coloneq T(z)^{-1} \delta T(z)$. Applying $\delta$ to $A(z) = T(z) Q T(pz)^{-1}$ yields
+    \begin{equation}
+    \label{eq:variation_dTD_dA_new}
+        X(z) Q - Q X(pz) + \delta Q = T(z)^{-1} \delta A(z) T(pz).
+    \end{equation}
+    In Laurent modes $X(z) = \sum_{n \in \Z} X_n z^n$, the coefficient of $e_{ij} z^n$ on the left-hand side is $(Q_j - p^n Q_i) X_{ij,n} + \delta_{ij} \delta_{n0} \delta Q_i$. Since $Q_j - p^n Q_i$ is invertible in the coefficient ring unless $i = j$ and $n = 0$, so $X(z)$ is unique up to adding a constant diagonal matrix. Furthermore,
+    \begin{equation}
+        \delta L(z) = T(z)^{-1} \delta B(z) T(z) - [X(z),L(z)].
+    \end{equation}
+    Finally, if $\delta'$ is another continuous derivation with $\delta' A(z) = \delta A(z)$ and $\delta' B(z) = \delta B(z)$, it follows that $\delta' Q = \delta Q$ and $T(z)^{-1} \delta' T(z) = X(z) + D$ for a constant diagonal matrix $D$. The difference $\delta' - \delta$ is then compensated by the action
+    \begin{equation}
+        T(z) \mapsto T(z) D, \qquad L(z) \mapsto -[D,L(z)], \qquad Q \mapsto 0,
+    \end{equation}
+    which vanishes on elements of degree $0$.
 \end{proof}
 
 \begin{proof}[Proof of proposition~\ref{prop:TT_bracket}]
-    By appendix~\ref{app:laurentModes}, equations~\eqref{eq:TL_bracket} and~\eqref{eq:Q_brackets} define an antisymmetric biderivation on $D_+'(\mathrm{GL}_N[z^{\pm1}])$, which preserves the degree. We first show that it reproduces the brackets~\eqref{eq:affineHD} of $A(z)$ and $B(z)$.
+    By appendix~\ref{app:laurentModes}, equations~\eqref{eq:TL_bracket} and~\eqref{eq:Q_brackets} extend to an antisymmetric biderivation on $D_+'(\mathrm{GL}_N[z^{\pm1}])$, which preserves the $\Z^N$-grading. We first show that it reproduces the brackets~\eqref{eq:affineHD} of $A(z)$ and $B(z)$.
 
-    \noindent\emph{Step 1: the brackets with $A(w)$.} We apply~\eqref{eq:variation_dTD_dA_new} to $\delta = \{ T_1(z),- \}$ in the second tensor factor, where $\delta Q = 0$ and
+    \smallskip
+
+    \noindent\emph{Step 1: The brackets with $A(w)$.} We apply~\eqref{eq:variation_dTD_dA_new} to $\delta = \{ T_1(z),- \}$, where $\delta Q = 0$ and
+    \begin{equation*}
+        X_2(w) = T_1(z) (r^Q_-(z/w) - \mathfrak{r}_-(z,w)), \quad \mathfrak{r}_\pm(z,w) \coloneq T_1(z)^{-1} T_2(w)^{-1} r_\pm(z/w) T_1(z) T_2(w).
+    \end{equation*}
+    Using the identities
+    \begin{equation*}
+        \begin{aligned}
+            r^Q_-(z/w) Q_2 - Q_2 r^Q_-(p^{-1}z/w) &= \delta(p^{-1}z/w) Q_2 s - \sum_{i=1}^N Q_i e_{ii} \otimes e_{ii}, \\
+            \mathfrak{r}_-(z,pw) + \delta(p^{-1}z/w) s &= \mathfrak{r}_+(z,pw),
+        \end{aligned}
+    \end{equation*}
+    we obtain
     \begin{equation}
-        X_2(w) = T_1(z) (r^Q_-(z/w) - \mathfrak{r}_-(z,w)), \qquad \mathfrak{r}_\pm(z,w) \coloneq T_1(z)^{-1} T_2(w)^{-1} r_\pm(z/w) T_1(z) T_2(w).
-    \end{equation}
-    For $i \neq j$ or $n \neq 0$, the coefficient of $(z/w)^n e_{ij} \otimes e_{ji}$ in $r^Q_-(z/w)$ is $x_n = (p^n Q_i/Q_j-1)^{-1}$ and satisfies $x_n (Q_i-p^{-n}Q_j) = p^{-n} Q_j$. Hence
-    \begin{equation}
-        r^Q_-(z/w) Q_2 - Q_2 r^Q_-(p^{-1}z/w) = \delta(p^{-1}z/w) \, Q_2 s - \sum_{i=1}^N Q_i e_{ii} \otimes e_{ii}.
-    \end{equation}
-    Using $\mathfrak{r}_-(z,pw) + \delta(p^{-1}z/w) s = \mathfrak{r}_+(z,pw)$, we obtain
-    \begin{equation}\label{eq:TA_bracket}
+    \label{eq:TA_bracket}
         \{ T_1(z),A_2(w) \} = A_2(w) r_+(p^{-1}z/w) T_1(z) - r_-(z/w) T_1(z) A_2(w) + \dots,
     \end{equation}
-    where the dots denote a term of the form $T_1(z) \xi_1$ with $\xi_1$ constant and diagonal in the first tensor factor. By lemma~\ref{lemma:variation}, such terms do not contribute to the brackets of $A_1(z)$ and $B_1(z)$. By~\eqref{eq:variation_dTD_dA_new} for $\delta = \{ -,A_2(w) \}$ in the first tensor factor, where $\delta Q = 0$, we obtain
-    \begin{equation}
+    where the dots denote a term of the form $T_1(z) D_1$ with $D$ a constant diagonal matrix. By lemma~\ref{lemma:variation}, such terms do not contribute to the brackets of $A_1(z)$ and $B_1(z)$. By~\eqref{eq:variation_dTD_dA_new} for $\delta = \{ -,A_2(w) \}$ in the first tensor factor, where $\delta Q = 0$, we obtain
+    \begin{equation*}
         \begin{aligned}
             \{ A_1(z),A_2(w) \} ={}& A_2(w) r_+(p^{-1}z/w) A_1(z) - r_-(z/w) A_1(z) A_2(w) \\
             &- A_1(z) A_2(w) r_+(z/w) + A_1(z) r_-(pz/w) A_2(w),
         \end{aligned}
-    \end{equation}
-    which is~\eqref{eq:affineHD} with the upper signs.
+    \end{equation*}
+    which is~\eqref{eq:affineHD}.
 
-    \noindent\emph{Step 2: the brackets with $B(w)$.} By $B(w) = T(w) L(w) T(w)^{-1}$, we obtain
+    \smallskip
+
+    \noindent\emph{Step 2: The brackets with $B(w)$.} By $B(w) = T(w) L(w) T(w)^{-1}$, we obtain
     \begin{equation}\label{eq:TB_bracket}
         \begin{aligned}
-            \{ T_1(z),B_2(w) \} &= T_1(z) T_2(w) \big( [r^Q_+(z/w)-\mathfrak{r}_+(z,w),L_2(w)] - r^Q_+(z/w) L_2(w) \big) T_2(w)^{-1} \\
+            \{ T_1(z),B_2(w) \} &= T_1(z) T_2(w) ( [r^Q_+(z/w)-\mathfrak{r}_+(z,w),L_2(w)] - r^Q_+(z/w) L_2(w) ) T_2(w)^{-1} \\
             &= [B_2(w),r_+(z/w)] T_1(z) - T_1(z) B_2(w) T_2(w) r^Q_+(z/w) T_2(w)^{-1}
         \end{aligned}
     \end{equation}
-    and $\{ Q_i,B(w) \} = Q_i B(w) T(w) e_{ii} T(w)^{-1}$. We insert this into~\eqref{eq:variation_dTD_dA_new} for $\delta = \{ -,B_2(w) \}$ in the first tensor factor. As in step 1, we have
+    and $\{ Q_i,B(w) \} = Q_i B(w) T(w) e_{ii} T(w)^{-1}$. We insert this into~\eqref{eq:variation_dTD_dA_new} for $\delta = \{ -,B_2(w) \}$. Using the identity
     \begin{equation}
         r^Q_+(z/w) Q_1 - Q_1 r^Q_+(pz/w) = -\delta(pz/w) \, Q_1 s + \sum_{i=1}^N Q_i e_{ii} \otimes e_{ii},
     \end{equation}
-    where the last term cancels against the contribution of $\delta Q$. Since $s$ commutes with $T_1(pz) T_2(w)$ in the presence of $\delta(pz/w)$, we obtain
-    \begin{equation}
+    and the fact that $\delta(pz/w) s$ commutes with $T_1(pz) T_2(w)$, we obtain
+    \begin{equation*}
         \begin{aligned}
             \{ A_1(z),B_2(w) \} ={}& [B_2(w),r_+(z/w)] A_1(z) - A_1(z) [B_2(w),r_+(pz/w)] \\
             &+ A_1(z) B_2(w) \delta(pz/w) s,
         \end{aligned}
-    \end{equation}
+    \end{equation*}
     which is~\eqref{eq:affineHD} by $r_+(pz/w) - \delta(pz/w) s = r_-(pz/w)$.
 
-    \noindent\emph{Step 3: the bracket of $B(z)$ with $B(w)$.} By antisymmetry, \eqref{eq:TL_bracket} gives $\{ L_1(z),T_2(w) \} = -T_2(w) r^Q_-(z/w) L_1(z)$, and hence
+    \smallskip
+
+    \noindent\emph{Step 3: The bracket of $B(z)$ with $B(w)$.} By antisymmetry, \eqref{eq:TL_bracket} gives $\{ L_1(z),T_2(w) \} = -T_2(w) r^Q_-(z/w) L_1(z)$, and hence
     \begin{equation}
         \{ L_1(z),B_2(w) \} = B_2(w) T_2(w) [r^Q_-(z/w),L_1(z)] T_2(w)^{-1}.
     \end{equation}
     Together with~\eqref{eq:TB_bracket}, the terms containing $r^Q_\pm(z/w)$ add up to a delta term, and we obtain
     \begin{equation}
         \begin{aligned}
-            \{ B_1(z),B_2(w) \} &= T_1(z) \big( [T_1(z)^{-1} \{ T_1(z),B_2(w) \},L_1(z)] + \{ L_1(z),B_2(w) \} \big) T_1(z)^{-1} \\
+            \{ B_1(z),B_2(w) \} &= T_1(z) ( [T_1(z)^{-1} \{ T_1(z),B_2(w) \},L_1(z)] + \{ L_1(z),B_2(w) \} ) T_1(z)^{-1} \\
             &= [[B_2(w),r_+(z/w)],B_1(z)] - B_2(w) \delta(z/w) [s,B_1(z)],
         \end{aligned}
     \end{equation}
-    which is~\eqref{eq:affineHD} with the lower signs by $r_+(z/w) - r_-(z/w) = \delta(z/w) s$.
+    which is~\eqref{eq:affineHD} by $r_+(z/w) - r_-(z/w) = \delta(z/w) s$.
 
-    \noindent\emph{Step 4: the Jacobi identity.} By lemma~\ref{lemma:variation}, the differential of an element of $D_+'(\mathrm{GL}_N[z^{\pm1}])^0$ is a linear combination of the differentials of the modes of $A(z)$ and $B(z)$. By~\eqref{eq:laurentJacobi}, the left-hand side of the Jacobi identity is trilinear in the differentials, so it is a linear combination of the ones for the modes of $A(z)$ and $B(z)$, which vanish.
+    \smallskip
+
+    \noindent\emph{Step 4: The Jacobi identity.} By lemma~\ref{lemma:variation}, the differential of an element of $D_+'(\mathrm{GL}_N[z^{\pm1}])^0$ is a linear combination of the differentials of the modes of $A(z)$ and $B(z)$. By~\eqref{eq:laurentJacobi}, the Jacobiator is trilinear in the differentials, so it is a linear combination of the Jacobiator for the modes of $A(z)$ and $B(z)$, which vanishes.
 \end{proof}
 
 %%%%%%%%%%%%%%%%%
@@ -1128,20 +1157,22 @@ Note that~\eqref{eq:TL_bracket} does not satisfy the Jacobi identity for element
 \end{definition}
 
 \begin{remark}
-    The Jacobi identity for~\eqref{eq:starting_osc_br} follows from the classical Yang--Baxter equations for $r_\pm(z/w)$ and $\rho_\pm(z/w)$ and the fact that $r_+(z)-r_-(z)$ and $\rho_+(z)-\rho_-(z)$ are $\delta(z)$ times the respective flip, see \cite{arutyunov_elliptic_2026-1}. It extends to~\eqref{eq:Delta_osc_br}, since the derivations $(\Delta^\alpha)^{-1} \{ \Delta^\alpha, - \}$ multiply $a^\beta(z)$ and $c^\beta(z)$ by the weights $\delta^{\alpha\beta}$ and $-\delta^{\alpha\beta}$, which are preserved by every term of~\eqref{eq:starting_osc_br}.
+    The Jacobi identity for~\eqref{eq:starting_osc_br} follows from the classical Yang--Baxter equations for $r_\pm(z/w)$ and $\rho_\pm(z/w)$, see \cite{arutyunov_elliptic_2026-1}. It extends to~\eqref{eq:Delta_osc_br}, since the derivations $(\Delta^\alpha)^{-1} \{ \Delta^\alpha, - \}$ multiply $a^\beta(z)$ and $c^\beta(z)$ by the weights $\delta^{\alpha\beta}$ and $-\delta^{\alpha\beta}$, which are preserved by every term of~\eqref{eq:starting_osc_br}.
 \end{remark}
 
 \begin{prop}\label{prop:oscMomentMap}
-    Let $\omega(z) \coloneq 1 + a(z) c(z)$. We have
-    \begin{equation}\label{eq:omega_ac}
+    Let $\omega(z) \coloneq 1 + a(z) c(z)$ be the momentum map. We have
+    \begin{equation}
+    \label{eq:omega_ac}
         \begin{aligned}
             \{ \omega_1(z), a_2(w) \} &= (r_+(z/w)\omega_1(z)-\omega_1(z)r_-(z/w))a_2(w),\\
             \{ \omega_1(z), c_2(w) \} &= -c_2(w) (r_+(z/w)\omega_1(z)-\omega_1(z)r_-(z/w)).
         \end{aligned}
     \end{equation}
+    In particular, $\omega(z)$ satisfies the Semenov-Tian-Shansky bracket \eqref{eq:STSloop} with the opposite sign.
 \end{prop}
 
-This follows from~\eqref{eq:starting_osc_br} by the Leibniz rule, where the terms containing $\rho_\pm(z/w)$ cancel, and $a_1(z) C_{21}^{\textup{rec}} \delta(z/w) = (r_+(z/w)-r_-(z/w)) a_2(w)$.
+% This follows from~\eqref{eq:starting_osc_br} by the Leibniz rule, where the terms containing $\rho_\pm(z/w)$ cancel, and $a_1(z) C_{21}^{\textup{rec}} \delta(z/w) = (r_+(z/w)-r_-(z/w)) a_2(w)$.
 
 % \begin{proof}
 %     We insert~\eqref{eq:starting_osc_br} with the upper signs into
@@ -1164,14 +1195,14 @@ We now describe the Poisson reduction of $D_+(\mathrm{GL}_N[z^{\pm1}]) \otimes \
         L(z) &\mapsto \mathcal{M}(z) \coloneq M(z) \star \omega(z)^{-1}.
     \end{aligned}
 \end{equation}
-We then reduce at the ideal $I = \ker \chi_t$, where $\chi_t \colon \mathcal{O}^\flat(\mathrm{GL}_N[z^{\pm1}]^*) \to \C((p))$ evaluates at the constant diagonal matrix $L(z) = t \cdot 1$ with $t \in \C^\times \setminus \{ 1 \}$. Formally, since $\chi_t$ vanishes on Poisson brackets, $\mathfrak{N}$ is the normalizer of $J$ by remark~\ref{rmk:reductionCharacter}, and the constraint $\mathcal{M}(z) = t$ is equivalent to $M(z) = t \omega(z)$, which no longer involves the $\star$-product. As the $\star$-product is not well-defined for loops, we use this only as a motivation for the following definition.
+We want to reduce at the ideal $I = \ker \chi_t$, where $\chi_t \colon \mathcal{O}^\flat(\mathrm{GL}_N[z^{\pm1}]^*) \to \C((p))$ evaluates at the constant diagonal matrix $L(z) = t \cdot 1$ with $t \in \C^\times \setminus \{ 1 \}$, which vanishes on Poisson brackets. Formally, $\mathfrak{N}$ is the normalizer of $J$ by remark~\ref{rmk:reductionCharacter}, and the constraint $\mathcal{M}(z) = t$ is equivalent to $M(z) = t \omega(z)$, which no longer involves the $\star$-product. As the $\star$-product is not well-defined for loops, we use the following definition.
 
 \begin{definition}
-    Let $J \subseteq D_+(\mathrm{GL}_N[z^{\pm 1}]) \otimes \mathcal{S}_{N,\ell}$ be the ideal generated by the Laurent modes of $M(z) - t \omega(z)$ in each $\mathcal{O}_d$, i.e.\ the ideal of elements whose image in $\mathcal{O}_d$ lies in the ideal generated by these modes for every $d$, and let $\mathfrak{N} \coloneq \{ f \mid \{ J,f \} \subseteq J \}$ be its normalizer. The Poisson reduction is
+    Let the tensor product $D_+(\mathrm{GL}_N[z^{\pm 1}]) \otimes \mathcal{S}_{N,\ell}$ denote the algebra of Laurent modes of the generators of both factors and let $J \subseteq D_+(\mathrm{GL}_N[z^{\pm 1}]) \otimes \mathcal{S}_{N,\ell}$ be the ideal generated by the Laurent modes of $M(z) - t \omega(z)$ in each $\mathcal{O}_d$, \emph{i.e.}~the ideal of elements whose image in $\mathcal{O}_d$ lies in the ideal generated by these modes for every $d$. Let $\mathfrak{N} \coloneq \{ f \mid \{ J,f \} \subseteq J \}$ be its normalizer. The Poisson reduction is
     \begin{equation}
         (D_+(\mathrm{GL}_N[z^{\pm 1}]) \otimes \mathcal{S}_{N,\ell}) \hred \mathrm{GL}_N[z^{\pm 1}] \coloneq \mathfrak{N} / J.
     \end{equation}
-    Here, the tensor product is completed, i.e.\ it denotes the algebra of Laurent modes of the generators of both factors. We define $(D_+'(\mathrm{GL}_N[z^{\pm 1}]) \otimes \mathcal{S}_{N,\ell})^0 \hred \mathrm{GL}_N[z^{\pm 1}]$ in the same way, where the elements of $\mathcal{S}_{N,\ell}$ have degree $0$ and we use the image of $M(z)$ under~\eqref{eq:D_mathcalL_parameterization}. Unless stated otherwise, $J$ and $\mathfrak{N}$ refer to this case in the following.
+    We define $(D_+'(\mathrm{GL}_N[z^{\pm 1}]) \otimes \mathcal{S}_{N,\ell})^0 \hred \mathrm{GL}_N[z^{\pm 1}]$ in the same way, where the elements of $\mathcal{S}_{N,\ell}$ have degree $0$. Unless stated otherwise, $J$ and $\mathfrak{N}$ refer to this case in the following.
 \end{definition}
 
 The action~\eqref{eq:group_action} on $T(z)$ is $T(z) \mapsto h(z) T(z)$ up to~\eqref{eq:residualTorus}, while $Q$ and $L(z)$ do not change. After imposing $M(z) = t \omega(z)$, the action on the oscillators reduces to $a(z) \mapsto h(z) a(z)$ and $c(z) \mapsto c(z) h(z)^{-1}$ by~\eqref{eq:omega_ac}. This suggests to consider the invariants
