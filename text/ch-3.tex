@@ -100,7 +100,7 @@ which is the canonical quantization of the canonical Poisson structure on $T^* \
 \end{definition}
 
 \begin{remark}
-Let us note that the mirabolic subgroup originally appeared under the name \emph{Frobenius subgroup} in \cite{arutyunov_quantum_1996}. The name \emph{mirabolic subgroup} came to our attention through the work \cite{kalmykov_yangians_2025}. The $R$-matrix recovered in \emph{loc. cit.} are closely related to the $R$-matrix $R$ in this chapter. The more recent work \cite{kalmykov_shuffle_2026} building on \cite{kalmykov_yangians_2025} contains a quantum Hamiltonian reduction similar to ours that results in the quantum Toda lattice, whose classical limit is known \cite{feher_regularization_1997} to arise from the classical Hamiltonian reduction $N_+ \bbslash T^* \mathrm{GL}_N \hred N_-$ where $N_\pm$ are the subgroups of upper and lower unipotent matrices. The quantum Hamiltonian reduction is furthermore identified with a quotient of the $(-2N)$-shifted Yangian of $\mathfrak{sl}_2$.
+Let us note that the mirabolic subgroup originally appeared under the name \emph{Frobenius subgroup} in \cite{arutyunov_quantum_1996}. The name \emph{mirabolic subgroup} came to our attention through the work \cite{kalmykov_yangians_2025}. The $R$-matrix recovered in \emph{loc. cit.}\ is closely related to the $R$-matrix $R$ in this chapter. The more recent work \cite{kalmykov_shuffle_2026} building on \cite{kalmykov_yangians_2025} contains a quantum Hamiltonian reduction similar to ours that results in the quantum Toda lattice, whose classical limit is known \cite{feher_regularization_1997} to arise from the classical Hamiltonian reduction $N_+ \bbslash T^* \mathrm{GL}_N \hred N_-$ where $N_\pm$ are the subgroups of upper and lower unipotent matrices. The quantum Hamiltonian reduction is furthermore identified with a quotient of the $(-2N)$-shifted Yangian of $\mathfrak{sl}_2$.
 \end{remark}
 
 \subsubsection{Quantum cotangent bundle of $\mathrm{GL}_N$ via functional operators}
@@ -271,7 +271,7 @@ We now take $\mu$ to be our quantum momentum map and perform quantum Hamiltonian
 \begin{equation}
 \mathcal{A}_{N,\ell} \coloneq \Big( (\mathcal{O}_\hbar(T^* \mathrm{GL}_N) \otimes \mathcal{O}_\hbar(T^* \C^{N \times \ell})) /(\mu(E)-\eta) \Big)^{\mathfrak{gl}_N}.
 \end{equation}
-This means that that next step is to determine the algebra of invariants. We begin by determining the induced action:
+This means that the next step is to determine the algebra of invariants. We begin by determining the induced action:
 
 \begin{lemma}\label{lemma:action}
 The induced action of $U(\mathfrak{gl}_N)$ on $\mathcal{O}_\hbar(T^* \mathrm{GL}_N) \otimes \mathcal{O}_\hbar(T^* \C^{N \times \ell})$ is given by
@@ -426,7 +426,7 @@ where $\Delta^{12} = \sum_\alpha e_\alpha^t \otimes e_\alpha$ and $\delta(z_1-z_
 
 \subsubsection{Fixing the residual torus gauge}
 
-In the preceding section, we have found the subalgebra of invariants under the action of the mirabolic subgroup. It remains to consider the residual gauge symmetry of the torus. There are several ways to go about finding invariant variables under the torus action. Let us try to proceed in analogy with the classical case and adjoin the inverses $t^{-1}$ to the algebra, with $t$ the unique diagonal matrices satisfying $te = \sum_{\rho=0}^{\ell-1} A^\rho$. In this case, we would want to build the fully gauge invariant combinations
+In the preceding section, we have found the subalgebra of invariants under the action of the mirabolic subgroup. It remains to consider the residual gauge symmetry of the torus. There are several ways to go about finding invariant variables under the torus action. Let us try to proceed in analogy with the classical case and adjoin the inverses $t^{-1}$ to the algebra, with $t$ the unique diagonal matrix satisfying $te = \sum_{\rho=0}^{\ell-1} A^\rho$. In this case, we would want to build the fully gauge invariant combinations
 \begin{align}
 \mathbf{a}^\alpha \coloneq t^{-1} A^\alpha, \quad \mathbf{c}^\alpha \coloneq C^\alpha t, \quad \mathbf{L} \coloneq t^{-1} L t.
 \end{align}
@@ -434,24 +434,24 @@ However, when we try to compute the commutation relations for these variables, w
 \begin{equation}
 [t_i^{-1},t_j] = \frac{\hbar}{x_i-x_j} (1-t_j t_i^{-1}-t_i^{-1} t_j + t_i^{-1} t_j^2 t_i^{-1})
 \end{equation}
-and notice that this cannot be rearranged in a way that allows a reordering making $t_i$ and $t_i^{-1}$ into generators of a Poincaré--Birkhoff--Witt basis. The failure of the Poincaré--Birkhoff--Witt property is a strong indication that the variables $\mathbf{a}$ that contain $t^{-1}$ are problematic for quantization. In particular, there is no canonical ordering that makes cancelations manifest when computing commutators containing $\mathbf{a}$.
+and notice that this cannot be rearranged in a way that allows a reordering making $t_i$ and $t_i^{-1}$ into generators of a Poincaré--Birkhoff--Witt basis. The failure of the Poincaré--Birkhoff--Witt property is a strong indication that the variables $\mathbf{a}$ that contain $t^{-1}$ are problematic for quantization. In particular, there is no canonical ordering that makes cancellations manifest when computing commutators containing $\mathbf{a}$.
 
 We can alternatively go the route of imposing a gauge fixing constraint via the Dirac method, and there are two interesting constraints to consider. Firstly, we note that the commutation relations for $A$ may be written in component form as
 \begin{equation}
 [A_i^\alpha,A_j^\beta] = -\frac{\hbar}{x_i-x_j} (A_i^\alpha-A_j^\alpha) (A_i^\beta-A_j^\beta).
 \end{equation}
-From this it is clear that $\sum_{\rho=0}^{\ell-1} A_i^\rho = 1$ for $i=1,\dots,N$ is in fact a system of first-class constraints and that they give a complete gauge fixing of the torus action on $A$. However, the computations become slightly more transparent if we instead impose the gauge fixing $A_i^{\ell-1} = 1$, i.e. we impose that the $\ell$th spin components are fixed to one. \todo{[TODO: Chapters 1 and 4 instead fix $a^0 = 1$; consider fixing $A_i^0 = 1$ here and adapting $\mathfrak{m}_\ell$ accordingly.]}  Let $J$ be the right ideal generated by $A_i^{\ell-1} - 1$ for $i=1,\dots,N$. This is also a 
+From this it is clear that $\sum_{\rho=0}^{\ell-1} A_i^\rho = 1$ for $i=1,\dots,N$ is in fact a system of first-class constraints and that they give a complete gauge fixing of the torus action on $A$. However, the computations become slightly more transparent if we instead impose the gauge fixing $A_i^0 = 1$, i.e. we impose that the zeroth spin components are fixed to one. Let $J$ be the right ideal generated by $A_i^0 - 1$ for $i=1,\dots,N$. This is also a 
 system of first-class constraints, i.e. $[J,J] \subseteq J$, and importantly satisfies
 \begin{equation}
-[J,A_i^\alpha] \subseteq J, \quad [J,C_i^\alpha] \subseteq J - \hbar\delta^{\ell-1,\alpha} ({\cdots}),
+[J,A_i^\alpha] \subseteq J, \quad [J,C_i^\alpha] \subseteq J - \hbar\delta^{0\alpha} ({\cdots}),
 \end{equation}
-so as long as $\alpha < \ell-1$ we also have $[J,C_i^\alpha] \subseteq J$. According to the Dirac method, physical observables $O$ are characterized by the condition $[J,O] \subseteq J$. It follows that $x_i,A_i^\alpha,C_i^\alpha$ for $i=1,\dots,N$ and $\alpha = 0,\dots,\ell-2$ are all physical observables under this gauge fixing, i.e. we have essentially eliminated one unphysical polarization from the spins. We can solve for the unphysical $B_i^{\ell-1}$ via the momentum map equation and the mirabolic condition for $W$, which gives
+so as long as $\alpha > 0$ we also have $[J,C_i^\alpha] \subseteq J$. According to the Dirac method, physical observables $O$ are characterized by the condition $[J,O] \subseteq J$. It follows that $x_i,A_i^\alpha,C_i^\alpha$ for $i=1,\dots,N$ and $\alpha = 1,\dots,\ell-1$ are all physical observables under this gauge fixing, i.e. we have essentially eliminated one unphysical polarization from the spins. We can solve for the unphysical $B_i^0$ via the momentum map equation and the mirabolic condition for $W$, which gives
 \begin{equation}
-1 = \sum_j W_{ij} = A_i \sum_j \frac{1}{x_i-x_j-\eta} B_j = \sum_j \frac{1}{x_i-x_j-\eta} B_j^{\ell-1} + \sum_{\rho=0}^{\ell-2} A_i^\rho \sum_j \frac{1}{x_i-x_j-\eta} B_j^\rho.
+1 = \sum_j W_{ij} = A_i \sum_j \frac{1}{x_i-x_j-\eta} B_j = \sum_j \frac{1}{x_i-x_j-\eta} B_j^0 + \sum_{\rho=1}^{\ell-1} A_i^\rho \sum_j \frac{1}{x_i-x_j-\eta} B_j^\rho.
 \end{equation}
 Letting $\Gamma_{ij} = \frac{1}{x_i-x_j-\eta}$ be the Cauchy matrix, we can write
 \begin{equation}
-B_i^{\ell-1} = \sum_j \Gamma_{ij}^{-1} - \sum_{\rho=0}^{\ell-2} \sum_{jk} \Gamma_{ij}^{-1} A_j^\rho \Gamma_{jk} B_k^\rho,
+B_i^0 = \sum_j \Gamma_{ij}^{-1} - \sum_{\rho=1}^{\ell-1} \sum_{jk} \Gamma_{ij}^{-1} A_j^\rho \Gamma_{jk} B_k^\rho,
 \end{equation}
 which implies
 \begin{equation}
@@ -459,14 +459,14 @@ W_{ij} = \bar W_{ij} + W_{ij}^\text{red} - \bar W_{ij} (\bar W^{-1} W^\text{red}
 \end{equation}
 where
 \begin{equation}
-\bar W_{ij} \coloneq \frac{\prod_{a(\neq i)} (x_a-x_j-\eta)}{\prod_{a(\neq j)} x_a-x_j}, \quad W_{ij}^\text{red} \coloneq \sum_{\rho=0}^{\ell-2} A_i^\rho \Gamma_{ij} B_j^\rho.
+\bar W_{ij} \coloneq \frac{\prod_{a(\neq i)} (x_a-x_j-\eta)}{\prod_{a(\neq j)} x_a-x_j}, \quad W_{ij}^\text{red} \coloneq \sum_{\rho=1}^{\ell-1} A_i^\rho \Gamma_{ij} B_j^\rho.
 \end{equation}
 Note that $\bar W$ coincides with the spinless case \cite{arutyunov_quantum_1996}. The commutation relations between $A$ and $B$ can then be written as
 \begin{equation}\label{eq:commutatorAB}
 \begin{aligned}
 [A_i^\alpha,B_j^\beta]
 &= -\hbar\delta^{\alpha\beta} W_{ij} \\
-&= -\hbar\delta^{\alpha\beta} \Gamma_{ij} \sum_k \Gamma_{jk}^{-1} - \hbar\delta^{\alpha\beta} \sum_{\rho=0}^{\ell-2} \sum_{kl} (\delta_{ik} \delta_{jl} - \Gamma_{ij} \Gamma_{jk}^{-1}) A_k^\rho \Gamma_{kl} B_l^\rho \\
+&= -\hbar\delta^{\alpha\beta} \Gamma_{ij} \sum_k \Gamma_{jk}^{-1} - \hbar\delta^{\alpha\beta} \sum_{\rho=1}^{\ell-1} \sum_{kl} (\delta_{ik} \delta_{jl} - \Gamma_{ij} \Gamma_{jk}^{-1}) A_k^\rho \Gamma_{kl} B_l^\rho \\
 &= -\hbar\delta^{\alpha\beta} \bar W_{ij} - \hbar\delta^{\alpha\beta} W_{ij}^\text{red} + \hbar\delta^{\alpha\beta} \bar W_{ij} (\bar W^{-1} W^\text{red} e)_j
 \end{aligned}
 \end{equation}
@@ -793,14 +793,14 @@ While it is at the moment unclear to us how to formulate a highest weight condit
 \begin{equation}
 \begin{gathered}
 S^{\alpha\beta}(z) |0\rangle = \delta^{\alpha\beta} \sum_{i=1}^N \frac{1}{z-x_i+\hbar} \prod_{j(\neq i)} \frac{x_i-x_j-\hbar}{x_i-x_j} |0\rangle, \\
-E^{\alpha\alpha} |0\rangle = \delta^{\alpha,\ell-1} N |0\rangle, \quad E^{\alpha\beta}|0\rangle = 0, \quad \alpha > \beta.
+E^{\alpha\alpha} |0\rangle = \delta^{\alpha0} N |0\rangle, \quad E^{\alpha\beta}|0\rangle = 0, \quad \alpha < \beta.
 \end{gathered}
 \end{equation}
 It is easily checked that these conditions are compatible with the commutation relations of $S(z)$ and $E$ when $\eta = -\hbar$, so we will set $\eta = -\hbar$ in the following. It follows that the vacuum energy is given by
 \begin{equation}
 H |0\rangle = \ell \sum_{i=1}^N \prod_{j(\neq i)} \frac{x_i-x_j-\hbar}{x_i-x_j} |0\rangle = N \ell |0\rangle.
 \end{equation}
-We now consider the creation operator $\bar{\mathbf{A}}^\mu(w) \coloneq T^{\mu,\ell-1}(w)$ for $\mu = 0,\dots,\ell-1$, which is equal to $\bar A^\mu (w-Q)^{-1} e$ under the gauge condition $A_i^{\ell-1}=1$, and build up states of the form
+We now consider the creation operator $\bar{\mathbf{A}}^\mu(w) \coloneq T^{\mu0}(w)$ for $\mu = 0,\dots,\ell-1$, which is equal to $\bar A^\mu (w-Q)^{-1} e$ under the gauge condition $A_i^0=1$, and build up states of the form
 \begin{equation}
 \bar{\mathbf{A}}^{\mu_1}(w_1) \cdots \bar{\mathbf{A}}^{\mu_k}(w_k) |0\rangle,
 \end{equation}
@@ -811,7 +811,7 @@ which are subject to the exchange relation
 ={}& \hat R^{a,a+1}(w_a-w_{a+1}) \bar{\mathbf{A}}^1(w_1) \cdots \bar{\mathbf{A}}^{a+1}(w_{a+1}) \bar{\mathbf{A}}^a(w_a) \cdots \bar{\mathbf{A}}^k(w_k) |0\rangle,
 \end{aligned}
 \end{equation}
-where we have used auxiliary space notation in spin space. Acting with $S^{\alpha\alpha}(z)$ for $\alpha = 0,\dots,\ell-2$, we obtain
+where we have used auxiliary space notation in spin space. Acting with $S^{\alpha\alpha}(z)$ for $\alpha = 1,\dots,\ell-1$, we obtain
 \begin{equation}
 \begin{aligned}
 S^{\alpha\alpha}(z) & \bar{\mathbf{A}}^{\mu_1}(w_1) \cdots \bar{\mathbf{A}}^{\mu_k}(w_k) |0\rangle \\
@@ -821,7 +821,7 @@ S^{\alpha\alpha}(z) & \bar{\mathbf{A}}^{\mu_1}(w_1) \cdots \bar{\mathbf{A}}^{\mu
 as well as
 \begin{equation}
 \begin{aligned}
-S^{\ell-1,\ell-1}(z) & \bar{\mathbf{A}}^{\mu_1}(w_1) \cdots \bar{\mathbf{A}}^{\mu_k}(w_k) |0\rangle \\
+S^{00}(z) & \bar{\mathbf{A}}^{\mu_1}(w_1) \cdots \bar{\mathbf{A}}^{\mu_k}(w_k) |0\rangle \\
 ={}& \sum_{i=1}^N \frac{1}{z-x_i+\hbar} \prod_{a=1}^k (1-2\hbar V(w_a-x_i+\hbar)) \prod_{j(\neq i)} \frac{x_i-x_j-\hbar}{x_i-x_j} \\ &\times \bar{\mathbf{A}}^{\mu_1}(w_1) \cdots \bar{\mathbf{A}}^{\mu_k}(w_k) |0\rangle,
 \end{aligned}
 \end{equation}
@@ -856,12 +856,12 @@ J[1]^{\alpha\alpha} \psi |0\rangle = \sum_{i=1}^N \prod_{j(\neq i)} \frac{x_i-x_
 \end{equation}
 so this does not produce more states. We conclude that the $L(\mathfrak{gl}_\ell)$-degeneracy of these eigenstates is just the evaluation module $\operatorname{Sym}^N \C^\ell$. This should be compared with subsection 3.1.4 of \cite{lamers_spinruijsenaars_2022}, where it is found that the ground state of their model has degeneracy $\operatorname{Sym}^N \C^\ell$.
 
-In the case $k=1$, we find that the mirabolic subalgebra $\mathfrak{m_\ell} = \langle e_{\alpha\beta} \mid \alpha < \ell-1 \rangle \subseteq \mathfrak{gl}_\ell$ acts as
+In the case $k=1$, we find that the mirabolic subalgebra $\mathfrak{m}_\ell = \langle e_{\alpha\beta} \mid \alpha > 0 \rangle \subseteq \mathfrak{gl}_\ell$ acts as
 \begin{equation}
 E^{\alpha\beta} \psi \bar{\mathbf{A}}^\mu(w) |0\rangle
 = -\hbar \delta^{\mu\beta} \psi \bar{\mathbf{A}}^{\alpha}(w) |0\rangle + \psi \bar{\mathbf{A}}^\mu(w) E^{\alpha\beta} |0\rangle.
 \end{equation}
-However, the action of the full $\mathfrak{gl}_\ell$ contains extra terms involving Yangian generators that cannot be simplified without imposing further relations on this representation, which is beyond the scope of this thesis. This and a detailed description of the spectrum for higher $k$ will be subject of future work.
+However, the action of the full $\mathfrak{gl}_\ell$ contains extra terms involving Yangian generators that cannot be simplified without imposing further relations on this representation, which is beyond the scope of this thesis. This and a detailed description of the spectrum for higher $k$ will be the subject of future work.
 
 \section{Elliptic spin Ruijsenaars--Schneider models from Poisson reduction}\label{sec:Elliptic_Poisson_Red}
 
@@ -883,7 +883,7 @@ with simple poles at $\Delta^\alpha$ with rank-one residue. We describe $E_p$ by
 \begin{equation}
     \{ z \in \C^\times \mid |p| \leq |z| \leq 1 \},
 \end{equation}
-whose two boundary circles $|z| = 1$ and $|z| = |p|$ are identified by $z \mapsto pz$. The bundle $\mathscr V$ is then described by a clutching function $A(z)$ on the circle $|z| = 1$, which glues the fibre over $z$ to the fibre over $pz$, and $B(z)$ is a meromorphic matrix-valued function on the annulus. The matrices $A(z)$ and $B(z)$ will be identified with the generators of $\mathcal{H}(\mathrm{GL}_N[z^{\pm 1}])$. In the generic case, the clutching data can be diagonalized, giving
+whose two boundary circles $|z| = 1$ and $|z| = |p|$ are identified by $z \mapsto pz$. The bundle $\mathscr V$ is then described by a clutching function $A(z)$ on the circle $|z| = 1$, which glues the fiber over $z$ to the fiber over $pz$, and $B(z)$ is a meromorphic matrix-valued function on the annulus. The matrices $A(z)$ and $B(z)$ will be identified with the generators of $\mathcal{H}(\mathrm{GL}_N[z^{\pm 1}])$. In the generic case, the clutching data can be diagonalized, giving
 \begin{equation}
     \mathscr V \cong \bigoplus_{i=1}^{N} \mathcal L_{Q_i^{-1}}.
 \end{equation}
