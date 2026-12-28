@@ -1281,9 +1281,7 @@ Here and in the following, $A(z)$ is not to be confused with the generator of $\
 \subsection{Poisson brackets of invariants}
 \label{sec:Poisson_inv}
 
-In this section, we derive the Poisson brackets of the invariants in $\Nred'/J'$. We then pass to a completion in which $A^\alpha(z)$ may be evaluated at $z = \Delta^\alpha$, and introduce the total $L$-operator.
-
-\subsubsection{Poisson brackets of $A(z)$ and $C(z)$}
+In this section, we derive the Poisson brackets of the invariants $A(z)$ and $C(z)$ in $\Nred'/J'$. By~\eqref{eq:Loperator_general_sol}, these determine the ones of $L(z)$.
 
 \begin{prop}\label{prop:torusInvBrackets}
     The Poisson brackets of the elements of $\Nred'/J'$ in proposition~\ref{prop:invariantsInN} are computed by the Leibniz rule from
@@ -1291,9 +1289,7 @@ In this section, we derive the Poisson brackets of the invariants in $\Nred'/J'$
         \begin{aligned}
             \{ A_1(z),A_2(w) \} &= r^Q_\pm(z/w) A_1(z) A_2(w) - A_1(z) A_2(w) \rho_\pm(z/w), \\
             \{ C_1(z),C_2(w) \} &= -C_1(z) C_2(w) r^Q_\pm(z/w) - \rho_\mp(z/w) C_1(z) C_2(w), \\
-            \{ C_1(z),A_2(w) \} &= A_2(w) \rho_+(z/w) C_1(z) + C_{21}^{\textup{rec}} L_1(z) \delta(z/w), \\
-            \{ A_1(z),L_2(w) \} &= r^Q_+(z/w) A_1(z) L_2(w), \\
-            \{ C_1(z),L_2(w) \} &= -C_1(z) L_2(w) r^Q_+(z/w),
+            \{ C_1(z),A_2(w) \} &= A_2(w) \rho_+(z/w) C_1(z) + C_{21}^{\textup{rec}} L_1(z) \delta(z/w),
         \end{aligned}
     \end{equation}
     together with
@@ -1302,12 +1298,10 @@ In this section, we derive the Poisson brackets of the invariants in $\Nred'/J'$
         \begin{aligned}
             \{ Q_i,A(w) \} &= 0, \\
             \{ Q_i,C(w) \} &= Q_i C(w) e_{ii}, \\
-            \{ \Delta^\alpha,L(z) \} &= 0, \\
             \{ \Delta^\alpha, A^\beta(z) \} &= (\delta^{\alpha\beta}-\delta^{\alpha0}) \Delta^\alpha A^\beta(z), \\
-            \{ \Delta^\alpha, C^\beta(z) \} &= -(\delta^{\alpha\beta}-\delta^{\alpha0}) \Delta^\alpha C^\beta(z),
+            \{ \Delta^\alpha, C^\beta(z) \} &= -(\delta^{\alpha\beta}-\delta^{\alpha0}) \Delta^\alpha C^\beta(z).
         \end{aligned}
     \end{equation}
-    and the brackets of $L(z)$ and $Q_i$ in proposition~\ref{prop:TT_bracket}.
 \end{prop}
 
 \begin{proof}
@@ -1315,7 +1309,6 @@ In this section, we derive the Poisson brackets of the invariants in $\Nred'/J'$
     \begin{equation}
         \begin{aligned}
             \{ T_1(z) L_1(z),T_2(w) \} &= -r_-(z/w) T_1(z) L_1(z) T_2(w), \\
-            \{ T_1(z) L_1(z),L_2(w) \} &= -T_1(z) L_1(z) L_2(w) r^Q_+(z/w), \\
             \{ T_1(z) L_1(z),T_2(w) L_2(w) \} &= -r_-(z/w) T_1(z) L_1(z) T_2(w) L_2(w) \\
             &\quad - T_1(z) L_1(z) T_2(w) L_2(w) r^Q_+(z/w).
         \end{aligned}
@@ -1323,9 +1316,11 @@ In this section, we derive the Poisson brackets of the invariants in $\Nred'/J'$
     Combining this with~\eqref{eq:starting_osc_br} yields~\eqref{eq:reducedBrackets}, where the terms containing $r_\pm(z/w)$ cancel and $T_2(w)^{-1} C_{21}^{\textup{rec}} T_1(z) \delta(z/w) = C_{21}^{\textup{rec}} \delta(z/w)$. Equation~\eqref{eq:Delta_hat} follows from~\eqref{eq:Q_brackets} and~\eqref{eq:Delta_osc_br}.
 \end{proof}
 
-\subsubsection{Completion around the inhomogeneities}\label{sec:completion}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Finite dimensional realization of the invariant oscillators}
+\label{sec:finite_dim}
 
-In order to obtain the finite-dimensional Poisson algebra of the elliptic spin Ruijsenaars--Schneider model, we will need to evaluate $A^\alpha(z)$ at $z = \Delta^\alpha$ and replace $C^\alpha(z)$ by a multiple of $\delta(z/\Delta^\alpha)$ in section~\ref{sec:finite_dim}. To this end, we expand
+The Poisson reduction still carries spectral-parameter-dependent spin variables $A(z)$ and $C(z)$, whose Laurent modes provide infinitely many a priori independent dynamical variables. In contrast, the spin Ruijsenaars--Schneider models introduced by Krichever and Zabrodin in~\cite{krichever_spin_1995} have a finite number of degrees of freedom ($2N\ell$ to be exact). To compare the two, we will replace $C^\alpha(z)$ by a multiple of $\delta(z/\Delta^\alpha)$ and evaluate $A^\alpha(z)$ at $z = \Delta^\alpha$. To this end, we expand
 \begin{equation}\label{eq:expDelta}
     A_i^\alpha(\Delta^\alpha z) = \sum_{n \in \Z} A_{i,n}^\alpha z^n, \qquad C_i^\alpha(\Delta^\alpha z) = \sum_{n \in \Z} C_{i,n}^\alpha z^n.
 \end{equation}
@@ -1353,7 +1348,7 @@ Hence $\widehat{\Nred'/J'}$ is a completion of the subalgebra of elements of $\N
     \begin{equation}\label{eq:PhiSum}
         \sum_{k \in \Z} \Phi_k^{\alpha\beta}(x) = \Phi(\Delta^\alpha/\Delta^\beta,x), \qquad \Phi(1,x) \coloneq E_1(x).
     \end{equation}
-    The first three brackets in~\eqref{eq:reducedBrackets} then become
+    The brackets~\eqref{eq:reducedBrackets} then become
     \begin{align}
         \{ A_{i,m}^\alpha,A_{j,n}^\beta \} ={}& \sum_{k \in \Z} \Phi_k^{\alpha\beta}(Q_i/Q_j) A_{j,m-k}^\alpha A_{i,n+k}^\beta + \delta^{\alpha\beta} (m-n) A_{i,m}^\alpha A_{j,n}^\alpha \nonumber \\
         &+ \delta^{\alpha\beta} \frac{1}{2} \sum_{u \in \Z} (\operatorname{sgn}(m-u) + \operatorname{sgn}(n-u)) A_{i,u}^\alpha A_{j,m+n-u}^\alpha, \label{eq:AA_compl} \\[4pt]
@@ -1375,91 +1370,7 @@ Hence $\widehat{\Nred'/J'}$ is a completion of the subalgebra of elements of $\N
     \noindent\emph{Step 3: conclusion.} By step 2, the elements of $\Nred'/J'$ which are given by a convergent sum are closed under the Poisson bracket. By proposition~\ref{prop:invariantsInN}, they contain all finite sums without $(A_{i,0}^0)^{-1}$. The finite sums with $(A_{i,0}^0)^{-1}$ lie in the localization of $\Nred'/J'$ at the elements $A_{i,0}^0 C_{i,0}^0$, which is again a Poisson algebra. By step 2 and since $J'$ is a Poisson ideal of $\Nred'$, the bracket is well-defined on $\widehat{\Nred'/J'}$. As the finite sums are dense, antisymmetry and the Jacobi identity hold by continuity.
 \end{proof}
 
-\subsubsection{Poisson brackets of $L^{\mathrm{tot}+}(z)$}
-
-By~\eqref{eq:Lmodes}, the modes of $L(z)$ are convergent sums. The same holds for
-\begin{equation}
-    t_i \coloneq A_i^0(\Delta^0) = A_{i,0}^0 \bigg( 1 + \sum_{n \neq 0} A_{i,n}^0/A_{i,0}^0 \bigg)
-\end{equation}
-and, by the geometric series, for $t_i^{-1}$. We define the \emph{total $L$-operator} by
-\begin{equation}\label{eq:full_inv_L}
-    L_{ij}^{\textup{tot}+}(z) \coloneq t_i^{-1} L_{ij}(z) t_j,
-\end{equation}
-whose modes are elements of $\widehat{\Nred'/J'}$.
-
-\begin{prop}\label{prop:LL_bracket}
-    The total $L$-operator satisfies
-    \begin{equation}\label{eq:Poiss_bracket_inv_L_magic_limit}
-        \begin{aligned}
-            \{ L_1^{\textup{tot}+}(z), L_2^{\textup{tot}+}(w) \} ={}& r(z/\Delta^0, w/\Delta^0) L_1^{\textup{tot}+}(z) L_2^{\textup{tot}+}(w) - L_1^{\textup{tot}+}(z) L_2^{\textup{tot}+}(w) \underline r(z/w) \\
-            &+ L_1^{\textup{tot}+}(z) \bar r_{21}(w/\Delta^0) L_2^{\textup{tot}+}(w) - L_2^{\textup{tot}+}(w) \bar r(z/\Delta^0) L_1^{\textup{tot}+}(z),
-        \end{aligned}
-    \end{equation}
-    with the $r$-matrices
-    \begin{equation}
-        \begin{aligned}
-            r(z, w) \coloneq{}& {-E_1(z/w)} + \sum_{i,j=1}^N E_1(Q_i/Q_j) e_{ii} \otimes e_{jj} + \sum_{i,j=1}^N \Phi(z/w, Q_i/Q_j) e_{ij} \otimes e_{ji} \\
-            &- \sum_{i,j=1}^N \Phi(z, Q_i/Q_j) e_{ij} \otimes e_{jj} + \sum_{i,j=1}^N \Phi(w, Q_i/Q_j) e_{jj} \otimes e_{ij}, \\
-            \bar r(z) \coloneq{}& \sum_{i,j=1}^N E_1(Q_i/Q_j) e_{ii} \otimes e_{jj} - \sum_{i,j=1}^N \Phi(z, Q_i/Q_j) e_{ij} \otimes e_{jj}, \\
-            \underline r(z) \coloneq{}& \sum_{i \neq j} ( (E_1(Q_j/Q_i)-E_1(z)) e_{ii} \otimes e_{jj} + \Phi(z, Q_i/Q_j) e_{ij} \otimes e_{ji} ).
-        \end{aligned}
-    \end{equation}
-    Here, functions of $z$ and $w$ are understood as Kronecker series in $z/\Delta^0$ and $w/\Delta^0$, and the functions $\Phi(z/w,-)$ and $\Phi(w/z,-)$ are expanded in the same domain, i.e.\ either both in $z/w$ or both in $w/z$.
-\end{prop}
-
-\begin{proof}
-    In components, \eqref{eq:TL_bracket} and~\eqref{eq:reducedBrackets} give
-    \begin{equation}
-        \begin{aligned}
-            \{ L_{ij}(z),L_{kl}(w) \} &= \Phi(z/w,Q_i/Q_k) L_{kj}(z) L_{il}(w) - \Phi(z/w,Q_l/Q_j) L_{il}(z) L_{kj}(w), \\
-            \{ t_i,L_{kl}(w) \} &= -\Phi(w/\Delta^0,Q_k/Q_i) t_k L_{il}(w),
-        \end{aligned}
-    \end{equation}
-    where we use $\{ \Delta^0,L(w) \} = 0$ in the second line. Furthermore, we have
-    \begin{equation}\label{eq:AA_values}
-        \{ A_i^\alpha(\Delta^\alpha),A_j^\beta(\Delta^\beta) \} = \Phi(\Delta^\alpha/\Delta^\beta,Q_i/Q_j) A_j^\alpha(\Delta^\alpha) A_i^\beta(\Delta^\beta), \qquad \Phi(1,x) = E_1(x).
-    \end{equation}
-    Indeed, we sum~\eqref{eq:AA_compl} over $m$ and $n$ using~\eqref{eq:PhiSum}. By
-    \begin{equation}\label{eq:sgnSum}
-        \frac{1}{2} \sum_{k \in \Z} (\operatorname{sgn}(k-a)-\operatorname{sgn}(k-b)) = b-a, \qquad a,b \in \Z,
-    \end{equation}
-    the terms with $\operatorname{sgn}$ cancel against the ones with $m-n$. In particular, $\{ t_i,t_j \} = E_1(Q_i/Q_j) t_i t_j$.
-    The Leibniz rule for~\eqref{eq:full_inv_L} yields~\eqref{eq:Poiss_bracket_inv_L_magic_limit} in components.
-\end{proof}
-
-\begin{remark}
-    The $r$-matrices are the classical limits of the $R$-matrices of section~\ref{sec:ellLOpAlg},
-    \begin{equation}
-        \begin{aligned}
-            R^{00}(z, w;q) &= 1 + (q-1) r(z, w) + O((q-1)^2), \\
-            \bar R^{00}(z;q) &= 1 + (q-1) \bar r(z) + O((q-1)^2), \\
-            \underline R^{00}(z;q) &= 1 + (q-1) \underline r(z) + O((q-1)^2)
-        \end{aligned}
-    \end{equation}
-    with $Q_i^0 = Q_i$, so that \eqref{eq:Poiss_bracket_inv_L_magic_limit} is the classical limit of \eqref{eq:ellTotalAlg}.
-\end{remark}
-
-\begin{corollary}
-    The coefficients of the series
-    \begin{equation}
-        H^+[n](z) \coloneq \Tr L^{\textup{tot}+}(z)^n
-    \end{equation}
-    Poisson-commute for all $n > 0$. In particular, they Poisson-commute with the elliptic spin Ruijsenaars--Schneider Hamiltonian
-    \begin{equation}\label{eq:ham_contour}
-        H \coloneq \oint \frac{dz}{2\pi\I z} \Tr \big( t^{-1} L^{\textup{tot}+}(pz) - L^{\textup{tot}+}(z) \big).
-    \end{equation}
-\end{corollary}
-
-\begin{proof}
-    We have $H^+[n](z) = \Tr L(z)^n$. Hence the first claim follows from $\{ L_1(z),L_2(w) \} = [r^Q_\pm(z/w),L_1(z) L_2(w)]$ by the Leibniz rule and the cyclicity of the trace. Furthermore, $H$ is $t^{-1}-1$ times the constant term of $H^+[1](z)$.
-\end{proof}
-
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\subsection{Finite dimensional realization of the invariant oscillators}
-\label{sec:finite_dim}
-
-The Poisson reduction still carries spectral-parameter-dependent spin variables $A(z)$ and $C(z)$, whose Laurent modes provide infinitely many a priori independent dynamical variables. In contrast, the spin Ruijsenaars--Schneider models introduced by Krichever and Zabrodin in~\cite{krichever_spin_1995} have a finite number of degrees of freedom ($2N\ell$ to be exact). To compare the two, we localize the spin variables $C^\alpha(z)$ at the inhomogeneities. By~\eqref{eq:expDelta}, $C_i^\alpha(z)$ is a multiple of $\delta(z/\Delta^\alpha)$ if and only if
+We now localize the spin variables at the inhomogeneities. By~\eqref{eq:expDelta}, $C_i^\alpha(z)$ is a multiple of $\delta(z/\Delta^\alpha)$ if and only if
 \begin{equation}\label{eq:locConstraint}
     C_{i,m}^\alpha - C_{i,n}^\alpha = 0, \qquad m,n \in \Z.
 \end{equation}
@@ -1468,9 +1379,9 @@ We show that these constraints are coisotropic and that their normalizer contain
 \begin{definition}\label{def:finiteAlgebra}
     Let $K \subseteq \widehat{\Nred'/J'}$ be the ideal of elements of degree $0$ in the closed ideal generated by the constraints~\eqref{eq:locConstraint}, and let $\Nred_K \coloneq \{ f \in \widehat{\Nred'/J'} \mid \{ K,f \} \subseteq K \}$ be its normalizer. Furthermore, let
     \begin{equation}\label{eq:finite_spins}
-        a_i^\alpha \coloneq t_i^{-1} A_i^\alpha(\Delta^\alpha), \qquad c_i^\alpha \coloneq t_i C_{i,0}^\alpha,
+        a_i^\alpha \coloneq t_i^{-1} A_i^\alpha(\Delta^\alpha), \qquad c_i^\alpha \coloneq t_i C_{i,0}^\alpha, \qquad t_i \coloneq A_i^0(\Delta^0),
     \end{equation}
-    where $a_i^0 = 1$ by the definition of $t_i$.
+    where $a_i^0 = 1$. The inverse of $t_i = A_{i,0}^0 ( 1 + \sum_{n \neq 0} A_{i,n}^0/A_{i,0}^0 )$ converges by the geometric series.
 \end{definition}
 
 \begin{theorem}\label{thm:localization}
@@ -1487,22 +1398,25 @@ We show that these constraints are coisotropic and that their normalizer contain
     We work in arbitrary degree and restrict to degree $0$ at the end. We claim that modulo the constraints~\eqref{eq:locConstraint}, we have for all $m,n \in \Z$
     \begin{equation}\label{eq:finite_br}
         \begin{aligned}
+            \{ A_i^\alpha(\Delta^\alpha),A_j^\beta(\Delta^\beta) \} &\equiv \Phi(\Delta^\alpha/\Delta^\beta,Q_i/Q_j) A_j^\alpha(\Delta^\alpha) A_i^\beta(\Delta^\beta), \\
             \{ A_i^\alpha(\Delta^\alpha),C_{j,n}^\beta \} &\equiv -\delta^{\alpha\beta} \sum_{\mu \in \Z_\ell} \Phi(\Delta^\alpha/\Delta^\mu,t^{-1} Q_i/Q_j) A_i^\mu(\Delta^\mu) C_{j,0}^\mu, \\
             \{ C_{i,m}^\alpha,C_{j,n}^\beta \} &\equiv -\Phi(\Delta^\alpha/\Delta^\beta,Q_j/Q_i) C_{j,0}^\alpha C_{i,0}^\beta,
         \end{aligned}
     \end{equation}
-    As for~\eqref{eq:AA_values}, we obtain these brackets from~\eqref{eq:AC_compl} and~\eqref{eq:CC_compl} by setting $C_{i,n}^\alpha \equiv C_{i,0}^\alpha$ and, in the first line, summing over the mode number of $A_{i,m}^\alpha$. The terms with $\operatorname{sgn}$ cancel against the ones with $m \pm n$ by~\eqref{eq:sgnSum}.
+    with $\Phi(1,x) = E_1(x)$. Indeed, we obtain these brackets from~\eqref{eq:AA_compl}--\eqref{eq:CC_compl} by summing over the mode numbers of the $A_{i,m}^\alpha$, setting $C_{i,n}^\alpha \equiv C_{i,0}^\alpha$ and using~\eqref{eq:PhiSum}. The terms with $\operatorname{sgn}$ cancel against the ones with $m \pm n$ by
+    \begin{equation}\label{eq:sgnSum}
+        \frac{1}{2} \sum_{k \in \Z} (\operatorname{sgn}(k-a)-\operatorname{sgn}(k-b)) = b-a, \qquad a,b \in \Z.
+    \end{equation}
 
-    The right-hand sides of~\eqref{eq:finite_br} do not depend on $m$ and $n$. Hence the brackets of the constraints~\eqref{eq:locConstraint} with each other and with $Q_i$, $\Delta^\alpha$, $A_i^\alpha(\Delta^\alpha)$ and $C_{i,n}^\alpha$ vanish modulo the constraints. By the Leibniz rule and continuity, this proves (i), where $\Nred_K/K$ is a Poisson algebra by the argument of proposition~\ref{prop:reductionPoisson}, and that the elements in (ii) lie in $\Nred_K$. Their Poisson brackets follow from~\eqref{eq:AA_values}, \eqref{eq:finite_br} and~\eqref{eq:Delta_hat} by the Leibniz rule.
+    The right-hand sides of~\eqref{eq:finite_br} do not depend on $m$ and $n$. Hence the brackets of the constraints~\eqref{eq:locConstraint} with each other and with $Q_i$, $\Delta^\alpha$, $A_i^\alpha(\Delta^\alpha)$ and $C_{i,n}^\alpha$ vanish modulo the constraints. By the Leibniz rule and continuity, this proves (i), where $\Nred_K/K$ is a Poisson algebra by the argument of proposition~\ref{prop:reductionPoisson}, and that the elements in (ii) lie in $\Nred_K$. Their Poisson brackets follow from~\eqref{eq:finite_br} and~\eqref{eq:Delta_hat} by the Leibniz rule.
 \end{proof}
 
 \begin{remark}
     \begin{enumerate}[label=(\roman*)]
         \item The brackets in proposition~\ref{prop:ellSpinPoisson} are meromorphic in the $\Delta^\alpha$, and the ones in $\Nred_K/K$ are their expansions for $|\Delta^0| > |\Delta^1| > \dots > |\Delta^{\ell-1}| > |p \Delta^0|$.
-        \item By~\eqref{eq:Loperator_general_sol}, the modes of $L^{\textup{tot}+}(z)$ lie in $\Nred_K$ and coincide modulo $K$ with the ones of the total $L$-operator of section~\ref{sec:ellipticCB},
+        \item By~\eqref{eq:Loperator_general_sol}, the modes of $t_i^{-1} L_{ij}(z) t_j$ lie in $\Nred_K$ and coincide modulo $K$ with the ones of the total $L$-operator of section~\ref{sec:ellipticCB},
         \begin{equation}\label{eq:Loperator_specific_sol}
-            L_{ij}^{\textup{tot}+}(z) \equiv \sum_{\alpha \in \Z_\ell} \Phi(z/\Delta^\alpha, t^{-1} Q_i/Q_j) a_i^\alpha c_j^\alpha.
+            t_i^{-1} L_{ij}(z) t_j \equiv \sum_{\alpha \in \Z_\ell} \Phi(z/\Delta^\alpha, t^{-1} Q_i/Q_j) a_i^\alpha c_j^\alpha.
         \end{equation}
-        In particular, the latter satisfies~\eqref{eq:Poiss_bracket_inv_L_magic_limit}, and~\eqref{eq:ham_contour} coincides with the Hamiltonian~\eqref{eq:ellHam}.
     \end{enumerate}
 \end{remark}
