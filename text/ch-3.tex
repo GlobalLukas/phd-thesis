@@ -1300,10 +1300,13 @@ In this section, we derive the Poisson brackets of the invariants. We then compl
     together with
     \begin{equation}
     \label{eq:Delta_hat}
-        \begin{gathered}
-            \{ Q_i,A(w) \} = 0, \qquad \{ Q_i,C(w) \} = Q_i C(w) e_{ii}, \qquad \{ \Delta^\alpha,L(z) \} = 0, \\
-            \{ \Delta^\alpha, A^\beta(z) \} = \delta^{\alpha\beta} \Delta^\alpha A^\beta(z), \qquad \{ \Delta^\alpha, C^\beta(z) \} = -\delta^{\alpha\beta} \Delta^\alpha C^\beta(z),
-        \end{gathered}
+        \begin{aligned}
+            \{ Q_i,A(w) \} &= 0, \\
+            \{ Q_i,C(w) \} &= Q_i C(w) e_{ii}, \\
+            \{ \Delta^\alpha,L(z) \} &= 0, \\
+            \{ \Delta^\alpha, A^\beta(z) \} &= \delta^{\alpha\beta} \Delta^\alpha A^\beta(z), \\
+            \{ \Delta^\alpha, C^\beta(z) \} &= -\delta^{\alpha\beta} \Delta^\alpha C^\beta(z),
+        \end{aligned}
     \end{equation}
     and the brackets of $L(z)$ and $Q_i$ in proposition~\ref{prop:TT_bracket}.
 \end{prop}
@@ -1323,11 +1326,11 @@ In this section, we derive the Poisson brackets of the invariants. We then compl
 
 \subsubsection{Completion around the inhomogeneities}\label{sec:completion}
 
-In order to evaluate $A^\alpha(z)$ at $z = \Delta^\alpha$ and to replace $C^\alpha(z)$ by a multiple of $\delta(z/\Delta^\alpha)$ in section~\ref{sec:finite_dim}, we expand
+In order to obtain the finite-dimensional Poisson algebra of the elliptic spin Ruijsenaars--Schneider model, we will need to evaluate $A^\alpha(z)$ at $z = \Delta^\alpha$ and replace $C^\alpha(z)$ by a multiple of $\delta(z/\Delta^\alpha)$ in section~\ref{sec:finite_dim}. To this end, we expand
 \begin{equation}\label{eq:expDelta}
     A_i^\alpha(\Delta^\alpha z) = \sum_{n \in \Z} A_{i,n}^\alpha z^n, \qquad C_i^\alpha(\Delta^\alpha z) = \sum_{n \in \Z} C_{i,n}^\alpha z^n
 \end{equation}
-and complete such that the first series converges at $z = 1$. The choice of $\rho_\pm(z)$ corresponds to an ordering of the spin indices, which we implement by treating the ratios
+and complete the algebra such that the first series converges at $z = 1$. To this end, we treat the ratios
 \begin{equation}
     q_\alpha \coloneq \Delta^\alpha/\Delta^{\alpha-1} \quad (\alpha = 1,\dots,\ell-1), \qquad q_0 \coloneq p \Delta^0/\Delta^{\ell-1}, \qquad q_0 q_1 \cdots q_{\ell-1} = p
 \end{equation}
@@ -1341,11 +1344,15 @@ as formal variables.
     It is $\Z^N$-graded, where $A_{i,n}^\alpha$ and $C_{i,n}^\alpha$ have degree $e_i$ and $-e_i$ as before.
 \end{definition}
 
-In other words, we have $A_{i,n}^\alpha \to 0$ for $n \to \pm\infty$, while there is no condition on $C_{i,n}^\alpha$. We say that a series in $z$ (and $w$) \emph{converges} if its coefficients tend to zero after replacing $z$ (and $w$) by $\Delta^\alpha z$ (and $\Delta^\beta w$), where $\alpha$ (and $\beta$) is the spin index of the loop with argument $z$ (and $w$). Let
-\begin{equation}
-    C_i^\alpha(g) \coloneq \oint \frac{dz}{2\pi\I z} \, C_i^\alpha(z) g(z)
-\end{equation}
-for convergent $g(z)$. We now define the Poisson bracket. We expand $\Phi(z/w,x)$ in $w/z$ if $\alpha < \beta$ and in $z/w$ if $\alpha > \beta$. For $\alpha = \beta$, we use the same expansion for $\Phi(z/w,x)$ and $\frac{1}{2} \frac{z+w}{z-w}$. For $z$, $w$, $g(z)$ and $h(z)$ independent of the $\Delta^\alpha$, let
+\begin{remark}
+    This definition ensures that we have $A_{i,n}^\alpha \to 0$ for $n \to \pm\infty$, while there is no condition on $C_{i,n}^\alpha$. We say that a series in $z$ \emph{converges} if its coefficients tend to zero after replacing $z$ by $\Delta^\alpha z$, where $\alpha$ is the spin index of the loop with argument $z$. Since there is no condition on $C_i^\alpha(z)$, it behaves like a distribution. We therefore let
+    \begin{equation}
+        C_i^\alpha(g) \coloneq \oint \frac{dz}{2\pi\I z} \, C_i^\alpha(z) g(z)
+    \end{equation}
+    for convergent ``test functions'' $g(z)$.
+\end{remark}
+
+We now define the Poisson bracket. We expand $\Phi(z/w,x)$ in $w/z$ if $\alpha < \beta$ and in $z/w$ if $\alpha > \beta$. For $\alpha = \beta$, we use the same expansion for $\Phi(z/w,x)$ and $\frac{1}{2} \frac{z+w}{z-w}$. For $z$, $w$, $g(z)$ and $h(z)$ independent of the $\Delta^\alpha$, let
 \begin{align}
     \{ A_i^\alpha(z),A_j^\beta(w) \} ={}& \Phi(z/w,Q_i/Q_j) A_j^\alpha(z) A_i^\beta(w) - \delta^{\alpha\beta} \frac{1}{2} \frac{z+w}{z-w} A_i^\alpha(z) A_j^\alpha(w), \label{eq:AA_compl} \\[4pt]
     \{ A_i^\alpha(z),C_j^\beta(g) \} ={}& \delta^{\alpha\beta} \oint \frac{dw}{2\pi\I w} \, C_j^\alpha(w) \bigg( \frac{1}{2} \frac{z+w}{z-w} A_i^\alpha(z) g(w) \nonumber \\
@@ -1354,11 +1361,11 @@ for convergent $g(z)$. We now define the Poisson bracket. We expand $\Phi(z/w,x)
     \{ C_i^\alpha(g),C_j^\beta(h) \} ={}& \oint \frac{dz}{2\pi\I z} \oint \frac{dw}{2\pi\I w} \, C_j^\alpha(z) C_i^\beta(w) \bigg( {-\Phi(z/w,Q_j/Q_i)} g(z) h(w) \nonumber \\
     &\hspace{8em} + \delta^{\alpha\beta} \frac{1}{2} \frac{z+w}{z-w} g(w) h(z) \bigg), \label{eq:CC_compl}
 \end{align}
-together with the brackets of $Q_i$ and $\Delta^\alpha$ as in~\eqref{eq:Delta_hat}. The brackets of $A_{i,n}^\alpha$ and $C_{i,n}^\alpha$ follow by the Leibniz rule, where the powers of $\Delta^\alpha$ in~\eqref{eq:expDelta} have to be taken into account.
+together with the brackets of $Q_i$ and $\Delta^\alpha$ as in~\eqref{eq:Delta_hat}.
 
 \begin{theorem}\label{thm:completion}
     \begin{enumerate}[label=(\roman*)]
-        \item The polynomials of degree $0$ in the modes of $A(z)$ and $C(z)$ with coefficients in the $\C$-algebra generated by $(\Delta^\alpha)^{\pm1}$, $Q_i^{\pm1}$, $(Q_i-Q_j)^{-1}$ for $i \neq j$ and $(t^{-1} Q_i/Q_j-1)^{-1}$ form a subalgebra of both $(\hat{\mathfrak{N}}')^0$ and $\mathfrak{N}'/J'$, where we adjoin $(t^{-1} Q_i/Q_j-1)^{-1}$ to the latter as in proposition~\ref{prop:solMomentMap}.
+        \item The polynomials of degree $0$ in the modes of $A(z)$ and $C(z)$ with coefficients in the algebra generated by $(\Delta^\alpha)^{\pm1}$, $Q_i^{\pm1}$, $(Q_i-Q_j)^{-1}$ for $i \neq j$ and $(t^{-1} Q_i/Q_j-1)^{-1}$ form a subalgebra of both $(\hat{\mathfrak{N}}')^0$ and $\mathfrak{N}'/J'$, where we adjoin $(t^{-1} Q_i/Q_j-1)^{-1}$ to the latter as in proposition~\ref{prop:solMomentMap}.
         \item The formulas~\eqref{eq:AA_compl}--\eqref{eq:CC_compl} and~\eqref{eq:Delta_hat} define a Poisson bracket on $(\hat{\mathfrak{N}}')^0$. For the polynomials in (i), it agrees with the Poisson bracket on $\mathfrak{N}'/J'$.
     \end{enumerate}
 \end{theorem}
@@ -1389,7 +1396,7 @@ The brackets of the polynomials in (i) are in general infinite sums of products 
     \emph{Jacobi identity.} We may multiply the numerator and the denominator of an element of $(\hat{\mathfrak{N}}')^0$ by powers of $C_{i,0}^0$, which we invert if necessary, such that both have degree $0$ and do not contain inverses of $t_i$. By continuity, it thus suffices to consider polynomials of degree $0$ in the modes. For these, the left-hand side of the Jacobi identity is an infinite sum of products of modes of $A(z)$ and $C(z)$, whose coefficients are finite sums and agree in $\mathfrak{N}'/J'$ and $\hat{\mathfrak{N}}'$. Since it vanishes in $\mathfrak{N}'/J'$, all its coefficients vanish.
 \end{proof}
 
-\subsubsection{Poisson brackets of $L^{\textup{tot}+}(z)$}
+\subsubsection{Poisson brackets of $L^{\mathrm{tot}+}(z)$}
 
 By~\eqref{eq:Lmodes}, the modes of $L(z)$ are contained in $\hat{\mathfrak{N}}'$. We define the \emph{total $L$-operator} by
 \begin{equation}\label{eq:full_inv_L}
@@ -1411,7 +1418,7 @@ whose modes are elements of $(\hat{\mathfrak{N}}')^0$.
             r(z, w) \coloneq{}& {-E_1(z/w)} + \sum_{i,j=1}^N E_1(Q_i/Q_j) e_{ii} \otimes e_{jj} + \sum_{i,j=1}^N \Phi(z/w, Q_i/Q_j) e_{ij} \otimes e_{ji} \\
             &- \sum_{i,j=1}^N \Phi(z, Q_i/Q_j) e_{ij} \otimes e_{jj} + \sum_{i,j=1}^N \Phi(w, Q_i/Q_j) e_{jj} \otimes e_{ij}, \\
             \bar r(z) \coloneq{}& \sum_{i,j=1}^N E_1(Q_i/Q_j) e_{ii} \otimes e_{jj} - \sum_{i,j=1}^N \Phi(z, Q_i/Q_j) e_{ij} \otimes e_{jj}, \\
-            \underline r(z) \coloneq{}& \sum_{i \neq j} \big( (E_1(Q_j/Q_i)-E_1(z)) e_{ii} \otimes e_{jj} + \Phi(z, Q_i/Q_j) e_{ij} \otimes e_{ji} \big).
+            \underline r(z) \coloneq{}& \sum_{i \neq j} ( (E_1(Q_j/Q_i)-E_1(z)) e_{ii} \otimes e_{jj} + \Phi(z, Q_i/Q_j) e_{ij} \otimes e_{ji} ).
         \end{aligned}
     \end{equation}
     Here, functions of $z$ and $w$ are understood as Kronecker series in $z/\Delta^0$ and $w/\Delta^0$, and the functions $\Phi(z/w,-)$ and $\Phi(w/z,-)$ are expanded in the same domain, i.e.\ either both in $z/w$ or both in $w/z$.
@@ -1459,7 +1466,9 @@ whose modes are elements of $(\hat{\mathfrak{N}}')^0$.
     \end{equation}
 \end{corollary}
 
-This follows from~\eqref{eq:Poiss_bracket_inv_L_magic_limit} by the Leibniz rule and the cyclicity of the trace, since $r(z,w) - \underline r(z/w) + \bar r_{21}(w) - \bar r(z) = 0$ and $H$ is $t^{-1}-1$ times the constant term of $H^+[1](z)$.
+\begin{proof}
+    This follows from~\eqref{eq:Poiss_bracket_inv_L_magic_limit} by the Leibniz rule and the cyclicity of the trace, since $r(z,w) - \underline r(z/w) + \bar r_{21}(w) - \bar r(z) = 0$ and $H$ is $t^{-1}-1$ times the constant term of $H^+[1](z)$.
+\end{proof}
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
