@@ -887,7 +887,7 @@ whose two boundary circles $|z| = 1$ and $|z| = |p|$ are identified by $z \mapst
 \begin{equation}
     \mathscr V \cong \bigoplus_{i=1}^{N} \mathcal L_{Q_i^{-1}}.
 \end{equation}
-which corresponds to the parametrization $A(z) = T(z) Q T^{-1}(pz)$ with constant diagonal $Q = \operatorname{diag}(Q_1,\dots,Q_N)$. The diagonalized clutching data $Q_i$ then become the particle coordinates and the map $B(z)$ becomes the Lax matrix $L^{\textup{tot}+}(z)$. Indeed, the momentum map equation in our Poisson reduction shows that the entries $L_{ij}^{\textup{tot}+}(z)$ are sections of $\mathcal L_{t Q_j/Q_i}$ and that the spin variables parametrize its rank-one residues. Taking the quotient by changes of trivialization then yields the Poisson reduction studied in this section.
+which corresponds to the parametrization $A(z) = T(z) Q T^{-1}(pz)$ with constant diagonal $Q = \operatorname{diag}(Q_1,\dots,Q_N)$. The diagonalized clutching data $Q_i$ then become the particle coordinates and the map $B(z)$ becomes the Lax matrix $L^{\textup{Lax}}(z)$. Indeed, the momentum map equation in our Poisson reduction shows that the entries $L_{ij}^{\textup{Lax}}(z)$ are sections of $\mathcal L_{t Q_j/Q_i}$ and that the spin variables parametrize its rank-one residues. Taking the quotient by changes of trivialization then yields the Poisson reduction studied in this section.
 
 \subsection{Introducing the Heisenberg double and oscillator algebras}\label{sec:AffineHD_osc}
 
@@ -1415,7 +1415,7 @@ We show that these constraints are coisotropic in degree $0$ and that their norm
 \end{proof}
 
 \begin{remark}
-    Using the form~\eqref{eq:Loperator_general_sol} of $L(z)$, we can see that the modes of $t_i^{-1} L_{ij}(z) t_j$ lie in $\Nred_K$ and coincide modulo $K$ with the ones of the total $L$-operator of section~\ref{sec:ellipticCB},
+    Using the form~\eqref{eq:Loperator_general_sol} of $L(z)$, we can see that the modes of $t_i^{-1} L_{ij}(z) t_j$ lie in $\Nred_K$ and coincide modulo $K$ with the ones of the Lax matrix of section~\ref{sec:ellipticCB},
     \begin{equation}
     \label{eq:Loperator_specific_sol}
         t_i^{-1} L_{ij}(z) t_j \equiv \sum_{\alpha \in \Z_\ell} \Phi(z/\Delta^\alpha, t^{-1} Q_i/Q_j) a_i^\alpha c_j^\alpha.
