@@ -1341,22 +1341,34 @@ We say that a series in $z$ \emph{converges} if its coefficients tend to zero af
 \end{equation}
 for convergent ``test functions'' $g(z)$.
 
-We now define the Poisson bracket. We expand $\Phi(z/w,x)$ in $w/z$ if $\alpha < \beta$ and in $z/w$ if $\alpha > \beta$. For $\alpha = \beta$, we use the same expansion for $\Phi(z/w,x)$ and $\frac{1}{2} \frac{z+w}{z-w}$. For $z$, $w$, $g(z)$ and $h(z)$ independent of the $\Delta^\alpha$, let
+\begin{lemma}\label{lemma:components}
+    We expand $\Phi(z/w,x)$ in $w/z$ if $\alpha < \beta$ and in $z/w$ if $\alpha > \beta$. For $\alpha = \beta$, we use the same expansion for $\Phi(z/w,x)$ and $\frac{1}{2} \frac{z+w}{z-w}$. For Laurent polynomials $g(z)$ and $h(z)$ which do not depend on the $\Delta^\alpha$, the first three brackets in~\eqref{eq:reducedBrackets} read in components
 \begin{align}
     \{ A_i^\alpha(z),A_j^\beta(w) \} ={}& \Phi(z/w,Q_i/Q_j) A_j^\alpha(z) A_i^\beta(w) - \delta^{\alpha\beta} \frac{1}{2} \frac{z+w}{z-w} A_i^\alpha(z) A_j^\alpha(w), \label{eq:AA_compl} \\[4pt]
     \{ A_i^\alpha(z),C_j^\beta(g) \} ={}& \delta^{\alpha\beta} \oint \frac{dw}{2\pi\I w} \, C_j^\alpha(w) \bigg( \frac{1}{2} \frac{z+w}{z-w} A_i^\alpha(z) g(w) \nonumber \\
     &\hspace{8em} - \Phi(z/w,t^{-1} Q_i/Q_j) A_i^\alpha(w) g(z) \bigg) \nonumber \\
     &- \delta^{\alpha\beta} g(z) \sum_{\mu \neq \alpha} \oint \frac{dw}{2\pi\I w} \, \Phi(z/w,t^{-1} Q_i/Q_j) A_i^\mu(w) C_j^\mu(w), \label{eq:AC_compl} \\[4pt]
     \{ C_i^\alpha(g),C_j^\beta(h) \} ={}& \oint \frac{dz}{2\pi\I z} \oint \frac{dw}{2\pi\I w} \, C_j^\alpha(z) C_i^\beta(w) \bigg( {-\Phi(z/w,Q_j/Q_i)} g(z) h(w) \nonumber \\
-    &\hspace{8em} + \delta^{\alpha\beta} \frac{1}{2} \frac{z+w}{z-w} g(w) h(z) \bigg), \label{eq:CC_compl}
+    &\hspace{8em} + \delta^{\alpha\beta} \frac{1}{2} \frac{z+w}{z-w} g(w) h(z) \bigg). \label{eq:CC_compl}
 \end{align}
-together with the brackets of $Q_i$ and $\Delta^\alpha$ as in~\eqref{eq:Delta_hat}. By the Leibniz rule, this defines the brackets of convergent sums of arbitrary degree. As before, the Jacobi identity only holds in degree $0$. As elements of degree $0$ contain as many factors $A_{i,n}^\alpha$ as $C_{i,n}^\alpha$, their brackets do not change if we replace $\delta^{\alpha\beta}-\delta^{\alpha0}$ by $\delta^{\alpha\beta}$ in~\eqref{eq:Delta_hat} and treat the $\Delta^\alpha$ as independent. We do this in all computations in arbitrary degree.
+\end{lemma}
+
+\begin{proof}
+    For $\alpha \neq \beta$, the terms of $\rho_\pm(z/w)$ containing $\delta(z/w)$ select the expansion of $\Phi(z/w,x)$ in $w/z$ for $\alpha < \beta$ and in $z/w$ for $\alpha > \beta$. For $\alpha = \beta$, the coefficients of $e_{\alpha\alpha} \otimes e_{\alpha\alpha}$ in $\rho_\pm(z/w)$ are the expansions of $\frac{1}{2} \frac{z+w}{z-w}$. This yields~\eqref{eq:AA_compl} and~\eqref{eq:CC_compl}. The bracket of $A_i^\alpha(z)$ with $C_j^\beta(w)$ is $\delta^{\alpha\beta}$ times
+    \begin{equation}
+        -\bigg( \frac{1}{2} + \sum_{n \geq 1} \Big( \frac{z}{w} \Big)^n \bigg) A_i^\alpha(z) C_j^\alpha(w) - \delta(z/w) \bigg( L_{ij}(z) + \sum_{\mu > \alpha} A_i^\mu(z) C_j^\mu(z) \bigg).
+    \end{equation}
+    By~\eqref{eq:Loperator_general_sol}, the last factor is
+    \begin{equation}
+        \sum_{\mu \in \Z_\ell} \oint \frac{dy}{2\pi\I y} \, \Phi(z/y,t^{-1} Q_i/Q_j) A_i^\mu(y) C_j^\mu(y),
+    \end{equation}
+    where $\Phi(z/y,x)$ is expanded in $z/y$ for $\mu \leq \alpha$ and in $y/z$ for $\mu > \alpha$, which yields~\eqref{eq:AC_compl}.
+\end{proof}
+
+By the Leibniz rule and continuity, these brackets and~\eqref{eq:Delta_hat} extend to convergent sums of arbitrary degree, as we show in the proof of the following theorem. As before, the Jacobi identity only holds in degree $0$. As elements of degree $0$ contain as many factors $A_{i,n}^\alpha$ as $C_{i,n}^\alpha$, their brackets do not change if we replace $\delta^{\alpha\beta}-\delta^{\alpha0}$ by $\delta^{\alpha\beta}$ in~\eqref{eq:Delta_hat} and treat the $\Delta^\alpha$ as independent. We do this in all computations in arbitrary degree.
 
 \begin{theorem}\label{thm:completion}
-    \begin{enumerate}[label=(\roman*)]
-        \item The formulas~\eqref{eq:AA_compl}--\eqref{eq:CC_compl} and~\eqref{eq:Delta_hat} define a Poisson bracket on $\widehat{\Nred'/J'}$.
-        \item The elements of $\Nred'/J'$ which are given by a convergent sum form a Poisson subalgebra of both $\Nred'/J'$ and $\widehat{\Nred'/J'}$. After adjoining the $(A_{i,0}^0)^{-1}$, it is dense in $\widehat{\Nred'/J'}$.
-    \end{enumerate}
+    The elements of $\Nred'/J'$ which are given by a convergent sum form a Poisson subalgebra. After adjoining the $(A_{i,0}^0)^{-1}$, its Poisson bracket extends uniquely to a Poisson bracket on $\widehat{\Nred'/J'}$ which is continuous in each argument.
 \end{theorem}
 
 \begin{proof}
@@ -1368,19 +1380,7 @@ together with the brackets of $Q_i$ and $\Delta^\alpha$ as in~\eqref{eq:Delta_ha
 
     \smallskip
 
-    \noindent\emph{Step 2: the formulas agree with~\eqref{eq:reducedBrackets}.} For $\alpha \neq \beta$, the terms of $\rho_\pm(z/w)$ containing $\delta(z/w)$ select the expansion of $\Phi(z/w,x)$ in $w/z$ for $\alpha < \beta$ and in $z/w$ for $\alpha > \beta$. For $\alpha = \beta$, the coefficients of $e_{\alpha\alpha} \otimes e_{\alpha\alpha}$ in $\rho_\pm(z/w)$ are the expansions of $\frac{1}{2} \frac{z+w}{z-w}$. This yields~\eqref{eq:AA_compl} and~\eqref{eq:CC_compl}. The bracket of $A_i^\alpha(z)$ with $C_j^\beta(w)$ is $\delta^{\alpha\beta}$ times
-    \begin{equation}
-        -\bigg( \frac{1}{2} + \sum_{n \geq 1} \Big( \frac{z}{w} \Big)^n \bigg) A_i^\alpha(z) C_j^\alpha(w) - \delta(z/w) \bigg( L_{ij}(z) + \sum_{\mu > \alpha} A_i^\mu(z) C_j^\mu(z) \bigg).
-    \end{equation}
-    By~\eqref{eq:Loperator_general_sol}, the last factor is
-    \begin{equation}
-        \sum_{\mu \in \Z_\ell} \oint \frac{dy}{2\pi\I y} \, \Phi(z/y,t^{-1} Q_i/Q_j) A_i^\mu(y) C_j^\mu(y),
-    \end{equation}
-    where $\Phi(z/y,x)$ is expanded in $z/y$ for $\mu \leq \alpha$ and in $y/z$ for $\mu > \alpha$, which yields~\eqref{eq:AC_compl}.
-
-    \smallskip
-
-    \noindent\emph{Step 3: convergence.} We claim that the brackets of the modes converge, that the terms of $\{ A_{i,m}^\alpha,A_{j,n}^\beta \}$ have order at least $\max(|m|,|n|)$, and that the ones of $\{ A_{i,m}^\alpha,C_{j,n}^\beta \}$ have order at least $\max(0,|m|-|n|)$. For $\alpha < \beta$, the coefficient of $(z/w)^k$ in $\Phi(\Delta^\alpha z/(\Delta^\beta w),x)$ is a multiple of $(\Delta^\beta/\Delta^\alpha)^{|k|}$ for $k < 0$ and of $(p \Delta^\alpha/\Delta^\beta)^k$ for $k > 0$, so it has order at least $|k|$. The same holds for $\alpha > \beta$ and, by lemma~\ref{lemma:PhiSplit}, for the coefficients of $\Phi(z/w,x) - \frac{1}{2} \frac{z+w}{z-w}$. As the modes multiplied by this coefficient are shifted by $k$, the claim holds for these terms. The remaining terms contain the product of $\frac{1}{2} \frac{z+w}{z-w}$ with
+    \noindent\emph{Step 2: convergence.} We claim that the brackets of the modes converge, that the terms of $\{ A_{i,m}^\alpha,A_{j,n}^\beta \}$ have order at least $\max(|m|,|n|)$, and that the ones of $\{ A_{i,m}^\alpha,C_{j,n}^\beta \}$ have order at least $\max(0,|m|-|n|)$. For $\alpha < \beta$, the coefficient of $(z/w)^k$ in $\Phi(\Delta^\alpha z/(\Delta^\beta w),x)$ is a multiple of $(\Delta^\beta/\Delta^\alpha)^{|k|}$ for $k < 0$ and of $(p \Delta^\alpha/\Delta^\beta)^k$ for $k > 0$, so it has order at least $|k|$. The same holds for $\alpha > \beta$ and, by lemma~\ref{lemma:PhiSplit}, for the coefficients of $\Phi(z/w,x) - \frac{1}{2} \frac{z+w}{z-w}$. As the modes multiplied by this coefficient are shifted by $k$, the claim holds for these terms. The remaining terms contain the product of $\frac{1}{2} \frac{z+w}{z-w}$ with
     \begin{equation}
         A_j^\alpha(z) A_i^\alpha(w) - A_i^\alpha(z) A_j^\alpha(w), \quad A_i^\alpha(z) g(w) - A_i^\alpha(w) g(z), \quad g(z) h(w) - g(w) h(z).
     \end{equation}
@@ -1390,7 +1390,7 @@ together with the brackets of $Q_i$ and $\Delta^\alpha$ as in~\eqref{eq:Delta_ha
 
     \smallskip
 
-    \noindent\emph{Step 4: conclusion.} By the previous steps, the elements in (ii) are closed under both brackets, which agree. By proposition~\ref{prop:invariantsInN}, they contain all finite sums without $(A_{i,0}^0)^{-1}$. The finite sums with $(A_{i,0}^0)^{-1}$ lie in the localization of $\Nred'/J'$ at the elements $A_{i,0}^0 C_{i,0}^0$, which is again a Poisson algebra. Hence antisymmetry and the Jacobi identity hold for all finite sums, and by continuity on $\widehat{\Nred'/J'}$.
+    \noindent\emph{Step 3: conclusion.} By step 2, the elements of $\Nred'/J'$ which are given by a convergent sum are closed under the Poisson bracket. By proposition~\ref{prop:invariantsInN}, they contain all finite sums without $(A_{i,0}^0)^{-1}$. The finite sums with $(A_{i,0}^0)^{-1}$ lie in the localization of $\Nred'/J'$ at the elements $A_{i,0}^0 C_{i,0}^0$, which is again a Poisson algebra. As the finite sums are dense in $\widehat{\Nred'/J'}$, the bracket is uniquely determined, and antisymmetry and the Jacobi identity hold by continuity.
 \end{proof}
 
 \subsubsection{Poisson brackets of $L^{\mathrm{tot}+}(z)$}
