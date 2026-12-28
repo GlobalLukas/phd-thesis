@@ -869,7 +869,7 @@ This section covers the content of the paper \cite{arutyunov_elliptic_2026-1}\fo
 \begin{equation}
     (\mathcal{H}(\mathrm{GL}_N[z^{\pm 1}]) \otimesflat \mathcal{S}_{N,\ell}) \hred \mathrm{GL}_N[z^{\pm 1}],
 \end{equation}
-where $\mathcal{S}_{N,\ell}$ is a suitable Poisson algebra of oscillators and $\otimesflat$ is a completed tensor product, reproduces the Poisson algebra coming from the elliptic Coulomb branch of the necklace quiver described in section~\ref{sec:ellipticCB}, based on the chronologically earlier paper \cite{arutyunov_elliptic_2026}. To be more concrete, let $\pre{ell}{\mathcal{A}}_{N,\ell}$ denote the Poisson algebra of observables of the elliptic spin Ruijsenaars--Schneider model as presented in section~\ref{sec:ellipticCB}. We show that $\pre{ell}{\mathcal{A}}_{N,\ell}$ is a Poisson subalgebra of a coisotropic reduction of a completion of the Poisson reduction above. The coisotropic reduction localizes the oscillators at the inhomogeneities. The precise statement is theorem~\ref{thm:localization}.
+where $\mathcal{S}_{N,\ell}$ is a suitable Poisson algebra of oscillators and $\otimesflat$ is a completed tensor product, reproduces the Poisson algebra coming from the elliptic Coulomb branch of the necklace quiver described in section~\ref{sec:ellipticCB}, based on the chronologically earlier paper \cite{arutyunov_elliptic_2026}. To be more concrete, let $\pre{ell}{\mathcal{A}}_{N,\ell}$ denote the Poisson algebra of observables of the elliptic spin Ruijsenaars--Schneider model as presented in section~\ref{sec:ellipticCB}. We show that the generators of $\pre{ell}{\mathcal{A}}_{N,\ell}$ and their Poisson brackets arise from a coisotropic reduction of a completion of the Poisson reduction above. The coisotropic reduction localizes the oscillators at the inhomogeneities. The precise statement is theorem~\ref{thm:localization}.
 
 The agreement of the Poisson brackets between the Poisson reduction discussed here and that of the elliptic Coulomb branch discussed in section~\ref{sec:ellipticCB} admits a gauge-theoretic interpretation in terms of the brane construction laid out in section~\ref{sec:branes}. Specifically, the agreement relates two moduli spaces associated with two theories: The (elliptic) Coulomb branch of the 5d $\mathcal N=1$ necklace quiver gauge theory on $\R^3 \times T^2$, with $\ell$ nodes of rank $N$, and the degree-zero $\mathcal{L}_t$-twisted subspace of the phase space of four-dimensional Chern--Simons theory on $\R \times S^1 \times E_p$ with complexified gauge group $\mathrm{PGL}_N$ and $\ell$ line defects extended along $\mathbb R$ and sitting at the points $\Delta^0,\dots,\Delta^{\ell-1} \in E_p$. Here $E_p = \C^\times/p^\Z$ is the elliptic curve with elliptic nome $p$.
 
@@ -1360,7 +1360,7 @@ The first three brackets in~\eqref{eq:reducedBrackets} then become
 Indeed, for $\alpha \neq \beta$, the terms of $\rho_\pm(z/w)$ containing $\delta(z/w)$ select the expansion of $\Phi$ in~\eqref{eq:PhiModes}. For the bracket of $A$ with $C$, they have the same effect on the summands of~\eqref{eq:Loperator_general_sol}. For $\alpha = \beta$, the terms with $\operatorname{sgn}$ combine the expansions of $\frac{1}{2} \frac{z+w}{z-w}$ in $\rho_\pm(z/w)$ and in~\eqref{eq:PhiModes}. The terms with $m \pm n$ arise from the dependence of the modes on $\Delta^\alpha$ in~\eqref{eq:expDelta}.
 
 \begin{theorem}\label{thm:completion}
-    The elements of $\Nred'/J'$ which are given by a convergent sum form a Poisson subalgebra. After adjoining the $(A_{i,0}^0)^{-1}$, its Poisson bracket extends uniquely to a Poisson bracket on $\widehat{\Nred'/J'}$ which is continuous in each argument.
+    The elements of $\Nred'/J'$ which are given by a convergent sum form a Poisson subalgebra. After adjoining the $(A_{i,0}^0)^{-1}$, its Poisson bracket induces a unique Poisson bracket on $\widehat{\Nred'/J'}$ which is continuous in each argument.
 \end{theorem}
 
 \begin{proof}
@@ -1473,9 +1473,9 @@ We show that these constraints are coisotropic and that their normalizer contain
 \begin{theorem}\label{thm:localization}
     \begin{enumerate}[label=(\roman*)]
         \item We have $\{ K,K \} \subseteq K$. Hence the coisotropic reduction $\Nred_K/K$ is a Poisson algebra.
-        \item The elements $Q_i$, $\Delta^\alpha$, $a_i^\alpha$ and $c_i^\alpha$ lie in $\Nred_K$, and their Poisson brackets in $\Nred_K/K$ are those in proposition~\ref{prop:ellSpinPoisson}. Hence we have an injective map of Poisson algebras
+        \item The elements $Q_i$, $\Delta^\alpha$, $a_i^\alpha$ and $c_i^\alpha$ lie in $\Nred_K$, and their Poisson brackets in $\Nred_K/K$ are those in proposition~\ref{prop:ellSpinPoisson}. Hence we have a map of Poisson algebras
         \begin{equation}\label{eq:pi_localization}
-            \pre{ell}{\mathcal{A}}_{N,\ell} \lhook\joinrel\longrightarrow \Nred_K/K.
+            \pre{ell}{\mathcal{A}}_{N,\ell} \longrightarrow \Nred_K/K.
         \end{equation}
     \end{enumerate}
 \end{theorem}
@@ -1492,12 +1492,6 @@ We show that these constraints are coisotropic and that their normalizer contain
     with $\Phi(1,x) = E_1(x)$. Indeed, we obtain these brackets from~\eqref{eq:AA_compl}--\eqref{eq:CC_compl} by summing over the mode numbers of the $A_{i,m}^\alpha$ and setting $C_{i,n}^\alpha \equiv C_{i,0}^\alpha$. By~\eqref{eq:sgnSum}, the terms with $\operatorname{sgn}$ cancel against the ones with $m \pm n$, and the remaining ones are given by~\eqref{eq:PhiSum}.
 
     The right-hand sides of~\eqref{eq:finite_br} do not depend on $m$ and $n$. Hence the brackets of the constraints~\eqref{eq:locConstraint} with each other and with $Q_i$, $\Delta^\alpha$, $A_i^\alpha(\Delta^\alpha)$ and $C_{i,n}^\alpha$ vanish modulo the constraints. By the Leibniz rule and continuity, this proves (i), where $\Nred_K/K$ is a Poisson algebra by the argument of proposition~\ref{prop:reductionPoisson}, and that the elements in (ii) lie in $\Nred_K$. Their Poisson brackets follow from~\eqref{eq:finite_br} and~\eqref{eq:Delta_hat} by the Leibniz rule.
-
-    It remains to show that~\eqref{eq:pi_localization} is injective. Since $Q_i$, $\Delta^\alpha$ for $\alpha \neq 0$, $A_i^\alpha(\Delta^\alpha)$ and $C_{i,0}^\alpha$ are independent as formal sums modulo the constraints, it suffices to show that a convergent sum $F$ which vanishes in $\Nred'/J'$ is zero as a formal sum. Let
-    \begin{equation}
-        A_i^\alpha(z) = \delta^{\alpha0} + \epsilon A_i'^\alpha(z), \qquad C_i^\alpha(z) = \delta^{\alpha0} + \epsilon C_i'^\alpha(z)
-    \end{equation}
-    for Laurent polynomials $A_i'^\alpha(z)$ and $C_i'^\alpha(z)$ with independent coefficients, and define $L(z)$ by~\eqref{eq:Loperator_general_sol}. For $\epsilon = 0$, this is the Cauchy matrix with entries $(t^{-1} Q_i/Q_j-1)^{-1}$, so $L(z)$ is invertible over formal power series in $\epsilon$. By~\eqref{eq:mom_map1eq}, setting $T(z) = 1$, $a(z) = A(z)$ and $c(z) = C(z) L(z)^{-1}$ then defines a homomorphism which vanishes on $J'$ and hence on $F$. Since the coefficients of $A_i'^\alpha(z)$ and $C_i'^\alpha(z)$ are independent, we obtain $F = 0$.
 \end{proof}
 
 \begin{remark}
