@@ -1337,40 +1337,42 @@ The brackets of the $A_i^\alpha(\Delta^\alpha)$ will contain the values $\Phi(\D
 
 Hence $\widehat{\Nred'/J'}$ is a completion of the subalgebra of elements of $\Nred'/J'$ which are given by a convergent sum. For example, the sum $A_i^\alpha(\Delta^\alpha) = \sum_{n \in \Z} A_{i,n}^\alpha$ converges, but it is not contained in an algebra of Laurent modes. By the Leibniz rule, the brackets~\eqref{eq:reducedBrackets} and~\eqref{eq:Delta_hat} extend to convergent sums of arbitrary degree, as we show in the proof of the following theorem. As before, the Jacobi identity only holds in degree $0$. As elements of degree $0$ contain as many factors $A_{i,n}^\alpha$ as $C_{i,n}^\alpha$, their brackets do not change if we replace $\delta^{\alpha\beta}-\delta^{\alpha0}$ by $\delta^{\alpha\beta}$ in~\eqref{eq:Delta_hat} and treat the $\Delta^\alpha$ as independent. We do this in all computations in arbitrary degree.
 
-We now write the brackets in terms of the modes. Let $\Phi_k^{\alpha\beta}(x)$ be the coefficients of the series
-\begin{equation}\label{eq:PhiModes}
-    \begin{aligned}
-        \Phi(\Delta^\alpha z/\Delta^\beta,x) &= \sum_{k \in \Z} \Phi_k^{\alpha\beta}(x) z^k, \qquad \alpha \neq \beta, \\
-        \Phi(z,x) - \frac{1}{2} \frac{z+1}{z-1} &= \sum_{k \in \Z} \Phi_k^{\alpha\alpha}(x) z^k,
-    \end{aligned}
-\end{equation}
-where we expand the first one in $z^{-1}$ if $\alpha < \beta$ and in $z$ if $\alpha > \beta$, and both terms of the second one in the same way. By~\eqref{eq:kroneckerSeries} and lemma~\ref{lemma:PhiSplit}, $\Phi_k^{\alpha\beta}(x)$ has order at least $|k|$, and we have
-\begin{equation}\label{eq:PhiSum}
-    \sum_{k \in \Z} \Phi_k^{\alpha\beta}(x) = \Phi(\Delta^\alpha/\Delta^\beta,x), \qquad \Phi(1,x) \coloneq E_1(x).
-\end{equation}
-The first three brackets in~\eqref{eq:reducedBrackets} then become
-\begin{align}
-    \{ A_{i,m}^\alpha,A_{j,n}^\beta \} ={}& \sum_{k \in \Z} \Phi_k^{\alpha\beta}(Q_i/Q_j) A_{j,m-k}^\alpha A_{i,n+k}^\beta + \delta^{\alpha\beta} (m-n) A_{i,m}^\alpha A_{j,n}^\alpha \nonumber \\
-    &+ \delta^{\alpha\beta} \frac{1}{2} \sum_{u \in \Z} (\operatorname{sgn}(m-u) + \operatorname{sgn}(n-u)) A_{i,u}^\alpha A_{j,m+n-u}^\alpha, \label{eq:AA_compl} \\[4pt]
-    \{ A_{i,m}^\alpha,C_{j,n}^\beta \} ={}& {-\delta^{\alpha\beta}} \sum_{\mu \in \Z_\ell} \Phi_{m+n}^{\alpha\mu}(t^{-1} Q_i/Q_j) \sum_{u \in \Z} A_{i,u}^\mu C_{j,m+n-u}^\mu - \delta^{\alpha\beta} (m+n) A_{i,m}^\alpha C_{j,n}^\alpha \nonumber \\
-    &+ \delta^{\alpha\beta} \frac{1}{2} \sum_{u \in \Z} (\operatorname{sgn}(m+n) - \operatorname{sgn}(m-u)) A_{i,u}^\alpha C_{j,m+n-u}^\alpha, \label{eq:AC_compl} \\[4pt]
-    \{ C_{i,m}^\alpha,C_{j,n}^\beta \} ={}& {-\sum_{k \in \Z}} \Phi_k^{\alpha\beta}(Q_j/Q_i) C_{j,m-k}^\alpha C_{i,n+k}^\beta - \delta^{\alpha\beta} (m-n) C_{i,m}^\alpha C_{j,n}^\alpha \nonumber \\
-    &+ \delta^{\alpha\beta} \frac{1}{2} \sum_{u \in \Z} (\operatorname{sgn}(m-u) - \operatorname{sgn}(n-u)) C_{j,u}^\alpha C_{i,m+n-u}^\alpha. \label{eq:CC_compl}
-\end{align}
-Indeed, for $\alpha \neq \beta$, the terms of $\rho_\pm(z/w)$ containing $\delta(z/w)$ select the expansion of $\Phi$ in~\eqref{eq:PhiModes}. For the bracket of $A$ with $C$, they have the same effect on the summands of~\eqref{eq:Loperator_general_sol}. For $\alpha = \beta$, the terms with $\operatorname{sgn}$ combine the expansions of $\frac{1}{2} \frac{z+w}{z-w}$ in $\rho_\pm(z/w)$ and in~\eqref{eq:PhiModes}. The terms with $m \pm n$ arise from the dependence of the modes on $\Delta^\alpha$ in~\eqref{eq:expDelta}.
-
 \begin{theorem}\label{thm:completion}
-    The elements of $\Nred'/J'$ which are given by a convergent sum form a Poisson subalgebra. After adjoining the $(A_{i,0}^0)^{-1}$, its Poisson bracket induces a unique Poisson bracket on $\widehat{\Nred'/J'}$ which is continuous in each argument.
+    The elements of $\Nred'/J'$ which are given by a convergent sum form a Poisson subalgebra. After adjoining the $(A_{i,0}^0)^{-1}$, its Poisson bracket induces by continuity a Poisson bracket on $\widehat{\Nred'/J'}$.
 \end{theorem}
 
 \begin{proof}
-    \emph{Step 1: convergence.} We claim that the brackets of the modes converge, that the terms of $\{ A_{i,m}^\alpha,A_{j,n}^\beta \}$ have order at least $\max(|m|,|n|)$, and that the ones of $\{ A_{i,m}^\alpha,C_{j,n}^\beta \}$ have order at least $\max(0,|m|-|n|)$. For the terms without $\operatorname{sgn}$, this follows from the order of $\Phi_k^{\alpha\beta}(x)$. For the terms with $\operatorname{sgn}$, only finitely many $u$ contribute to~\eqref{eq:CC_compl}. In~\eqref{eq:AA_compl}, $u$ does not lie strictly between $m$ and $n$, so that $|u|+|m+n-u| \geq |m|+|n|$. In~\eqref{eq:AC_compl}, we have $|u| \geq |m|$ if $|m| > |n|$.
+    \emph{Step 1: the brackets of the modes.} Let $\Phi_k^{\alpha\beta}(x)$ be the coefficients of the series
+    \begin{equation}\label{eq:PhiModes}
+        \begin{aligned}
+            \Phi(\Delta^\alpha z/\Delta^\beta,x) &= \sum_{k \in \Z} \Phi_k^{\alpha\beta}(x) z^k, \qquad \alpha \neq \beta, \\
+            \Phi(z,x) - \frac{1}{2} \frac{z+1}{z-1} &= \sum_{k \in \Z} \Phi_k^{\alpha\alpha}(x) z^k,
+        \end{aligned}
+    \end{equation}
+    where we expand the first one in $z^{-1}$ if $\alpha < \beta$ and in $z$ if $\alpha > \beta$, and both terms of the second one in the same way. By~\eqref{eq:kroneckerSeries} and lemma~\ref{lemma:PhiSplit}, $\Phi_k^{\alpha\beta}(x)$ has order at least $|k|$, and we have
+    \begin{equation}\label{eq:PhiSum}
+        \sum_{k \in \Z} \Phi_k^{\alpha\beta}(x) = \Phi(\Delta^\alpha/\Delta^\beta,x), \qquad \Phi(1,x) \coloneq E_1(x).
+    \end{equation}
+    The first three brackets in~\eqref{eq:reducedBrackets} then become
+    \begin{align}
+        \{ A_{i,m}^\alpha,A_{j,n}^\beta \} ={}& \sum_{k \in \Z} \Phi_k^{\alpha\beta}(Q_i/Q_j) A_{j,m-k}^\alpha A_{i,n+k}^\beta + \delta^{\alpha\beta} (m-n) A_{i,m}^\alpha A_{j,n}^\alpha \nonumber \\
+        &+ \delta^{\alpha\beta} \frac{1}{2} \sum_{u \in \Z} (\operatorname{sgn}(m-u) + \operatorname{sgn}(n-u)) A_{i,u}^\alpha A_{j,m+n-u}^\alpha, \label{eq:AA_compl} \\[4pt]
+        \{ A_{i,m}^\alpha,C_{j,n}^\beta \} ={}& {-\delta^{\alpha\beta}} \sum_{\mu \in \Z_\ell} \Phi_{m+n}^{\alpha\mu}(t^{-1} Q_i/Q_j) \sum_{u \in \Z} A_{i,u}^\mu C_{j,m+n-u}^\mu - \delta^{\alpha\beta} (m+n) A_{i,m}^\alpha C_{j,n}^\alpha \nonumber \\
+        &+ \delta^{\alpha\beta} \frac{1}{2} \sum_{u \in \Z} (\operatorname{sgn}(m+n) - \operatorname{sgn}(m-u)) A_{i,u}^\alpha C_{j,m+n-u}^\alpha, \label{eq:AC_compl} \\[4pt]
+        \{ C_{i,m}^\alpha,C_{j,n}^\beta \} ={}& {-\sum_{k \in \Z}} \Phi_k^{\alpha\beta}(Q_j/Q_i) C_{j,m-k}^\alpha C_{i,n+k}^\beta - \delta^{\alpha\beta} (m-n) C_{i,m}^\alpha C_{j,n}^\alpha \nonumber \\
+        &+ \delta^{\alpha\beta} \frac{1}{2} \sum_{u \in \Z} (\operatorname{sgn}(m-u) - \operatorname{sgn}(n-u)) C_{j,u}^\alpha C_{i,m+n-u}^\alpha. \label{eq:CC_compl}
+    \end{align}
+    Indeed, for $\alpha \neq \beta$, the terms of $\rho_\pm(z/w)$ containing $\delta(z/w)$ select the expansion of $\Phi$ in~\eqref{eq:PhiModes}. For the bracket of $A$ with $C$, they have the same effect on the summands of~\eqref{eq:Loperator_general_sol}. For $\alpha = \beta$, the terms with $\operatorname{sgn}$ combine the expansions of $\frac{1}{2} \frac{z+w}{z-w}$ in $\rho_\pm(z/w)$ and in~\eqref{eq:PhiModes}. The terms with $m \pm n$ arise from the dependence of the modes on $\Delta^\alpha$ in~\eqref{eq:expDelta}.
+
+    \smallskip
+
+    \noindent\emph{Step 2: convergence.} We claim that the brackets of the modes converge, that the terms of $\{ A_{i,m}^\alpha,A_{j,n}^\beta \}$ have order at least $\max(|m|,|n|)$, and that the ones of $\{ A_{i,m}^\alpha,C_{j,n}^\beta \}$ have order at least $\max(0,|m|-|n|)$. For the terms without $\operatorname{sgn}$, this follows from the order of $\Phi_k^{\alpha\beta}(x)$. For the terms with $\operatorname{sgn}$, only finitely many $u$ contribute to~\eqref{eq:CC_compl}. In~\eqref{eq:AA_compl}, $u$ does not lie strictly between $m$ and $n$, so that $|u|+|m+n-u| \geq |m|+|n|$. In~\eqref{eq:AC_compl}, we have $|u| \geq |m|$ if $|m| > |n|$.
 
     By the claim and the lower bound on the orders of the products of $p^{\pm1}$ and $(\Delta^\alpha)^{\pm1}$, only finitely many terms of two convergent sums $f$ and $g$ contribute to the terms of $\{ f,g \}$ of order less than $d$. Hence $\{ f,g \}$ converges, and $\{ -,g \}$ is continuous.
 
     \smallskip
 
-    \noindent\emph{Step 2: conclusion.} By step 1, the elements of $\Nred'/J'$ which are given by a convergent sum are closed under the Poisson bracket. By proposition~\ref{prop:invariantsInN}, they contain all finite sums without $(A_{i,0}^0)^{-1}$. The finite sums with $(A_{i,0}^0)^{-1}$ lie in the localization of $\Nred'/J'$ at the elements $A_{i,0}^0 C_{i,0}^0$, which is again a Poisson algebra. By step 1 and since $J'$ is a Poisson ideal of $\Nred'$, the bracket is well-defined on $\widehat{\Nred'/J'}$. As the finite sums are dense, it is uniquely determined, and antisymmetry and the Jacobi identity hold by continuity.
+    \noindent\emph{Step 3: conclusion.} By step 2, the elements of $\Nred'/J'$ which are given by a convergent sum are closed under the Poisson bracket. By proposition~\ref{prop:invariantsInN}, they contain all finite sums without $(A_{i,0}^0)^{-1}$. The finite sums with $(A_{i,0}^0)^{-1}$ lie in the localization of $\Nred'/J'$ at the elements $A_{i,0}^0 C_{i,0}^0$, which is again a Poisson algebra. By step 2 and since $J'$ is a Poisson ideal of $\Nred'$, the bracket is well-defined on $\widehat{\Nred'/J'}$. As the finite sums are dense, antisymmetry and the Jacobi identity hold by continuity.
 \end{proof}
 
 \subsubsection{Poisson brackets of $L^{\mathrm{tot}+}(z)$}
@@ -1413,14 +1415,15 @@ whose modes are elements of $\widehat{\Nred'/J'}$.
             \{ t_i,L_{kl}(w) \} &= -\Phi(w/\Delta^0,Q_k/Q_i) t_k L_{il}(w),
         \end{aligned}
     \end{equation}
-    where we use $\{ \Delta^0,L(w) \} = 0$ in the second line. The bracket of $t_i$ with $t_j$ is obtained by summing~\eqref{eq:AA_compl} for $\alpha = \beta = 0$ over $m$ and $n$. By
+    where we use $\{ \Delta^0,L(w) \} = 0$ in the second line. Furthermore, we have
+    \begin{equation}\label{eq:AA_values}
+        \{ A_i^\alpha(\Delta^\alpha),A_j^\beta(\Delta^\beta) \} = \Phi(\Delta^\alpha/\Delta^\beta,Q_i/Q_j) A_j^\alpha(\Delta^\alpha) A_i^\beta(\Delta^\beta), \qquad \Phi(1,x) = E_1(x).
+    \end{equation}
+    Indeed, we sum~\eqref{eq:AA_compl} over $m$ and $n$ using~\eqref{eq:PhiSum}. By
     \begin{equation}\label{eq:sgnSum}
         \frac{1}{2} \sum_{k \in \Z} (\operatorname{sgn}(k-a)-\operatorname{sgn}(k-b)) = b-a, \qquad a,b \in \Z,
     \end{equation}
-    the terms with $\operatorname{sgn}$ cancel against the ones with $m-n$. By~\eqref{eq:PhiSum}, we obtain
-    \begin{equation}\label{eq:log_tt_Delta}
-        \{ \log t_i,\log t_j \} = E_1(Q_i/Q_j).
-    \end{equation}
+    the terms with $\operatorname{sgn}$ cancel against the ones with $m-n$. In particular, $\{ t_i,t_j \} = E_1(Q_i/Q_j) t_i t_j$.
     The Leibniz rule for~\eqref{eq:full_inv_L} yields~\eqref{eq:Poiss_bracket_inv_L_magic_limit} in components.
 \end{proof}
 
@@ -1484,14 +1487,13 @@ We show that these constraints are coisotropic and that their normalizer contain
     We work in arbitrary degree and restrict to degree $0$ at the end. We claim that modulo the constraints~\eqref{eq:locConstraint}, we have for all $m,n \in \Z$
     \begin{equation}\label{eq:finite_br}
         \begin{aligned}
-            \{ A_i^\alpha(\Delta^\alpha),A_j^\beta(\Delta^\beta) \} &\equiv \Phi(\Delta^\alpha/\Delta^\beta,Q_i/Q_j) A_j^\alpha(\Delta^\alpha) A_i^\beta(\Delta^\beta), \\
             \{ A_i^\alpha(\Delta^\alpha),C_{j,n}^\beta \} &\equiv -\delta^{\alpha\beta} \sum_{\mu \in \Z_\ell} \Phi(\Delta^\alpha/\Delta^\mu,t^{-1} Q_i/Q_j) A_i^\mu(\Delta^\mu) C_{j,0}^\mu, \\
             \{ C_{i,m}^\alpha,C_{j,n}^\beta \} &\equiv -\Phi(\Delta^\alpha/\Delta^\beta,Q_j/Q_i) C_{j,0}^\alpha C_{i,0}^\beta,
         \end{aligned}
     \end{equation}
-    with $\Phi(1,x) = E_1(x)$. Indeed, we obtain these brackets from~\eqref{eq:AA_compl}--\eqref{eq:CC_compl} by summing over the mode numbers of the $A_{i,m}^\alpha$ and setting $C_{i,n}^\alpha \equiv C_{i,0}^\alpha$. By~\eqref{eq:sgnSum}, the terms with $\operatorname{sgn}$ cancel against the ones with $m \pm n$, and the remaining ones are given by~\eqref{eq:PhiSum}.
+    As for~\eqref{eq:AA_values}, we obtain these brackets from~\eqref{eq:AC_compl} and~\eqref{eq:CC_compl} by setting $C_{i,n}^\alpha \equiv C_{i,0}^\alpha$ and, in the first line, summing over the mode number of $A_{i,m}^\alpha$. The terms with $\operatorname{sgn}$ cancel against the ones with $m \pm n$ by~\eqref{eq:sgnSum}.
 
-    The right-hand sides of~\eqref{eq:finite_br} do not depend on $m$ and $n$. Hence the brackets of the constraints~\eqref{eq:locConstraint} with each other and with $Q_i$, $\Delta^\alpha$, $A_i^\alpha(\Delta^\alpha)$ and $C_{i,n}^\alpha$ vanish modulo the constraints. By the Leibniz rule and continuity, this proves (i), where $\Nred_K/K$ is a Poisson algebra by the argument of proposition~\ref{prop:reductionPoisson}, and that the elements in (ii) lie in $\Nred_K$. Their Poisson brackets follow from~\eqref{eq:finite_br} and~\eqref{eq:Delta_hat} by the Leibniz rule.
+    The right-hand sides of~\eqref{eq:finite_br} do not depend on $m$ and $n$. Hence the brackets of the constraints~\eqref{eq:locConstraint} with each other and with $Q_i$, $\Delta^\alpha$, $A_i^\alpha(\Delta^\alpha)$ and $C_{i,n}^\alpha$ vanish modulo the constraints. By the Leibniz rule and continuity, this proves (i), where $\Nred_K/K$ is a Poisson algebra by the argument of proposition~\ref{prop:reductionPoisson}, and that the elements in (ii) lie in $\Nred_K$. Their Poisson brackets follow from~\eqref{eq:AA_values}, \eqref{eq:finite_br} and~\eqref{eq:Delta_hat} by the Leibniz rule.
 \end{proof}
 
 \begin{remark}
