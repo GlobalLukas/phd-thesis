@@ -1375,22 +1375,15 @@ for $\alpha = 0,\dots,\ell-1$. Note again that $a^0 = e$. We further write $f_{i
 \subsection{Poisson bracket of the spin variables}\label{sec:ellSpinPoisson}
 
 \begin{prop}\label{prop:ellSpinPoisson}
-    The Poisson brackets of the spins can be written as
-    \begin{align}
-        \{ Q_i,Q_j \} ={}& 0, \qquad \{ Q_i,a_j^\alpha \} = 0, \qquad \{ Q_i,c_j^\alpha \} = \delta_{ij} Q_i c_j^\alpha, \\[4pt]
-        \{ a_i^\alpha,a_j^\beta \}
-        ={}& E_1(Q_i/Q_j) a_i^\alpha a_j^\beta - \Phi(\Delta^\beta/\Delta^\alpha, Q_j/Q_i) a_j^\alpha a_i^\beta \nonumber \\ &+ \Phi(\Delta^0/\Delta^\alpha, Q_j/Q_i) a_j^\alpha a_j^\beta - \Phi(\Delta^0/\Delta^\beta, Q_i/Q_j) a_i^\alpha a_i^\beta, \\[4pt]
-        \{ a_i^\alpha,c_j^\beta \}
-        ={}& {-E_1(Q_i/Q_j)} a_i^\alpha c_j^\beta - \Phi(\Delta^0/\Delta^\alpha, Q_j/Q_i) a_j^\alpha c_j^\beta \nonumber \\ &- \delta^{\alpha\beta} L_{ij}^{\textup{tot}+}(\Delta^\alpha) + \delta^{0\beta} L_{ij}^{\textup{tot}+}(\Delta^0) a_i^\alpha, \\[4pt]
-        \{ c_i^\alpha,c_j^\beta \}
-        ={}& E_1(Q_i/Q_j) c_i^\alpha c_j^\beta + \Phi(\Delta^\beta/\Delta^\alpha, Q_i/Q_j) c_j^\alpha c_i^\beta \nonumber \\ &+ \delta^{\alpha0} L_{ji}^{\textup{tot}+}(\Delta^0) c_j^\beta - \delta^{0\beta} L_{ij}^{\textup{tot}+}(\Delta^0) c_i^\alpha, \\[4pt]
-        \{ \Delta^\alpha,Q_i \} ={}& 0, \quad \{ \Delta^\alpha,a_i^\beta \} = \delta^{\alpha\beta} \Delta^\alpha a_i^\beta, \quad \{ \Delta^\alpha,c_i^\beta \} = -\delta^{\alpha\beta} \Delta^\alpha c_i^\beta \quad (\alpha \neq 0).
-    \end{align}
+    The elements $Q_i$, $\Delta^\alpha$, $a_i^\alpha$ and $c_i^\alpha$ satisfy the constraints and Poisson brackets of definition~\ref{def:ellSpinRSAlgebra}. Hence we have a map of Poisson algebras
+    \begin{equation}
+        \pre{ell}{\mathcal{A}}_{N,\ell} \longrightarrow \CB{ell}{}{ab}.
+    \end{equation}
 \end{prop}
-Here $L_{ij}^{\textup{tot}+}(\Delta^\alpha)$ denotes the regular part of $L_{ij}^{\textup{tot}+}(z)$ at its pole $z = \Delta^\alpha$, which is given by lemma~\ref{lemma:ellLOp} with the convention $\Phi(1, w) = E_1(w)$ of appendix~\ref{app:ellipticFuncs}.
+As in definition~\ref{def:ellSpinRSAlgebra}, $L_{ij}^{\textup{tot}+}(\Delta^\alpha)$ denotes the regular part of $L_{ij}^{\textup{tot}+}(z)$ at its pole $z = \Delta^\alpha$, which is given by lemma~\ref{lemma:ellLOp} with the convention $\Phi(1, w) = E_1(w)$ of appendix~\ref{app:ellipticFuncs}.
 
 \begin{remark}
-    This Poisson bracket is antisymmetric and satisfies the Jacobi identity independently of the representation in terms of the Coulomb branch variables upon imposing the constraints $a_i^0 = 1$ and $\Delta^0 = \prod_{\alpha \in \Z_\ell \setminus \{ 0 \}} (\Delta^\alpha)^{-1}$, leaving $2 N \ell + (\ell-1)$ independent generators. For $N,\ell \leq 3$, the Poisson bivector has rank $2N \ell$, and thus the Poisson bracket possesses $\ell - 1$ Casimirs.
+    The Poisson bracket of $\pre{ell}{\mathcal{A}}_{N,\ell}$ is antisymmetric and satisfies the Jacobi identity independently of the representation in terms of the Coulomb branch variables upon imposing the constraints $a_i^0 = 1$ and $\Delta^0 = \prod_{\alpha \in \Z_\ell \setminus \{ 0 \}} (\Delta^\alpha)^{-1}$, leaving $2 N \ell + (\ell-1)$ independent generators. For $N,\ell \leq 3$, the Poisson bivector has rank $2N \ell$, and thus the Poisson bracket possesses $\ell - 1$ Casimirs.
 \end{remark}
 
 \begin{remark}
