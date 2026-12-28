@@ -865,9 +865,9 @@ However, the action of the full $\mathfrak{gl}_\ell$ contains extra terms involv
 
 \section{Elliptic spin Ruijsenaars--Schneider models from Poisson reduction}\label{sec:Elliptic_Poisson_Red}
 
-This section covers the content of the paper \cite{arutyunov_elliptic_2026-1}\footnote{Note that \cite{arutyunov_elliptic_2026-1} contains large appendices of detailed supporting calculations. Many of these calculations were carried out by my collaborator Davide Polvara, and I will not include them in this thesis in order not to over-claim credit. The reader interested in a detailed account of the calculations is referred to the appendices of \cite{arutyunov_elliptic_2026-1}.}, where we derived the Poisson algebra of observables of the elliptic spin Ruijsenaars--Schneider model from a certain Poisson reduction. In the hyperbolic case, this was done earlier in \cite{arutyunov_hyperbolic_2020}. Let $\mathrm{GL}_N[z^{\pm 1}]$ be the ind-algebraic group of polynomials loops and $D_+(\mathrm{GL}_N[z^{\pm 1}])$ be its Heisenberg double \cite{arutyunov_elliptic_1997-1}. The main result of this section is that the Poisson reduction
+This section covers the content of the paper \cite{arutyunov_elliptic_2026-1}\footnote{Note that \cite{arutyunov_elliptic_2026-1} contains large appendices of detailed supporting calculations. Many of these calculations were carried out by my collaborator Davide Polvara, and I will not include them in this thesis in order not to over-claim credit. The reader interested in a detailed account of the calculations is referred to the appendices of \cite{arutyunov_elliptic_2026-1}.}, where we derived the Poisson algebra of observables of the elliptic spin Ruijsenaars--Schneider model from a certain Poisson reduction. In the hyperbolic case, this was done earlier in \cite{arutyunov_hyperbolic_2020}. Let $\mathrm{GL}_N[z^{\pm 1}]$ be the ind-algebraic group of polynomials loops and $\mathcal{H}(\mathrm{GL}_N[z^{\pm 1}])$ be its Heisenberg double \cite{arutyunov_elliptic_1997-1}. The main result of this section is that the Poisson reduction
 \begin{equation}
-    (D_+(\mathrm{GL}_N[z^{\pm 1}]) \otimesflat \mathcal{S}_{N,\ell}) \hred \mathrm{GL}_N[z^{\pm 1}],
+    (\mathcal{H}(\mathrm{GL}_N[z^{\pm 1}]) \otimesflat \mathcal{S}_{N,\ell}) \hred \mathrm{GL}_N[z^{\pm 1}],
 \end{equation}
 where $\mathcal{S}_{N,\ell}$ is a suitable Poisson algebra of oscillators and $\otimesflat$ is a completed tensor product, reproduces the Poisson algebra coming from the elliptic Coulomb branch of the necklace quiver described in section~\ref{sec:ellipticCB}, based on the chronologically earlier paper \cite{arutyunov_elliptic_2026}. To be more concrete, let $\pre{ell}{\mathcal{A}}_{N,\ell}$ denote the Poisson algebra of observables of the elliptic spin Ruijsenaars--Schneider model as presented in section~\ref{sec:ellipticCB}. We show that $\pre{ell}{\mathcal{A}}_{N,\ell}$ is a Poisson subalgebra of a coisotropic reduction of a completion of the Poisson reduction above. The coisotropic reduction localizes the oscillators at the inhomogeneities. The precise statement is theorem~\ref{thm:localization}.
 
@@ -881,7 +881,7 @@ with simple poles at $\Delta^\alpha$ with rank-one residue. We describe $E_p$ by
 \begin{equation}
     \{ z \in \C^\times \mid |p| \leq |z| \leq 1 \},
 \end{equation}
-whose two boundary circles $|z| = 1$ and $|z| = |p|$ are identified by $z \mapsto pz$. The bundle $\mathscr V$ is then described by a clutching function $A(z)$ on the circle $|z| = 1$, which glues the fibre over $z$ to the fibre over $pz$, and $B(z)$ is a meromorphic matrix-valued function on the annulus. The matrices $A(z)$ and $B(z)$ will be identified with the generators of $D_+(\mathrm{GL}_N[z^{\pm 1}])$. In the generic case, the clutching data can be diagonalized, giving
+whose two boundary circles $|z| = 1$ and $|z| = |p|$ are identified by $z \mapsto pz$. The bundle $\mathscr V$ is then described by a clutching function $A(z)$ on the circle $|z| = 1$, which glues the fibre over $z$ to the fibre over $pz$, and $B(z)$ is a meromorphic matrix-valued function on the annulus. The matrices $A(z)$ and $B(z)$ will be identified with the generators of $\mathcal{H}(\mathrm{GL}_N[z^{\pm 1}])$. In the generic case, the clutching data can be diagonalized, giving
 \begin{equation}
     \mathscr V \cong \bigoplus_{i=1}^{N} \mathcal L_{Q_i^{-1}}.
 \end{equation}
@@ -889,7 +889,7 @@ which corresponds to the parametrization $A(z) = T(z) Q T^{-1}(pz)$ with constan
 
 \subsection{Affine Heisenberg double and oscillators}\label{sec:AffineHD_osc}
 
-In this subsection, we give the definition of the Poisson algebras on which we perform our Poisson reduction. These are the affine Heisenberg double $D_+(\mathrm{GL}_N[z^{\pm1}])$ and the affine oscillator Poisson algebra $\mathcal{S}_{N,\ell}$, which carry an action by the group $\mathrm{GL}_N[z^{\pm 1}]$ of polynomial loops. Throughout, we use the algebras of Laurent modes defined in appendix~\ref{app:laurentModes}, with coefficients in $\C((p))$ unless stated otherwise.
+In this subsection, we give the definition of the Poisson algebras on which we perform our Poisson reduction. These are the affine Heisenberg double $\mathcal{H}(\mathrm{GL}_N[z^{\pm1}])$ and the affine oscillator Poisson algebra $\mathcal{S}_{N,\ell}$, which carry an action by the group $\mathrm{GL}_N[z^{\pm 1}]$ of polynomial loops. Throughout, we use the algebras of Laurent modes defined in appendix~\ref{app:laurentModes}, with coefficients in $\C((p))$ unless stated otherwise.
 
 \subsubsection{The (ind-)Poisson--Lie group $\mathrm{GL}_N[z^{\pm 1}]$}
 
@@ -933,7 +933,7 @@ this bracket is not well-defined. Instead, the Poisson algebra of functions on t
 \subsubsection{Affine Heisenberg double}
 
 \begin{definition}
-    The \emph{affine Heisenberg double} $D_+(\mathrm{GL}_N[z^{\pm1}])$ is the algebra of Laurent modes of $\mathcal{O}(\mathrm{GL}_N \times \mathrm{GL}_N)$, generated by the modes of $A(z)^{\pm1}$ and $B(z)^{\pm1}$, with the Poisson bracket
+    The \emph{affine Heisenberg double} $\mathcal{H}(\mathrm{GL}_N[z^{\pm1}])$ is the algebra of Laurent modes of $\mathcal{O}(\mathrm{GL}_N \times \mathrm{GL}_N)$, generated by the modes of $A(z)^{\pm1}$ and $B(z)^{\pm1}$, with the Poisson bracket
     \begin{equation}\label{eq:affineHD}
         \begin{aligned}
             \{ A_1(z), A_2(w) \}
@@ -965,7 +965,7 @@ this bracket is not well-defined. Instead, the Poisson algebra of functions on t
 
 \begin{prop}\label{prop:HDmomentMap}
     \begin{enumerate}[label=(\roman*)]
-        \item The Poisson algebra $D_+(\mathrm{GL}_N[z^{\pm1}])$ may be equipped with a Poisson action of $\mathrm{GL}_N[z^{\pm1}]$ given by
+        \item The Poisson algebra $\mathcal{H}(\mathrm{GL}_N[z^{\pm1}])$ may be equipped with a Poisson action of $\mathrm{GL}_N[z^{\pm1}]$ given by
         \begin{equation}
             \label{eq:group_action}
             \begin{split}
@@ -976,7 +976,7 @@ this bracket is not well-defined. Instead, the Poisson algebra of functions on t
     \item The momentum map for this action is
     \begin{equation}
         \begin{aligned}
-            \mu_{D_+(\mathrm{GL}_N[z^{\pm1}])} \colon \mathcal{O}^\flat(\mathrm{GL}_N[z^{\pm1}]^*) &\to D_+(\mathrm{GL}_N[z^{\pm1}]), \\
+            \mu_{\mathcal{H}(\mathrm{GL}_N[z^{\pm1}])} \colon \mathcal{O}^\flat(\mathrm{GL}_N[z^{\pm1}]^*) &\to \mathcal{H}(\mathrm{GL}_N[z^{\pm1}]), \\
             L(z) &\mapsto M(z) \coloneq A(z) B(pz) A(z)^{-1} B(z)^{-1},
         \end{aligned}
     \end{equation}
@@ -992,12 +992,12 @@ this bracket is not well-defined. Instead, the Poisson algebra of functions on t
     \end{enumerate}
 \end{prop}
 
-\subsubsection{The Poisson algebra $D_+'(\mathrm{GL}_N[z^{\pm1}])$}\label{sec:variations_and_Green_elliptic}
+\subsubsection{The Poisson algebra $\mathcal{H}'(\mathrm{GL}_N[z^{\pm1}])$}\label{sec:variations_and_Green_elliptic}
 
 We now pass to coordinates in which the clutching function $A(z)$ is diagonal.
 
 \begin{definition}
-    Let $D_+'(\mathrm{GL}_N[z^{\pm1}])$ be the algebra of Laurent modes of $\mathcal{O}(\mathrm{GL}_N \times \mathrm{GL}_N)$, generated by the modes of $T(z)^{\pm1}$ and $L(z)^{\pm1}$, with coefficients in $\C[Q_i^{\pm1},(Q_i-Q_j)^{-1}]((p))$, where $i \neq j$. We write $Q \coloneq \operatorname{diag}(Q_1,\dots,Q_N)$.
+    Let $\mathcal{H}'(\mathrm{GL}_N[z^{\pm1}])$ be the algebra of Laurent modes of $\mathcal{O}(\mathrm{GL}_N \times \mathrm{GL}_N)$, generated by the modes of $T(z)^{\pm1}$ and $L(z)^{\pm1}$, with coefficients in $\C[Q_i^{\pm1},(Q_i-Q_j)^{-1}]((p))$, where $i \neq j$. We write $Q \coloneq \operatorname{diag}(Q_1,\dots,Q_N)$.
 \end{definition}
 
 The goal of this subsection is to find a Poisson bracket such that
@@ -1008,7 +1008,7 @@ becomes a map of Poisson algebras. We denote the images of $A(z)$ and $B(z)$ by 
 \begin{equation}\label{eq:residualTorus}
     T(z) \mapsto T(z) h^{-1}, \qquad L(z) \mapsto h L(z) h^{-1}
 \end{equation}
-for a constant invertible diagonal matrix $h$. Correspondingly, $D_+'(\mathrm{GL}_N[z^{\pm1}])$ is $\Z^N$-graded. The degree of $T_{ij}(z)$ is $-e_j$, the degree of $L_{ij}(z)$ is $e_i-e_j$ and the degree of $Q_i$ is $0$. We denote the subalgebra of elements of degree $0$ by $D_+'(\mathrm{GL}_N[z^{\pm1}])^0$, and similarly for other $\Z^N$-graded algebras. Note that $D_+'(\mathrm{GL}_N[z^{\pm1}])^0$ contains the image of the mapping~\eqref{eq:D_mathcalL_parameterization}.
+for a constant invertible diagonal matrix $h$. Correspondingly, $\mathcal{H}'(\mathrm{GL}_N[z^{\pm1}])$ is $\Z^N$-graded. The degree of $T_{ij}(z)$ is $-e_j$, the degree of $L_{ij}(z)$ is $e_i-e_j$ and the degree of $Q_i$ is $0$. We denote the subalgebra of elements of degree $0$ by $\mathcal{H}'(\mathrm{GL}_N[z^{\pm1}])^0$, and similarly for other $\Z^N$-graded algebras. Note that $\mathcal{H}'(\mathrm{GL}_N[z^{\pm1}])^0$ contains the image of the mapping~\eqref{eq:D_mathcalL_parameterization}.
 
 To describe the Poisson bracket, we define
 \begin{equation}
@@ -1017,7 +1017,7 @@ To describe the Poisson bracket, we define
 and denote by $r^Q_+(z/w)$ and $r^Q_-(z/w)$ its expansions in $\C\llbracket w/z \rrbracket$ and $\C\llbracket z/w \rrbracket$, respectively. Hence $r^Q_-(z/w)$ consists of the Kronecker series~\eqref{eq:kroneckerSeries}, where the constant term of $\Phi(z,1) = E_1(z)$ is $-\frac{1}{2}$, and we have $r^Q_+(z/w) - r^Q_-(z/w) = \delta(z/w) s$ and $r^Q_{\pm,21}(w/z) = -r^Q_\mp(z/w)$, just as for $r_\pm(z/w)$.
 
 \begin{prop}\label{prop:TT_bracket}
-    There is a Poisson bracket on $D_+'(\mathrm{GL}_N[z^{\pm1}])^0$ such that~\eqref{eq:D_mathcalL_parameterization} is a map of Poisson algebras. It is computed by the Leibniz rule from
+    There is a Poisson bracket on $\mathcal{H}'(\mathrm{GL}_N[z^{\pm1}])^0$ such that~\eqref{eq:D_mathcalL_parameterization} is a map of Poisson algebras. It is computed by the Leibniz rule from
     \begin{equation}\label{eq:TL_bracket}
         \begin{aligned}
             \{ T_1(z),T_2(w) \} &= T_1(z) T_2(w) r^Q_\pm(z/w) - r_\pm(z/w) T_1(z) T_2(w), \\
@@ -1036,7 +1036,7 @@ and denote by $r^Q_+(z/w)$ and $r^Q_-(z/w)$ its expansions in $\C\llbracket w/z 
 \end{remark}
 
 \begin{lemma}\label{lemma:variation}
-    For a continuous\footnote{The definition of \emph{continuous} can be found in appendix~\ref{app:laurentModes}} derivation $\delta$ of $D_+'(\mathrm{GL}_N[z^{\pm1}])$, the restriction of $\delta$ to $D_+'(\mathrm{GL}_N[z^{\pm1}])^0$ is uniquely determined by $\delta A(z)$ and $\delta B(z)$.
+    For a continuous\footnote{The definition of \emph{continuous} can be found in appendix~\ref{app:laurentModes}} derivation $\delta$ of $\mathcal{H}'(\mathrm{GL}_N[z^{\pm1}])$, the restriction of $\delta$ to $\mathcal{H}'(\mathrm{GL}_N[z^{\pm1}])^0$ is uniquely determined by $\delta A(z)$ and $\delta B(z)$.
 \end{lemma}
 
 \begin{proof}
@@ -1057,7 +1057,7 @@ and denote by $r^Q_+(z/w)$ and $r^Q_-(z/w)$ its expansions in $\C\llbracket w/z 
 \end{proof}
 
 \begin{proof}[Proof of proposition~\ref{prop:TT_bracket}]
-    By appendix~\ref{app:laurentModes}, equations~\eqref{eq:TL_bracket} and~\eqref{eq:Q_brackets} extend to an antisymmetric biderivation on $D_+'(\mathrm{GL}_N[z^{\pm1}])$, which preserves the $\Z^N$-grading. We first show that it reproduces the brackets~\eqref{eq:affineHD} of $A(z)$ and $B(z)$.
+    By appendix~\ref{app:laurentModes}, equations~\eqref{eq:TL_bracket} and~\eqref{eq:Q_brackets} extend to an antisymmetric biderivation on $\mathcal{H}'(\mathrm{GL}_N[z^{\pm1}])$, which preserves the $\Z^N$-grading. We first show that it reproduces the brackets~\eqref{eq:affineHD} of $A(z)$ and $B(z)$.
 
     \smallskip
 
@@ -1125,7 +1125,7 @@ and denote by $r^Q_+(z/w)$ and $r^Q_-(z/w)$ its expansions in $\C\llbracket w/z 
 
     \smallskip
 
-    \noindent\emph{Step 4: The Jacobi identity.} By lemma~\ref{lemma:variation}, the differential of an element of $D_+'(\mathrm{GL}_N[z^{\pm1}])^0$ is a linear combination of the differentials of the modes of $A(z)$ and $B(z)$. By~\eqref{eq:laurentJacobi}, the Jacobiator is trilinear in the differentials, so it is a linear combination of the Jacobiator for the modes of $A(z)$ and $B(z)$, which vanishes.
+    \noindent\emph{Step 4: The Jacobi identity.} By lemma~\ref{lemma:variation}, the differential of an element of $\mathcal{H}'(\mathrm{GL}_N[z^{\pm1}])^0$ is a linear combination of the differentials of the modes of $A(z)$ and $B(z)$. By~\eqref{eq:laurentJacobi}, the Jacobiator is trilinear in the differentials, so it is a linear combination of the Jacobiator for the modes of $A(z)$ and $B(z)$, which vanishes.
 \end{proof}
 
 %%%%%%%%%%%%%%%%%
@@ -1185,21 +1185,21 @@ and denote by $r^Q_+(z/w)$ and $r^Q_-(z/w)$ its expansions in $\C\llbracket w/z 
 
 \subsubsection{The Poisson reductions}
 
-We now describe the Poisson reduction of $D_+(\mathrm{GL}_N[z^{\pm1}]) \otimesflat \mathcal{S}_{N,\ell}$ in the terms of definition~\ref{def:PoissonReduction}. Formally, equation~\eqref{eq:omega_ac} says that the inverse of $\omega(z)$ with respect to the $\star$-product~\eqref{eq:starMult} is the momentum map for a Poisson action of $\mathrm{GL}_N[z^{\pm1}]$ on $\mathcal{S}_{N,\ell}$. Following \cite{flaschka_convexity_1996}, the momentum map for the action on the tensor product is then
+We now describe the Poisson reduction of $\mathcal{H}(\mathrm{GL}_N[z^{\pm1}]) \otimesflat \mathcal{S}_{N,\ell}$ in the terms of definition~\ref{def:PoissonReduction}. Formally, equation~\eqref{eq:omega_ac} says that the inverse of $\omega(z)$ with respect to the $\star$-product~\eqref{eq:starMult} is the momentum map for a Poisson action of $\mathrm{GL}_N[z^{\pm1}]$ on $\mathcal{S}_{N,\ell}$. Following \cite{flaschka_convexity_1996}, the momentum map for the action on the tensor product is then
 \begin{equation}
     \begin{aligned}
-        \mu_{D_+(\mathrm{GL}_N[z^{\pm1}]) \otimesflat \mathcal{S}_{N,\ell}} \colon \mathcal{O}^\flat(\mathrm{GL}_N[z^{\pm1}]^*) &\to D_+(\mathrm{GL}_N[z^{\pm1}]) \otimesflat \mathcal{S}_{N,\ell}, \\
+        \mu_{\mathcal{H}(\mathrm{GL}_N[z^{\pm1}]) \otimesflat \mathcal{S}_{N,\ell}} \colon \mathcal{O}^\flat(\mathrm{GL}_N[z^{\pm1}]^*) &\to \mathcal{H}(\mathrm{GL}_N[z^{\pm1}]) \otimesflat \mathcal{S}_{N,\ell}, \\
         L(z) &\mapsto \mathcal{M}(z) \coloneq M(z) \star \omega(z)^{-1}.
     \end{aligned}
 \end{equation}
 We want to reduce at the ideal $I = \ker \chi_t$, where $\chi_t \colon \mathcal{O}^\flat(\mathrm{GL}_N[z^{\pm1}]^*) \to \C((p))$ evaluates at the constant diagonal matrix $L(z) = t \cdot 1$ with $t \in \C^\times \setminus \{ 1 \}$, which vanishes on Poisson brackets. Formally, $\Nred$ is the normalizer of $J$ by remark~\ref{rmk:reductionCharacter}, and the constraint $\mathcal{M}(z) = t$ is equivalent to $M(z) = t \omega(z)$, which no longer involves the $\star$-product. As the $\star$-product is not well-defined for loops, we use the following definition.
 
 \begin{definition}\label{def:ellReductions}
-    Let $D_+(\mathrm{GL}_N[z^{\pm 1}]) \otimesflat \mathcal{S}_{N,\ell}$ and $D_+'(\mathrm{GL}_N[z^{\pm 1}]) \otimesflat \mathcal{S}_{N,\ell}$ be the algebras of Laurent modes of the generators of both factors, and let $D_+'(\mathrm{GL}_N[z^{\pm 1}])^0 \otimesflat \mathcal{S}_{N,\ell}$ be the subalgebra of elements of degree $0$ in the latter. Let $J \subseteq D_+(\mathrm{GL}_N[z^{\pm 1}]) \otimesflat \mathcal{S}_{N,\ell}$ be the ideal generated by the Laurent modes of $M(z) - t \omega(z)$ in each $\mathcal{O}_d$, \emph{i.e.}~the ideal of elements whose image in $\mathcal{O}_d$ lies in the ideal generated by these modes for every $d$. Let $\Nred \coloneq \{ f \mid \{ J,f \} \subseteq J \}$ be its normalizer. In the same way, we define the ideal $J' \subseteq D_+'(\mathrm{GL}_N[z^{\pm 1}])^0 \otimesflat \mathcal{S}_{N,\ell}$ and its normalizer $\Nred'$. The Poisson reductions are
+    Let $\mathcal{H}(\mathrm{GL}_N[z^{\pm 1}]) \otimesflat \mathcal{S}_{N,\ell}$ and $\mathcal{H}'(\mathrm{GL}_N[z^{\pm 1}]) \otimesflat \mathcal{S}_{N,\ell}$ be the algebras of Laurent modes of the generators of both factors, and let $(\mathcal{H}'(\mathrm{GL}_N[z^{\pm 1}]) \otimesflat \mathcal{S}_{N,\ell})^0$ be the subalgebra of elements of degree $0$ in the latter. Let $J \subseteq \mathcal{H}(\mathrm{GL}_N[z^{\pm 1}]) \otimesflat \mathcal{S}_{N,\ell}$ be the ideal generated by the Laurent modes of $M(z) - t \omega(z)$ in each $\mathcal{O}_d$, \emph{i.e.}~the ideal of elements whose image in $\mathcal{O}_d$ lies in the ideal generated by these modes for every $d$. Let $\Nred \coloneq \{ f \mid \{ J,f \} \subseteq J \}$ be its normalizer. In the same way, we define the ideal $J' \subseteq (\mathcal{H}'(\mathrm{GL}_N[z^{\pm 1}]) \otimesflat \mathcal{S}_{N,\ell})^0$ and its normalizer $\Nred'$. The Poisson reductions are
     \begin{equation}
         \begin{aligned}
-            (D_+(\mathrm{GL}_N[z^{\pm 1}]) \otimesflat \mathcal{S}_{N,\ell}) \hred \mathrm{GL}_N[z^{\pm 1}] &\coloneq \Nred/J, \\
-            (D_+'(\mathrm{GL}_N[z^{\pm 1}])^0 \otimesflat \mathcal{S}_{N,\ell}) \hred \mathrm{GL}_N[z^{\pm 1}] &\coloneq \Nred'/J'.
+            (\mathcal{H}(\mathrm{GL}_N[z^{\pm 1}]) \otimesflat \mathcal{S}_{N,\ell}) \hred \mathrm{GL}_N[z^{\pm 1}] &\coloneq \Nred/J, \\
+            (\mathcal{H}'(\mathrm{GL}_N[z^{\pm 1}]) \otimesflat \mathcal{S}_{N,\ell})^0 \hred \mathrm{GL}_N[z^{\pm 1}] &\coloneq \Nred'/J'.
         \end{aligned}
     \end{equation}
 \end{definition}
@@ -1235,7 +1235,7 @@ The action~\eqref{eq:group_action} on $T(z)$ is $T(z) \mapsto h(z) T(z)$ up to~\
 \begin{equation}\label{eq:full_inv}
     A(z) \coloneq T(z)^{-1} a(z), \qquad C(z) \coloneq c(z) T(z) L(z).
 \end{equation}
-Here and in the following, $A(z)$ is not to be confused with the generator of $D_+(\mathrm{GL}_N[z^{\pm1}])$, which no longer appears. The degree of $A_i^\alpha(z)$ is $e_i$ and the degree of $C_i^\alpha(z)$ is $-e_i$.
+Here and in the following, $A(z)$ is not to be confused with the generator of $\mathcal{H}(\mathrm{GL}_N[z^{\pm1}])$, which no longer appears. The degree of $A_i^\alpha(z)$ is $e_i$ and the degree of $C_i^\alpha(z)$ is $-e_i$.
 
 \begin{prop}\label{prop:invariantsInN}
     The elements $Q_i$, $\Delta^\alpha$ and all products of modes of $A(z)$, $C(z)$ and $L(z)$ of degree $0$ lie in $\Nred'$.
