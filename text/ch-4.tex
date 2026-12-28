@@ -347,32 +347,40 @@ For the hyperbolic case, we proceed in essentially the same way, starting with t
 
 In the case of the $K$-theoretic Coulomb branch, the affine Yangian is replaced by the quantum toroidal algebra. To see this, we introduce the generating series
 \begin{equation}
-    e^\alpha(z) \coloneq \sum_{i=1}^N \frac{u_i^{\alpha+}}{1-Q_i^\alpha/z} \in \CB{hyp}{}{ab}\llbracket z^{-1} \rrbracket, \qquad
-    f^\alpha(z) \coloneq \sum_{i=1}^N \frac{u_i^{\alpha-}}{1-Q_i^\alpha/z} \in \CB{hyp}{}{ab}\llbracket z^{-1} \rrbracket,
+    e^\alpha(z) \coloneq \sum_{i=1}^N u_i^{\alpha+} \delta(z/Q_i^\alpha) \in \CB{hyp}{}{ab}\llbracket z^{\pm 1} \rrbracket, \quad
+    f^\alpha(z) \coloneq \sum_{i=1}^N u_i^{\alpha-} \delta(z/Q_i^\alpha) \in \CB{hyp}{}{ab}\llbracket z^{\pm 1} \rrbracket,
 \end{equation}
 as well as
 \begin{equation}\label{eq:modKthGaugePoly}
-    h^\alpha(z) \coloneq \frac{\chi^{\alpha+1}(\mu^{\alpha+1\leftarrow\alpha} z) \chi^{\alpha-1}(\mu^{\alpha-1\to\alpha} z)}{\chi^\alpha(z)^2}, \qquad \tilde \chi^\alpha(z) \coloneq \prod_{i=1}^N (1-Q_i^\alpha/z).
+    h^\alpha(z) \coloneq \frac{\chi^{\alpha+1}(\mu^{\alpha+1\leftarrow\alpha} z) \chi^{\alpha-1}(\mu^{\alpha-1\to\alpha} z)}{\chi^\alpha(z)^2},
 \end{equation}
-We then expand them according to
+where $\delta(z) = \sum_{n \in \Z} z^n$. We then expand them according to
 \begin{equation}
-    e^\alpha(z) = \sum_{r \geq 0} e_r^\alpha z^{-r}, \qquad f^\alpha(z) = \sum_{r \geq 0} f_r^\alpha z^{-r}, \qquad h^\alpha(z) = \sum_{r \geq 0} k_r^{\alpha+} z^{-r} = \sum_{r \geq 0} k_r^{\alpha-} z^r.
+    e^\alpha(z) = \sum_{r \in \Z} e_r^\alpha z^{-r}, \qquad f^\alpha(z) = \sum_{r \in \Z} f_r^\alpha z^{-r}, \qquad h^{\alpha\pm}(z) = \sum_{r \geq 0} k_{\pm r}^{\alpha\pm} z^{\mp r},
 \end{equation}
+where $h^{\alpha+}(z)$ and $h^{\alpha-}(z)$ are the expansions of $h^\alpha(z)$ at $z = \infty$ and $z = 0$, respectively, and we set $k_{\mp r}^{\alpha\pm} \coloneq 0$ for $r > 0$.
 
 \begin{prop}
-    The generating series $e^\alpha(z),f^\alpha(z),\tilde \chi^\alpha(z),h^\alpha(z)$ define a representation of the classical limit of the $N$-truncated positive half of the quantum toroidal algebra of $\mathfrak{gl}_\ell$ in the sense that \todo{TODO: Correct e-f relation}
+    The generating series $e^\alpha(z),f^\alpha(z),\chi^\alpha(z),h^{\alpha\pm}(z)$ define a representation of the classical limit of the $N$-truncated quantum toroidal algebra of $\mathfrak{gl}_\ell$ in the sense that
     \begin{align}
-        \{ k_r^\alpha, k_s^\beta \} &= 0,
+        \{ k_r^{\alpha\pm}, k_s^{\beta\pm} \} &= \{ k_r^{\alpha\pm}, k_s^{\beta\mp} \} = 0,
         \\[8pt]
         \{ e_r^\alpha,f_s^\beta \}
         &= -\delta^{\alpha\beta} (k_{r+s}^{\alpha+} - k_{r+s}^{\alpha-}),
         \\[2pt]
-        \{ \tilde \chi^\alpha(z),e^\beta(w) \}
-        &= -\delta^{\alpha\beta} \tilde \chi^\alpha(z) \frac{e^\beta(z)-e^\beta(w)}{z/w-1},
+        (z-w) \{ \chi^\alpha(z),e^\beta(w) \}
+        &= \tfrac{1}{2} \delta^{\alpha\beta} (z+w) \chi^\alpha(z) e^\beta(w),
         \\[2pt]
-        \{ \tilde \chi^\alpha(z),f^\beta(w) \}
-        &= \delta^{\alpha\beta} \tilde \chi^\alpha(z) \frac{f^\beta(z)-f^\beta(w)}{z/w-1}.
+        (z-w) \{ \chi^\alpha(z),f^\beta(w) \}
+        &= -\tfrac{1}{2} \delta^{\alpha\beta} (z+w) \chi^\alpha(z) f^\beta(w),
+        \\[2pt]
+        \{ e^\alpha(z),e^\beta(w) \}
+        &= {-\sG{hyp}{\alpha\beta}(z/w)} e^\alpha(z) e^\beta(w), \label{eq:torEE}
+        \\[2pt]
+        \{ f^\alpha(z),f^\beta(w) \}
+        &= \sG{hyp}{\alpha\beta}(z/w) f^\alpha(z) f^\beta(w), \label{eq:torFF}
     \end{align}
+    where~\eqref{eq:torEE} and~\eqref{eq:torFF} are understood after multiplying by the denominators.
 \end{prop}
 
 \begin{remark}
