@@ -13,12 +13,12 @@
 \chapter{Mathematical background}\label{chap:background}
 
 \begin{chapterabstract}
-	This chapter is dedicated to the introduction of the necessary mathematical background used in the body of this thesis. Section~\ref{sec:susy} is a mini primer on supersymmetry for mathematicians. Section~\ref{sec:HamRed} discusses various methods of reducing Poisson manifolds and non-commutative algebras by symmetries relevant to chapter~\ref{chap:spinRSRed}. Specifically, we discuss Poisson reduction of a Poisson manifold by a Poisson--Lie group, which in the special case of the trivial Poisson--Lie structure reduces to ordinary Hamiltonian reduction, as well as quantum Hamiltonian reduction, which applies to Hopf algebras acting on non-commutative algebras. Section~\ref{sec:CB} discusses the construction of Coulomb branches following Braverman--Finkelberg--Nakajima relevant to chapter~\ref{chap:spinRSCB}.
+	This chapter is dedicated to the introduction of the necessary mathematical background used in the body of this thesis. Section~\ref{sec:susy} is a mini primer on supersymmetry for mathematicians. Section~\ref{sec:HamRed} discusses various methods of reducing Poisson algebras and non-commutative algebras by symmetries relevant to chapter~\ref{chap:spinRSRed}. Specifically, we discuss Poisson reduction of a Poisson algebra by a Poisson--Lie group, which in the special case of the trivial Poisson--Lie structure reduces to ordinary Hamiltonian reduction, as well as quantum Hamiltonian reduction, which applies to Hopf algebras acting on non-commutative algebras. Section~\ref{sec:CB} discusses the construction of Coulomb branches following Braverman--Finkelberg--Nakajima relevant to chapter~\ref{chap:spinRSCB}. Section~\ref{sec:specialAlgebras} recalls the presentations of the Yangian, the loop Yangian, the quantum loop algebra and the quantum toroidal algebra of $\mathfrak{gl}_\ell$. Section~\ref{sec:4dCS} introduces four-dimensional Chern--Simons theory and multiplicative Higgs bundles.
 \end{chapterabstract}
 
 \section{Supersymmetric gauge theory}\label{sec:susy}
 
-A large part of this thesis concerns supersymmetric quiver gauge theories with eight supercharges. To familiarize the mathematical reader with this topic, we illustrate a few basic constructions assuming introductory knowledge of mathematics internal to the category of super vector spaces and the representation theory of $\mathrm{Spin}$ groups.
+A large part of this thesis concerns supersymmetric quiver gauge theories with eight supercharges. To familiarize the mathematical reader with this topic, we illustrate a few basic constructions assuming introductory knowledge of mathematics internal to the category of super vector spaces and the representation theory of $\operatorname{Spin}$ groups.
 
 \subsection{Vector multiplets and hypermultiplets}\label{subsection:multiplets}
 
@@ -54,7 +54,7 @@ This section is dedicated to explaining the physics terminology surrounding supe
 \end{example}
 
 \begin{remark}
-The general pattern that these super Lie algebras follow is recalled in \cite{strathdee_extended_1987}. Firstly, it contains the generators $J$ of the Lorentz algebra $\mathfrak{spin}(1,d-1)$, as well as the translations $P$. Secondly, it contains the odd supercharges $Q$ and the generators $R$ of the $R$-symmetry. Finally, there are the central charges $Z$, valued in a representation of the $R$-symmetry and commuting with everything else. The Lie superbracket follows the schematic form
+The general pattern that these Lie superalgebras follow is recalled in \cite{strathdee_extended_1987}. Firstly, it contains the generators $J$ of the Lorentz algebra $\mathfrak{spin}(1,d-1)$, as well as the translations $P$. Secondly, it contains the odd supercharges $Q$ and the generators $R$ of the $R$-symmetry. Finally, there are the central charges $Z$, valued in a representation of the $R$-symmetry and commuting with everything else. The Lie superbracket follows the schematic form
 \begin{align}
 	[J,J] &= J, \qquad &[P,J] &= P, \qquad &[P,P] &= 0, \\
 	[Q,J] &= Q, \qquad &[Q,P] &= 0, \qquad &[Q,Q] &= P+Z, \\
@@ -407,12 +407,12 @@ Suppose we are handed a Poisson algebra $\mathcal{A}$, which we interpret as the
 		Integrable model & obtained from & reference \\
 		\hline
 		Rational CM & $T^* \mathfrak{gl}_N$ & \cite{kazhdan_hamiltonian_1978} \\
-		Hyperbolic CM & $T^* \mathfrak{gl}_N(t)$ & \cite{gorsky_hamiltonian_1994} \\
+		Hyperbolic CM & $T^* \mathfrak{gl}_N[z^{\pm1}]$ & \cite{gorsky_hamiltonian_1994} \\
 		Hyperbolic CM & $T^* \mathrm{GL}_N$ & \cite{kazhdan_hamiltonian_1978} \\
 		Elliptic CM & $T^* \mathfrak{gl}_N(z,\bar z)$ & \cite{gorsky_elliptic_1994} \\
 		Rational RS & $T^* \mathrm{GL}_N$ & \cite{fock_duality_2000} \\
 		Hyperbolic RS & Heisenberg double of $\mathrm{GL}_N$ & \cite{feher_poissonlie_2009} \\
-		Hyperbolic RS & $T^* \mathrm{GL}_N(t)$ & \cite{gorsky_relativistic_1995} \\
+		Hyperbolic RS & $T^* \mathrm{GL}_N[z^{\pm1}]$ & \cite{gorsky_relativistic_1995} \\
 		Elliptic RS & $T^* \mathrm{GL}_N(z,\bar z)$ & \cite{arutyunov_elliptic_1997} \\
 		Elliptic RS & Affine Heisenberg double of $\mathrm{GL}_N$ & \cite{arutyunov_elliptic_1997-1} \\
 		\hline
@@ -476,7 +476,7 @@ Quantum Hamiltonian reduction seeks to generalize the idea of Poisson reduction 
 	\begin{enumerate}[label=(\roman*)]
 		\item The algebra of regular functions $\mathcal{O}(G)$ on an algebraic group $G$ always defines a Hopf algebra with the coproduct $\Delta$, the antipode $S$, and the counit $\epsilon$ coming from the algebraic group structure, \emph{i.e.}\
 		\begin{equation}
-			\operatorname{Spec} \Delta \colon G \times G \to G, \qquad \operatorname{Spec} S \colon G \to G, \qquad \operatorname{Spec} \epsilon \colon \operatorname{pt} \to G
+			\operatorname{Spec} \Delta \colon G \times G \to G, \qquad \operatorname{Spec} S \colon G \to G, \qquad \operatorname{Spec} \epsilon \colon \textup{pt} \to G
 		\end{equation}
 		are the multiplication, inverse, and unit maps. Since the algebra of regular functions $\mathcal{O}(G)$ is commutative, the Poisson algebra it quantizes has trivial Poisson bracket, reproducing example \ref{ex:PoissonLieGroup} \ref{ex:trivPoissonLieGroup}.
 		\item Let $\mathfrak{g}$ be a complex Lie algebra. Define $\mathfrak{g}_\hbar$ to be the Lie algebra $\mathfrak{g}[\hbar]$ over $\C[\hbar]$ with the modified bracket
@@ -662,7 +662,7 @@ which induces a Poincaré duality isomorphism for (possibly non-compact!) orient
 \begin{definition}
 	Let $G$ be a complex reductive algebraic group acting on a complex variety $X$. The \emph{equivariant cohomology} and \emph{equivariant Borel--Moore homology} are defined by
 	\begin{equation}
-		H_G^\bullet(X) \coloneq H^\bullet(EG \times^G X), \qquad H_G^\text{BM}(X) \coloneq H^\text{BM}(EG \times^G X),
+		H_G^\bullet(X) \coloneq H^\bullet(EG \times^G X), \qquad H_G^\textup{BM}(X) \coloneq H^\textup{BM}(EG \times^G X),
 	\end{equation}
 	where $EG$ is the universal principal $G$-bundle on which $G$ acts from the right.
 \end{definition}
@@ -731,11 +731,11 @@ which induces a Poincaré duality isomorphism for (possibly non-compact!) orient
 \begin{proof}
 	We only use functoriality of pullback and pushforward. Case (i) is immediate. In case (ii), we have
 	\begin{equation}
-		\iota_y^* f_* c = \iota_y^* \sum_{x \in X^T} f_* \iota_{x*} \mathrm{eu}(T_x X)^{-1} \iota_x^* c = \iota_y^* \sum_{x \in X^T} \iota_{f(x)*} \mathrm{eu}(T_x X)^{-1} \iota_x^* c
+		\iota_y^* f_* c = \iota_y^* \sum_{x \in X^T} f_* \iota_{x*} \operatorname{eu}_T(T_x X)^{-1} \iota_x^* c = \iota_y^* \sum_{x \in X^T} \iota_{f(x)*} \operatorname{eu}_T(T_x X)^{-1} \iota_x^* c
 	\end{equation}
 	and
 	\begin{equation}
-    	\iota_y^* \sum_{x \in X^T} \iota_{f(x)*} \mathrm{eu}(T_x X)^{-1} \iota_x^* c = \iota_y^* \sum_{y' \in Y^T} \iota_{y'*} \sum_{x \in f^{-1}(y')^T}\mathrm{eu}(T_x X)^{-1} \iota_x^* c = \sum_{x \in f^{-1}(y)^T} \frac{\mathrm{eu}(T_y Y)}{\mathrm{eu}(T_x X)} \iota_x^* c,
+    	\iota_y^* \sum_{x \in X^T} \iota_{f(x)*} \operatorname{eu}_T(T_x X)^{-1} \iota_x^* c = \iota_y^* \sum_{y' \in Y^T} \iota_{y'*} \sum_{x \in f^{-1}(y')^T}\operatorname{eu}_T(T_x X)^{-1} \iota_x^* c = \sum_{x \in f^{-1}(y)^T} \frac{\operatorname{eu}_T(T_y Y)}{\operatorname{eu}_T(T_x X)} \iota_x^* c,
 	\end{equation}
 	which shows (ii).
 \end{proof}
@@ -778,15 +778,15 @@ which induces a Poincaré duality isomorphism for (possibly non-compact!) orient
 Let $G$ be a complex reductive algebraic group (the complexified gauge group) with maximal torus $T$ and $V$ a representation of $G$ (the matter representation). Let $\mathcal{O} \coloneq \C\llbracket t \rrbracket$ and $\mathcal{K} \coloneq \C(\!( t )\!)$. We further let $G_\mathcal{O} \coloneq G(\mathcal{O})$ and $G_\mathcal{K} \coloneq G(\mathcal{K})$ as well as $V_\mathcal{O} \coloneq V \otimes \mathcal{O}$ and $V_\mathcal{K} \coloneq V \otimes \mathcal{K}$. Note that $G_\mathcal{K}$ comes equipped with actions of $G_\mathcal{O}$ from the left and from the right.
 
 \begin{definition}
-	The \emph{affine Grassmannian} is the quotient $\operatorname{Gr}_G \coloneq G_\mathcal{K}/G_\mathcal{O}$ on which $G_\mathcal{O}$ acts from the left.
+	The \emph{affine Grassmannian} is the quotient $\textup{Gr}_G \coloneq G_\mathcal{K}/G_\mathcal{O}$ on which $G_\mathcal{O}$ acts from the left.
 \end{definition}
 
 \begin{example}
-	Let $G = \mathrm{GL}_N$. The columns of any matrix inside $G_\mathcal{K}$ define a set of $N$ elements of $\mathcal{K}^N$ which is linearly independent over $\mathcal{K}$, therefore linearly independent over $\mathcal{O}$, generating a free rank $N$ $\mathcal{O}$-submodule of $\mathcal{K}^N$. Free rank $N$ $\mathcal{O}$-submodules of $\mathcal{K}^N$ are also called \emph{lattices} in $\mathcal{K}^N$. Acting with a matrix in $G_\mathcal{O}$ on the generating set of a lattice preserves the lattice. This establishes a bijection between the $\C$-points of $\mathrm{Gr}_G$ and the set of lattices in $\mathcal{K}^N$.
+	Let $G = \mathrm{GL}_N$. The columns of any matrix inside $G_\mathcal{K}$ define a set of $N$ elements of $\mathcal{K}^N$ which is linearly independent over $\mathcal{K}$, therefore linearly independent over $\mathcal{O}$, generating a free rank $N$ $\mathcal{O}$-submodule of $\mathcal{K}^N$. Free rank $N$ $\mathcal{O}$-submodules of $\mathcal{K}^N$ are also called \emph{lattices} in $\mathcal{K}^N$. Acting with a matrix in $G_\mathcal{O}$ on the generating set of a lattice preserves the lattice. This establishes a bijection between the $\C$-points of $\textup{Gr}_G$ and the set of lattices in $\mathcal{K}^N$.
 \end{example}
 
 \begin{prop}[\cite{zhu_introduction_2016}]
-    Let $X_*^+(T)$ be the set of dominant coweights. Then $\mathrm{Gr}_G$ splits into left $G_\mathcal{O}$-orbits indexed by dominant coweights:
+    Let $X_*^+(T)$ be the set of dominant coweights. Then $\textup{Gr}_G$ splits into left $G_\mathcal{O}$-orbits indexed by dominant coweights:
     \begin{equation}
 		\textup{Gr}_G = \bigsqcup_{\lambda \in X_*^+(T)} \textup{Gr}_G^\lambda, \qquad \textup{Gr}_G^\lambda \coloneq G_\mathcal{O} \cdot x^\lambda, \qquad x^\lambda \coloneq t^\lambda G_\mathcal{O},
     \end{equation}
@@ -1030,7 +1030,7 @@ We now restrict our attention to quiver gauge theories whose quiver is an ADE qu
 \end{remark}
 
 \begin{definition}[Following \cite{bullimore_coulomb_2015}]
-    The \emph{abelianized quantized Coulomb branch algebra} $\CB{rat}{\hbar}{ab}$ is generated by $u_i^{\alpha\pm}$ and $\RF{rat}{\hbar} \coloneq \C(\hbar,m^{\alpha \to \beta},\varphi_i^\alpha)$ subject to the relations
+    The \emph{quantized abelianized Coulomb branch algebra} $\CB{rat}{\hbar}{ab}$ is generated by $u_i^{\alpha\pm}$ and $\RF{rat}{\hbar} \coloneq \C(\hbar,m^{\alpha \to \beta},\varphi_i^\alpha)$ subject to the relations
     \begin{equation}\label{eq:QuantCBRel}
         [\varphi_i^\alpha,\varphi_j^\beta] = 0, \qquad
         [\varphi_i^\alpha,u_j^{\beta\pm}] = \mp\hbar\delta_{ij}\delta^{\alpha\beta}u_j^{\beta\pm},
@@ -1046,7 +1046,7 @@ We now restrict our attention to quiver gauge theories whose quiver is an ADE qu
             u_i^{\alpha-} u_i^{\alpha+} &= -\frac{\prod_{\alpha^-\to\alpha} \prod_{k=1}^N (\varphi_i^\alpha - \varphi_k^{\alpha^-} + m^{\alpha^-\to\alpha}) \prod_{\alpha\to\alpha^+} \prod_{k=1}^N (\varphi_i^\alpha - \varphi_k^{\alpha^+} - m^{\alpha\to\alpha^+} - \hbar)}{\prod_{k(\neq i)} (\varphi_i^\alpha - \varphi_k^\alpha)(\varphi_i^\alpha - \varphi_k^\alpha - \hbar)}.
         \end{aligned}
     \end{equation}
-    Here the \emph{rational quantum structure function} decompose according to the adjacency of the nodes $\alpha$ and $\beta$ as
+    Here the \emph{rational quantum structure functions} decompose according to the adjacency of the nodes $\alpha$ and $\beta$ as
     \begin{equation}
         \sg{rat}{\alpha\beta\pm}(z) \coloneq \sg{rat}{\alpha\to\beta\,\pm}(z) \, \sg{rat}{\alpha=\beta\,\pm}(z) \, \sg{rat}{\alpha\leftarrow\beta\,\pm}(z)
     \end{equation}
@@ -1062,7 +1062,7 @@ We now restrict our attention to quiver gauge theories whose quiver is an ADE qu
 \end{definition}
 
 \begin{remark}\label{rem:reflection}
-    The necklace quiver has the orientation-reversing reflection automorphism $\alpha \mapsto -\alpha$ of $\Z_\ell$. This automorphism extends to the abelianized quantized Coulomb branch algebra $\CB{rat}{\hbar}{ab}$ with
+    The necklace quiver has the orientation-reversing reflection automorphism $\alpha \mapsto -\alpha$ of $\Z_\ell$. This automorphism extends to the quantized abelianized Coulomb branch algebra $\CB{rat}{\hbar}{ab}$ with
     \begin{equation}
         \varphi_i^\alpha \mapsto -\varphi_i^{-\alpha}, \qquad u_i^{\alpha\pm} \mapsto u_i^{-\alpha\mp}, \qquad m^{\alpha\to\alpha+1} \mapsto m^{-\alpha-1 \to -\alpha}.
     \end{equation}
@@ -1081,7 +1081,7 @@ The BFN construction of Coulomb branches of 3d $\mathcal{N}=4$ gauge theories po
     We denote their Poisson algebras in the classical limit $q \to 1$ by $\CB{hyp}{}{}$ and $\CB{ell}{}{}$, respectively.
 \end{definition}
 
-\noindent The former case is well-studied, while the latter case is much less explored, since a fully workable definition of equivariant elliptic Borel--Moore homology is lacking. However, the description of Coulomb branches of quivers of (finite) type ADE in terms of the open zastava is known to generalize to the trigonometric and elliptic cases \cite{finkelberg_cluster_2018, finkelberg_elliptic_2022}, subject to announced but as-of-yet unpublished work of Perunov and Prikhodko in the elliptic case. The group of Yamashita \emph{et al.}~is also working in this direction.
+\noindent The former case is well-studied, while the latter case is much less explored, since a fully workable definition of equivariant elliptic Borel--Moore homology is lacking. However, the description of Coulomb branches of quivers of (finite) type ADE in terms of the open zastava is known to generalize to the hyperbolic and elliptic cases \cite{finkelberg_cluster_2018, finkelberg_elliptic_2022}, subject to announced but as-of-yet unpublished work of Perunov and Prikhodko in the elliptic case. The group of Yamashita \emph{et al.}~is also working in this direction.
 
 Physically speaking, the hyperbolic and elliptic deformations describe the Coulomb branches of 4d $\mathcal{N}=2$ and 5d $\mathcal{N}=1$ gauge theories on the compactified spacetimes $\R^3 \times S^1$ and $\R^3 \times T^2$. The fields in the effective three-dimensional theory then consist of infinite towers of Kaluza--Klein modes (Fourier modes of the fields along $S^1$ or $T^2$) and summing over them yields periodic or doubly quasi-periodic---\emph{i.e.}~hyperbolic or elliptic---functions, which are exactly the gauge covariant combinations of the fields under the large gauge group, as discussed in subsection~\ref{subsection:multiplets}.
 
@@ -1170,7 +1170,7 @@ Physically speaking, the hyperbolic and elliptic deformations describe the Coulo
 \end{remark}
 
 \begin{definition}
-    The \emph{abelianized quantized $K$-theoretic and elliptic Coulomb branch algebras of the necklace quiver}, respectively denoted by $\CB{hyp}{q}{ab}$ and $\CB{ell}{q}{ab}$, are the algebras generated by $u_i^{\alpha\pm}$ and
+    The \emph{quantized abelianized $K$-theoretic and elliptic Coulomb branch algebras of the necklace quiver}, respectively denoted by $\CB{hyp}{q}{ab}$ and $\CB{ell}{q}{ab}$, are the algebras generated by $u_i^{\alpha\pm}$ and
     \begin{equation}
         \RF{hyp}{q} \coloneq \C(q^{1/2},(\mu^{\alpha \to \beta})^{1/2},(Q_i^\alpha)^{1/2}) \quad \text{resp.} \quad \RF{ell}{q} \coloneq \C(q^{1/2},(\mu^{\alpha \to \beta})^{1/2},(Q_i^\alpha)^{1/2})\llbracket p \rrbracket,
     \end{equation}
@@ -1202,7 +1202,7 @@ Physically speaking, the hyperbolic and elliptic deformations describe the Coulo
 \end{remark}
 
 \begin{remark}
-    In the elliptic case, it should be noted that no direct derivation of the proposed quantized algebra from elliptic cohomology exists in the literature as of yet. Instead, we fix it by asking for elliptic quasi-periodicity of the $Q_i^\alpha$-dependence under $Q_i^\alpha \mapsto p Q_i^\alpha$ together with the correct classical and $K$-theoretic limits. In physical terms, elliptic quasi-periodicity is necessary for invariance (up to a phase) under large gauge transformations coming from the compactification torus.
+    In the elliptic case, it should be noted that no direct derivation of the proposed quantized algebra from equivariant elliptic Borel--Moore homology exists in the literature as of yet. Instead, we fix it by asking for elliptic quasi-periodicity of the $Q_i^\alpha$-dependence under $Q_i^\alpha \mapsto p Q_i^\alpha$ together with the correct classical and $K$-theoretic limits. In physical terms, elliptic quasi-periodicity is necessary for invariance (up to a phase) under large gauge transformations coming from the compactification torus.
 \end{remark}
 
 \subsection{GKLO difference operator representation}\label{sec:GKLO}
@@ -1247,7 +1247,7 @@ The quantized elliptic Coulomb branch algebra of the necklace quiver has a diffe
 \end{remark}
 
 \begin{remark}
-    The relevance of the GKLO representation is explained as follows. Firstly, it may be used to make explicit checks of relations satisfied by elements of any of the Coulomb branch algebras. Secondly, it reexpresses elements of the Coulomb branch algebras in terms of Darboux variables. Thirdly, writing $\pre{ell}{\rho}_q \colon u_i^{\alpha\pm} \mapsto f_i^{\alpha\pm} (P_i^\alpha)^{\pm1}$, the divisors of $f_i^{\alpha\pm}$ match exactly what one would expect from the elliptic cohomology version of the localization formula for minuscule monopole operators \eqref{eq:localization_formula} of proposition \ref{prop:CB_GKLO}. In the $K$-theoretic limit, we can phrase this rigorously as the following
+    The relevance of the GKLO representation is explained as follows. Firstly, it may be used to make explicit checks of relations satisfied by elements of any of the Coulomb branch algebras. Secondly, it reexpresses elements of the Coulomb branch algebras in terms of Darboux variables. Thirdly, writing $\pre{ell}{\rho}_q \colon u_i^{\alpha\pm} \mapsto f_i^{\alpha\pm} (P_i^\alpha)^{\pm1}$, the divisors of $f_i^{\alpha\pm}$ match exactly what one would expect from the elliptic version of the localization formula for minuscule monopole operators \eqref{eq:localization_formula} of proposition \ref{prop:CB_GKLO}. In the $K$-theoretic limit, we can phrase this rigorously as the following
 \end{remark}
 
 \begin{prop}
@@ -1255,7 +1255,7 @@ The quantized elliptic Coulomb branch algebra of the necklace quiver has a diffe
     \begin{equation}
         \CB{hyp}{q}{loc} = K_{\tilde G}(R_{G,V})^\textup{loc} \overset{\mathbf{z}^* (\iota_*)^{-1}}{\longrightarrow} K_{\tilde T}(R_{T,0})^\textup{loc} \hookrightarrow \DO{hyp}{q}
     \end{equation}
-    of proposition \ref{prop:CB_GKLO} factors through the following explicit map to the abelianized quantized $K$-theoretic Coulomb branch algebra
+    of proposition \ref{prop:CB_GKLO} factors through the following explicit map to the quantized abelianized $K$-theoretic Coulomb branch algebra
     \begin{equation}
         \begin{aligned}
             \CB{hyp}{q}{loc} &\to \CB{hyp}{q}{ab}, \quad
@@ -1269,7 +1269,7 @@ The quantized elliptic Coulomb branch algebra of the necklace quiver has a diffe
     This follows from explicit comparison between eqs. (8.1), (8.2) of \cite{finkelberg_multiplicative_2019} and the form of $\pre{hyp}{\rho}_q$, keeping in mind that we use the $K$-theoretic Euler class convention $\operatorname{eu}_T^K(L) = \chi^{1/2} - \chi^{-1/2}$, whereas \cite{finkelberg_multiplicative_2019} uses the convention $\operatorname{eu}_T^K(L) = 1 - \chi^{-1}$, where $L$ is a one-dimensional $T$-representation with character $\chi$. The fact that the map is well-defined by the image of the monopole operators $[R_{G,V}^{\square_\alpha^\pm}]$ is owed to the fact that they are generators. In the rational limit, this was remark \ref{remark:generation_by_mono}, while in the $K$-theoretic case, \cite{finkelberg_shifted_2019} gave the proof of generation in type A, and \cite{weekes_generators_2019} says the $K$-theoretic statement should generalize to any quiver.
 \end{proof}
 
-\section{Special algebras}
+\section{Special algebras}\label{sec:specialAlgebras}
 
 In this section, we recall the presentations of various algebras associated to $\mathfrak{gl}_\ell$. From the point of view of the spin Ruijsenaars--Schneider model, $\mathfrak{gl}_\ell$ is the spin rotation symmetry which acts on the spin indices $\alpha \in \Z_\ell$. We let $\ell \geq 2$, excluding the spinless case $\ell=1$. In the spinless case, the presentations of the loop Yangian and quantum toroidal algebra have to be modified in a non-trivial way, and we will not mention it here.
 
@@ -1292,6 +1292,7 @@ In this section, we recall the presentations of various algebras associated to $
     \begin{equation}\label{eq:YangianRTTcomp}
         (z-w) [T^{\alpha\beta}(z), T^{\mu\nu}(w)] = \hbar( T^{\mu\beta}(w) T^{\alpha\nu}(z) - T^{\mu\beta}(z) T^{\alpha\nu}(w)).
     \end{equation}
+    The \emph{$N$-truncated Yangian} $Y_\hbar^N(\mathfrak{gl}_\ell)$ is the quotient of $Y_\hbar(\mathfrak{gl}_\ell)$ by the ideal generated by $T[n]^{\alpha\beta}$ for $n \geq N$, so that $z^N T(z)$ is a polynomial of degree $N$.
 \end{definition}
 
 \begin{remark}
@@ -1367,7 +1368,7 @@ the Cartan matrix of affine type $A_{\ell-1}^{(1)}$.
             t^\alpha \mapsto N m^{\alpha-1\to\alpha} + \chi_1^{\alpha-1} - \chi_1^\alpha,
         \end{equation}
         exhibits the loop algebra $\dot{\mathfrak{gl}}_\ell$ (in the Chevalley--Serre presentation) as the \emph{horizontal subalgebra} of the loop Yangian $Y_{\hbar,\eta}(\dot{\mathfrak{gl}}_\ell)$.
-        \item The subalgebra of $Y_{\hbar,\eta}(\dot{\mathfrak{gl}}_\ell)$ generated by the currents $e^\alpha(z)$, $f^\alpha(z)$ for $\alpha \neq 0$ and all $\chi^\alpha(z)$ is the \emph{vertical subalgebra}, which is a copy of the Yangian $Y(\mathfrak{gl}_\ell)$ inside the loop Yangian $Y_{\hbar,\eta}(\dot{\mathfrak{gl}}_\ell)$, after shifting the spectral parameters. This follows using the Drinfeld presentation of $Y(\mathfrak{gl}_\ell)$ \cite{brundan_parabolic_2005,guay_affine_2007,kamnitzer_yangians_2014}. Note that $\chi^0(z)$ is central in this subalgebra, since it commutes with $e^\alpha(z)$ and $f^\alpha(z)$ for $\alpha \neq 0$.
+        \item The subalgebra of $Y_{\hbar,\eta}(\dot{\mathfrak{gl}}_\ell)$ generated by the currents $e^\alpha(z)$, $f^\alpha(z)$ for $\alpha \neq 0$ and all $\chi^\alpha(z)$ is the \emph{vertical subalgebra}, which is a copy of the Yangian $Y_\hbar(\mathfrak{gl}_\ell)$ inside the loop Yangian $Y_{\hbar,\eta}(\dot{\mathfrak{gl}}_\ell)$, after shifting the spectral parameters. This follows using the Drinfeld presentation of $Y_\hbar(\mathfrak{gl}_\ell)$ \cite{brundan_parabolic_2005,guay_affine_2007,kamnitzer_yangians_2014}. Note that $\chi^0(z)$ is central in this subalgebra, since it commutes with $e^\alpha(z)$ and $f^\alpha(z)$ for $\alpha \neq 0$.
     \end{enumerate}
 \end{remark}
 

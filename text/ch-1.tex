@@ -28,7 +28,7 @@
 
 \section{Motivation}\label{sec:motivation}
 
-Two great revolutions in physics---quantum mechanics and relativity---occurred at the beginning of the 20th century. On the one hand, quantum mechanics describes observables in the world by hermitian linear operators and symmetries of the world by unitary linear operators, both acting on a Hilbert space of physical states. On the other hand, relativity describes observables in the world by sections of bundles over a four-dimensional spacetime manifold $M$ equipped with a metric with Lorentzian signature $(+,-,-,-)$, and the symmetries of the world are described by the Lorentz group $\mathrm{SO}(1,3)$ (or the simply connected double cover $\mathrm{Spin}(1,3)$ of its identity component) of linear transformations preserving the metric and its extension by spacetime translations $P_\mu$ for coordinate indices $\mu=0,1,2,3$, the Poincaré group $\mathrm{SO}(1,3) \ltimes \R^4$.
+Two great revolutions in physics---quantum mechanics and relativity---occurred at the beginning of the 20th century. On the one hand, quantum mechanics describes observables in the world by hermitian linear operators and symmetries of the world by unitary linear operators, both acting on a Hilbert space of physical states. On the other hand, relativity describes observables in the world by sections of bundles over a four-dimensional spacetime manifold $M$ equipped with a metric with Lorentzian signature $(+,-,-,-)$, and the symmetries of the world are described by the Lorentz group $\mathrm{SO}(1,3)$ (or the simply connected double cover $\operatorname{Spin}(1,3)$ of its identity component) of linear transformations preserving the metric and its extension by spacetime translations $P_\mu$ for coordinate indices $\mu=0,1,2,3$, the Poincaré group $\mathrm{SO}(1,3) \ltimes \R^4$.
 
 Restricting to Minkowski spacetime $M=\R^{1,3}$ with the standard Minkowski metric $\eta = \operatorname{diag}(+1,-1,-1,-1)$, meaning
 \begin{equation}
@@ -165,7 +165,7 @@ Looking instead at the holomorphic symplectic form of the complex structure $J$ 
 \end{equation}
 Following Braverman--Finkelberg--Nakajima, the resulting complex symplectic variety also has a mathematically rigorous construction for general gauge groups $G_c$ and hypermultiplet fields in cotangent-type representations $T^* V$, known as \emph{$K$-theoretic Coulomb branches}. Their cluster structure was conjectured in \cite{gaiotto_fourdimensional_2010,gaiotto_three_2013} and found by Schrader and Shapiro \cite{schrader_ktheoretic_2026}. Generally, $K$-theoretic Coulomb branches also furnish algebraic integrable systems. Note, however, that the complex structure $J$ is distinct from the complex structure $I$, and the case $G_c=\mathrm{SU}(N)$ and $V=0$ does not yield the periodic Toda chain as in the complex structure $I$, but the open relativistic Toda chain. For class $\mathcal{S}$ theories, the complex structure $J$ yields the character variety of the Riemann surface $C$, instead of the moduli space of Higgs bundles in complex structure $I$.
 
-Following \cite{nekrasov_five_1998}, the idea of Seiberg and Witten can be repeated for five-dimension\-al gauge theories with $\mathcal{N}=1$ supersymmetry placed on $\R^{1,2} \times T^2$: The effective theory can be rewritten as a sigma model on $\R^{1,2}$ with values in the Coulomb branch $\mathcal{M}$ of the theory, which is again a hyperkähler manifold whose metric now depends on the radii $R_3$ and $R_4$ of $T^2$. The holomorphic symplectic forms of the complex structures $I$ and $J$ again define complex symplectic varieties. For example, in the case $G_c=\mathrm{SU}(N),V=0$, the complex structure $I$ gives rise to the periodic \emph{relativistic} Toda chain. The complex symplectic variety coming from the complex structure $J$ again fits (conjecturally) into the BFN framework for any $G_c$ and $V$ using equivariant elliptic cohomology. 
+Following \cite{nekrasov_five_1998}, the idea of Seiberg and Witten can be repeated for five-dimension\-al gauge theories with $\mathcal{N}=1$ supersymmetry placed on $\R^{1,2} \times T^2$: The effective theory can be rewritten as a sigma model on $\R^{1,2}$ with values in the Coulomb branch $\mathcal{M}$ of the theory, which is again a hyperkähler manifold whose metric now depends on the radii $R_3$ and $R_4$ of $T^2$. The holomorphic symplectic forms of the complex structures $I$ and $J$ again define complex symplectic varieties. For example, in the case $G_c=\mathrm{SU}(N),V=0$, the complex structure $I$ gives rise to the periodic \emph{relativistic} Toda chain. The complex symplectic variety coming from the complex structure $J$ again fits (conjecturally) into the BFN framework for any $G_c$ and $V$ using equivariant elliptic Borel--Moore homology. 
 
 To summarize, the correspondence between supersymmetric gauge theories with gauge group $\mathrm{SU}(N)$ and integrable models living on the Coulomb branch is given in table \ref{table:intSysPure} without matter, and in table \ref{table:intSysAdjoint} with adjoint matter, which is the class $\mathcal{S}$ theory for the once-punctured torus. The bottom right entries are extrapolations based on the rational--hyperbolic--elliptic hierarchy of the momentum dependence and the entries of the first row may be obtained from the entries of the second row by degeneration limits.
 \begin{table}[h]
@@ -231,9 +231,9 @@ Among other things, the results of this thesis show that the Coulomb branches of
 	\caption[Coulomb branches of necklace quiver gauge theories]{Integrable models living on the Coulomb branches of necklace quiver gauge theories.\label{table:intSysNecklace}}
 \end{table}
 
-Table~\ref{table:intSysNecklace} exhibits the dictionary that the remainder of this thesis makes precise. Reading down the column, the compactification data of the spacetime fixes the degeneration type of the integrable system: for $\mathbb{R}^{1,2}$ the model is rational, for $\mathbb{R}^{1,2}\times S^1$ the model is hyperbolic, and for $\mathbb{R}^{1,2} \times T^2$ the model is elliptic, meaning that the particles move on $\C$, $\C^\times$, or an elliptic curve, respectively. This is the same hierarchy that relates ordinary cohomology, $K$-theory and elliptic cohomology, which is precisely the input datum distinguishing the three versions of the Braverman--Finkelberg--Nakajima construction. Read off from the quiver of figure~\ref{fig:quiver}, the gauge-theoretic data fixes the kinematics of the spin Ruijsenaars--Schneider model: the rank $N$ of the gauge group at each node is the number of particles, and the number $\ell$ of nodes is the number of spin states each particle carries. The momenta, by contrast, are multiplicative in all three rows, since in the complex structure $J$ the fiber coordinates are the monopole operators $v$ of \eqref{eq:monoOp}. This is why every entry of table~\ref{table:intSysNecklace} is of Ruijsenaars--Schneider rather than Calogero--Moser type.
+Table~\ref{table:intSysNecklace} exhibits the dictionary that the remainder of this thesis makes precise. Reading down the column, the compactification data of the spacetime fixes the degeneration type of the integrable system: for $\mathbb{R}^{1,2}$ the model is rational, for $\mathbb{R}^{1,2}\times S^1$ the model is hyperbolic, and for $\mathbb{R}^{1,2} \times T^2$ the model is elliptic, meaning that the particles move on $\C$, $\C^\times$, or an elliptic curve, respectively. This is the same hierarchy that relates Borel--Moore homology, $K$-theory and elliptic Borel--Moore homology, which is precisely the input datum distinguishing the three versions of the Braverman--Finkelberg--Nakajima construction. Read off from the quiver of figure~\ref{fig:quiver}, the gauge-theoretic data fixes the kinematics of the spin Ruijsenaars--Schneider model: the rank $N$ of the gauge group at each node is the number of particles, and the number $\ell$ of nodes is the number of spin states each particle carries. The momenta, by contrast, are multiplicative in all three rows, since in the complex structure $J$ the fiber coordinates are the monopole operators $v$ of \eqref{eq:monoOp}. This is why every entry of table~\ref{table:intSysNecklace} is of Ruijsenaars--Schneider rather than Calogero--Moser type.
 
-The advantage of this identification is uniformity. Poisson structures for spin Ruijsenaars--Schneider models have so far been produced one degeneration at a time and by different means: by Hamiltonian reduction in the rational case~\cite{arutyunov_hamiltonian_1998}, by quasi-Hamiltonian reduction in the hyperbolic case, and in the elliptic case only on the spectral data of the Lax matrix~\cite{krichever_elliptic_1998}, with no expression in the natural variables $x_i$, $a^\alpha_i$, $c^\alpha_i$ beyond $N=2$~\cite{soloviev_hamiltonian_2008}. The Coulomb branch construction is indifferent to this distinction: the same quiver, evaluated in the appropriate cohomology theory, yields the Poisson algebra together with a commuting family of Hamiltonians, and its quantization is obtained by replacing the Coulomb branch with its quantization.
+The advantage of this identification is uniformity. Poisson structures for spin Ruijsenaars--Schneider models have so far been produced one degeneration at a time and by different means: by Hamiltonian reduction in the rational case~\cite{arutyunov_hamiltonian_1998}, by quasi-Hamiltonian reduction in the hyperbolic case, and in the elliptic case only on the spectral data of the Lax matrix~\cite{krichever_elliptic_1998}, with no expression in the natural variables $x_i$, $a_i^\alpha$, $c_i^\alpha$ beyond $N=2$~\cite{soloviev_hamiltonian_2008}. The Coulomb branch construction is indifferent to this distinction: the same quiver, evaluated in the appropriate cohomology theory, yields the Poisson algebra together with a commuting family of Hamiltonians, and its quantization is obtained by replacing the Coulomb branch with its quantization.
 
 \section{Brane construction}\label{sec:branes}
 
@@ -243,7 +243,7 @@ Concretely, we start out with $M$-theory on the eleven-dimensional spacetime
 \begin{equation*}
 \R_0 \times \R_{12}^2 \times_\epsilon S_3^1 \times_{-\epsilon} \R_{45}^2 \times S_6^1 \times \R_{789}^3 \times S_{10}^1,
 \end{equation*}
-where the subscript $\epsilon$ on the cartesian products indicates an $\epsilon$-twisted cartesian product. We put $N$ M5 branes in dimensions 0,1,2,3,6,10. Their world volume theory is the 6d $\mathcal{N}=(2,0)$ superconformal field theory of type $A_{N-1}$ on $\R_0 \times \R_{12}^2 \times_\epsilon S_3^1 \times E_{6,10}$, where $E_{6,10} = S_6^1 \times S_{10}^1$ is the class $\mathcal{S}$ compactification torus. We then place $\ell$ M5 branes in dimensions 0,1,2,3,8,9 at positions $z^\alpha$ in $E_{6,10}$, which create codimension two defects in the 6d theory corresponding to the punctures of the compactification torus. Wilson--'t Hooft lines are M2 branes at specific $t \in \R_0$ and $\theta \in S_{10}^1$ with extent $S_3^1 \times S_6^1 \times \R_8^{\geq 0}$. The configuration is depicted in figure~\ref{fig:branes}.
+where the subscript $\epsilon$ on the cartesian products indicates an $\epsilon$-twisted cartesian product. We put $N$ M5 branes in dimensions 0,1,2,3,6,10. Their world volume theory is the 6d $\mathcal{N}=(2,0)$ superconformal field theory of type $A_{N-1}$ on $\R_0 \times \R_{12}^2 \times_\epsilon S_3^1 \times E_{6,10}$, where $E_{6,10} = S_6^1 \times S_{10}^1$ is the class $\mathcal{S}$ compactification torus. We then place $\ell$ M5 branes in dimensions 0,1,2,3,8,9 at positions $\Delta^\alpha$ in $E_{6,10}$, which create codimension two defects in the 6d theory corresponding to the punctures of the compactification torus. Wilson--'t Hooft lines are M2 branes at specific $t \in \R_0$ and $\theta \in S_{10}^1$ with extent $S_3^1 \times S_6^1 \times \R_8^{\geq 0}$. The configuration is depicted in figure~\ref{fig:branes}.
 
 \begin{figure}[ht]
     \centering
@@ -256,7 +256,7 @@ where the subscript $\epsilon$ on the cartesian products indicates an $\epsilon$
         % parameters: S^1_6 has length 6, S^1_10 has length 3.5, M2 brane at x^10 = \theta
         \def\Ls{6} \def\Lt{3.5} \def\th{1.9} \def\top{2.6} \def\bot{-1.6}
         % punctures z^alpha = (x^6, x^10)
-        \def\punctures{1.2/0.9/{z^0},2.9/2.8/{z^1},4.9/1.1/{z^{\ell-1}}}
+        \def\punctures{1.2/0.9/{\Delta^0},2.9/2.8/{\Delta^1},4.9/1.1/{\Delta^{\ell-1}}}
         % lower halves of the l M5 branes
         \foreach \a/\b/\n in \punctures
             \draw[very thick,red!75!black] (\a,\b,\bot) -- (\a,\b,0);
@@ -271,9 +271,9 @@ where the subscript $\epsilon$ on the cartesian products indicates an $\epsilon$
         \foreach \a/\b/\n in \punctures {
             \fill[red!75!black] (\a,\b,0) circle (1.6pt);
         }
-        \node[red!75!black,anchor=north west,inner sep=1pt] at (1.2,0.9,0) {$z^0$};
-        \node[red!75!black,anchor=north west,inner sep=1pt] at (2.9,2.8,0) {$z^1$};
-        \node[red!75!black,anchor=north west,inner sep=1pt] at (4.9,1.1,0) {$z^{\ell-1}$};
+        \node[red!75!black,anchor=north west,inner sep=1pt] at (1.2,0.9,0) {$\Delta^0$};
+        \node[red!75!black,anchor=north west,inner sep=1pt] at (2.9,2.8,0) {$\Delta^1$};
+        \node[red!75!black,anchor=north west,inner sep=1pt] at (4.9,1.1,0) {$\Delta^{\ell-1}$};
         \node[red!75!black] at (4.5,2.5,0) {$\cdots$};
         % upper halves behind the M2 brane (x^10 > theta)
         \draw[very thick,red!75!black] (2.9,2.8,0) -- (2.9,2.8,\top);
@@ -281,11 +281,11 @@ where the subscript $\epsilon$ on the cartesian products indicates an $\epsilon$
         \fill[green!50!black,opacity=0.15] (0,\th,0) -- (\Ls,\th,0) -- (\Ls,\th,\top-0.3) -- (0,\th,\top-0.3) -- cycle;
         \draw[green!40!black,thick] (0,\th,0) -- (\Ls,\th,0);
         \draw[green!40!black,dashed] (0,\th,0) -- (0,\th,\top-0.3) (\Ls,\th,0) -- (\Ls,\th,\top-0.3);
-        \node[green!30!black,anchor=east,align=right] at (-0.15,\th,\top-0.8) {M2 brane at $x^{10}=\theta$\\ along $S_6 \times \R_8^{\geq0}$};
+        \node[green!30!black,anchor=east,align=right] at (-0.15,\th,\top-0.8) {M2 brane at $x^{10}=\theta$\\ along $S_6^1 \times \R_8^{\geq0}$};
         % upper halves in front of the M2 brane (x^10 < theta)
         \draw[very thick,red!75!black] (1.2,0.9,0) -- (1.2,0.9,\top);
         \draw[very thick,red!75!black] (4.9,1.1,0) -- (4.9,1.1,\top);
-        \node[red!75!black,anchor=west,align=left] at (\Ls+1.6,0,2.4) {$\ell$ M5 branes at $z^\alpha\in E_{6,10}$ \\ along $\R_{8}$};
+        \node[red!75!black,anchor=west,align=left] at (\Ls+1.6,0,2.4) {$\ell$ M5 branes at $\Delta^\alpha\in E_{6,10}$ \\ along $\R_{8}$};
         \draw[red!75!black,->,thin] (\Ls+1.55,0,2.4) to[bend right=12] (4.97,1.1,2.1);
         % axes
         \begin{scope}[shift={(-2.6,0,-1.2)},->,thick]
@@ -302,7 +302,7 @@ where the subscript $\epsilon$ on the cartesian products indicates an $\epsilon$
         $\ell$ M5 & $\times$ & $\times$ & $\times$ & $\times$ & & & & & $\times$ & $\times$ & \\
         M2 & & & & $\times$ & & & $\times$ & & $\times$ & &
     \end{tabular}
-    \caption[Brane construction]{Brane configuration of \cite[\S 5]{maruyoshi_wilsont_2021}, drawn in the directions $x^6$, $x^{10}$ and $x^8$; the common directions $0,1,2,3$ are suppressed. The $N$ M5 branes wrap the torus $E_{6,10}$ (opposite edges of the fundamental domain are identified as indicated by the arrows), the $\ell$ M5 branes intersect it at the punctures $z^\alpha$, and the M2 brane wraps $S^1_6$ at $x^{10}=\theta$ and ends on the $N$ M5 branes. The table lists the directions spanned by each brane.}
+    \caption[Brane construction]{Brane configuration of \cite[\S 5]{maruyoshi_wilsont_2021}, drawn in the directions $x^6$, $x^{10}$ and $x^8$; the common directions $0,1,2,3$ are suppressed. The $N$ M5 branes wrap the torus $E_{6,10}$ (opposite edges of the fundamental domain are identified as indicated by the arrows), the $\ell$ M5 branes intersect it at the punctures $\Delta^\alpha$, and the M2 brane wraps $S_6^1$ at $x^{10}=\theta$ and ends on the $N$ M5 branes. The table lists the directions spanned by each brane.}
     \label{fig:branes}
 \end{figure}
 
@@ -364,21 +364,21 @@ where the dynamics of the variables $f_{12},f_{21}$ are integrated out and $t$ i
 
 Constructing Poisson structures in more general cases required degenerating the underlying elliptic curve, yielding the hyperbolic (also called trigonometric) and rational spin Ruijsenaars--Schneider models. In the rational case, where the elliptic curve degenerates to a plane, a Poisson structure was found by Hamiltonian reduction \cite{arutyunov_hamiltonian_1998}. There, it was shown that the rational spin Ruijsenaars--Schneider model of $N$ particles and $\ell$ spin states can be obtained as a Hamiltonian reduction
 \begin{equation}\label{eq:ratRSPhaseSpace}
-	(T^* \mathrm{GL}_N \times (T^* \C^N)^{\times \ell}) \hred \mathrm{GL}_N,
+	(T^* \mathrm{GL}_N \times T^* \C^{N \times \ell}) \hred \mathrm{GL}_N,
 \end{equation}
-where $\mathrm{GL}_N$ acts on $\mathrm{GL}_N$ by the adjoint action and on $\C^N$ by the defining representation. Via the multiplication map on $\mathrm{GL}_N$, we can trivialize the cotangent bundle, giving an isomorphism
+where $\mathrm{GL}_N$ acts on $\mathrm{GL}_N$ by the adjoint action and on $\C^{N \times \ell}$ by multiplication from the left. Via the multiplication map on $\mathrm{GL}_N$, we can trivialize the cotangent bundle, giving an isomorphism
 \begin{equation}
 	T^* \mathrm{GL}_N \cong \mathrm{GL}_N \times \mathfrak{gl}_N^* \cong \mathrm{GL}_N \times \mathfrak{gl}_N,
 \end{equation}
-where we used the trace inner product for the last isomorphism. We thus obtain a parametrization of $T^* \mathrm{GL}_N$ by $g \in \mathrm{GL}_N$ and $x \in \mathfrak{gl}_N$, and of $(T^* \C^N)^{\times \ell}$ by $a \in \C^{N \times \ell}$ and $c \in \C^{\ell \times N}$. The action of $\mathrm{GL}_N$ can then be expressed as
+where we used the trace inner product for the last isomorphism. We thus obtain a parametrization of $T^* \mathrm{GL}_N$ by $g \in \mathrm{GL}_N$ and $x \in \mathfrak{gl}_N$, and of $T^* \C^{N \times \ell}$ by $a \in \C^{N \times \ell}$ and $c \in \C^{\ell \times N}$. The action of $\mathrm{GL}_N$ can then be expressed as
 \begin{equation}\label{eq:adjAction}
 	g \mapsto hgh^{-1}, \qquad x \mapsto hxh^{-1}, \qquad a \mapsto ha, \qquad c \mapsto c h^{-1}.
 \end{equation}
-Again identifying $\mathfrak{gl}_N^* \cong \mathfrak{gl}_N$, the momentum map $\mu\colon T^* \mathrm{GL}_N \times (T^* \C^N)^{\times \ell} \to \mathfrak{gl}_N^*$ for the action \eqref{eq:adjAction} turns out to be
+Again identifying $\mathfrak{gl}_N^* \cong \mathfrak{gl}_N$, the momentum map $\mu\colon T^* \mathrm{GL}_N \times T^* \C^{N \times \ell} \to \mathfrak{gl}_N^*$ for the action \eqref{eq:adjAction} turns out to be
 \begin{equation}
 	\mu = x - gxg^{-1} - ac.
 \end{equation}
-The phase space \eqref{eq:ratRSPhaseSpace} of the rational spin Ruijsenaars--Schneider model is obtained by imposing the momentum map equation $\mu = \eta \cdot \id$, where $\eta$ is the coupling constant, and quotienting by the action of $\mathrm{GL}_N$. The Poisson-commuting Hamiltonians of the Ruijsenaars--Schneider model are given by $H^\pm[n] = \Tr g^{\pm n}$. In particular, the Hamiltonian $-\eta H^+[1]$ generates the equations of motion \eqref{eq:eoms}.
+The phase space \eqref{eq:ratRSPhaseSpace} of the rational spin Ruijsenaars--Schneider model is obtained by imposing the momentum map equation $\mu = \eta$, where $\eta$ is the coupling constant, and quotienting by the action of $\mathrm{GL}_N$. The Poisson-commuting Hamiltonians of the Ruijsenaars--Schneider model are given by $H^\pm[n] = \Tr g^{\pm n}$. In particular, the Hamiltonian $-\eta H^+[1]$ generates the equations of motion \eqref{eq:eoms}.
 
 Given this construction of the phase space of the rational spin Ruijsenaars--Schneider model by Hamiltonian reduction, chapter \ref{chap:spinRSRed} quantizes the model using the method of quantum Hamiltonian reduction. The main motivation for carefully quantizing the rational case was the observation that it already contained an unexplored structure that develops its full traction in the quantization. Namely, besides finding a Poisson algebra that reproduces the equations of motion \eqref{eq:eoms}, the paper \cite{arutyunov_hamiltonian_1998} also identified two important symmetry algebras inside the Poisson algebra generated by the combinations
 \begin{equation}
@@ -389,13 +389,13 @@ whose Poisson brackets are of the form
 	\{ T_1(z),T_2(w) \} &= \frac{1}{z-w} [T_1(z) T_2(w),P], \\
 	\{ J_1[n],J_2[m] \} &= \frac{1}{2} [P,J_1[n+m]-J_2[n+m]],
 \end{align}
-where $P = \sum_{\alpha,\beta \in \Z_\ell} e^{\alpha\beta} \otimes e^{\beta\alpha}$ is the permutation operator on $\C^\ell \otimes \C^\ell$. Now, the important insight is that these Poisson brackets are the defining Poisson brackets of the classical limit of the Yangian $Y(\mathfrak{gl}_\ell)$ and the loop algebra $\dot{\mathfrak{gl}}_\ell$. More precisely, $T(z)$ and $J[n]$ generate the $N$-truncated quotients thereof, which comes from the fact that $T(z)$ and $J[n]$ are defined in terms of $N \times N$ matrices. Moreover, we find that
+where $P = \sum_{\alpha,\beta \in \Z_\ell} e^{\alpha\beta} \otimes e^{\beta\alpha}$ is the permutation operator on $\C^\ell \otimes \C^\ell$. Now, the important insight is that these Poisson brackets are the defining Poisson brackets of the classical limit of the Yangian $Y_\hbar(\mathfrak{gl}_\ell)$ and the loop algebra $\dot{\mathfrak{gl}}_\ell$. More precisely, $T(z)$ and $J[n]$ generate quotients thereof, which comes from the fact that $T(z)$ and $J[n]$ are defined in terms of $N \times N$ matrices. Moreover, we find that
 \begin{equation}\label{eq:HamFromCurrent}
 	\Tr J[n] = \Tr c g^n a = \Tr ac g^n = -\eta H^+[n],
 \end{equation}
 where we used the momentum map equation for the last equality. The Hamiltonians of the rational spin Ruijsenaars--Schneider model therefore come from the \emph{center} of the loop algebra $\dot{\mathfrak{gl}}_\ell$.
 
-At this point, it was natural to conjecture that the $N$-truncated Yangian and loop algebra combine into a larger algebra which is the $N$-truncated loop Yangian $Y(\dot{\mathfrak{gl}}_\ell)$. This conjecture was also motivated by the construction of other spin generalizations of Ruijsenaars--Schneider Hamiltonians from the quantum toroidal algebra \cite{lamers_spinruijsenaars_2022}, whose rational degeneration is the loop Yangian. Through many conversations, it became known to the author that truncated shifted Yangians are examples of Coulomb branches of three-dimensional quantum field theories with $\mathcal{N}=4$ supersymmetry. The natural continuation of the search for a Poisson structure of the elliptic spin Ruijsenaars--Schneider model thus was to have a closer look at Coulomb branches.
+At this point, it was natural to conjecture that these quotients of the Yangian and loop algebra combine into a larger algebra which is the $N$-truncated loop Yangian $Y_{\hbar,\eta}^N(\dot{\mathfrak{gl}}_\ell)$. This conjecture was also motivated by the construction of other spin generalizations of Ruijsenaars--Schneider Hamiltonians from the quantum toroidal algebra \cite{lamers_spinruijsenaars_2022}, whose rational degeneration is the loop Yangian. Through many conversations, it became known to the author that truncated shifted Yangians are examples of Coulomb branches of three-dimensional quantum field theories with $\mathcal{N}=4$ supersymmetry. The natural continuation of the search for a Poisson structure of the elliptic spin Ruijsenaars--Schneider model thus was to have a closer look at Coulomb branches.
 
 The paper \cite{bullimore_coulomb_2015} offered very concrete insight into the Poisson structures defined by Coulomb branches. In particular, section 6 included a description of the momentum map of the enhanced topological symmetry $\mathfrak{sl}_\ell$ acting on the Coulomb branch of linear quiver gauge theories. Importantly, the coefficients of the momentum map were expressed as sums of the form
 \begin{equation}
@@ -414,7 +414,7 @@ Nonetheless, it is still possible that the requirement for dynamical inhomogenei
 For the reader's convenience, we now state the resulting Poisson algebra, which we will refer to throughout this thesis. We use the multiplicative variables $Q_i = e^{x_i}$ and $t = e^\eta$, and denote the dynamical inhomogeneities by $\Delta^\alpha$ for $\alpha \in \Z_\ell = \{ 0,\dots,\ell-1 \}$.
 
 \begin{definition}\label{def:ellSpinRSAlgebra}
-    The \emph{Poisson algebra of observables of the elliptic spin Ruijsenaars--Schneider model} $\pre{ell}{\mathcal{A}}_{N,\ell}$ is generated by $Q_i^{\pm1}$, $(\Delta^\alpha)^{\pm1}$, $a_i^\alpha$ and $c_i^\alpha$ for $i=1,\dots,N$ and $\alpha \in \Z_\ell$, together with the functions $\Phi(\Delta^\alpha/\Delta^\beta, Q_i/Q_j)$ and $\Phi(\Delta^\alpha/\Delta^\beta, t^{-1} Q_i/Q_j)$ and their derivatives, subject to the constraints
+    The \emph{Poisson algebra of observables of the elliptic spin Ruijsenaars--Schneider model} $\pre{ell}{\mathcal{A}}$ is generated by $Q_i^{\pm1}$, $(\Delta^\alpha)^{\pm1}$, $a_i^\alpha$ and $c_i^\alpha$ for $i=1,\dots,N$ and $\alpha \in \Z_\ell$, together with the functions $\Phi(\Delta^\alpha/\Delta^\beta, Q_i/Q_j)$ and $\Phi(\Delta^\alpha/\Delta^\beta, t^{-1} Q_i/Q_j)$ and their derivatives, subject to the constraints
     \begin{equation}
         a_i^0 = 1, \qquad \prod_{\alpha \in \Z_\ell} \Delta^\alpha = 1.
     \end{equation}
@@ -435,7 +435,7 @@ For the reader's convenience, we now state the resulting Poisson algebra, which 
     \end{equation}
 \end{definition}
 
-The Hamiltonian $H = \sum_{i=1}^N \sum_{\alpha \in \Z_\ell} a_i^\alpha c_i^\alpha$ generates equations of motion which reduce to~\eqref{eq:eoms} in the homogeneous limit $\Delta^\alpha \to 1$, see section~\ref{sec:ellEoms}. We obtain $\pre{ell}{\mathcal{A}}_{N,\ell}$ from the elliptic Coulomb branch of the necklace quiver in theorem~\ref{thm:ellSpinPoisson}, and from a Poisson reduction in theorem~\ref{thm:localization}.
+The Hamiltonian $H = \sum_{i=1}^N \sum_{\alpha \in \Z_\ell} a_i^\alpha c_i^\alpha$ generates equations of motion which reduce to~\eqref{eq:eoms} in the homogeneous limit $\Delta^\alpha \to 1$, see section~\ref{sec:ellEoms}. We obtain $\pre{ell}{\mathcal{A}}$ from the elliptic Coulomb branch of the necklace quiver in theorem~\ref{thm:ellSpinPoisson}, and from a Poisson reduction in theorem~\ref{thm:localization}.
 
 \section{Structure of the thesis}
 

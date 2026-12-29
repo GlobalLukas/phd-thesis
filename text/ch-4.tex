@@ -463,7 +463,7 @@ where we use the following $r$-matrices, which differ from those of \cite{arutyu
 \end{proof}
 
 \begin{corollary}
-    The Hamiltonians $H^\pm[n] \coloneq \Tr (L^{\textup{Lax}\pm})^n$ are mutually Poisson commuting.
+    The Hamiltonians $H^\pm[n] \coloneq \Tr (L^{\textup{Lax}\pm})^n$ are mutually Poisson-commuting.
 \end{corollary}
 
 \begin{prop}
@@ -621,7 +621,7 @@ The time evolution under the Hamiltonian $H \coloneq (t^{-1}-1) H^+[1]$ reproduc
             &-\sum_{\rho=0}^{\ell-1}\frac{\operatorname{sgn}(\a-\rho)}{2}\hat{a}_j^{\a}\hat{a}_j^{\b}\hat{a}_i^{\rho}+\sum_{\rho=0}^{\ell-1}\frac{\operatorname{sgn}(\b-\rho)}{2}\hat{a}_i^{\a}\hat{a}_i^{\b}\hat{a}_j^{\rho}
             -\sum_{\mu,\nu=0}^{\ell-1}\frac{\operatorname{sgn}(\mu-\nu)}{2}\hat{a}_i^{\mu}\hat{a}_j^{\nu} \hat{a}_i^{\a}\hat{a}_j^{\b}\, , \nonumber \\
             \{\hat{a}_i^{\a},\hat{c}_j^{\b} \}={}&\hat{a}_i^{\a} \hat{ \tilde{L}}_{ij}^{\textup{Lax}}-(1-\delta_{ij})\frac{1}{2}\frac{Q_i^0+Q_j^0}{Q_i^0-Q_j^0}(\hat{a}_i^{\a}-\hat{a}_j^{\a})\hat{c}_j^{\b}+\hat{a}_i^{\a}\sum_{\rho=0}^{\beta-1}\hat{a}_i^{\rho}\hat{c}_j^{\rho}+\frac{1}{2}\hat{a}_i^{\a}\hat{a}_i^{\b}\hat{c}_j^{\b} \nonumber \\
-            &-\delta_{\a\b}\bigg(\hat{ \tilde{L}}_{ij}^{\textup{Lax}}+\frac{1}{2}\hat{a}_i^{\a}\hat{c}_j^{\b}+\sum_{\rho=0}^{\beta-1}\hat{a}_i^{\rho}\hat{c}_j^{\rho}\bigg)
+            &-\delta^{\a\b}\bigg(\hat{ \tilde{L}}_{ij}^{\textup{Lax}}+\frac{1}{2}\hat{a}_i^{\a}\hat{c}_j^{\b}+\sum_{\rho=0}^{\beta-1}\hat{a}_i^{\rho}\hat{c}_j^{\rho}\bigg)
             +\sum_{\rho=0}^{\ell-1}\frac{\operatorname{sgn}(\a-\rho)}{2}\hat{c}_{j}^{\b}\hat{a}_j^{\a}\hat{a}_i^{\rho}
             +\sum_{\mu,\nu=0}^{\ell-1}\frac{\operatorname{sgn}(\mu-\nu)}{2}\hat{a}_i^{\mu}\hat{a}_j^{\nu}\hat{a}_i^{\a}\hat{c}_j^{\b}\, , \nonumber \\
             \{\hat{c}_i^{\a},\hat{c}_j^{\b} \}={}&\frac{1}{2}(1-\delta_{ij})\frac{Q_i^0+Q_j^0}{Q_i^0-Q_j^0}(\hat{c}_i^{\a}\hat{c}_j^{\b}+\hat{c}_j^{\a}\hat{c}_i^{\b})-\hat{c}_i^{\a} \hat{ \tilde{L}}_{ij}^{\textup{Lax}}+\hat{c}_j^{\b} \hat{ \tilde{L}}_{ji}^{\textup{Lax}}+\frac{\operatorname{sgn}(\b-\a)}{2}\hat{c}_j^{\a}\hat{c}_i^{\b} \nonumber \\
@@ -640,7 +640,7 @@ In this section, we give supplementary Poisson brackets of certain variables int
 \begin{equation}
     S_i^{\alpha\beta} \coloneq c_i^\alpha a_i^\beta, \qquad f_{ij} \coloneq \sum_{\rho\in\Z_\ell} a_i^\rho c_j^\rho.
 \end{equation}
-The variables $S_i^{\alpha\beta}$ were dubbed \emph{quantum current} in subsection~\ref{subsection:quantumCurrent} \cite{arutyunov_quantized_2026} due to the form of their quantum commutation relations, which are similar to the commutation relations of the quantum current defined in \cite{reshetikhin_central_1990}. The variables $f_{ij}$ are the \emph{collective spin variables}. They Poisson-commute with $Q_i^0$ according to
+The variables $S_i^{\alpha\beta}$ are the analogs of the residues of the \emph{quantum current} of section~\ref{subsection:quantumCurrent} \cite{arutyunov_quantized_2026}, and we refer to them by the same name. The name is due to the form of their quantum commutation relations, which are similar to the commutation relations of the quantum current defined in \cite{reshetikhin_central_1990}. The variables $f_{ij}$ are the \emph{collective spin variables}. They Poisson-commute with $Q_i^0$ according to
 \begin{eqnarray}
     \{ Q_i^0,S_j^{\alpha\beta} \} = \delta_{ij} Q_i^0 S_j^{\alpha\beta}, \qquad \{ Q_i^0,f_{jk} \} = \delta_{ik} Q_i^0 f_{jk}.
 \end{eqnarray}
@@ -942,7 +942,7 @@ This repeats the known pattern of the spinless hyperbolic Ruijsenaars--Schneider
 
 \subsection{Quantum loop algebra}\label{sec:quantumLoopAlg}
 
-In this section, we exhibit a quantum loop algebra structure inside the $K$-theoretic Coulomb branch algebra. The general theory of \cite[appendix B]{braverman_coulomb_2018} and the technology developed in \cite{tsymbaliuk_difference_2023} suggest that the $K$-theoretic Coulomb branch of the necklace quiver should be identified with the $N$-truncated quantum toroidal algebra $U_{q,t}^N(\ddot{\mathfrak{gl}}_\ell)$. Specializing to zero central charge, the quantum toroidal algebra has two subalgebras isomorphic to the $N$-truncated quantum loop algebra $U_q^N(\dot{\mathfrak{gl}}_\ell)$, called \emph{horizontal} and \emph{vertical}. Here, we exhibit the horizontal quantum loop subalgebra.
+In this section, we exhibit a quantum loop algebra structure inside the $K$-theoretic Coulomb branch algebra. The general theory of \cite[appendix B]{braverman_coulomb_2018} and the technology developed in \cite{tsymbaliuk_difference_2023} suggest that the $K$-theoretic Coulomb branch of the necklace quiver should be identified with the $N$-truncated quantum toroidal algebra $U_{q,t}^N(\ddot{\mathfrak{gl}}_\ell)$. By section~\ref{sec:quantumToroidal}, the quantum toroidal algebra has two quantum loop subalgebras, called \emph{horizontal} and \emph{vertical}. Here, we exhibit the horizontal quantum loop subalgebra.
 
 We use both the Drinfeld--Jimbo presentation of definition~\ref{def:quantumLoopDJ} and the RTT presentation \cite{molev_yangians_2007} of definition~\ref{def:quantumLoopRTT}.
 
@@ -984,7 +984,7 @@ with $S_\ell$ the symmetric group on $\{ 0,\dots,\ell-1 \}$, to extract the firs
 \begin{align}\label{eq:qdet}
     \operatorname{qdet}^\pm[0] = t^{\mp N/2}, \qquad \operatorname{qdet}^\pm[1] = q^{\mp 1/2} (1-t^{\pm 1}) t^{\mp N/2} H^\mp[1].
 \end{align}
-It follows that the Bethe subalgebra of the horizontal quantum loop algebra $U_q(\dot{\mathfrak{gl}}_\ell)$ (which includes the quantum determinant) provides a large algebra of commuting Hamiltonians including the defining Hamiltonian $H^+[1]$. By a naive counting, the image of the Bethe subalgebra in the $N$-truncated quotient algebra $U_q^N(\dot{\mathfrak{gl}}_\ell)$ has $N\ell$ algebraically independent generators, which would provide enough commuting Hamiltonians for Liouville integrability\footnote{We thank J. Lamers and M. Vasilev for this insight.}.
+It follows that the Bethe subalgebra of the horizontal quantum loop algebra $U_q(\dot{\mathfrak{gl}}_\ell)$ (which includes the quantum determinant) provides a large algebra of commuting Hamiltonians including the defining Hamiltonian $H^+[1]$. By a naive counting, the image of the Bethe subalgebra in $\CB{hyp}{q}{ab}$ has $N\ell$ algebraically independent generators, which would provide enough commuting Hamiltonians for Liouville integrability\footnote{We thank J. Lamers and M. Vasilev for this insight.}.
 
 For the first few generalized Macdonald operators \eqref{eq:macdonald}, one can verify that they commute with the Drinfeld--Jimbo generators \eqref{eq:DJgen1}--\eqref{eq:DJgen2}. We therefore conjecture that the Hamiltonians $H^\mp[n]$ are central in the horizontal quantum loop algebra $U_q(\dot{\mathfrak{gl}}_\ell)$ and hence lie in the horizontal Heisenberg subalgebra defined in \cite{wen_wreath_2025}. The theory of \emph{loc.\ cit.}\ would suggest that eigenstates of the Hamiltonians can be given by wreath Macdonald polynomials.
 
@@ -1215,7 +1215,7 @@ Throughout this section, we use the multiplicative notation of appendix~\ref{app
     For integers $\alpha \leq \beta$, with node labels read modulo $\ell$, we write $L^{\alpha\to\beta}(z) \coloneq L^{\alpha\to\alpha+1}(z) \cdots L^{\beta-1\to\beta}(z)$ and $L^{\beta\leftarrow\alpha}(z) \coloneq L^{\beta\leftarrow\beta-1}(z) \cdots L^{\alpha+1\leftarrow\alpha}(z)$.
 \end{definition}
 
-The $L$-operator $L^{\alpha\to\alpha+1}(z)$ transports an excitation from the node $\alpha+1$ to the node $\alpha$, so that the monodromy matrix $L^{0\to\ell}(z)$ corresponds to transport around the necklace. In order to state the commutation relations of the $L$-operators, we introduce the $R$-matrices $R^{\alpha\beta}(z, w;q)$, $\bar R^{\alpha\beta}(z;q)$, and $\underline R^{\alpha\beta}(z;q)$, which we set equal to the identity whenever $\alpha \neq \beta$ and otherwise are given by
+The $L$-operator $L^{\alpha\to\alpha+1}(z)$ transports an excitation from the node $\alpha+1$ to the node $\alpha$, so that the Lax matrix $L^{0\to\ell}(z)$ corresponds to transport around the necklace. In order to state the commutation relations of the $L$-operators, we introduce the $R$-matrices $R^{\alpha\beta}(z, w;q)$, $\bar R^{\alpha\beta}(z;q)$, and $\underline R^{\alpha\beta}(z;q)$, which we set equal to the identity whenever $\alpha \neq \beta$ and otherwise are given by
 \begin{align}
     R^{\alpha\alpha}(z, w;q) \coloneq{}& \sum_{i,j=1}^N \bigg( \frac{\Phi(q, Q_i^\alpha/Q_j^\alpha)}{\Phi(z/w, q)} e_{ii} \otimes e_{jj} + \frac{\Phi(z/w, Q_i^\alpha/Q_j^\alpha)}{\Phi(z/w, q)} e_{ij} \otimes e_{ji} \\ &\hspace{4em} - \frac{\Phi(z, Q_i^\alpha/Q_j^\alpha)}{\Phi(z/w, q)} e_{ij} \otimes e_{jj} + \frac{\Phi(q^{-1} w, Q_i^\alpha/Q_j^\alpha)}{\Phi(z/w, q)} e_{jj} \otimes e_{ij} \bigg), \nonumber \\
     \bar R^{\alpha\alpha}(z;q) \coloneq{}& \sum_{i \neq j} \theta(q) \Phi(q, q^{-1} Q_i^\alpha/Q_j^\alpha) e_{ii} \otimes e_{jj} - \sum_{i,j=1}^N \theta(q) \Phi(z, q^{-1} Q_i^\alpha/Q_j^\alpha) e_{ij} \otimes e_{jj}, \\
@@ -1339,7 +1339,7 @@ for $\alpha = 0,\dots,\ell-1$. Note again that $a^0 = e$. We further write $f_{i
 \begin{theorem}\label{thm:ellSpinPoisson}
     There is a map of Poisson algebras
     \begin{equation}
-        \pre{ell}{\mathcal{A}}_{N,\ell} \longrightarrow \CB{ell}{}{ab}
+        \pre{ell}{\mathcal{A}} \longrightarrow \CB{ell}{}{ab}
     \end{equation}
     from the algebra of definition~\ref{def:ellSpinRSAlgebra} to the abelianized elliptic Coulomb branch algebra of the necklace quiver, which sends the generators $Q_i$, $\Delta^\alpha$, $a_i^\alpha$ and $c_i^\alpha$ to the elements of the same name.
 \end{theorem}
@@ -1351,7 +1351,7 @@ for $\alpha = 0,\dots,\ell-1$. Note again that $a^0 = e$. We further write $f_{i
 As in definition~\ref{def:ellSpinRSAlgebra}, $L_{ij}^{\textup{Lax}}(\Delta^\alpha)$ denotes the regular part of $L_{ij}^{\textup{Lax}}(z)$ at its pole $z = \Delta^\alpha$, which is given by lemma~\ref{lemma:ellLOp} with the convention $\Phi(1, w) = E_1(w)$ of appendix~\ref{app:ellipticFuncs}.
 
 \begin{remark}
-    The Poisson bracket of $\pre{ell}{\mathcal{A}}_{N,\ell}$ is antisymmetric and satisfies the Jacobi identity independently of the representation in terms of the Coulomb branch variables upon imposing the constraints $a_i^0 = 1$ and $\Delta^0 = \prod_{\alpha \in \Z_\ell \setminus \{ 0 \}} (\Delta^\alpha)^{-1}$, leaving $2 N \ell + (\ell-1)$ independent generators. For $N,\ell \leq 3$, the Poisson bivector has rank $2N \ell$, and thus the Poisson bracket possesses $\ell - 1$ Casimirs.
+    The Poisson bracket of $\pre{ell}{\mathcal{A}}$ is antisymmetric and satisfies the Jacobi identity independently of the representation in terms of the Coulomb branch variables upon imposing the constraints $a_i^0 = 1$ and $\Delta^0 = \prod_{\alpha \in \Z_\ell \setminus \{ 0 \}} (\Delta^\alpha)^{-1}$, leaving $2 N \ell + (\ell-1)$ independent generators. For $N,\ell \leq 3$, the Poisson bivector has rank $2N \ell$, and thus the Poisson bracket possesses $\ell - 1$ Casimirs.
 \end{remark}
 
 \begin{remark}
