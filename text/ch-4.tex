@@ -49,9 +49,9 @@ and we check that they satisfy the relations of the classical limit of the loop 
 \end{prop}
 
 \begin{remark}
-    Via the classical GKLO representation of the abelianized Coulomb branch algebra, this representation reproduces the classical GKLO representation of the loop Yangian of $\mathfrak{gl}_\ell$ \cite{gerasimov_class_2005-1}. Let $M^\alpha \coloneq \sum_{\beta=0}^{\alpha-1} m^{\beta\to\beta+1}$ for $\alpha = 0,\dots,\ell$, so that $M^0 = 0$ and $M^\ell = \eta$. We note that $e^\alpha(z-M^\alpha),f^\alpha(z-M^\alpha)$ for $\alpha = 1,\dots,\ell-1$ and $\chi^\alpha(z-M^\alpha)$ for $\alpha = 0,\dots,\ell-1$ generate the (finite) Yangian of $\mathfrak{gl}_\ell$ with quantum determinant
+    Via the classical GKLO representation of the abelianized Coulomb branch algebra, this representation reproduces the classical GKLO representation of the loop Yangian of $\mathfrak{gl}_\ell$ \cite{gerasimov_class_2005-1}. Let $m^{0\to\alpha} \coloneq \sum_{\beta=0}^{\alpha-1} m^{\beta\to\beta+1}$ for $\alpha = 0,\dots,\ell$, so that $m^{0\to0} = 0$ and $m^{0\to\ell} = \eta$. We note that $e^\alpha(z-m^{0\to\alpha}),f^\alpha(z-m^{0\to\alpha})$ for $\alpha = 1,\dots,\ell-1$ and $\chi^\alpha(z-m^{0\to\alpha})$ for $\alpha = 0,\dots,\ell-1$ generate the (finite) Yangian of $\mathfrak{gl}_\ell$ with quantum determinant
     \begin{equation}
-        \operatorname{qdet}(z) = \prod_{\alpha=0}^{\ell-1} \frac{\chi^{\alpha+1}(z-M^{\alpha+1})}{\chi^\alpha(z-M^\alpha)} = \frac{\chi^0(z-\eta)}{\chi^0(z)}.
+        \operatorname{qdet}(z) = \prod_{\alpha=0}^{\ell-1} \frac{\chi^{\alpha+1}(z-m^{0\to\alpha+1})}{\chi^\alpha(z-m^{0\to\alpha})} = \frac{\chi^0(z-\eta)}{\chi^0(z)}.
     \end{equation}
     When $\eta = 0$, it follows that $\operatorname{qdet}(z) = 1$, which reduces us to the Yangian of $\mathfrak{sl}_\ell$. In that sense, $\eta$ is the charge under the center of $\mathfrak{gl}_\ell$.
 \end{remark}
@@ -246,13 +246,13 @@ for $\alpha=0,\dots,\ell-1$. Notice that $a^0 = e$, in other words, we have the 
 \end{lemma}
 
 \begin{proof}
-With $M^\rho = \sum_{\sigma=0}^{\rho-1} m^{\sigma\to\sigma+1}$ as above, so that $M^{\rho+1}-M^\rho = m^{\rho\to\rho+1}$ and $M^\ell = \eta$, we have
+With $m^{0\to\rho} = \sum_{\sigma=0}^{\rho-1} m^{\sigma\to\sigma+1}$ as above, so that $m^{0\to\rho+1}-m^{0\to\rho} = m^{\rho\to\rho+1}$ and $m^{0\to\ell} = \eta$, we have
 \begin{equation*}
     \begin{aligned}
         \sum_{\rho=0}^{\ell-1} &a_i^\rho c_j^\rho
         = \sum_{\rho=0}^{\ell-1} \sum_{k,l=1}^N L_{il}^{0\to\rho} u_k^{\rho+1,-} L_{kj}^{\rho+1\to\ell} \\
-        ={}& \sum_{\rho=0}^{\ell-1} \sum_{k,l=1}^N L_{il}^{0\to\rho} L_{lk}^{\rho\to\rho+1} (\varphi_l^{\rho}+M^\rho-\varphi_k^{\rho+1}-M^{\rho+1}) L_{kj}^{\rho+1\to\ell} \\
-        ={}& \sum_{\rho=0}^{\ell-1} \sum_{l=1}^N L_{il}^{0\to\rho} L_{lj}^{\rho\to\ell} (\varphi_l^{\rho}+M^\rho) - \sum_{\rho=0}^{\ell-1} \sum_{k=1}^N L_{ik}^{0\to\rho+1} L_{kj}^{\rho+1\to\ell} (\varphi_k^{\rho+1}+M^{\rho+1}) \\
+        ={}& \sum_{\rho=0}^{\ell-1} \sum_{k,l=1}^N L_{il}^{0\to\rho} L_{lk}^{\rho\to\rho+1} (\varphi_l^{\rho}+m^{0\to\rho}-\varphi_k^{\rho+1}-m^{0\to\rho+1}) L_{kj}^{\rho+1\to\ell} \\
+        ={}& \sum_{\rho=0}^{\ell-1} \sum_{l=1}^N L_{il}^{0\to\rho} L_{lj}^{\rho\to\ell} (\varphi_l^{\rho}+m^{0\to\rho}) - \sum_{\rho=0}^{\ell-1} \sum_{k=1}^N L_{ik}^{0\to\rho+1} L_{kj}^{\rho+1\to\ell} (\varphi_k^{\rho+1}+m^{0\to\rho+1}) \\
         ={}& L_{ij}^{\textup{Lax}} (\varphi_i^0-\varphi_j^0-\eta),
     \end{aligned}
 \end{equation*}
@@ -352,21 +352,21 @@ In the case of the $K$-theoretic Coulomb branch, the loop Yangian is replaced by
 \end{equation}
 as well as
 \begin{equation}\label{eq:modKthGaugePoly}
-    h^\alpha(z) \coloneq \frac{\chi^{\alpha+1}(\mu^{\alpha+1\leftarrow\alpha} z) \chi^{\alpha-1}(\mu^{\alpha-1\to\alpha} z)}{\chi^\alpha(z)^2},
+    \psi^\alpha(z) \coloneq \frac{\chi^{\alpha+1}(\mu^{\alpha+1\leftarrow\alpha} z) \chi^{\alpha-1}(\mu^{\alpha-1\to\alpha} z)}{\chi^\alpha(z)^2},
 \end{equation}
 where $\delta(z) = \sum_{n \in \Z} z^n$. We then expand them according to
 \begin{equation}
-    e^\alpha(z) = \sum_{r \in \Z} e_r^\alpha z^{-r}, \qquad f^\alpha(z) = \sum_{r \in \Z} f_r^\alpha z^{-r}, \qquad h^{\alpha\pm}(z) = \sum_{r \geq 0} k_{\pm r}^{\alpha\pm} z^{\mp r},
+    e^\alpha(z) = \sum_{r \in \Z} e_r^\alpha z^{-r}, \qquad f^\alpha(z) = \sum_{r \in \Z} f_r^\alpha z^{-r}, \qquad \psi^{\alpha\pm}(z) = \sum_{r \geq 0} \psi_{\pm r}^{\alpha\pm} z^{\mp r},
 \end{equation}
-where $h^{\alpha+}(z)$ and $h^{\alpha-}(z)$ are the expansions of $h^\alpha(z)$ at $z = \infty$ and $z = 0$, respectively, and we set $k_{\mp r}^{\alpha\pm} \coloneq 0$ for $r > 0$.
+where $\psi^{\alpha+}(z)$ and $\psi^{\alpha-}(z)$ are the expansions of $\psi^\alpha(z)$ at $z = \infty$ and $z = 0$, respectively, and we set $\psi_{\mp r}^{\alpha\pm} \coloneq 0$ for $r > 0$.
 
 \begin{prop}
-    The generating series $e^\alpha(z),f^\alpha(z),\chi^\alpha(z),h^{\alpha\pm}(z)$ define a representation of the classical limit of the $N$-truncated quantum toroidal algebra of $\mathfrak{gl}_\ell$ in the sense that
+    The generating series $e^\alpha(z),f^\alpha(z),\chi^\alpha(z),\psi^{\alpha\pm}(z)$ define a representation of the classical limit of the $N$-truncated quantum toroidal algebra of $\mathfrak{gl}_\ell$ in the sense that
     \begin{align}
-        \{ k_r^{\alpha\pm}, k_s^{\beta\pm} \} &= \{ k_r^{\alpha\pm}, k_s^{\beta\mp} \} = 0,
+        \{ \psi_r^{\alpha\pm}, \psi_s^{\beta\pm} \} &= \{ \psi_r^{\alpha\pm}, \psi_s^{\beta\mp} \} = 0,
         \\[8pt]
         \{ e_r^\alpha,f_s^\beta \}
-        &= -\delta^{\alpha\beta} (k_{r+s}^{\alpha+} - k_{r+s}^{\alpha-}),
+        &= -\delta^{\alpha\beta} (\psi_{r+s}^{\alpha+} - \psi_{r+s}^{\alpha-}),
         \\[2pt]
         (z-w) \{ \chi^\alpha(z),e^\beta(w) \}
         &= \tfrac{1}{2} \delta^{\alpha\beta} (z+w) \chi^\alpha(z) e^\beta(w),
@@ -391,7 +391,7 @@ where $h^{\alpha+}(z)$ and $h^{\alpha-}(z)$ are the expansions of $h^\alpha(z)$ 
     The zero modes
     \begin{equation}
         \begin{aligned}
-            E^\alpha \coloneq e_0^\alpha &= \sum_{i=1}^N u_i^{\alpha+}, \\ F^\alpha \coloneq f_0^\alpha &= \sum_{i=1}^N u_i^{\alpha-}, \\ K^\alpha \coloneq k_0^{\alpha-} &= (k_0^{\alpha+})^{-1} = \prod_{i=1}^N \frac{(\mu^{\alpha\to\alpha+1}/\mu^{\alpha-1\to\alpha})^{1/2} (Q_i^{\alpha+1} Q_i^{\alpha-1})^{1/2}}{Q_i^\alpha}
+            E^\alpha \coloneq e_0^\alpha &= \sum_{i=1}^N u_i^{\alpha+}, \\ F^\alpha \coloneq f_0^\alpha &= \sum_{i=1}^N u_i^{\alpha-}, \\ K^\alpha \coloneq \psi_0^{\alpha-} &= (\psi_0^{\alpha+})^{-1} = \prod_{i=1}^N \frac{(\mu^{\alpha\to\alpha+1}/\mu^{\alpha-1\to\alpha})^{1/2} (Q_i^{\alpha+1} Q_i^{\alpha-1})^{1/2}}{Q_i^\alpha}
         \end{aligned}
     \end{equation}
     define a representation of the classical limit of the quantum loop algebra in the sense that
@@ -441,9 +441,9 @@ where we use the following $r$-matrices, which differ from those of \cite{arutyu
 \begin{remark}
     The $r$-matrices $r^\alpha$ and $\underline r^\alpha$ are not antisymmetric, but satisfy
     \begin{equation}
-        r^\alpha + r_{21}^\alpha = C - 1, \qquad \underline r^\alpha + \underline r_{21}^\alpha = C - 1,
+        r^\alpha + r_{21}^\alpha = s - 1, \qquad \underline r^\alpha + \underline r_{21}^\alpha = s - 1,
     \end{equation}
-    with $C = \sum_{i,j=1}^N e_{ij} \otimes e_{ji}$.
+    with $s = \sum_{i,j=1}^N e_{ij} \otimes e_{ji}$.
 \end{remark}
 
 \begin{corollary}
@@ -478,22 +478,22 @@ where we use the following $r$-matrices, which differ from those of \cite{arutyu
     \begin{equation*}
         \begin{aligned}
             \{ L_1^{\alpha\to\alpha+1},u_2^{\beta+1,-} \}
-            ={}& {-\delta^{\alpha\beta}} \big( L_1^{\alpha\to\alpha+1} u_2^{\beta+1,-} (\underline r^{\alpha+1}-P) - Z L_1^{\alpha\to\alpha+1} L_2^{\beta\to\beta+1} \big) \\
+            ={}& {-\delta^{\alpha\beta}} \big( L_1^{\alpha\to\alpha+1} u_2^{\beta+1,-} (\underline r^{\alpha+1}-s) - Z L_1^{\alpha\to\alpha+1} L_2^{\beta\to\beta+1} \big) \\
             &- \delta^{\alpha,\beta+1} \big( u_2^{\beta+1,-} (\bar r^\alpha+\tfrac{1}{2}) L_1^{\alpha\to\alpha+1} - \tfrac{1}{2} L_1^{\alpha\to\alpha+1} u_2^{\beta+1,-} \big) \\
             &- \delta^{\alpha+1,\beta} \big( L_1^{\alpha\to\alpha+1} Z \tilde L_2^{\beta\to\beta+1} - \tfrac{1}{2} L_1^{\alpha\to\alpha+1} u_2^{\beta+1,-} \big),
         \end{aligned}
     \end{equation*}
-    with $P = \sum_{i,j=1}^N e_{ij} \otimes e_{ji}$, $Z = \sum_{i=1}^N e_{ii} \otimes e_i^t$ and the modified $L$-operators $\tilde L^{\alpha\to\alpha+1} \coloneq (\mu^{\alpha\to\alpha+1})^{-1} Q^\alpha L^{\alpha\to\alpha+1} (Q^{\alpha+1})^{-1}$, where $Q^\alpha \coloneq \operatorname{diag}(Q_1^\alpha,\dots,Q_N^\alpha)$ (see also section \ref{sec:hypEoms}). They satisfy $\tilde L^{\alpha\to\alpha+1} - L^{\alpha\to\alpha+1} = e u^{\alpha+1,-}$. Then, with all node labels read modulo $\ell$,
+    with $Z = \sum_{i=1}^N e_{ii} \otimes e_i^t$, $Q^\alpha \coloneq \operatorname{diag}(Q_1^\alpha,\dots,Q_N^\alpha)$ and the modified $L$-operators $\tilde L^{\alpha\to\alpha+1} \coloneq (\mu^{\alpha\to\alpha+1})^{-1} Q^\alpha L^{\alpha\to\alpha+1} (Q^{\alpha+1})^{-1}$ (see also section \ref{sec:hypEoms}). They satisfy $\tilde L^{\alpha\to\alpha+1} - L^{\alpha\to\alpha+1} = e u^{\alpha+1,-}$. Then, with all node labels read modulo $\ell$,
     \begin{equation*}
         \begin{aligned}
             \{ H^+[n],F^\alpha \}
             ={}& \sum_{\mu=0}^{n\ell-1} \Tr_1 L_1^{0\to\mu} \{ L_1^{\mu\to\mu+1}, u_2^{\alpha,-} \} L_1^{\mu+1\to n\ell} e_2 \\
-            ={}& -\sum_{\mu=0}^{n\ell-1} \delta^{\mu\alpha} \Tr_1 L_1^{0\to\mu} u_2^{\alpha,-} (\underline r^{\alpha} - P + \bar r^\alpha + \tfrac{1}{2}) L_1^{\mu\to n\ell} e_2 \\
+            ={}& -\sum_{\mu=0}^{n\ell-1} \delta^{\mu\alpha} \Tr_1 L_1^{0\to\mu} u_2^{\alpha,-} (\underline r^{\alpha} - s + \bar r^\alpha + \tfrac{1}{2}) L_1^{\mu\to n\ell} e_2 \\
             &+ \sum_{\mu=0}^{n\ell-1} \delta^{\mu+1,\alpha} \Tr_1 L_1^{0\to\mu} Z (L_2^{\alpha-1\to\alpha} - \tilde L_2^{\alpha-1\to\alpha}) L_1^{\mu\to n\ell} e_2 + n \Tr_1 (L_1^{\textup{Lax}})^n F^\alpha \\
             ={}& 0,
         \end{aligned}
     \end{equation*}
-    where we have used $u_2^{\alpha,-} (\underline r^\alpha - P + \bar r^\alpha + \tfrac{1}{2}) e_2 = 0$ and $Z (L_2^{\alpha-1\to\alpha} - \tilde L_2^{\alpha-1\to\alpha}) e_2 = -u_2^{\alpha,-} e_2 = -F^\alpha$.
+    where we have used $u_2^{\alpha,-} (\underline r^\alpha - s + \bar r^\alpha + \tfrac{1}{2}) e_2 = 0$ and $Z (L_2^{\alpha-1\to\alpha} - \tilde L_2^{\alpha-1\to\alpha}) e_2 = -u_2^{\alpha,-} e_2 = -F^\alpha$.
 \end{proof}
 
 In analogy with the rational case, this suggests that the central Hamiltonians $H^\pm[n]$ together with the rest of the Bethe subalgebra of the classical limit of the quantum loop algebra define a superintegrable system with the $K$-theoretic Coulomb branch as its phase space. In the next section, we identify this superintegrable model with the hyperbolic spin Ruijsenaars--Schneider model.
@@ -514,13 +514,13 @@ for $\alpha=0,\dots,\ell-1$. Notice again that $a_i^0 = 1$ for $i=1,\dots,N$.
 \end{lemma}
 
 \begin{proof}
-    Let $T^\rho \coloneq \prod_{\sigma=0}^{\rho-1} \mu^{\sigma\to\sigma+1}$ for $\rho=0,\dots,\ell$, so that $T^{\rho+1}/T^\rho = \mu^{\rho\to\rho+1}$, $T^0 = 1$ and $T^\ell = t$. Then
+    Let $\mu^{0\to\rho} \coloneq \prod_{\sigma=0}^{\rho-1} \mu^{\sigma\to\sigma+1}$ for $\rho=0,\dots,\ell$, so that $\mu^{0\to\rho+1}/\mu^{0\to\rho} = \mu^{\rho\to\rho+1}$, $\mu^{0\to0} = 1$ and $\mu^{0\to\ell} = t$. Then
     \begin{equation*}
         \begin{aligned}
             \sum_{\rho=0}^{\ell-1} &a_i^\rho c_j^\rho
-            = \sum_{\rho=0}^{\ell-1} \sum_{k,l=1}^N L_{il}^{0\to\rho} u_k^{\rho+1,-} \frac{T^{\rho+1} Q_k^{\rho+1}}{t Q_j^0} L_{kj}^{\rho+1\to\ell} \\
-            ={}& \sum_{\rho=0}^{\ell-1} \sum_{k,l=1}^N L_{il}^{0\to\rho} L_{lk}^{\rho\to\rho+1} \Big( \frac{T^\rho Q_l^{\rho}}{t Q_j^0}-\frac{T^{\rho+1} Q_k^{\rho+1}}{t Q_j^0} \Big) L_{kj}^{\rho+1\to\ell} \\
-            ={}& \sum_{\rho=0}^{\ell-1} \sum_{l=1}^N L_{il}^{0\to\rho} L_{lj}^{\rho\to\ell} \frac{T^\rho Q_l^{\rho}}{t Q_j^0} - \sum_{\rho=0}^{\ell-1} \sum_{k=1}^N L_{ik}^{0\to\rho+1} L_{kj}^{\rho+1\to\ell} \frac{T^{\rho+1} Q_k^{\rho+1}}{t Q_j^0} \\
+            = \sum_{\rho=0}^{\ell-1} \sum_{k,l=1}^N L_{il}^{0\to\rho} u_k^{\rho+1,-} \frac{\mu^{0\to\rho+1} Q_k^{\rho+1}}{t Q_j^0} L_{kj}^{\rho+1\to\ell} \\
+            ={}& \sum_{\rho=0}^{\ell-1} \sum_{k,l=1}^N L_{il}^{0\to\rho} L_{lk}^{\rho\to\rho+1} \Big( \frac{\mu^{0\to\rho} Q_l^{\rho}}{t Q_j^0}-\frac{\mu^{0\to\rho+1} Q_k^{\rho+1}}{t Q_j^0} \Big) L_{kj}^{\rho+1\to\ell} \\
+            ={}& \sum_{\rho=0}^{\ell-1} \sum_{l=1}^N L_{il}^{0\to\rho} L_{lj}^{\rho\to\ell} \frac{\mu^{0\to\rho} Q_l^{\rho}}{t Q_j^0} - \sum_{\rho=0}^{\ell-1} \sum_{k=1}^N L_{ik}^{0\to\rho+1} L_{kj}^{\rho+1\to\ell} \frac{\mu^{0\to\rho+1} Q_k^{\rho+1}}{t Q_j^0} \\
             ={}& L_{ij}^{\textup{Lax}} (t^{-1} Q_i^0/Q_j^0 - 1),
         \end{aligned}
     \end{equation*}
@@ -575,12 +575,12 @@ The time evolution under the Hamiltonian $H \coloneq (t^{-1}-1) H^+[1]$ reproduc
             \{ &a_1^\alpha,a_2^\beta \} = \sum_{\mu=0}^{\alpha-1} \sum_{\nu=0}^{\beta-1} L_1^{0\to\mu} L_2^{0\to\nu} \{ L_1^{\mu\to\mu+1}, L_2^{\nu\to\nu+1} \} L_1^{\mu+1\to\alpha} L_2^{\nu+1\to\beta} e_1 e_2 \\
             ={}& \sum_{\mu=0}^{\alpha-1} \sum_{\nu=0}^{\beta-1} \delta^{\mu\nu} L_1^{0\to\mu} L_2^{0\to\nu} r^\mu L_1^{\mu\to\alpha} L_2^{\nu\to\beta} e_1 e_2 - \sum_{\mu=1}^{\alpha} \sum_{\nu=1}^{\beta} \delta^{\mu\nu} L_1^{0\to\mu} L_2^{0\to\nu} \underline r^\mu L_1^{\mu\to\alpha} L_2^{\nu\to\beta} e_1 e_2 \\
             &+ \sum_{\mu=1}^{\alpha} \sum_{\nu=1}^{\beta-1} \delta^{\mu\nu} L_1^{0\to\mu} L_2^{0\to\nu} \bar r_{21}^\mu L_1^{\mu\to\alpha} L_2^{\nu\to\beta} e_1 e_2 - \sum_{\mu=1}^{\alpha-1} \sum_{\nu=1}^{\beta} \delta^{\mu\nu} L_1^{0\to\mu} L_2^{0\to\nu} \bar r^\mu L_1^{\mu\to\alpha} L_2^{\nu\to\beta} e_1 e_2 \\
-            ={}& (r^0 + \tfrac{1}{2} \delta_{0<\alpha<\beta} + \tfrac{1}{2} \delta_{0<\beta<\alpha} - \delta_{0<\beta<\alpha} P) a_1^\alpha a_2^\beta
+            ={}& (r^0 + \tfrac{1}{2} \delta_{0<\alpha<\beta} + \tfrac{1}{2} \delta_{0<\beta<\alpha} - \delta_{0<\beta<\alpha} s) a_1^\alpha a_2^\beta
         \end{aligned}
     \end{equation*}
     where we used the identities
     \begin{equation*}
-        \underline r^\alpha e_1 e_2 = 0, \qquad (\underline r^\alpha + \bar r^\alpha - P) e_2 = -\tfrac{1}{2} e_2, \qquad (\underline r^\alpha - \bar r_{21}^\alpha) e_1 = -\tfrac{1}{2} e_1.
+        \underline r^\alpha e_1 e_2 = 0, \qquad (\underline r^\alpha + \bar r^\alpha - s) e_2 = -\tfrac{1}{2} e_2, \qquad (\underline r^\alpha - \bar r_{21}^\alpha) e_1 = -\tfrac{1}{2} e_1.
     \end{equation*}
     The other brackets follow similarly, except that we have to use the additional identity
     \begin{equation*}
@@ -588,14 +588,14 @@ The time evolution under the Hamiltonian $H \coloneq (t^{-1}-1) H^+[1]$ reproduc
     \end{equation*}
     which can be proven by a similar telescopic argument as in the proof of lemma \ref{lemma:hypLOp}. All in all, we obtain
     \begin{align}
-        \{ a_1^\alpha,a_2^\beta \} ={}& (r^0 + \tfrac{1}{2} (1-\delta^{\alpha\beta}) - \delta_{\alpha>\beta} P) a_1^\alpha a_2^\beta,
+        \{ a_1^\alpha,a_2^\beta \} ={}& (r^0 + \tfrac{1}{2} (1-\delta^{\alpha\beta}) - \delta_{\alpha>\beta} s) a_1^\alpha a_2^\beta,
         \\[6pt]
         \{ a_1^\alpha,c_2^\beta \} ={}& {-c_2^\beta} \bar r^0 a_1^\alpha + \delta^{\alpha\beta} \Big( \tfrac{1}{2} a_1^\alpha c_2^\beta - Z e_1 \tilde L_2^{\textup{Lax}} + \sum_{\rho=0}^{\alpha-1} a_1^\rho c_2^\rho \Big) - \delta^{0\beta} \big( \tfrac{1}{2} a_1^\alpha c_2^\beta - Z a_1^\alpha \tilde L_2^{\textup{Lax}} \big),
         \\[6pt]
-        \{ c_1^\alpha,c_2^\beta \} ={}& {-c_1^\alpha} c_2^\beta \big( \underline r^0 + \tfrac{1}{2}(1-\delta^{\alpha\beta}) + \tfrac{1}{2}(\delta^{0\alpha}-\delta^{0\beta}) - \delta_{\alpha>\beta} P \big) \\
+        \{ c_1^\alpha,c_2^\beta \} ={}& {-c_1^\alpha} c_2^\beta \big( \underline r^0 + \tfrac{1}{2}(1-\delta^{\alpha\beta}) + \tfrac{1}{2}(\delta^{0\alpha}-\delta^{0\beta}) - \delta_{\alpha>\beta} s \big) \\
         &- \delta^{0\beta} c_1^\alpha Z \tilde L_2^{\textup{Lax}} + \delta^{0\alpha} c_2^\beta Z_{21} \tilde L_1^{\textup{Lax}}, \nonumber
     \end{align}
-    where $Z = \sum_{i=1}^N e_{ii} \otimes e_i^t$ and $P = \sum_{ij} e_{ij} \otimes e_{ji}$. Writing this in components, we arrive at the claimed brackets.
+    where $Z = \sum_{i=1}^N e_{ii} \otimes e_i^t$ and $s = \sum_{i,j=1}^N e_{ij} \otimes e_{ji}$. Writing this in components, we arrive at the claimed brackets.
 \end{proof}
 
 \begin{remark}
@@ -652,12 +652,12 @@ We now present the Poisson brackets of the quantum current and collective spin v
     The hyperbolic quantum current satisfies the Poisson bracket
     \begin{equation}
         \begin{aligned}
-            \{&S_i^{\a\b},S_j^{\mu\nu}\}=(1-\delta_{ij})\frac{1}{2}\frac{Q^0_i+Q^0_j}{Q^0_i-Q^0_j}(S_i^{\mu\beta}S_j^{\a\nu}+S_i^{\a\nu}S_j^{\mu\beta})
-            -\frac{\operatorname{sgn}(\mu-\a)}{2}S_i^{\mu\b}S_j^{\a\nu}+\frac{\operatorname{sgn}(\nu-\b)}{2}S_i^{\a\nu}S_j^{\mu\b}
+            \{&S_i^{\a\b},S_j^{\mu\nu}\}=(1-\delta_{ij})\frac{1}{2}\frac{Q^0_i+Q^0_j}{Q^0_i-Q^0_j}(S_i^{\mu\beta}S_j^{\a\nu}+S_i^{\a\nu}S_j^{\mu\beta}) \\
+            &-\frac{\operatorname{sgn}(\mu-\a)}{2}S_i^{\mu\b}S_j^{\a\nu}+\frac{\operatorname{sgn}(\nu-\b)}{2}S_i^{\a\nu}S_j^{\mu\b}
             \\
             &
-            +\delta^{\b\mu}\bigg(\tfrac{1}{2}S_i^{\a\b}S_j^{\mu\nu}+\sum_{\rho=0}^{\b-1}S_i^{\a\rho}S_j^{\rho\nu}+\frac{\sum_{\rho \in \Z_\ell}S_i^{\a\rho}S_j^{\rho\nu}}{t Q_j^0/Q_i^0-1} \bigg) 
-            -\delta^{\a\nu}\bigg(\tfrac{1}{2}S_i^{\a\b}S_j^{\mu\nu}+\sum_{\rho=0}^{\a-1}S_j^{\mu\rho}S_i^{\rho\beta}+\frac{\sum_{\rho \in \Z_\ell}S_j^{\mu\rho}S_i^{\rho\beta}}{t Q_i^0/Q_j^0-1} \bigg).
+            +\delta^{\b\mu}\bigg(\tfrac{1}{2}S_i^{\a\b}S_j^{\mu\nu}+\sum_{\rho=0}^{\b-1}S_i^{\a\rho}S_j^{\rho\nu}+\frac{\sum_{\rho \in \Z_\ell}S_i^{\a\rho}S_j^{\rho\nu}}{t Q_j^0/Q_i^0-1} \bigg) \\
+            &-\delta^{\a\nu}\bigg(\tfrac{1}{2}S_i^{\a\b}S_j^{\mu\nu}+\sum_{\rho=0}^{\a-1}S_j^{\mu\rho}S_i^{\rho\beta}+\frac{\sum_{\rho \in \Z_\ell}S_j^{\mu\rho}S_i^{\rho\beta}}{t Q_i^0/Q_j^0-1} \bigg).
         \end{aligned}
     \end{equation}
 \end{prop}
@@ -814,9 +814,9 @@ which exactly reproduces the $L$-operator algebra of the spinless model found in
 
 The commutation relations \eqref{eq:totalAlg} of the Lax matrix coincide with those obtained in \cite{arutyunov_quantum_2019} for the Lax matrix of the spinless model. It follows that a family of commuting Hamiltonians is given by the same trace formula as in \emph{loc.\ cit.}:
 \begin{equation}\label{eq:traceFormula}
-    H^\pm[n] \coloneq \Tr_{12} P_{12}^{t_2} L_1^{\textup{Lax}\pm} (\bar R_{21}^{00}(q^{\pm})^{t_2} R_{12}^{00}(q^{\pm})^{t_2} L_1^{\textup{Lax}\pm})^{n-1},
+    H^\pm[n] \coloneq \Tr_{12} s_{12}^{t_2} L_1^{\textup{Lax}\pm} (\bar R_{21}^{00}(q^{\pm})^{t_2} R_{12}^{00}(q^{\pm})^{t_2} L_1^{\textup{Lax}\pm})^{n-1},
 \end{equation}
-where $P = \sum_{i,j=1}^N e_{ij} \otimes e_{ji}$ and the superscript $t_2$ denotes transposition in the auxiliary space $2$. In particular, we have $H^+[1] = \Tr L^{\textup{Lax}}$, which coincides with the defining Hamiltonian of the hyperbolic spin Ruijsenaars--Schneider model introduced in \cite{arutyunov_spin_2026} and generates at the classical level the equations of motion found by Krichever and Zabrodin \cite{krichever_spin_1995}. We remark that in terms of the 4d $\mathcal{N}=2$ necklace quiver gauge theory, the Hamiltonian $H^+[1]$ corresponds to the 't Hooft line which has charge $\square$ under all gauge nodes \cite{maruyoshi_wilsont_2021}.
+where $s = \sum_{i,j=1}^N e_{ij} \otimes e_{ji}$ and the superscript $t_2$ denotes transposition in the auxiliary space $2$. In particular, we have $H^+[1] = \Tr L^{\textup{Lax}}$, which coincides with the defining Hamiltonian of the hyperbolic spin Ruijsenaars--Schneider model introduced in \cite{arutyunov_spin_2026} and generates at the classical level the equations of motion found by Krichever and Zabrodin \cite{krichever_spin_1995}. We remark that in terms of the 4d $\mathcal{N}=2$ necklace quiver gauge theory, the Hamiltonian $H^+[1]$ corresponds to the 't Hooft line which has charge $\square$ under all gauge nodes \cite{maruyoshi_wilsont_2021}.
 
 The Hamiltonians \eqref{eq:traceFormula} can be rewritten in terms of the generalized Macdonald operators
 \begin{equation}\label{eq:macdonald}
@@ -1014,12 +1014,12 @@ We now comment on the commutation relations of the \emph{physical} spin variable
     Q_i^0 c_j^\alpha &= q^{\delta_{ij}} c_j^\alpha Q_i^0, \\[6pt]
     a_1^\alpha a_2^\alpha &= R_{12}^{00}(q) a_2^\alpha a_1^\alpha, \\[6pt]
     a_1^\alpha a_2^\beta &= q^{1/2} R_{12}^{00}(q) a_2^\beta a_1^\alpha, \qquad (\alpha < \beta) \\[-2pt]
-    c_1^\alpha \bar R_{21}^{00}(q)^{-1} a_2^\alpha &= q^{-1/2} a_2^\alpha c_1^\alpha + q^{-\alpha} (1-q^{-1}) \bigg[ \Delta_{12} \tilde L_1^{\textup{Lax}} - q^{1/2} \sum_{\rho=0}^{\alpha-1} q^\rho a_2^\rho c_1^\rho \bigg], \\[-3pt]
+    c_1^\alpha \bar R_{21}^{00}(q)^{-1} a_2^\alpha &= q^{-1/2} a_2^\alpha c_1^\alpha + q^{-\alpha} (1-q^{-1}) \bigg[ Z_{21} e_2 \tilde L_1^{\textup{Lax}} - q^{1/2} \sum_{\rho=0}^{\alpha-1} q^\rho a_2^\rho c_1^\rho \bigg], \\[-3pt]
     c_1^\alpha \bar R_{21}^{00}(q)^{-1} a_2^\beta &= a_2^\beta c_1^\alpha, \qquad (\alpha < \beta) \\[6pt]
     c_1^\alpha c_2^\alpha &= c_2^\alpha c_1^\alpha \underline R_{12}^{00}(q)^{-1}, \\[6pt]
     c_1^\alpha c_2^\beta &= q^{-1/2} c_2^\beta c_1^\alpha \underline R_{12}^{00}(q)^{-1}, \qquad (\alpha < \beta) \label{eq:spinRel2}
 \end{align}
-with $\Delta = \sum_{i=1}^N e_i^t \otimes e_i$.
+with $Z = \sum_{i=1}^N e_{ii} \otimes e_i^t$ as in the classical case.
 
 The commutation relations \eqref{eq:spinRel1}--\eqref{eq:spinRel2} show how the spin variables commute given definite spin states $\alpha,\beta$. Physically, however, it makes more intuitive sense to ask how the spin variables of two given particles $i,j$ interchange. This question indeed has a nice answer in the case of the physical spin vectors $c_i$, where we observe a simple exchange relation:
 \begin{equation}\label{eq:spinExchange}
