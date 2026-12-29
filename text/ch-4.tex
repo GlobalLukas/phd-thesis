@@ -48,9 +48,13 @@ and we check that they satisfy the relations of the classical limit of the loop 
         \{ \chi^\alpha(z),e^\beta(w) \}
         &= -\delta^{\alpha\beta} \chi^\alpha(z) \frac{e^\beta(z)-e^\beta(w)}{z-w}, \\
         \{ \chi^\alpha(z),f^\beta(w) \}
-        &= \delta^{\alpha\beta} \chi^\alpha(z) \frac{f^\beta(z)-f^\beta(w)}{z-w}
+        &= \delta^{\alpha\beta} \chi^\alpha(z) \frac{f^\beta(z)-f^\beta(w)}{z-w}, \\
+        \{ e^\alpha(z),e^\beta(w) \}
+        &= {-\sG{rat}{\alpha\beta}(z-w)} e^\alpha(z) e^\beta(w), \label{eq:yangEE} \\
+        \{ f^\alpha(z),f^\beta(w) \}
+        &= \sG{rat}{\alpha\beta}(z-w) f^\alpha(z) f^\beta(w) \label{eq:yangFF}
     \end{align}
-    are satisfied.
+    are satisfied, where~\eqref{eq:yangEE} and~\eqref{eq:yangFF} are understood after multiplying by the denominators and up to terms $z^r w^s$ with $r \geq 0$ or $s \geq 0$.
 \end{prop}
 
 \begin{remark}
@@ -78,8 +82,19 @@ and we check that they satisfy the relations of the classical limit of the loop 
         \\[4pt]
         \{ H^\alpha,F^\beta \} &= -\kappa^{\alpha\beta} F^\beta,
         \\[4pt]
-        \{ E^\alpha,F^\beta \} &= \delta^{\alpha\beta} H^\alpha.
+        \{ E^\alpha,F^\beta \} &= \delta^{\alpha\beta} H^\alpha,
+        \\[4pt]
+        \{ E^\alpha,E^\beta \} &= \{ F^\alpha,F^\beta \} = 0, \qquad \alpha-\beta \neq 0,\pm1,
     \end{align}
+    together with the Serre relations
+    \begin{align}
+        \{ E^\alpha, \{ E^\alpha, E^{\alpha\pm1} \} \} &= 0
+    \end{align}
+    when $\ell > 2$, and
+    \begin{align}
+        \{ E^\alpha, \{ E^\alpha, \{ E^\alpha, E^{\alpha\pm1} \} \} \} &= 0
+    \end{align}
+    when $\ell = 2$, similarly for $F^\alpha$.
 \end{corollary}
 
 \subsection{$L$-operator algebra}\label{sec:ratLOpAlg}
@@ -407,8 +422,19 @@ where $\psi^{\alpha+}(z)$ and $\psi^{\alpha-}(z)$ are the expansions of $\psi^\a
         \\[4pt]
         \{ K^\alpha, F^\beta\} &= -\tfrac{1}{2} \kappa^{\alpha\beta} K^\alpha F^\beta,
         \\[4pt]
-        \{ E^\alpha,F^\beta \} &= \delta^{\alpha\beta} (K^\alpha - (K^\alpha)^{-1}).
+        \{ E^\alpha,F^\beta \} &= \delta^{\alpha\beta} (K^\alpha - (K^\alpha)^{-1}),
+        \\[4pt]
+        \{ E^\alpha,E^\beta \} &= \{ F^\alpha,F^\beta \} = 0, \qquad \alpha-\beta \neq 0,\pm1,
     \end{align}
+    together with the Serre relations
+    \begin{align}
+        \{ E^\alpha, \{ E^\alpha, E^{\alpha\pm1} \} \} &= \tfrac{1}{4} (E^\alpha)^2 E^{\alpha\pm1}
+    \end{align}
+    when $\ell > 2$, and
+    \begin{align}
+        \{ E^\alpha, \{ E^\alpha, \{ E^\alpha, E^{\alpha\pm1} \} \} \} &= (E^\alpha)^2 \{ E^\alpha, E^{\alpha\pm1} \}
+    \end{align}
+    when $\ell = 2$, similarly for $F^\alpha$.
 \end{corollary}
 
 \subsection{$L$-operator algebra}
