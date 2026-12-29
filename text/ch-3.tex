@@ -4,7 +4,7 @@
 % !TEX spellcheck = en-US
 % !BIB program = biber
 
-\chapter{Spin Ruijsenaars--Schneider models from Hamiltonian reductions} \label{chap:spinRSRed}
+\chapter{Spin Ruijsenaars--Schneider models from Hamiltonian and Poisson reduction} \label{chap:spinRSRed}
 
 \begin{chapterabstract}
 	\todo{TODO}
@@ -14,19 +14,11 @@
 
 \subsection{Review of the classical case} \label{subsection:reviewClassicalRat}
 
-We start this section with a brief review of \cite{arutyunov_hamiltonian_1998}, where the Poisson structure of the rational spin Ruijsenaars--Schneider model was obtained via Hamiltonian reduction with the unreduced phase space given by the cotangent bundle $T^* \mathrm{GL}_N \times T^* \C^{N \times \ell}$. This is parametrized by a tuple of matrices $(g,x,a,c) \in \mathrm{GL}_N \times \mathfrak{gl}_N \times \C^{N \times \ell} \times \C^{\ell \times N}$ with coefficients $g_{ij},x_{ij},a_i^\alpha,c_i^\alpha$ for $i,j=1,\dots,N$ and $\alpha=0,\dots,\ell-1$ equipped with the Poisson structure
+We start this section with a brief review of \cite{arutyunov_hamiltonian_1998}, where the Poisson structure of the rational spin Ruijsenaars--Schneider model was obtained via the Hamiltonian reduction~\eqref{eq:ratRSPhaseSpace}. In terms of the matrices $(g,x,a,c)$ of section~\ref{sec:progression} with coefficients $g_{ij},x_{ij},a_i^\alpha,c_i^\alpha$ for $i,j=1,\dots,N$ and $\alpha=0,\dots,\ell-1$, the Poisson structure of the unreduced phase space is
 \begin{align}
-\{ x_1,x_2 \} = C_{12} x_1-x_1 C_{12}, \quad \{ x_1,g_2 \} = g_2 C_{12}, \quad \{ a_1^\alpha,c_2^\beta \} = - \delta^{\alpha\beta} \Delta_{12},
+\{ x_1,x_2 \} = s_{12} x_1-x_1 s_{12}, \quad \{ x_1,g_2 \} = g_2 s_{12}, \quad \{ a_1^\alpha,c_2^\beta \} = - \delta^{\alpha\beta} Z_{12} e_1,
 \end{align}
-where $C_{12} = \sum_{i,j=1}^N e_{ij} \otimes e_{ji} \in \End(\C^N)^{\otimes 2}$ and $\Delta_{12} = \sum_{i=1}^N e_i \otimes e_i^t \in \C^N \otimes \C^{N*}$, and all other pairs Poisson-commuting. Here, $e_{ij}$ are the standard matrix units and $e_i$ are the standard unit vectors. The reduction is performed with respect to the $\mathrm{GL}_N$-action
-\begin{equation}
-h \cdot (g,x,a,c) \coloneq (hgh^{-1},hxh^{-1},ha,ch^{-1})
-\end{equation}
-and the momentum map equation amounts to
-\begin{equation}
-x - gxg^{-1} - ac = \eta,
-\end{equation}
-where $\eta \in \C$ later becomes the coupling constant of the model.
+where $s_{12} = \sum_{i,j=1}^N e_{ij} \otimes e_{ji} \in \End(\C^N)^{\otimes 2}$ and $Z_{12} = \sum_{i=1}^N e_{ii} \otimes e_i^t$, and all other pairs Poisson-commuting. Here, $e_{ij}$ are the standard matrix units, $e_i$ are the standard unit vectors and $e = \sum_{i=1}^N e_i$, so that $Z_{12} e_1 = Z (e \otimes 1) = \sum_{i=1}^N e_i \otimes e_i^t$. The reduction is performed with respect to the $\mathrm{GL}_N$-action~\eqref{eq:adjAction}, which we denote by $h \cdot (g,x,a,c)$, at the value $\mu = \eta$ of the momentum map~\eqref{eq:ratMomentumMap}, where $\eta \in \C$ later becomes the coupling constant of the model.
 
 To perform the reduction, one restricts to the open dense locus where the matrix $x$ has distinct eigenvalues, allowing for a unique diagonalization $x = TQT^{-1}$, where $Q = \operatorname{diag}(x_1,\dots,x_N)$ with ordered and pairwise distinct $x_1,\dots,x_N$, and $T$ satisfies the mirabolic condition $Te = e$, where
 \begin{equation}
@@ -35,11 +27,11 @@ To perform the reduction, one restricts to the open dense locus where the matrix
         1 \\ \vdots \\ 1
     \end{pmatrix}
 \end{equation}
-is the column vector only containing ones. While $Q$ uniquely labels orbits, $T$ gives a parameterization of each orbit and satisfies the Kostant--Kirillov bracket. Similarly, one diagonalizes $gxg^{-1} = UQU^{-1}$ with $Ue = e$. It follows that $g = UPT^{-1}$ for some diagonal matrix $P = \operatorname{diag}(P_1,\dots,P_N)$. The transformation properties of these variables under an element $h \in \mathrm{GL}_N$ are as follows:
+is the column vector only containing ones. While $Q$ uniquely labels orbits, $T$ gives a parametrization of each orbit and satisfies the Kirillov--Kostant--Souriau bracket. Similarly, one diagonalizes $gxg^{-1} = UQU^{-1}$ with $Ue = e$. It follows that $g = UPT^{-1}$ for some diagonal matrix $P = \operatorname{diag}(P_1,\dots,P_N)$. The transformation properties of these variables under an element $h \in \mathrm{GL}_N$ are as follows:
 \begin{align}
 h \cdot T = hTh[T], \quad h \cdot U = hUh[U], \quad h \cdot P = h[U]^{-1} P h[T],
 \end{align}
-where $h[T]$ is the unique diagonal matrix satisfying $h[T] e = T^{-1} h^{-1} e$ and similarly $h[U]$ is the unique diagonal matrix satisfying $h[U] e = U^{-1} h^{-1} e$. We note that $h[T] = 1$ and $h[U] = 1$ whenever $h$ satisfies the mirabolic condition $he = e$, i.e. $h$ lies in the \emph{mirabolic subgroup}
+where $h[T]$ is the unique diagonal matrix satisfying $h[T] e = T^{-1} h^{-1} e$ and similarly $h[U]$ is the unique diagonal matrix satisfying $h[U] e = U^{-1} h^{-1} e$. We note that $h[T] = 1$ and $h[U] = 1$ whenever $h$ satisfies the mirabolic condition $he = e$, \emph{i.e.}\ $h$ lies in the \emph{mirabolic subgroup}
 \begin{equation}
 \mathrm{M}_N \coloneq \{ h \in \mathrm{GL}_N \mid he = e \}.
 \end{equation}
@@ -47,24 +39,23 @@ Its Lie algebra is the \emph{mirabolic subalgebra}
 \begin{equation}
 \mathfrak{m}_N \coloneq \{ h \in \mathfrak{gl}_N \mid he = 0 \}.
 \end{equation}
-Introducing $t$ and $u$ to be the unique diagonal matrices satisfying $te = \sum_{\rho=0}^{\ell-1} T^{-1} a^\rho$ and $ue = \sum_{\rho=0}^{\ell-1} U^{-1} a^\rho$, they transform as
+Introducing $t$ and $u$ to be the unique diagonal matrices satisfying $te = \sum_{\rho \in \Z_\ell} T^{-1} a^\rho$ and $ue = \sum_{\rho \in \Z_\ell} U^{-1} a^\rho$, they transform as
 \begin{equation}
 h \cdot t = h[T]^{-1} t, \quad h \cdot u = h[U]^{-1} u.
 \end{equation}
 Combining the variables $T,U,Q,P,t,u,a,c$ appropriately yields a complete set of invariants given by the coefficients $x_1,\dots,x_N$ of $Q$ as well as
 \begin{align}
-\mathbf{a} \coloneq t^{-1} T^{-1} a, \quad \mathbf{c} \coloneq c UPt, \quad \mathbf{L} \coloneq t^{-1} T^{-1} UPt, \quad \mathbf{P} \coloneq u^{-1} P t.
+\hat a \coloneq t^{-1} T^{-1} a, \quad \hat c \coloneq c UPt, \quad \hat L \coloneq t^{-1} T^{-1} UPt, \quad \hat P \coloneq u^{-1} P t.
 \end{align}
 In terms of these variables, the fixing of the momentum map reads
 \begin{align}
-Q\mathbf{L}-\mathbf{L}Q - \eta \mathbf{L} = \mathbf{a} \mathbf{c} \qquad \Leftrightarrow \qquad \mathbf{L}_{ij} = \frac{\mathbf{a}_i \mathbf{c}_j}{x_i-x_j-\eta}.
+Q\hat L-\hat LQ - \eta \hat L = \hat a \hat c \qquad \Leftrightarrow \qquad \hat L_{ij} = \frac{\hat a_i \hat c_j}{x_i-x_j-\eta}.
 \end{align}
-Here $x_1,\dots,x_N$ denote the diagonal entries of $Q$.
-The fully reduced Poisson algebra is thus generated by the variables $Q,\mathbf{P},\mathbf{a}$, and $\mathbf{c}$, while $\mathbf{L}$ can be expressed in terms of these generators, and the Poisson bracket is induced from the Poisson bracket on the cotangent bundle.
+The fully reduced Poisson algebra is thus generated by the variables $Q,\hat P,\hat a$, and $\hat c$, while $\hat L$ can be expressed in terms of these generators, and the Poisson bracket is induced from the Poisson bracket on the cotangent bundle.
 
 \subsection{Quantum cotangent bundle of $\mathrm{GL}_N$} \label{subsection:quantumCotangentBundle}
 
-Moving towards the quantization, let us describe the \emph{quantum cotangent bundle of $\mathrm{GL}_N$}, which is the algebra that quantizes the Poisson structure on the cotangent bundle $T^*\mathrm{GL}_N$ in the parameterization via $T,U,Q,$ and $P$ discussed above. It was introduced in \cite{arutyunov_quantum_1996} to derive the commutation relations satisfied by the quantum Lax operator of the rational \emph{spinless} ($\ell=1$) Ruijsenaars--Schneider model. In the following, the notation for the variables will be the same as in the classical case, but should be interpreted as quantum operators without further comment.
+Moving towards the quantization, let us describe the \emph{quantum cotangent bundle of $\mathrm{GL}_N$}, which is the algebra that quantizes the Poisson structure on the cotangent bundle $T^*\mathrm{GL}_N$ in the parametrization via $T,U,Q,$ and $P$ discussed above. It was introduced in \cite{arutyunov_quantum_1996} to derive the commutation relations satisfied by the quantum Lax matrix of the rational \emph{spinless} ($\ell=1$) Ruijsenaars--Schneider model. In the following, the notation for the variables will be the same as in the classical case, but should be interpreted as quantum operators without further comment.
 
 \begin{definition}
 Let $\hbar \in \C^\times$. The \emph{quantum cotangent bundle of $\mathrm{GL}_N$}, denoted $\mathcal{O}_\hbar(T^* \mathrm{GL}_N)$, is the  unital associative algebra generated by the coefficients of matrices $T^{\pm 1},U^{\pm 1},Q,P^{\pm 1}$ with $T^{-1} T = TT^{-1} = 1, U^{-1} U = UU^{-1} = 1, P^{-1} P = PP^{-1} = 1$ and $Q,P^{\pm 1}$ diagonal, subject to the commutation relations
@@ -85,16 +76,19 @@ P_2 Q_1 &= (Q_1 - \hbar Y_{12}) P_2,
 \end{equation}
 and all other pairs commuting. Here, we have introduced
 \begin{equation}
-R = 1 + \sum_{i \neq j} \frac{\hbar}{x_i-x_j} f_{ij} \otimes f_{ji}, \quad \bar R = 1 + \sum_{i \neq j} \frac{\hbar}{x_i-x_j-\hbar} f_{ij} \otimes e_{jj}, \quad
+\begin{gathered}
+R = 1 + \sum_{i \neq j} \frac{\hbar}{x_i-x_j} (e_{ii}-e_{ij}) \otimes (e_{jj}-e_{ji}), \\
+\bar R = 1 + \sum_{i \neq j} \frac{\hbar}{x_i-x_j-\hbar} (e_{ii}-e_{ij}) \otimes e_{jj}, \qquad
 Y \coloneq \sum_{i=1}^N e_{ii} \otimes e_{ii},
+\end{gathered}
 \end{equation}
-where $f_{ij} \coloneq e_{ii}-e_{ij}$ is a basis for the mirabolic subalgebra $\mathfrak{m}_N$, and subscripts label auxiliary spaces. It is important to note that $R$ satisfies the Yang-Baxter equation and is unitary:
+where the elements $e_{ii}-e_{ij}$ with $i \neq j$ form a basis for the mirabolic subalgebra $\mathfrak{m}_N$, and subscripts label auxiliary spaces. It is important to note that $R$ satisfies the Yang--Baxter equation and is unitary:
 \begin{align}
 R_{12} R_{13} R_{23} = R_{23} R_{13} R_{12}, \quad R^{-1} = R_{21},
 \end{align}
 ensuring the consistency of the commutation relations (\ref{eq:qCotBundle}). Further, it was shown in \cite{arutyunov_quantum_1996} that the combinations $x \coloneq TQT^{-1}$ and $g \coloneq UPT^{-1}$ satisfy the commutation relations
 \begin{align}
-[x_1,x_2] = \hbar(C_{12} x_1-x_1 C_{12}), \quad [x_1,g_2] = \hbar g_2 C_{12}, \quad [g_1,g_2] = 0,
+[x_1,x_2] = \hbar(s_{12} x_1-x_1 s_{12}), \quad [x_1,g_2] = \hbar g_2 s_{12}, \quad [g_1,g_2] = 0,
 \end{align}
 which is the canonical quantization of the canonical Poisson structure on $T^* \mathrm{GL}_N$.
 \end{definition}
@@ -119,15 +113,15 @@ Consequently, in this basis, the special vector $e$ defining the mirabolic condi
 \end{equation}
 Let us set $\chi(z) \coloneq \det(z-Q)$ and introduce the inner product
 \begin{equation}
-\langle -,- \rangle \colon \F[z]_N \otimes_\F \F[z]_N \to \F, \quad f(z) \otimes g(z) \mapsto \oint \frac{dz}{\chi(z)} f(z) g(z),
+\langle -,- \rangle \colon \F[z]_N \otimes_\F \F[z]_N \to \F, \quad f(z) \otimes g(z) \mapsto \oint \frac{dz}{2\pi\I \chi(z)} f(z) g(z),
 \end{equation}
-where $\oint dz$ takes the negative residue at infinity, i.e. the sum of all residues away from infinity. This inner product is evidently bilinear and symmetric as well as non-degenerate with the dual basis to $\ell_i(z)$ given by
+where $\oint \frac{dz}{2\pi\I}$ takes the negative residue at infinity, \emph{i.e.}\ the sum of all residues away from infinity. This inner product is evidently bilinear and symmetric as well as non-degenerate with the dual basis to $\ell_i(z)$ given by
 \begin{equation}
 \ell_i^*(z) \coloneq \prod_{j(\neq i)} (z-x_j),
 \end{equation}
 due to the identity
 \begin{align}
-\langle \ell_i^*(z), \ell_j(z) \rangle = \oint \frac{dz}{z-x_i} \ell_j(z) = \ell_j(x_i) = \delta_{ij}.
+\langle \ell_i^*(z), \ell_j(z) \rangle = \oint \frac{dz}{2\pi\I} \frac{\ell_j(z)}{z-x_i} = \ell_j(x_i) = \delta_{ij}.
 \end{align}
 With this in hand, we may express $R_{12}$ as a functional operator on $\F[z_1]_N \otimes_\F \F[z_2]_N$. Let
 \begin{align}
@@ -137,7 +131,7 @@ where we have introduced Newton's divided difference operator
 \begin{equation}
 \partial_{12} f(z_1,z_2) \coloneq \frac{f(z_1,z_2)-f(z_2,z_1)}{z_1-z_2},
 \end{equation}
-which preserves the space $\F[z_1]_N \otimes_\F \F[z_2]_N$. The operator $\mathbf{R}_{12}^*$ satisfies the Yang-Baxter equation when acting on $\F[z_1]_N \otimes_\F \F[z_2]_N \otimes_\F \F[z_3]_N$ and it is quickly checked that
+which preserves the space $\F[z_1]_N \otimes_\F \F[z_2]_N$. The operator $\mathbf{R}_{12}^*$ satisfies the Yang--Baxter equation when acting on $\F[z_1]_N \otimes_\F \F[z_2]_N \otimes_\F \F[z_3]_N$ and it is quickly checked that
 \begin{align}
 \langle \mathbf{R}_{12}^* \ell_i^*(z_1) \ell_j^*(z_2), \ell_k(z_1) \ell_l(z_2) \rangle = \langle R_{12}^t e_i \otimes e_j, e_k \otimes e_l \rangle,
 \end{align}
@@ -223,10 +217,10 @@ P_1^{-1} e_2^t \ell_2(z_2) = e_2^t \left( \ell_2(z_2) - \frac{\hbar}{z_2-Q_1} (\
 
 \subsection{Quantum Hamiltonian reduction} \label{subsection:quantumHamiltonianReduction}
 
-Recall that quantum Hamiltonian reduction is a method of quantizing Poisson manifolds obtained from the classical Hamiltonian reduction procedure. We gave an overview over the method of quantum Hamiltonian reduction in section~\ref{sec:HamRed}. To perform the quantum Hamiltonian reduction determining the algebra $\mathcal{A}_{N,\ell}$ which describes the observables of the rational spin Ruijsenaars--Schneider model, we extend the quantum cotangent bundle $\mathcal{O}_\hbar(T^* \mathrm{GL}_N)$ by tensoring with an algebra of canonical oscillators, in analogy with the classical case:
+Recall that quantum Hamiltonian reduction is a method of quantizing Poisson algebras obtained from the classical Hamiltonian reduction procedure. We gave an overview over the method of quantum Hamiltonian reduction in section~\ref{sec:HamRed}. To perform the quantum Hamiltonian reduction determining the algebra $\pre{rat}{\mathcal{A}}_\hbar$ which describes the observables of the rational spin Ruijsenaars--Schneider model, we extend the quantum cotangent bundle $\mathcal{O}_\hbar(T^* \mathrm{GL}_N)$ by tensoring with an algebra of canonical oscillators, in analogy with the classical case:
 
 \begin{definition}
-We let $\mathcal{O}_\hbar(T^* \C^{N \times \ell})$ be the unital associative algebra generated by the respective $N$ coefficients of $\ell$ column vectors $a^\alpha$ and of $\ell$ row vectors $c^\alpha$ ($\alpha=0,\dots,\ell-1$), subject to the canonical commutation relations $[a_1^\alpha,c_2^\beta] = -\hbar\delta^{\alpha\beta} \Delta_{12}$ and $[a_1^\alpha,a_2^\beta] = [c_1^\alpha,c_2^\beta] = 0$, where $\Delta = \sum_{i=1}^N e_i \otimes e_i^t$ and the subscripts label auxiliary spaces.
+We let $\mathcal{O}_\hbar(T^* \C^{N \times \ell})$ be the unital associative algebra generated by the respective $N$ coefficients of $\ell$ column vectors $a^\alpha$ and of $\ell$ row vectors $c^\alpha$ ($\alpha=0,\dots,\ell-1$), subject to the canonical commutation relations $[a_1^\alpha,c_2^\beta] = -\hbar\delta^{\alpha\beta} Z_{12} e_1$ and $[a_1^\alpha,a_2^\beta] = [c_1^\alpha,c_2^\beta] = 0$, where $Z = \sum_{i=1}^N e_{ii} \otimes e_i^t$ and the subscripts label auxiliary spaces.
 \end{definition}
 
 We thus take our algebra of observables before reduction to be the tensor product of algebras $\mathcal{O}_\hbar(T^* \mathrm{GL}_N) \otimes \mathcal{O}_\hbar(T^* \C^{N \times \ell})$, which is generated by the coefficients of $T^{\pm 1},U^{\pm 1},Q,P^{\pm 1},a^\alpha,$ and $c^\alpha$. In particular, taking the tensor product implies that the generators $T^{\pm 1},U^{\pm 1},Q,P^{\pm 1}$ from the first factor commute with the generators $a^\alpha,c^\alpha$ from the second factor.  The next step in the reduction procedure is to identify the quantum momentum map.
@@ -244,32 +238,32 @@ is a homomorphism.
 \begin{proof}
 The variables $x \coloneq TQT^{-1}$ and $x' \coloneq -UQU^{-1}$ satisfy the commutation relations of $\mathfrak{gl}_N$:
 \begin{align*}
-[x_1,x_2] = \hbar(C_{12} x_1 - x_1 C_{12}), \quad [x_1',x_2'] = \hbar(C_{12} x_1' - x_1' C_{12}).
+[x_1,x_2] = \hbar(s_{12} x_1 - x_1 s_{12}), \quad [x_1',x_2'] = \hbar(s_{12} x_1' - x_1' s_{12}).
 \end{align*}
 This is due to
 \begin{align*}
 (T_1 Q_1 T_1^{-1}) (T_2 Q_2 T_2^{-1})
 &= T_2 T_1 R_{12} Q_1 R_{21} Q_2 R_{12} T_2^{-1} T_1^{-1} \\
-&= (T_2 Q_2 T_2^{-1}) (T_1 Q_1 T_1^{-1}) + \hbar C_{12} ((T_1 Q_1 T_1^{-1})-(T_2 Q_2 T_2^{-1})), \\
+&= (T_2 Q_2 T_2^{-1}) (T_1 Q_1 T_1^{-1}) + \hbar s_{12} ((T_1 Q_1 T_1^{-1})-(T_2 Q_2 T_2^{-1})), \\
 (U_1 Q_1 U_1^{-1}) (U_2 Q_2 U_2^{-1})
 &= U_2 U_1 R_{21} Q_1 R_{12} Q_2 R_{21} U_2^{-1} U_1^{-1} \\
-&= (U_2 Q_2 U_2^{-1}) (U_1 Q_1 U_1^{-1}) - \hbar C_{12} ((U_1 Q_1 U_1^{-1})-(U_2 Q_2 U_2^{-1})),
+&= (U_2 Q_2 U_2^{-1}) (U_1 Q_1 U_1^{-1}) - \hbar s_{12} ((U_1 Q_1 U_1^{-1})-(U_2 Q_2 U_2^{-1})),
 \end{align*}
 where we have used the identities
 \begin{align*}
-R_{12} Q_1 R_{21} Q_2 - Q_2 R_{12} Q_1 R_{21} &= \hbar C_{12} Q_1 R_{21} - \hbar R_{12} Q_1 C_{12}, \\
-R_{21} Q_1 R_{12} Q_2 - Q_2 R_{21} Q_1 R_{12} &= -\hbar C_{12} Q_1 R_{12} + \hbar R_{21} Q_1 C_{12}.
+R_{12} Q_1 R_{21} Q_2 - Q_2 R_{12} Q_1 R_{21} &= \hbar s_{12} Q_1 R_{21} - \hbar R_{12} Q_1 s_{12}, \\
+R_{21} Q_1 R_{12} Q_2 - Q_2 R_{21} Q_1 R_{12} &= -\hbar s_{12} Q_1 R_{12} + \hbar R_{21} Q_1 s_{12}.
 \end{align*}
-Furthermore, it is easily checked that $-ac$ also satisfies the commutation relations of $\mathfrak{gl}_N$ due to the Jordan-Schwinger representation:
+Furthermore, it is easily checked that $-ac$ also satisfies the commutation relations of $\mathfrak{gl}_N$ due to the Jordan--Schwinger representation:
 \begin{align*}
-[(ac)_1,(ac)_2] = -\hbar (C_{12} (ac)_1 - (ac)_1 C_{12}).
+[(ac)_1,(ac)_2] = -\hbar (s_{12} (ac)_1 - (ac)_1 s_{12}).
 \end{align*}
 Finally, we note that $x = TQT^{-1}$ and $x' = -UQU^{-1}$ as well as $ac$ all commute among each other, making $\mu$ into a homomorphism.
 \end{proof}
 
-We now take $\mu$ to be our quantum momentum map and perform quantum Hamiltonian reduction at the ideal generated by the coefficients of $E-\eta I$. The reduced algebra $\mathcal{A}_{N,\ell}$ resulting from quantum Hamiltonian reduction is then given by taking invariants and modding out the momentum map equation:
+We now take $\mu$ to be our quantum momentum map and perform quantum Hamiltonian reduction at the ideal generated by the coefficients of $E-\eta$. The reduced algebra $\pre{rat}{\mathcal{A}}_\hbar$ resulting from quantum Hamiltonian reduction is then given by taking invariants and modding out the momentum map equation:
 \begin{equation}
-\mathcal{A}_{N,\ell} \coloneq \Big( (\mathcal{O}_\hbar(T^* \mathrm{GL}_N) \otimes \mathcal{O}_\hbar(T^* \C^{N \times \ell})) /(\mu(E)-\eta) \Big)^{\mathfrak{gl}_N}.
+\pre{rat}{\mathcal{A}}_\hbar \coloneq \Big( (\mathcal{O}_\hbar(T^* \mathrm{GL}_N) \otimes \mathcal{O}_\hbar(T^* \C^{N \times \ell})) /(\mu(E)-\eta) \Big)^{\mathfrak{gl}_N}.
 \end{equation}
 This means that the next step is to determine the algebra of invariants. We begin by determining the induced action:
 
@@ -278,16 +272,16 @@ The induced action of $U(\mathfrak{gl}_N)$ on $\mathcal{O}_\hbar(T^* \mathrm{GL}
 \begin{equation}
 \begin{aligned}
 \operatorname{ad}_{E_1} T_2
-&= -\hbar C_{12} T_2 + \hbar T_2 (T_1 X_{12} T_1^{-1}), \\
+&= -\hbar s_{12} T_2 + \hbar T_2 (T_1 X_{12} T_1^{-1}), \\
 \operatorname{ad}_{E_1} U_2
-&= -\hbar C_{12} U_2 + \hbar U_2 (U_1 X_{12} U_1^{-1}), \\
+&= -\hbar s_{12} U_2 + \hbar U_2 (U_1 X_{12} U_1^{-1}), \\
 \operatorname{ad}_{E_1} P_2
 &= \hbar P_2 (T_1 X_{12} T_1^{-1}) - \hbar (U_1 X_{12} U_1^{-1}) P_2,
 \end{aligned}
 \qquad
 \begin{aligned}
-\operatorname{ad}_{E_1} a_2 &= -\hbar C_{12} a_2, \\
-\operatorname{ad}_{E_1} c_2 &= \hbar c_2 C_{12}, \\
+\operatorname{ad}_{E_1} a_2 &= -\hbar s_{12} a_2, \\
+\operatorname{ad}_{E_1} c_2 &= \hbar c_2 s_{12}, \\
 \operatorname{ad}_{E_1} Q_2 &= 0,
 \end{aligned}
 \end{equation}
@@ -301,20 +295,20 @@ Any homomorphism from a Hopf algebra into another algebra (`quantum momentum map
 \end{equation*}
 The rest is a straightforward calculation using the identities
 \begin{align}\label{eq:actionIdentity}
-Q_1 R_{12}-R_{12} Q_1 &= \hbar (C_{12}-X_{12}), \\
+Q_1 R_{12}-R_{12} Q_1 &= \hbar (s_{12}-X_{12}), \\
 Q_1 \bar R_{12}^{-1} - \bar R_{12}^{-1} Q_1 &= \hbar (X_{12}-Y_{12}),
 \end{align}
 as well as $Y_{12} \bar R_{12} = Y_{12}$, and
 \begin{align*}
 R_{12} X_{12} = X_{12}, \quad R_{21} X_{12} &= X_{12}, \quad X_{12} R_{12} = X_{12}, \quad X_{12} R_{21} = X_{12}, \\
-\bar R_{12} X_{12} = X_{12}, \quad X_{12} \bar R_{12} &= X_{12}, \quad X_{12} \bar R_{21} = X_{12}, \quad X_{12} C_{12} = X_{12}.
+\bar R_{12} X_{12} = X_{12}, \quad X_{12} \bar R_{12} &= X_{12}, \quad X_{12} \bar R_{21} = X_{12}, \quad X_{12} s_{12} = X_{12}.
 \end{align*}
 For example, for $T$, we can use equation \eqref{eq:actionIdentity} to derive
 \begin{align*}
 \operatorname{ad}_{E_1} T_2
 &= [T_1 Q_1 T_1^{-1},T_2] \\
-&= -\hbar T_2 T_1 (C_{12}-X_{12}) R_{21} T_1^{-1} \\
-&= -\hbar C_{12} T_2 + \hbar T_2 (T_1 X_{12} T_1^{-1}).
+&= -\hbar T_2 T_1 (s_{12}-X_{12}) R_{21} T_1^{-1} \\
+&= -\hbar s_{12} T_2 + \hbar T_2 (T_1 X_{12} T_1^{-1}).
 \qedhere
 \end{align*}
 \end{proof}
@@ -336,12 +330,12 @@ Furthermore, the action of any $M \in \mathfrak{gl}_N$ indeed preserves the mira
 &= - \hbar M e + \hbar T \sum_j e_j e_j^t T^{-1} M e = 0.
 \end{aligned}
 \end{equation}
-In this sense, we may say that the $\mathfrak{m}_N$-gauge symmetry is preserved at the quantum level. Furthermore, when $M$ lies in the mirabolic subalgebra, i.e. $Me = 0$, then $\operatorname{ad}_M T$ becomes equal to $\hbar MT$ as expected. More generally, the terms in lemma \ref{lemma:action} that include $T_1 X_{12} T_1^{-1}$ and $U_1 X_{12} U_1^{-1}$ drop out when we restrict to the action of $\mathfrak{m}_N$ alone. In particular, $P$ is invariant under the action of the mirabolic subalgebra and $T,U,a$ transform in the vector representation of $\mathfrak{m}_N$, while $T^{-1},U^{-1},c$ transform in the covector representation.
+In this sense, we may say that the $\mathfrak{m}_N$-gauge symmetry is preserved at the quantum level. Furthermore, when $M$ lies in the mirabolic subalgebra, \emph{i.e.}\ $Me = 0$, then $\operatorname{ad}_M T$ becomes equal to $-\hbar MT$ as expected. More generally, the terms in lemma \ref{lemma:action} that include $T_1 X_{12} T_1^{-1}$ and $U_1 X_{12} U_1^{-1}$ drop out when we restrict to the action of $\mathfrak{m}_N$ alone. In particular, $P$ is invariant under the action of the mirabolic subalgebra and $T,U,a$ transform in the vector representation of $\mathfrak{m}_N$, while $T^{-1},U^{-1},c$ transform in the covector representation.
 \end{remark}
 
 \subsubsection{Algebra of mirabolic invariants}
 
-The next step is to determine the algebra of $\mathfrak{gl}_N$-invariants, i.e. the commutant of the momentum map. To this end, we factorize the group $\mathrm{GL}_N$ as $\mathrm{GL}_N = \mathrm{T}_N \mathrm{M}_N$, where $\mathrm{T}_N$ is the maximal torus of diagonal invertible matrices and $\mathrm{M}_N$ is the mirabolic subgroup. This allows us to perform the reduction in two steps, first with respect to the mirabolic subgroup $\mathrm{M}_N$, and then with respect to the torus $\mathrm{T}_N$, and it will turn out to be interesting to consider mirabolic invariants in their own right. To this end, let us now describe the algebra of observables that is invariant under the mirabolic subgroup $\mathrm{M}_N$. Such invariants can be expressed via $Q$ and $P$ as well as the following variables:
+The next step is to determine the algebra of $\mathfrak{gl}_N$-invariants, \emph{i.e.}\ the commutant of the momentum map. To this end, we factorize the group $\mathrm{GL}_N$ as $\mathrm{GL}_N = \mathrm{T}_N \mathrm{M}_N$, where $\mathrm{T}_N$ is the maximal torus of diagonal invertible matrices and $\mathrm{M}_N$ is the mirabolic subgroup. This allows us to perform the reduction in two steps, first with respect to the mirabolic subgroup $\mathrm{M}_N$, and then with respect to the torus $\mathrm{T}_N$, and it will turn out to be interesting to consider mirabolic invariants in their own right. To this end, let us now describe the algebra of observables that is invariant under the mirabolic subgroup $\mathrm{M}_N$. Such invariants can be expressed via $Q$ and $P$ as well as the following variables:
 
 \begin{definition}
 The \emph{dressed oscillators} are defined to be $A \coloneq T^{-1} a, B \coloneq cU$ and $C \coloneq cUP$ while the \emph{Frobenius matrix} and the \emph{Lax matrix} are defined to be $W \coloneq T^{-1} U$ and $L \coloneq T^{-1} UP$, respectively. We also define $\bar A \coloneq C L^{-1}$ and $\bar C \coloneq L^{-1} A$ for later purposes. It will be convenient for us to express these generators as polynomials as follows:
@@ -360,7 +354,7 @@ L_1 A_2^\alpha &= R_{12} A_2^\alpha L_1,
 \end{aligned}
 \qquad
 \begin{aligned}
-A_1^\alpha C_2^\beta + \hbar\delta^{\alpha\beta} \Delta_{12} L_2 &= C_2^\beta \bar R_{12}^{-1} A_1^\alpha, \\
+A_1^\alpha C_2^\beta + \hbar\delta^{\alpha\beta} Z_{12} e_1 L_2 &= C_2^\beta \bar R_{12}^{-1} A_1^\alpha, \\
 L_1 \bar R_{21}^{-1} L_2 \bar R_{12}^{-1} R_{12} &= R_{12} L_2 \bar R_{12}^{-1} L_1 \bar R_{21}^{-1}, \\
 C_1^\alpha L_2 \bar R_{12}^{-1} &= L_2 C_1^\alpha \bar R_{21}^{-1} R_{21},
 \end{aligned}
@@ -419,33 +413,33 @@ where $\hat R^{12}(z) = \frac{z+\hbar P^{12}}{z+\hbar}$ is Yang's unitary $R$-ma
 \begin{remark}\label{rem:FZAlg}
 Equation \eqref{eq:exchangeRel} forms one half of a Faddeev--Zamolodchikov algebra \cite{zamolodchikov_factorized_1979,faddeev_quantum_1995}. By Faddeev--Zamolod\-chikov algebra, we mean the algebra generated by a vector $C$ and covector $C^\dagger$ satisfying a generalization of canonical commutation relations. These have the form \eqref{eq:exchangeRel} together with its adjoint for $C^\dagger$ and the cross relation
 \begin{equation}
-C^1(z_1) C^{2\dagger}(z_2) = C^{2\dagger}(z_2) \hat R^{12}(z_1-z_2) C^1(z_1) + \Delta^{12} \delta(z_1-z_2)    
+C^1(z_1) C^{2\dagger}(z_2) = C^{2\dagger}(z_2) \hat R^{12}(z_1-z_2) C^1(z_1) + \delta(z_1-z_2) \sum_{\alpha \in \Z_\ell} e_\alpha^t \otimes e_\alpha    
 \end{equation}
-where $\Delta^{12} = \sum_\alpha e_\alpha^t \otimes e_\alpha$ and $\delta(z_1-z_2)$ is the Dirac delta function. A word of caution: While the dressed oscillators $A^\alpha(z)$ are natural candidates to play the role of $C^\dagger$, they do not satisfy the exchange relation for any $R$-matrix acting in spin space, as the operator $\mathbf{R}_{12} A^\beta(z_2) A^\alpha(z_1)$ includes terms with coincident arguments such as $A^\beta(z_1) A^\alpha(z_1)$ and $A^\beta(z_2) A^\alpha(z_2)$. Thus, unfortunately $A^\alpha(z)$ and $C^\alpha(z)$ do not form a Faddeev--Zamolodchikov algebra together.
+where $\delta(z_1-z_2)$ is the Dirac delta function. A word of caution: While the dressed oscillators $A^\alpha(z)$ are natural candidates to play the role of $C^\dagger$, they do not satisfy the exchange relation for any $R$-matrix acting in spin space, as the operator $\mathbf{R}_{12} A^\beta(z_2) A^\alpha(z_1)$ includes terms with coincident arguments such as $A^\beta(z_1) A^\alpha(z_1)$ and $A^\beta(z_2) A^\alpha(z_2)$. Thus, unfortunately $A^\alpha(z)$ and $C^\alpha(z)$ do not form a Faddeev--Zamolodchikov algebra together.
 \end{remark}
 
 \subsubsection{Fixing the residual torus gauge}
 
-In the preceding section, we have found the subalgebra of invariants under the action of the mirabolic subgroup. It remains to consider the residual gauge symmetry of the torus. There are several ways to go about finding invariant variables under the torus action. Let us try to proceed in analogy with the classical case and adjoin the inverses $t^{-1}$ to the algebra, with $t$ the unique diagonal matrix satisfying $te = \sum_{\rho=0}^{\ell-1} A^\rho$. In this case, we would want to build the fully gauge invariant combinations
+In the preceding section, we have found the subalgebra of invariants under the action of the mirabolic subgroup. It remains to consider the residual gauge symmetry of the torus. There are several ways to go about finding invariant variables under the torus action. Let us try to proceed in analogy with the classical case and adjoin the inverses $t^{-1}$ to the algebra, with $t$ the unique diagonal matrix satisfying $te = \sum_{\rho \in \Z_\ell} A^\rho$. In this case, we would want to build the fully gauge invariant combinations
 \begin{align}
-\mathbf{a}^\alpha \coloneq t^{-1} A^\alpha, \quad \mathbf{c}^\alpha \coloneq C^\alpha t, \quad \mathbf{L} \coloneq t^{-1} L t.
+\hat a^\alpha \coloneq t^{-1} A^\alpha, \quad \hat c^\alpha \coloneq C^\alpha t, \quad \hat L \coloneq t^{-1} L t.
 \end{align}
 However, when we try to compute the commutation relations for these variables, we see that the components $t_i$ of $t$ commute with their inverses according to
 \begin{equation}
 [t_i^{-1},t_j] = \frac{\hbar}{x_i-x_j} (1-t_j t_i^{-1}-t_i^{-1} t_j + t_i^{-1} t_j^2 t_i^{-1})
 \end{equation}
-and notice that this cannot be rearranged in a way that allows a reordering making $t_i$ and $t_i^{-1}$ into generators of a Poincaré--Birkhoff--Witt basis. The failure of the Poincaré--Birkhoff--Witt property is a strong indication that the variables $\mathbf{a}$ that contain $t^{-1}$ are problematic for quantization. In particular, there is no canonical ordering that makes cancellations manifest when computing commutators containing $\mathbf{a}$.
+and notice that this cannot be rearranged in a way that allows a reordering making $t_i$ and $t_i^{-1}$ into generators of a Poincaré--Birkhoff--Witt basis. The failure of the Poincaré--Birkhoff--Witt property is a strong indication that the variables $\hat a$ that contain $t^{-1}$ are problematic for quantization. In particular, there is no canonical ordering that makes cancellations manifest when computing commutators containing $\hat a$.
 
 We can alternatively go the route of imposing a gauge fixing constraint via the Dirac method, and there are two interesting constraints to consider. Firstly, we note that the commutation relations for $A$ may be written in component form as
 \begin{equation}
 [A_i^\alpha,A_j^\beta] = -\frac{\hbar}{x_i-x_j} (A_i^\alpha-A_j^\alpha) (A_i^\beta-A_j^\beta).
 \end{equation}
-From this it is clear that $\sum_{\rho=0}^{\ell-1} A_i^\rho = 1$ for $i=1,\dots,N$ is in fact a system of first-class constraints and that they give a complete gauge fixing of the torus action on $A$. However, the computations become slightly more transparent if we instead impose the gauge fixing $A_i^0 = 1$, i.e. we impose that the zeroth spin components are fixed to one. Let $J$ be the right ideal generated by $A_i^0 - 1$ for $i=1,\dots,N$. This is also a 
-system of first-class constraints, i.e. $[J,J] \subseteq J$, and importantly satisfies
+From this it is clear that $\sum_{\rho \in \Z_\ell} A_i^\rho = 1$ for $i=1,\dots,N$ is in fact a system of first-class constraints and that they give a complete gauge fixing of the torus action on $A$. However, the computations become slightly more transparent if we instead impose the gauge fixing $A_i^0 = 1$, \emph{i.e.}\ we impose that the zeroth spin components are fixed to one. Let $J$ be the right ideal generated by $A_i^0 - 1$ for $i=1,\dots,N$. This is also a 
+system of first-class constraints, \emph{i.e.}\ $[J,J] \subseteq J$, and importantly satisfies
 \begin{equation}
 [J,A_i^\alpha] \subseteq J, \quad [J,C_i^\alpha] \subseteq J - \hbar\delta^{0\alpha} ({\cdots}),
 \end{equation}
-so as long as $\alpha > 0$ we also have $[J,C_i^\alpha] \subseteq J$. According to the Dirac method, physical observables $O$ are characterized by the condition $[J,O] \subseteq J$. It follows that $x_i,A_i^\alpha,C_i^\alpha$ for $i=1,\dots,N$ and $\alpha = 1,\dots,\ell-1$ are all physical observables under this gauge fixing, i.e. we have essentially eliminated one unphysical polarization from the spins. We can solve for the unphysical $B_i^0$ via the momentum map equation and the mirabolic condition for $W$, which gives
+so as long as $\alpha > 0$ we also have $[J,C_i^\alpha] \subseteq J$. According to the Dirac method, physical observables $O$ are characterized by the condition $[J,O] \subseteq J$. It follows that $x_i,A_i^\alpha,C_i^\alpha$ for $i=1,\dots,N$ and $\alpha = 1,\dots,\ell-1$ are all physical observables under this gauge fixing, \emph{i.e.}\ we have essentially eliminated one unphysical polarization from the spins. We can solve for the unphysical $B_i^0$ via the momentum map equation and the mirabolic condition for $W$, which gives
 \begin{equation}
 1 = \sum_j W_{ij} = A_i \sum_j \frac{1}{x_i-x_j-\eta} B_j = \sum_j \frac{1}{x_i-x_j-\eta} B_j^0 + \sum_{\rho=1}^{\ell-1} A_i^\rho \sum_j \frac{1}{x_i-x_j-\eta} B_j^\rho.
 \end{equation}
@@ -455,11 +449,11 @@ B_i^0 = \sum_j \Gamma_{ij}^{-1} - \sum_{\rho=1}^{\ell-1} \sum_{jk} \Gamma_{ij}^{
 \end{equation}
 which implies
 \begin{equation}
-W_{ij} = \bar W_{ij} + W_{ij}^\text{red} - \bar W_{ij} (\bar W^{-1} W^\text{red} e)_j,
+W_{ij} = \bar W_{ij} + W_{ij}^\textup{red} - \bar W_{ij} (\bar W^{-1} W^\textup{red} e)_j,
 \end{equation}
 where
 \begin{equation}
-\bar W_{ij} \coloneq \frac{\prod_{a(\neq i)} (x_a-x_j-\eta)}{\prod_{a(\neq j)} x_a-x_j}, \quad W_{ij}^\text{red} \coloneq \sum_{\rho=1}^{\ell-1} A_i^\rho \Gamma_{ij} B_j^\rho.
+\bar W_{ij} \coloneq \frac{\prod_{a(\neq i)} (x_a-x_j-\eta)}{\prod_{a(\neq j)} x_a-x_j}, \quad W_{ij}^\textup{red} \coloneq \sum_{\rho=1}^{\ell-1} A_i^\rho \Gamma_{ij} B_j^\rho.
 \end{equation}
 Note that $\bar W$ coincides with the spinless case \cite{arutyunov_quantum_1996}. The commutation relations between $A$ and $B$ can then be written as
 \begin{equation}\label{eq:commutatorAB}
@@ -467,7 +461,7 @@ Note that $\bar W$ coincides with the spinless case \cite{arutyunov_quantum_1996
 [A_i^\alpha,B_j^\beta]
 &= -\hbar\delta^{\alpha\beta} W_{ij} \\
 &= -\hbar\delta^{\alpha\beta} \Gamma_{ij} \sum_k \Gamma_{jk}^{-1} - \hbar\delta^{\alpha\beta} \sum_{\rho=1}^{\ell-1} \sum_{kl} (\delta_{ik} \delta_{jl} - \Gamma_{ij} \Gamma_{jk}^{-1}) A_k^\rho \Gamma_{kl} B_l^\rho \\
-&= -\hbar\delta^{\alpha\beta} \bar W_{ij} - \hbar\delta^{\alpha\beta} W_{ij}^\text{red} + \hbar\delta^{\alpha\beta} \bar W_{ij} (\bar W^{-1} W^\text{red} e)_j
+&= -\hbar\delta^{\alpha\beta} \bar W_{ij} - \hbar\delta^{\alpha\beta} W_{ij}^\textup{red} + \hbar\delta^{\alpha\beta} \bar W_{ij} (\bar W^{-1} W^\textup{red} e)_j
 \end{aligned}
 \end{equation}
 and a sanity check reveals that the Poisson bracket that is the classical limit of these commutators does indeed satisfy the Jacobi identity.
@@ -501,19 +495,19 @@ which is a particularly elegant form of the momentum map equation. In particular
 \begin{equation}
 A(z) B(z-\eta) = -\eta \delta(z,z-\eta).
 \end{equation}
-Further, noting that $A$ and $B$ commute according to $A_1^\alpha B_2^\beta + \hbar \delta^{\alpha\beta} \Delta_{12} W_2 = B_2^\beta A_1^\alpha$, we can write down their commutation relation in polynomial form:
+Further, noting that $A$ and $B$ commute according to $A_1^\alpha B_2^\beta + \hbar \delta^{\alpha\beta} Z_{12} e_1 W_2 = B_2^\beta A_1^\alpha$, we can write down their commutation relation in polynomial form:
 \begin{equation}
-A^\alpha(z_1) B^\beta(z_2) + \hbar \delta^{\alpha\beta} \sum_{\rho=0}^{\ell-1} \frac{A^\rho(z_1) B^\rho(z_2)}{z_1-z_2-\eta} = B^\beta(z_2) A^\alpha(z_1) + \frac{z_1-z_2}{z_1-z_2-\eta} \delta(z_1,z_2),
+A^\alpha(z_1) B^\beta(z_2) + \hbar \delta^{\alpha\beta} \sum_{\rho \in \Z_\ell} \frac{A^\rho(z_1) B^\rho(z_2)}{z_1-z_2-\eta} = B^\beta(z_2) A^\alpha(z_1) + \frac{z_1-z_2}{z_1-z_2-\eta} \delta(z_1,z_2),
 \end{equation}
 which may be written in auxiliary space notation as a Faddeev--Zamolodchikov-type relation:
 \begin{equation}
-A^1(z_1) \hat R^{12}(z_1-z_2-\eta) B^2(z_2) = B^2(z_2) A^1(z_1) + \frac{z_1-z_2}{z_1-z_2-\eta} \delta(z_1,z_2),
+A^1(z_1) \frac{\mathsf{R}^{12}(z_1-z_2-\eta;\hbar)}{z_1-z_2-\eta} B^2(z_2) = B^2(z_2) A^1(z_1) + \frac{z_1-z_2}{z_1-z_2-\eta} \delta(z_1,z_2),
 \end{equation}
-where we used $\hat R^{12}(z) = 1 + \frac{\hbar}{z} P^{12}$. However, despite these suggestive formulas, it is at this moment unclear to us how to find a good set of generators of the algebra of physical operators corresponding to this gauge fixing.
+where we used Yang's $R$-matrix $\mathsf{R}(z;\hbar) = z + \hbar P$ of definition~\ref{def:YangianRTT}. However, despite these suggestive formulas, it is at this moment unclear to us how to find a good set of generators of the algebra of physical operators corresponding to this gauge fixing.
 
 \subsection{The reduced algebra} \label{subsection:reducedAlgebra}
 
-Besides the gauge fixing procedures above, we can also perform the reduction with respect to the residual torus in a fully gauge covariant way by simply building combinations that are products of strings of $L^{\pm 1}$ and $Q$ sandwiched between $C$ and $A$, e.g. $C L^{-1} Q L L A C Q A$. Such combinations are manifestly invariant under the residual torus symmetry (and by construction also under the mirabolic subgroup). Importantly, we can use the momentum map equation, which may be cast as $[Q,L] = AC+\eta L$, to bring these strings into a canonical form where $L^{\pm 1}$ always stands to the left of $Q$. A generating function for these canonical forms may be given by
+Besides the gauge fixing procedures above, we can also perform the reduction with respect to the residual torus in a fully gauge covariant way by simply building combinations that are products of strings of $L^{\pm 1}$ and $Q$ sandwiched between $C$ and $A$, \emph{e.g.}\ $C L^{-1} Q L L A C Q A$. Such combinations are manifestly invariant under the residual torus symmetry (and by construction also under the mirabolic subgroup). Importantly, we can use the momentum map equation, which may be cast as $[Q,L] = AC+\eta L$, to bring these strings into a canonical form where $L^{\pm 1}$ always stands to the left of $Q$. A generating function for these canonical forms may be given by
 \begin{align}
 S[n](z) \coloneq C L^{n-1} (z-Q)^{-1} A = \sum_{r=0}^\infty z^{-r-1} C L^{n-1} Q^r A.
 \end{align}
@@ -522,7 +516,7 @@ We can further use the momentum map equation to obtain a recurrence relation exp
 \begin{prop}
 The generating functions $S[n](z)$ with $n > 1$ satisfy the recurrence relation
 \begin{align}
-S[n](z) = \oint_\mathcal{C} d\tau S[n-1](\tau) \partial_{\tau-\eta,z} S[1](z),
+S[n](z) = \oint_\mathcal{C} \frac{d\tau}{2\pi\I} S[n-1](\tau) \partial_{\tau-\eta,z} S[1](z),
 \end{align}
 where $\mathcal{C}$ is a contour encircling $x_1,\dots,x_N$ counterclockwise, but no other poles. Here we have used the notation $\partial_{w,z} f(z) \coloneq \frac{f(w)-f(z)}{w-z}$.
 \end{prop}
@@ -536,16 +530,16 @@ which implies $(x_i-x_j+\hbar-\eta) L_{ij} = A_i C_j$, so
 \begin{equation*}
 L_{ij} = A_i \frac{1}{x_i-x_j+\hbar-\eta} C_j.
 \end{equation*}
-Due to $\frac{1}{x_i-x_j+\hbar-\eta} = \oint_\mathcal{C} d\tau (\tau-x_i)^{-1} (\tau-x_j+\hbar-\eta)^{-1}$, we find
+Due to $\frac{1}{x_i-x_j+\hbar-\eta} = \oint_\mathcal{C} \frac{d\tau}{2\pi\I} (\tau-x_i)^{-1} (\tau-x_j+\hbar-\eta)^{-1}$, we find
 \begin{equation*}
-L = \oint_\mathcal{C} d\tau (\tau-Q)^{-1} AC (\tau-\eta-Q)^{-1}.
+L = \oint_\mathcal{C} \frac{d\tau}{2\pi\I} (\tau-Q)^{-1} AC (\tau-\eta-Q)^{-1}.
 \end{equation*}
 Using $(\tau-\eta-Q)^{-1} (z-Q)^{-1} = \partial_{\tau-\eta,z} (z-Q)^{-1}$, it follows that
 \begin{align*}
 S[n](z)
 &= CL^{n-1} (z-Q)^{-1} A \\
-&= \oint_\mathcal{C} d\tau CL^{n-2} (\tau-Q)^{-1} AC (\tau-\eta-Q)^{-1} (z-Q)^{-1} A \\
-&= \oint_\mathcal{C} d\tau S[n-1](\tau) \partial_{\tau-\eta,z} S[1](z).\qedhere
+&= \oint_\mathcal{C} \frac{d\tau}{2\pi\I} CL^{n-2} (\tau-Q)^{-1} AC (\tau-\eta-Q)^{-1} (z-Q)^{-1} A \\
+&= \oint_\mathcal{C} \frac{d\tau}{2\pi\I} S[n-1](\tau) \partial_{\tau-\eta,z} S[1](z).\qedhere
 \end{align*}
 \end{proof}
 
@@ -560,25 +554,25 @@ We call $S(z)$ the \emph{quantum current}, stemming from the fact that the $S_i$
 \begin{prop}
 For any $\epsilon \in \C^\times$, we have
 \begin{align}\label{eq:SSrelation}
-\hat R^{21}(x_j-x_i) S_i^1 \hat R^{12}(x_i-x_j-\eta) S_j^2 &= S_j^2 \hat R^{21}(x_j-x_i-\eta) S_i^1 \hat R^{12}(x_i-x_j), \quad (i \neq j) \\ \label{eq:SSrelation2}
-\hat R^{21}(\epsilon) S_i^1 \hat R^{12}(-\eta) S_i^2 &= S_i^2 \hat R^{21}(-\eta) S_i^1 \hat R^{12}(\epsilon),
+\frac{\mathsf{R}^{21}(x_{ji};\hbar)}{x_{ji}} S_i^1 \frac{\mathsf{R}^{12}(x_{ij}-\eta;\hbar)}{x_{ij}-\eta} S_j^2 &= S_j^2 \frac{\mathsf{R}^{21}(x_{ji}-\eta;\hbar)}{x_{ji}-\eta} S_i^1 \frac{\mathsf{R}^{12}(x_{ij};\hbar)}{x_{ij}}, \quad (i \neq j) \\ \label{eq:SSrelation2}
+\mathsf{R}^{21}(\epsilon;\hbar) S_i^1 \mathsf{R}^{12}(-\eta;\hbar) S_i^2 &= S_i^2 \mathsf{R}^{21}(-\eta;\hbar) S_i^1 \mathsf{R}^{12}(\epsilon;\hbar),
 \end{align}
-where $\hat R^{12}(z) = 1+\frac{\hbar}{z} P^{12}$ is Yang's rational $R$-matrix acting in spin space $\C^\ell$ and we have used auxiliary space notation.
+where $x_{ij} \coloneq x_i-x_j$, $\mathsf{R}(z;\hbar) = z + \hbar P$ is Yang's $R$-matrix of definition~\ref{def:YangianRTT}, and we have used auxiliary space notation in spin space.
 \end{prop}
 
 \begin{proof}
 Looking at the coefficients individually, we derive
 \begin{align}
 [S_i^{\alpha\beta},S_j^{\mu\nu}]
-={}& \hbar \sum_{\rho=0}^{\ell-1} S_j^{\mu\rho} \frac{\delta^{\alpha\nu}}{x_j-x_i-\eta} S_i^{\rho\beta} - \hbar \sum_{\rho=0}^{\ell-1} S_i^{\alpha\rho} \frac{\delta^{\mu\beta}}{x_i-x_j-\eta} S_j^{\rho\nu} \label{eq:SS1} \\
-&+ \frac{\hbar}{x_i-x_j+\epsilon\delta_{ij}} \bigg( S_i^{\mu\beta} S_j^{\alpha\nu} + \hbar \sum_{\rho=0}^{\ell-1} S_i^{\mu\rho} \frac{\delta^{\alpha\beta}}{x_i-x_j-\eta} S_j^{\rho\nu} \bigg) \label{eq:SS2} \\
-&- \frac{\hbar}{x_j-x_i+\epsilon\delta_{ij}} \bigg( S_j^{\mu\beta} S_i^{\alpha\nu} + \hbar \sum_{\rho=0}^{\ell-1} S_j^{\mu\rho} \frac{\delta^{\alpha\beta}}{x_j-x_i-\eta} S_i^{\rho\nu} \bigg) \label{eq:SS3}
+={}& \hbar \sum_{\rho \in \Z_\ell} S_j^{\mu\rho} \frac{\delta^{\alpha\nu}}{x_j-x_i-\eta} S_i^{\rho\beta} - \hbar \sum_{\rho \in \Z_\ell} S_i^{\alpha\rho} \frac{\delta^{\mu\beta}}{x_i-x_j-\eta} S_j^{\rho\nu} \label{eq:SS1} \\
+&+ \frac{\hbar}{x_i-x_j+\epsilon\delta_{ij}} \bigg( S_i^{\mu\beta} S_j^{\alpha\nu} + \hbar \sum_{\rho \in \Z_\ell} S_i^{\mu\rho} \frac{\delta^{\alpha\beta}}{x_i-x_j-\eta} S_j^{\rho\nu} \bigg) \label{eq:SS2} \\
+&- \frac{\hbar}{x_j-x_i+\epsilon\delta_{ij}} \bigg( S_j^{\mu\beta} S_i^{\alpha\nu} + \hbar \sum_{\rho \in \Z_\ell} S_j^{\mu\rho} \frac{\delta^{\alpha\beta}}{x_j-x_i-\eta} S_i^{\rho\nu} \bigg) \label{eq:SS3}
 \end{align}
 making use of the identity
 \begin{align*}
 \bar R_{21}^{-1} R_{21} \bar R_{12} (e_{ii})_1 \bar R_{12}^{-1} (e_{jj})_2 R_{12}
-={} (e_{jj})_2 \bar R_{21}^{-1} (e_{ii})_1 &+ \frac{\hbar}{x_i-x_j+\epsilon\delta_{ij}} (e_{ii})_2 \bar R_{21}^{-1} (e_{jj})_1 C_{12} R_{12} \\
-&- \frac{\hbar}{x_j-x_i+\epsilon\delta_{ij}} (e_{jj})_2 \bar R_{21}^{-1} (e_{ii})_1 C_{12} R_{12},
+={} (e_{jj})_2 \bar R_{21}^{-1} (e_{ii})_1 &+ \frac{\hbar}{x_i-x_j+\epsilon\delta_{ij}} (e_{ii})_2 \bar R_{21}^{-1} (e_{jj})_1 s_{12} R_{12} \\
+&- \frac{\hbar}{x_j-x_i+\epsilon\delta_{ij}} (e_{jj})_2 \bar R_{21}^{-1} (e_{ii})_1 s_{12} R_{12},
 \end{align*}
 which holds for any $\epsilon \in \C^\times$. The relation can then be rewritten in $R$-matrix form as claimed.
 \end{proof}
@@ -587,67 +581,67 @@ which holds for any $\epsilon \in \C^\times$. The relation can then be rewritten
 Let us examine skew-symmetry in the formula for the commutator $[S_i^{\alpha\beta},S_j^{\mu\nu}]$. The line \eqref{eq:SS1} gives something manifestly skew-symmetric, but the lines \eqref{eq:SS2} and \eqref{eq:SS3} do not. However, we have the identity
 \begin{equation}
 \begin{aligned}
-&\left( (e_{jj})_2 \bar R_{21}^{-1} (e_{ii})_1 + (e_{ii})_2 \bar R_{21}^{-1} (e_{jj})_1 \right) C_{12} R_{12} \\
-&= \bar R_{21}^{-1} R_{21} \bar R_{12} C_{12} \left( (e_{ii})_2 \bar R_{21}^{-1} (e_{jj})_1 + (e_{jj})_2 \bar R_{21}^{-1} (e_{ii})_1 \right),
+&\left( (e_{jj})_2 \bar R_{21}^{-1} (e_{ii})_1 + (e_{ii})_2 \bar R_{21}^{-1} (e_{jj})_1 \right) s_{12} R_{12} \\
+&= \bar R_{21}^{-1} R_{21} \bar R_{12} s_{12} \left( (e_{ii})_2 \bar R_{21}^{-1} (e_{jj})_1 + (e_{jj})_2 \bar R_{21}^{-1} (e_{ii})_1 \right),
 \end{aligned}
 \end{equation}
 giving the additional relation
 \begin{equation}
 \begin{aligned}
-&S_j^{\mu\beta} S_i^{\alpha\nu} + \hbar \sum_{\rho=0}^{\ell-1} S_j^{\mu\rho} \frac{\delta^{\alpha\beta}}{x_j-x_i-\eta} S_i^{\rho\nu} + S_i^{\mu\beta} S_j^{\alpha\nu} + \hbar \sum_{\rho=0}^{\ell-1} S_i^{\mu\rho} \frac{\delta^{\alpha\beta}}{x_i-x_j-\eta} S_j^{\rho\nu} \\
-&= S_i^{\alpha\nu} S_j^{\mu\beta} + \hbar \sum_{\rho=0}^{\ell-1} S_i^{\alpha\rho} \frac{\delta^{\mu\nu}}{x_i-x_j-\eta} S_j^{\rho\beta} + S_j^{\alpha\nu} S_i^{\mu\beta} + \hbar \sum_{\rho=0}^{\ell-1} S_j^{\alpha\rho} \frac{\delta^{\mu\nu}}{x_j-x_i-\eta} S_i^{\rho\beta},
+&S_j^{\mu\beta} S_i^{\alpha\nu} + \hbar \sum_{\rho \in \Z_\ell} S_j^{\mu\rho} \frac{\delta^{\alpha\beta}}{x_j-x_i-\eta} S_i^{\rho\nu} + S_i^{\mu\beta} S_j^{\alpha\nu} + \hbar \sum_{\rho \in \Z_\ell} S_i^{\mu\rho} \frac{\delta^{\alpha\beta}}{x_i-x_j-\eta} S_j^{\rho\nu} \\
+&= S_i^{\alpha\nu} S_j^{\mu\beta} + \hbar \sum_{\rho \in \Z_\ell} S_i^{\alpha\rho} \frac{\delta^{\mu\nu}}{x_i-x_j-\eta} S_j^{\rho\beta} + S_j^{\alpha\nu} S_i^{\mu\beta} + \hbar \sum_{\rho \in \Z_\ell} S_j^{\alpha\rho} \frac{\delta^{\mu\nu}}{x_j-x_i-\eta} S_i^{\rho\beta},
 \end{aligned}
 \end{equation}
 which is equivalent to skew-symmetry of the commutator.
 \end{remark}
 
 \begin{remark}\label{rem:physSpinVars}
-We can now present the algebra of positive modes via $x_i$ and $S_i^{\alpha\beta}$ subject to the commutation relations $[x_i, S_j^{\alpha\beta}] = \hbar\delta_{ij} S_j^{\alpha\beta}$ as well as (\ref{eq:SSrelation}) and (\ref{eq:SSrelation2}). We remark that the momentum map equation for the variables $\mathbf{a},\mathbf{c},\mathbf{L}$ can be written as $Q\mathbf{L}-\mathbf{L}Q-\eta\mathbf{L} = \mathbf{a}\mathbf{c}$, which can be solved in the same way as before to express $\mathbf{L}$ in terms of $\mathbf{a}$ and $\mathbf{c}$:
+We can now present the algebra of positive modes via $x_i$ and $S_i^{\alpha\beta}$ subject to the commutation relations $[x_i, S_j^{\alpha\beta}] = \hbar\delta_{ij} S_j^{\alpha\beta}$ as well as (\ref{eq:SSrelation}) and (\ref{eq:SSrelation2}). We remark that the momentum map equation for the variables $\hat a,\hat c,\hat L$ can be written as $Q\hat L-\hat LQ-\eta\hat L = \hat a\hat c$, which can be solved in the same way as before to express $\hat L$ in terms of $\hat a$ and $\hat c$:
 \begin{align}
-\mathbf{L} = \oint_\mathcal{C} d\tau (\tau-Q)^{-1} \mathbf{a} \mathbf{c} (\tau-\eta-Q)^{-1},
+\hat L = \oint_\mathcal{C} \frac{d\tau}{2\pi\I} (\tau-Q)^{-1} \hat a \hat c (\tau-\eta-Q)^{-1},
 \end{align}
-where again $\mathcal{C}$ is a contour encircling $x_1,\dots,x_N$ counterclockwise. It follows that the variables $\mathbf{a},\mathbf{c}$, and $\mathbf{L}$ can all be expressed in terms of $S_i^{\alpha\beta}$ after imposing the momentum map equation and adjoining certain inverses to the algebra, since
+where again $\mathcal{C}$ is a contour encircling $x_1,\dots,x_N$ counterclockwise. It follows that the variables $\hat a,\hat c$, and $\hat L$ can all be expressed in terms of $S_i^{\alpha\beta}$ after imposing the momentum map equation and adjoining certain inverses to the algebra, since
 \begin{align}
-\mathbf{c}_i^\alpha = C_i^\alpha t_i = \sum_{\rho=0}^{\ell-1} S_i^{\alpha\rho}, \quad \mathbf{a}_i^\alpha = t_i^{-1} A_i^\alpha = (\mathbf{c}_i^\alpha)^{-1} S_i^{\alpha\alpha}.
+\hat c_i^\alpha = C_i^\alpha t_i = \sum_{\rho \in \Z_\ell} S_i^{\alpha\rho}, \quad \hat a_i^\alpha = t_i^{-1} A_i^\alpha = (\hat c_i^\alpha)^{-1} S_i^{\alpha\alpha}.
 \end{align}
-Here, we notice again that the variables $\mathbf{a}_i^\alpha$ are problematic for quantization because they can only be expressed via inverses that have to be adjoined to the algebra, which generally destroys the Poincaré--Birkhoff--Witt property.
+Here, we notice again that the variables $\hat a_i^\alpha$ are problematic for quantization because they can only be expressed via inverses that have to be adjoined to the algebra, which generally destroys the Poincaré--Birkhoff--Witt property.
 \end{remark}
 
 \subsubsection{Loop algebra and Yangian}
 
-Besides the quantum current, which may be seen as the basic building block from which we can build up the positive modes of the algebra $\mathcal{A}_{N,\ell}$ of fully gauge-invariant observables, we can also find two important symmetry algebras within $\mathcal{A}_{N,\ell}$: The loop algebra $L(\mathfrak{gl}_\ell)$ and the Yangian $Y(\mathfrak{gl}_\ell)$. The center of the loop algebra turns out to supply us with an infinite tower of commuting Hamiltonians, proving the integrability of the model, while the rest of the loop algebra equips the model with additional non-abelian integrals of motion. In contrast, the Yangian does not commute with the loop algebra and may be used to build up the spectrum of the commuting Hamiltonians via raising and lowering operators.
+Besides the quantum current, which may be seen as the basic building block from which we can build up the positive modes of the algebra $\pre{rat}{\mathcal{A}}_\hbar$ of fully gauge-invariant observables, we can also find two important symmetry algebras within $\pre{rat}{\mathcal{A}}_\hbar$: The loop algebra $\dot{\mathfrak{gl}}_\ell$ and the Yangian $Y_\hbar(\mathfrak{gl}_\ell)$. The center of the loop algebra turns out to supply us with an infinite tower of commuting Hamiltonians, proving the integrability of the model, while the rest of the loop algebra equips the model with additional non-abelian integrals of motion. In contrast, the Yangian does not commute with the loop algebra and may be used to build up the spectrum of the commuting Hamiltonians via raising and lowering operators.
 
 \begin{definition}
 Introduce the full invariants
 \begin{align}
-J[n] &\coloneq c g^n a = C L^{n-1} A = \oint dz S[n](z), \\
+J[n] &\coloneq c g^n a = C L^{n-1} A = \oint \frac{dz}{2\pi\I} S[n](z), \\
 T(z) &\coloneq 1 + c (z-x)^{-1} a = 1 + \bar A (z-Q)^{-1} A, \\
 \bar{T}(z) &\coloneq 1 - c (z+\hbar-gxg^{-1})^{-1} a = 1 - C (z-Q)^{-1} \bar C.
 \end{align}
 \end{definition}
 
 \begin{prop}
-The coefficients $J^{\alpha\beta}[n]$ satisfy the relations for the loop algebra $L(\mathfrak{gl}_\ell)$.
+The coefficients $J[n]^{\alpha\beta}$ satisfy the relations for the loop algebra $\dot{\mathfrak{gl}}_\ell$.
 \end{prop}
 
 \begin{proof}
-It may be quickly checked that $J^{\alpha\beta}[0] = c^\alpha a^\beta$ satisfy the commutation relations for the Lie algebra $\mathfrak{gl}_\ell$. Furthermore,
+It may be quickly checked that $J[0]^{\alpha\beta} = c^\alpha a^\beta$ satisfy the commutation relations for the Lie algebra $\mathfrak{gl}_\ell$. Furthermore,
 \begin{align*}
-J^{\alpha\beta}[n]& J^{\mu\nu}[1] \\
+J[n]^{\alpha\beta}& J[1]^{\mu\nu} \\
 ={}& c_1^\alpha (UP)_1 (T^{-1}UP)_1^{n-1} T_1^{-1} a_1^\beta c_2^\mu (UP)_2 T_2^{-1} a_2^\nu \\
 ={}& c_2^\mu c_1^\alpha (UP)_2 (UP)_1 \bar R_{21}^{-1} R_{21} \bar R_{12} (\bar R_{12}^{-1} T_1^{-1} U_1 P_1 \bar R_{21}^{-1} R_{21} \bar R_{12})^{n-1} \bar R_{12}^{-1} R_{12} T_2^{-1} T_1^{-1} a_2^\nu a_1^\beta \\
 &+ c_1^\alpha (UP)_1 (T_1^{-1} U_1 P_1)^{n-1} T_1^{-1} [a_1^\beta,c_2^\mu] (UP)_2 T_2^{-1} a_2^\nu \\
-={}& J^{\mu\nu}[1] J^{\alpha\beta}[n] + \hbar \delta^{\alpha\nu} J^{\mu\beta}[n+1] - \hbar \delta^{\mu\beta} J^{\alpha\nu}[n+1]. \qedhere
+={}& J[1]^{\mu\nu} J[n]^{\alpha\beta} + \hbar \delta^{\alpha\nu} J[n+1]^{\mu\beta} - \hbar \delta^{\mu\beta} J[n+1]^{\alpha\nu}. \qedhere
 \end{align*}
 \end{proof}
 
 \begin{prop}
 The coefficients $T^{\alpha\beta}(z)$
-satisfy the relations for the Yangian $Y(\mathfrak{gl}_\ell)$:
+satisfy the relations for the Yangian $Y_\hbar(\mathfrak{gl}_\ell)$:
 \begin{align}
 T^{\alpha\beta}(z_1) T^{\mu\nu}(z_2) &= T^{\mu\nu}(z_2) T^{\alpha\beta}(z_1) + \hbar\partial_{12}T^{\mu\beta}(z_2) T^{\alpha\nu}(z_1)
 \end{align}
-Furthermore, since $\prod_{i=1}^N (z-x_i) T(z)$ is polynomial of degree $N$, we obtain an algebra homomorphism from the $N$-truncated Yangian $Y^N(\mathfrak{gl}_\ell)$ into $\mathcal{A}_{N,\ell}$.
+Furthermore, since $\prod_{i=1}^N (z-x_i) T(z)$ is polynomial of degree $N$, we obtain an algebra homomorphism $T(z) \mapsto z^{-N} \prod_{i=1}^N (z-x_i) T(z)$ from the $N$-truncated Yangian $Y_\hbar^N(\mathfrak{gl}_\ell)$ into $\pre{rat}{\mathcal{A}}_\hbar$.
 \end{prop}
 
 \begin{proof}
@@ -662,7 +656,7 @@ T^{\alpha\beta}(z_1) T^{\mu\nu}(z_2)
 due to $(z_1-Q)^{-1} (z_2-Q)^{-1} = \partial_{12} (z_2-Q)^{-1}$ and the identity
 \begin{align*}
 R_{12} (z_1-Q_1)^{-1} R_{21} (z_2-Q_2)^{-1} R_{12} ={}& (z_2-Q_2)^{-1} R_{12} (z_1-Q_1)^{-1} \\
-&+ \hbar \partial_{12}(z_2-Q_2)^{-1} R_{12} (z_1-Q_1)^{-1} C_{12} R_{12}.
+&+ \hbar \partial_{12}(z_2-Q_2)^{-1} R_{12} (z_1-Q_1)^{-1} s_{12} R_{12}.
 \end{align*}
 \end{proof}
 
@@ -684,9 +678,9 @@ using $(z-Q)^{-1} Q = z (z-Q)^{-1} - 1$:
 \end{align*}
 hence
 \begin{align*}
-\sum_{\rho=0}^{\ell-1} (\delta^{\mu\rho} + \bar A^\mu (z-Q)^{-1} A^\rho) (\delta^{\rho\beta} - C^\rho (z-\eta-Q)^{-1} \bar C^\beta) - \delta^{\mu\beta}
+\sum_{\rho \in \Z_\ell} (\delta^{\mu\rho} + \bar A^\mu (z-Q)^{-1} A^\rho) (\delta^{\rho\beta} - C^\rho (z-\eta-Q)^{-1} \bar C^\beta) - \delta^{\mu\beta}
 &= 0, \\
-\sum_{\rho=0}^{\ell-1} (\delta^{\alpha\rho} - C^\alpha (z-\eta-Q)^{-1} \bar C^\rho) (\delta^{\rho\nu} + \bar A^\rho (z-Q)^{-1} A^\nu) - \delta^{\alpha\nu}
+\sum_{\rho \in \Z_\ell} (\delta^{\alpha\rho} - C^\alpha (z-\eta-Q)^{-1} \bar C^\rho) (\delta^{\rho\nu} + \bar A^\rho (z-Q)^{-1} A^\nu) - \delta^{\alpha\nu}
 &= 0,
 \end{align*}
 which means $T(z)^{-1} = \bar{T}(z-\eta)$.
@@ -709,15 +703,15 @@ The generator matrices $T(z)$ and $\bar{T}(z)$ satisfy the relations
 with $\bar{T}(z-\eta) = T(z)^{-1}$ and $\hat R^{12}(z) = \frac{z+\hbar P^{12}}{z+\hbar}$.
 \end{theorem}
 
-Having established the loop algebra and Yangian relations, we my now determine their cross relation via the commutator between the Yangian and the quantum current:
+Having established the loop algebra and Yangian relations, we may now determine their cross relation via the commutator between the Yangian and the quantum current:
 
 \begin{prop}
 The Yangian acts on the quantum current according to:
 \begin{equation}\label{eq:crossRel}
 \begin{aligned}
 [S^{\alpha\beta}(z_1),T^{\mu\nu}(z_2)]
-={}& \hbar T^{\mu\beta}(z_2) \partial_{12} S^{\alpha\nu}(z_1) + \hbar \delta^{\alpha\nu} \sum_{\rho=0}^{\ell-1} T^{\mu\rho}(z_2) \partial_{z_2-\eta,z_1} S^{\rho\beta}(z_1) \\
-&+ \frac{\hbar^2 \delta^{\alpha\beta}}{z_1-z_2} \sum_{\rho=0}^{\ell-1} T^{\mu\rho}(z_2) \big( \partial_{z_2-\eta,z_1} S^{\rho\nu}(z_1) - \partial_{z_2-\eta,z_2} S^{\rho\nu}(z_2) \big).
+={}& \hbar T^{\mu\beta}(z_2) \partial_{12} S^{\alpha\nu}(z_1) + \hbar \delta^{\alpha\nu} \sum_{\rho \in \Z_\ell} T^{\mu\rho}(z_2) \partial_{z_2-\eta,z_1} S^{\rho\beta}(z_1) \\
+&+ \frac{\hbar^2 \delta^{\alpha\beta}}{z_1-z_2} \sum_{\rho \in \Z_\ell} T^{\mu\rho}(z_2) \big( \partial_{z_2-\eta,z_1} S^{\rho\nu}(z_1) - \partial_{z_2-\eta,z_2} S^{\rho\nu}(z_2) \big).
 \end{aligned}
 \end{equation}
 \end{prop}
@@ -728,18 +722,17 @@ We calculate
 S^{\alpha\beta}(z_1) T^{\mu\nu}(z_2)
 ={}& S^{\alpha\beta}(z_1) \delta^{\mu\nu} +\bar A_2^\mu C_1^\alpha \bar R_{21}^{-1} (z_1-Q_1)^{-1} R_{12} (z_2-Q_2)^{-1} R_{12} A_2^\nu A_1^\beta \\
 &- \hbar \delta^{\mu\beta} C_1^\alpha (z_1-Q_1)^{-1} \partial_{12} (z_2-Q_2)^{-1} A_2^\nu \\
-={}& T^{\mu\nu}(z_2) S^{\alpha\beta}(z_1) + \hbar T^{\mu\beta}(z_2) \partial_{12}S^{\alpha\nu}(z_1) + \hbar \delta^{\alpha\nu} \sum_{\rho=0}^{\ell-1} T^{\mu\rho}(z_2) \partial_{z_2-\eta,z_1} S^{\rho\beta}(z_1) \\
-&+ \frac{\hbar^2 \delta^{\alpha\beta}}{z_1-z_2} \sum_{\rho=0}^{\ell-1} T^{\mu\rho}(z_2) \big( \partial_{z_2-\eta,z_1} S^{\rho\nu}(z_1) - \partial_{z_2-\eta,z_2} S^{\rho\nu}(z_2) \big),
+={}& T^{\mu\nu}(z_2) S^{\alpha\beta}(z_1) + \hbar T^{\mu\beta}(z_2) \partial_{12}S^{\alpha\nu}(z_1) + \hbar \delta^{\alpha\nu} \sum_{\rho \in \Z_\ell} T^{\mu\rho}(z_2) \partial_{z_2-\eta,z_1} S^{\rho\beta}(z_1) \\
+&+ \frac{\hbar^2 \delta^{\alpha\beta}}{z_1-z_2} \sum_{\rho \in \Z_\ell} T^{\mu\rho}(z_2) \big( \partial_{z_2-\eta,z_1} S^{\rho\nu}(z_1) - \partial_{z_2-\eta,z_2} S^{\rho\nu}(z_2) \big),
 \end{align*}
 where we have used 
 \begin{align*}
 \bar R_{21}^{-1} (z_1&-Q_1)^{-1} R_{21} (z_2-Q_2)^{-1} R_{12} \\
-={}& (z_2-Q_2-\hbar Y)^{-1} \bar R_{21}^{-1} \big( (z_1-Q_1)^{-1} + \hbar \partial_{12} (z_1-Q_1)^{-1} C_{12} R_{12} ,
-\big),
+={}& (z_2-Q_2-\hbar Y)^{-1} \bar R_{21}^{-1} \big( (z_1-Q_1)^{-1} + \hbar \partial_{12} (z_1-Q_1)^{-1} s_{12} R_{12} \big),
 \end{align*}
 and that the momentum map equation implies
 \begin{equation*}
-\bar A^\mu (z_2-Q)^{-1} L (z_1-Q)^{-1} A^\beta = \sum_{\rho=0}^{\ell-1} T^{\mu\rho}(z_2) \frac{S^{\rho\beta}(z_1)-S^{\rho\beta}(z_2-\eta)}{z_2-z_1-\eta},
+\bar A^\mu (z_2-Q)^{-1} L (z_1-Q)^{-1} A^\beta = \sum_{\rho \in \Z_\ell} T^{\mu\rho}(z_2) \frac{S^{\rho\beta}(z_1)-S^{\rho\beta}(z_2-\eta)}{z_2-z_1-\eta},
 \end{equation*}
 which comes from considering
 \begin{equation*}
@@ -749,13 +742,16 @@ using $(z_2-Q)^{-1} Q = (z_2-Q)^{-1} z_2 - 1$ as well as the identity $(z_2-Q-\e
 \end{proof}
 
 \begin{remark}
-This cross relation between $S(z_1)$ and $T(z_2)$ determines the cross relations between the Yangian and the loop algebra in $\mathcal{A}_{N,\ell}$, which we expect to be identified with a truncated affine Yangian. However, carefully matching this cross relation to the relations of affine Yangians is a very non-trivial task, as the known presentations of affine Yangians are highly complicated and presented in very different generators.
+This cross relation between $S(z_1)$ and $T(z_2)$ determines the cross relations between the Yangian and the loop algebra in $\pre{rat}{\mathcal{A}}_\hbar$, which we expect to be identified with a truncated loop Yangian. However, carefully matching this cross relation to the relations of loop Yangians is a very non-trivial task, as the known presentations of loop Yangians are highly complicated and presented in very different generators.
 \end{remark}
 
 \begin{corollary}
-It follows that $J[1] = \oint dz S(z)$ commutes with $T(z)$ according to
+It follows that $J[1] = \oint \frac{dz}{2\pi\I} S(z)$ commutes with $T(z)$ according to
 \begin{equation}\label{eq:currentYangianRel}
-[J[1]^{\alpha\beta},T^{\mu\nu}(z)] = -\hbar T^{\mu\beta}(z) S^{\alpha\nu}(z) + \hbar \delta^{\alpha\nu} \sum_{\rho=0}^{\ell-1} T^{\mu\rho}(z) S^{\rho\beta}(z-\eta) + \hbar^2 \delta^{\alpha\beta} \sum_{\rho=0}^{\ell-1} T^{\mu\rho}(z) \Delta S^{\rho\nu}(z),
+\begin{aligned}
+[J[1]^{\alpha\beta},T^{\mu\nu}(z)] ={}& {-\hbar} T^{\mu\beta}(z) S^{\alpha\nu}(z) + \hbar \delta^{\alpha\nu} \sum_{\rho \in \Z_\ell} T^{\mu\rho}(z) S^{\rho\beta}(z-\eta) \\
+&+ \hbar^2 \delta^{\alpha\beta} \sum_{\rho \in \Z_\ell} T^{\mu\rho}(z) \Delta S^{\rho\nu}(z),
+\end{aligned}
 \end{equation}
 where we have introduced the finite difference $\Delta f(z) \coloneq \frac{f(z)-f(z-\eta)}{\eta}$.
 \end{corollary}
@@ -763,16 +759,16 @@ where we have introduced the finite difference $\Delta f(z) \coloneq \frac{f(z)-
 \begin{remark}
 Let us examine the pole structure of \eqref{eq:currentYangianRel}, where we again have to be careful to order all the $x_i$ to the left. Indeed, we see that the right-hand side has simple poles at $x_i-\hbar+\eta$ that do not appear on the left-hand side. The vanishing of the residue yields the following additional relation:
 \begin{equation}
-0 = -\eta\hbar \delta^{\alpha\nu} \sum_{\rho=0}^{\ell-1} T^{\mu\rho}(x_i-\hbar+\eta) S_i^{\rho\beta} + \hbar^2\delta^{\alpha\beta} \sum_{\rho=0}^{\ell-1} T^{\mu\rho}(x_i-\hbar+\eta) S_i^{\rho\nu},
+0 = -\eta\hbar \delta^{\alpha\nu} \sum_{\rho \in \Z_\ell} T^{\mu\rho}(x_i-\hbar+\eta) S_i^{\rho\beta} + \hbar^2\delta^{\alpha\beta} \sum_{\rho \in \Z_\ell} T^{\mu\rho}(x_i-\hbar+\eta) S_i^{\rho\nu},
 \end{equation}
 but this is trivially satisfied, since we already saw that $T(x_i-\hbar+\eta) = 0$. Besides the poles at $x_i-\hbar+\eta$, we find poles at $z=x_i$ as well as $z=x_i-\hbar$, but these are matched with poles on the left-hand side.
 \end{remark}
 
-At this point we can use \eqref{eq:currentYangianRel} to check whether the action of $\mathcal{A}_{1,\ell}$ coincides with the action of the loop Yangian in the simplest non-trivial representation---the vector representation $\C^\ell[x]$. Concretely, the action of the Yangian and loop algebra on $\C^\ell[x]$ are
+At this point we can use \eqref{eq:currentYangianRel} to check whether the action of $\pre{rat}{\mathcal{A}}_\hbar$ for $N=1$ coincides with the action of the loop Yangian in the simplest non-trivial representation---the vector representation $\C^\ell[x]$. Concretely, the action of the Yangian and loop algebra on $\C^\ell[x]$ are
 \begin{equation}
-    T^{\alpha\beta}(z) \mapsto \delta_{\alpha\beta} - \frac{\hbar}{z-x} e_{\alpha\beta}, \qquad J[1]^{\alpha\beta} \mapsto e_{\alpha\beta} e^{-\hbar\partial}.
+    T^{\alpha\beta}(z) \mapsto \delta^{\alpha\beta} - \frac{\hbar}{z-x} e^{\alpha\beta}, \qquad J[1]^{\alpha\beta} \mapsto e^{\alpha\beta} e^{-\hbar\partial}.
 \end{equation}
-Due to our specification $N=1$, we have $J[1] = S_1$ and $S(z) = \frac{1}{z-x_1+\hbar} S_1$, and indeed we find that \eqref{eq:currentYangianRel} is satisfied for $\eta = (\ell+1)\hbar$. More generally, we conjecture that $\mathcal{A}_{N,\ell}$ can be represented on the Schur--Weyl bimodule $(\C^\ell)^{\otimes N} \otimes \C[x_1,\dots,x_N]$, which also appears in the quantum spin Ruijsenaars--Schneider models of \cite{klabbers_deformed_2024}.
+Due to our specification $N=1$, we have $J[1] = S_1$ and $S(z) = \frac{1}{z-x_1+\hbar} S_1$, and indeed we find that \eqref{eq:currentYangianRel} is satisfied for $\eta = (\ell+1)\hbar$. More generally, we conjecture that $\pre{rat}{\mathcal{A}}_\hbar$ can be represented on the Schur--Weyl bimodule $(\C^\ell)^{\otimes N} \otimes \C[x_1,\dots,x_N]$, which also appears in the quantum spin Ruijsenaars--Schneider models of \cite{klabbers_deformed_2024}.
 
 \subsection{Calculation of the spectrum} \label{subsection:spectrum}
 
@@ -785,18 +781,18 @@ We now come to a proposal to calculate eigenvalues and eigenvectors of the lowes
 \end{equation}
 which closely resembles the way creation operators should commute with the Hamiltonian. We remark that the Yangian becomes a symmetry of the Hamiltonian at $\eta = \ell\hbar$, which is the critical level in the language of \cite{reshetikhin_central_1990}. The appearance of a critical level should be compared with the Gaudin model, where the commutator between the Segal--Sugawara element and the current of the affine Kac--Moody algebra is proportional to $\kappa-\kappa_c$ (where $\kappa$ is the level and $\kappa_c$ is the critical level) \cite{frenkel_langlands_2010}. On the other hand, we conclude that in the case of non-critical level $\eta \neq \ell\hbar$, we can use the generators of the Yangian as creation operators to move between energy levels and build up the spectrum of the Hamiltonian.
 
-To this end, let $E \coloneq \oint dz T(z)$, which is the generator of $\mathfrak{gl}_\ell$-symmetry and commutes with $S(z)$ according to
+To this end, consider $T[0] = \oint \frac{dz}{2\pi\I} T(z)$, which generates the $\mathfrak{gl}_\ell$-symmetry and commutes with $S(z)$ according to
 \begin{equation}
-[S^{\alpha\beta}(z),E^{\mu\nu}] = -\hbar (\delta^{\mu\beta} S^{\alpha\nu}(z) - \delta^{\alpha\nu} S^{\mu\beta}(z)).
+[S^{\alpha\beta}(z),T[0]^{\mu\nu}] = -\hbar (\delta^{\mu\beta} S^{\alpha\nu}(z) - \delta^{\alpha\nu} S^{\mu\beta}(z)).
 \end{equation}
 While it is at the moment unclear to us how to formulate a highest weight condition for both the Yangian and the Hamiltonian $H$, we may consider a vacuum vector $|0\rangle$ satisfying
 \begin{equation}
 \begin{gathered}
 S^{\alpha\beta}(z) |0\rangle = \delta^{\alpha\beta} \sum_{i=1}^N \frac{1}{z-x_i+\hbar} \prod_{j(\neq i)} \frac{x_i-x_j-\hbar}{x_i-x_j} |0\rangle, \\
-E^{\alpha\alpha} |0\rangle = \delta^{\alpha0} N |0\rangle, \quad E^{\alpha\beta}|0\rangle = 0, \quad \alpha < \beta.
+T[0]^{\alpha\alpha} |0\rangle = \delta^{\alpha0} N |0\rangle, \quad T[0]^{\alpha\beta}|0\rangle = 0, \quad \alpha < \beta.
 \end{gathered}
 \end{equation}
-It is easily checked that these conditions are compatible with the commutation relations of $S(z)$ and $E$ when $\eta = -\hbar$, so we will set $\eta = -\hbar$ in the following. It follows that the vacuum energy is given by
+It is easily checked that these conditions are compatible with the commutation relations of $S(z)$ and $T[0]$ when $\eta = -\hbar$, so we will set $\eta = -\hbar$ in the following. It follows that the vacuum energy is given by
 \begin{equation}
 H |0\rangle = \ell \sum_{i=1}^N \prod_{j(\neq i)} \frac{x_i-x_j-\hbar}{x_i-x_j} |0\rangle = N \ell |0\rangle.
 \end{equation}
@@ -850,16 +846,16 @@ We note that for $k=0$ the difference operator in \eqref{eq:diffeq} reproduces e
 \psi(x_1,\dots,x_N) \coloneq \exp \bigg( \sum_{i=1}^N \frac{p_i x_i}{\hbar} \bigg) \Delta(x_1,\dots,x_N), \quad \Delta(x_1,\dots,x_N) \coloneq \prod_{i < j} \operatorname{sinc} \bigg( 2\pi \frac{x_i-x_j}{\hbar} \bigg)
 \end{equation}
 with the unnormalized $\operatorname{sinc}(x) \coloneq \sin(x)/x$.
-The corresponding eigenvalue is $\lambda = \sum_{i=1}^N e^{-p_i}$ and its $\mathfrak{gl}_\ell$-degeneracy is $\operatorname{Sym}^N \C^\ell$ coming from the action of $E$ on the vacuum. We also know that $J[1]^{\alpha\alpha}$ for $\alpha = 0,\dots,\ell-1$ acts as a symmetry of the Hamiltonian, but we find
+The corresponding eigenvalue is $\lambda = \sum_{i=1}^N e^{-p_i}$ and its $\mathfrak{gl}_\ell$-degeneracy is $\operatorname{Sym}^N \C^\ell$ coming from the action of $T[0]$ on the vacuum. We also know that $J[1]^{\alpha\alpha}$ for $\alpha = 0,\dots,\ell-1$ acts as a symmetry of the Hamiltonian, but we find
 \begin{equation}
 J[1]^{\alpha\alpha} \psi |0\rangle = \sum_{i=1}^N \prod_{j(\neq i)} \frac{x_i-x_j-\hbar}{x_i-x_j} e^{-\hbar\partial_i} \psi |0\rangle = \lambda \psi |0\rangle,
 \end{equation}
-so this does not produce more states. We conclude that the $L(\mathfrak{gl}_\ell)$-degeneracy of these eigenstates is just the evaluation module $\operatorname{Sym}^N \C^\ell$. This should be compared with subsection 3.1.4 of \cite{lamers_spinruijsenaars_2022}, where it is found that the ground state of their model has degeneracy $\operatorname{Sym}^N \C^\ell$.
+so this does not produce more states. We conclude that the $\dot{\mathfrak{gl}}_\ell$-degeneracy of these eigenstates is just the evaluation module $\operatorname{Sym}^N \C^\ell$. This should be compared with subsection 3.1.4 of \cite{lamers_spinruijsenaars_2022}, where it is found that the ground state of their model has degeneracy $\operatorname{Sym}^N \C^\ell$.
 
-In the case $k=1$, we find that the mirabolic subalgebra $\mathfrak{m}_\ell = \langle e_{\alpha\beta} \mid \alpha > 0 \rangle \subseteq \mathfrak{gl}_\ell$ acts as
+In the case $k=1$, we find that the mirabolic subalgebra $\mathfrak{m}_\ell = \langle e^{\alpha\beta} \mid \alpha > 0 \rangle \subseteq \mathfrak{gl}_\ell$ acts as
 \begin{equation}
-E^{\alpha\beta} \psi \bar{\mathbf{A}}^\mu(w) |0\rangle
-= -\hbar \delta^{\mu\beta} \psi \bar{\mathbf{A}}^{\alpha}(w) |0\rangle + \psi \bar{\mathbf{A}}^\mu(w) E^{\alpha\beta} |0\rangle.
+T[0]^{\alpha\beta} \psi \bar{\mathbf{A}}^\mu(w) |0\rangle
+= -\hbar \delta^{\mu\beta} \psi \bar{\mathbf{A}}^{\alpha}(w) |0\rangle + \psi \bar{\mathbf{A}}^\mu(w) T[0]^{\alpha\beta} |0\rangle.
 \end{equation}
 However, the action of the full $\mathfrak{gl}_\ell$ contains extra terms involving Yangian generators that cannot be simplified without imposing further relations on this representation, which is beyond the scope of this thesis. This and a detailed description of the spectrum for higher $k$ will be the subject of future work.
 
@@ -869,13 +865,13 @@ In this section, we derive the Poisson algebra of observables of the elliptic sp
 \begin{equation}
     (\mathcal{H}(\mathrm{GL}_N[z^{\pm 1}]) \otimesflat \mathcal{S}_{N,\ell}) \hred \mathrm{GL}_N[z^{\pm 1}],
 \end{equation}
-where $\mathcal{S}_{N,\ell}$ is a suitable Poisson algebra of oscillators and $\otimesflat$ is a suitably completed tensor product, reproduces the Poisson algebra coming from the elliptic Coulomb branch of the necklace quiver described in section~\ref{sec:ellipticCB}. The precise statement is theorem~\ref{thm:localization}, which gives a map of Poisson algebras from the algebra $\pre{ell}{\mathcal{A}}_{N,\ell}$ of definition~\ref{def:ellSpinRSAlgebra} to a coisotropic reduction of a completion of the Poisson reduction above.
+where $\mathcal{S}_{N,\ell}$ is a suitable Poisson algebra of oscillators and $\otimesflat$ is a suitably completed tensor product, reproduces the Poisson algebra coming from the elliptic Coulomb branch of the necklace quiver described in section~\ref{sec:ellipticCB}. The precise statement is theorem~\ref{thm:localization}, which gives a map of Poisson algebras from the algebra $\pre{ell}{\mathcal{A}}$ of definition~\ref{def:ellSpinRSAlgebra} to a coisotropic reduction of a completion of the Poisson reduction above.
 
 \subsection{Gauge-theoretic interpretation}
 
-The agreement of the Poisson algebras coming from the Poisson reduction discussed here and the Poisson algebra coming from the elliptic Coulomb branch discussed in section~\ref{sec:ellipticCB} admits a gauge-theoretic interpretation in terms of the brane construction laid out in section~\ref{sec:branes}. Specifically, the agreement relates two moduli spaces associated with two theories: The (elliptic) Coulomb branch of the 5d $\mathcal N=1$ necklace quiver gauge theory on $\R^3 \times T^2$, with $\ell$ nodes of rank $N$, and the degree-zero $\mathcal{L}_t$-twisted subspace of the phase space of four-dimensional Chern--Simons theory on $\R \times S^1 \times E_p$ with complexified gauge group $\mathrm{PGL}_N$ and $\ell$ line defects extended along $\mathbb R$ and sitting at the points $\Delta^0,\dots,\Delta^{\ell-1} \in E_p$. Here $E_p = \C^\times/p^\Z$ is the elliptic curve with elliptic nome $p$.
+The agreement of the Poisson algebras coming from the Poisson reduction discussed here and the Poisson algebra coming from the elliptic Coulomb branch discussed in section~\ref{sec:ellipticCB} admits a gauge-theoretic interpretation in terms of the brane construction laid out in section~\ref{sec:branes}. Specifically, the agreement relates two moduli spaces associated with two theories: The (elliptic) Coulomb branch of the 5d $\mathcal N=1$ necklace quiver gauge theory on $\R^3 \times T^2$, with $\ell$ nodes of rank $N$, and the degree-zero $\mathcal{L}_t$-twisted subspace of the phase space of four-dimensional Chern--Simons theory on $\R \times S^1 \times E_p$ with complexified gauge group $\mathrm{PGL}_N$ and $\ell$ line defects extended along $\mathbb R$ and sitting at the points $\Delta^0,\dots,\Delta^{\ell-1} \in E_p$.
 
-To explain this relation, recall from section \ref{sec:4dCS} that the phase space of four-dimen\-sional Chern--Simons theory in this case is given by the moduli space of multiplicative $\mathrm{PGL}_N$-Higgs bundles with simple poles at $\Delta^0,\cdots,\Delta^{\ell-1}$ with rank-one residues. We consider the subspace of degree-zero $\mathcal{L}_t$-twisted multiplicative Higgs bundles. A point in this moduli space consists of a rank-$N$ holomorphic vector bundle $\mathscr V \to E_p$ and an isomorphism
+By section~\ref{sec:4dCS}, the latter is the moduli space of degree-zero $\mathcal{L}_t$-twisted multiplicative $\mathrm{PGL}_N$-Higgs bundles. A point in this moduli space consists of a rank-$N$ holomorphic vector bundle $\mathscr V \to E_p$ and an isomorphism
 \begin{equation}
     B(z) \colon \mathscr V \overset \sim \longrightarrow \mathscr V \otimes \mathcal L_t
 \end{equation}
@@ -901,7 +897,7 @@ We examine the Poisson--Lie structure of the ind-algebraic group $\mathrm{GL}_N[
 \end{equation}
 with $r$ and $s$ as in example \ref{ex:PoissonLieGroup} \ref{ex:GL}. Note that $r(z/w)$ and $s(z/w)$ lie in the completed tensor product $\mathfrak{gl}_N[z^{\pm1}] \operatorname{\hat\otimes} \mathfrak{gl}_N[w^{\pm1}]$ and satisfy the modified classical Yang--Baxter equation in the appropriate completion. This equips the pro-algebra of functions $\mathcal{O}(\mathrm{GL}_N[z^{\pm1}])$ with the Sklyanin bracket
 \begin{equation}
-    \{ g_1(z), h_2(w) \} = -\frac{1}{2} [r(z/w),g_1(z) h_2(w)].
+    \{ g_1(z), h_2(w) \} = \frac{1}{2} [r(z/w),g_1(z) h_2(w)].
 \end{equation}
 In opposition with the non-loop case of example \ref{ex:PoissonLieGroup} \ref{ex:GL}, $r_\pm(z/w)$ and $s(z/w)$ define maps into the completion $\mathfrak{gl}_N\llbracket z^{\pm1}\rrbracket$:
 \begin{equation}
@@ -909,15 +905,15 @@ In opposition with the non-loop case of example \ref{ex:PoissonLieGroup} \ref{ex
 \end{equation}
 The images under $r_\pm(z/w)^\sharp$ are given by the two opposite Iwahori subalgebras
 \begin{equation}
-    \mathfrak{i}_\pm = \mathfrak{b}_\pm \oplus z^{\pm 1} \mathfrak{gl}_N\llbracket z^{\pm 1} \rrbracket,
+    \mathfrak{i}_\pm = \mathfrak{b}_\pm \oplus z^{\mp 1} \mathfrak{gl}_N\llbracket z^{\mp 1} \rrbracket,
 \end{equation}
-where $\mathfrak{b}_\pm$ are the upper and lower triangular Borel subalgebras of $\mathfrak{gl}_N$, and factorizability says that $s(z/w)^\sharp$ is an isomorphism. Integrating yields the Iwahori subgroups
+where $\mathfrak{b}_\pm$ are the lower and upper triangular Borel subalgebras of $\mathfrak{gl}_N$, and factorizability says that $s(z/w)^\sharp$ is an isomorphism. Integrating yields the Iwahori subgroups
 \begin{equation}
-    I_+ = \{ L_+(z) \in \mathrm{GL}_N\llbracket z \rrbracket \mid L_+(0) \in B_+ \}, \qquad I_- = \{ L_-(z) \in \mathrm{GL}_N\llbracket z^{-1} \rrbracket \mid L_-(\infty) \in B_- \}
+    I_+ = \{ L_+(z) \in \mathrm{GL}_N\llbracket z^{-1} \rrbracket \mid L_+(\infty) \in B_+ \}, \qquad I_- = \{ L_-(z) \in \mathrm{GL}_N\llbracket z \rrbracket \mid L_-(0) \in B_- \}
 \end{equation}
 and the naive dual (pro-)Poisson--Lie group becomes
 \begin{equation}
-    \{ (L_+(z),L_-(z)) \in I_+ \times I_- \mid \operatorname{diag} L_+(0) \operatorname{diag} L_-(\infty) = 1 \}.
+    \{ (L_+(z),L_-(z)) \in I_+ \times I_- \mid \operatorname{diag} L_+(\infty) \operatorname{diag} L_-(0) = 1 \}.
 \end{equation}
 Recall that, in the non-loop case, $\mathrm{GL}_N$ can be used as a model for its dual Poisson--Lie group by imposing the Semenov-Tian-Shansky bracket on the product $L = L_+ L_-^{-1}$. However, in the loop case, the product $L(z) \coloneq L_+(z) L_-(z)^{-1}$ is not well-defined in general, though it formally satisfies the Semenov-Tian-Shansky bracket
 \begin{equation}\label{eq:STSloop}
@@ -966,7 +962,7 @@ Instead, the Poisson algebra of functions on the dual Poisson--Lie group $\mathc
         \item The Poisson algebra $\mathcal{H}(\mathrm{GL}_N[z^{\pm1}])$ may be equipped with a Poisson action of $\mathrm{GL}_N[z^{\pm1}]$ given by
         \begin{equation}
             \label{eq:group_action}
-            A(z) \mapsto h(z) A(z) h(pz)^{-1}, \qquad B(z) \mapsto h(z) B(z) h(z)^{-1}.
+            A(z) \mapsto h(z)^{-1} A(z) h(pz), \qquad B(z) \mapsto h(z)^{-1} B(z) h(z).
         \end{equation}
     \item The momentum map for this action is
     \begin{equation}
@@ -992,7 +988,7 @@ Instead, the Poisson algebra of functions on the dual Poisson--Lie group $\mathc
 We now pass to coordinates in which the clutching function $A(z)$ is diagonal.
 
 \begin{definition}
-    Let $\mathcal{H}'(\mathrm{GL}_N[z^{\pm1}])$ be the algebra of Laurent modes of $\mathcal{O}(\mathrm{GL}_N \times \mathrm{GL}_N)$, generated by the modes of $T(z)^{\pm1}$ and $L(z)^{\pm1}$, with coefficients in $\C[Q_i^{\pm1},(Q_i-Q_j)^{-1}]((p))$, where $i \neq j$. We write $Q \coloneq \operatorname{diag}(Q_1,\dots,Q_N)$.
+    Let $\mathcal{H}'(\mathrm{GL}_N[z^{\pm1}])$ be the algebra of Laurent modes of $\mathcal{O}(\mathrm{GL}_N \times \mathrm{GL}_N)$, generated by the modes of $T(z)^{\pm1}$ and $L(z)^{\pm1}$, with coefficients in $\C[Q_i^{\pm1},(Q_i-Q_j)^{-1}](\!(p)\!)$, where $i \neq j$. We write $Q \coloneq \operatorname{diag}(Q_1,\dots,Q_N)$.
 \end{definition}
 
 The goal of this subsection is to determine the Poisson bracket on $\mathcal{H}'(\mathrm{GL}_N[z^{\pm 1}])$ that turns the map
@@ -1003,7 +999,7 @@ The goal of this subsection is to determine the Poisson bracket on $\mathcal{H}'
         B(z) &\mapsto T(z) L(z) T(z)^{-1}
     \end{aligned}
 \end{equation}
-into a map of Poisson algebras. We denote the images of $A(z)$ and $B(z)$ by the same letters. Note that they do not change under the residual torus action
+into a map of Poisson algebras. By lemma~\ref{lemma:laurentHom}, this map is a well-defined homomorphism of algebras, and it suffices to compare the brackets of the modes of $A(z)$ and $B(z)$. We denote the images of $A(z)$ and $B(z)$ by the same letters. Note that they do not change under the residual torus action
 \begin{equation}\label{eq:residualTorus}
     T(z) \mapsto T(z) h^{-1}, \qquad L(z) \mapsto h L(z) h^{-1}
 \end{equation}
@@ -1130,7 +1126,7 @@ for a constant invertible diagonal matrix $h$. This action equips $\mathcal{H}'(
 \label{sec:affine_osc_manifold}
 
 \begin{definition}\label{def:affOsc}
-    The \emph{oscillator algebra} $\mathcal{S}_{N,\ell}$ is the algebra of Laurent modes of $\C[a_i^\alpha,c_i^\alpha]$, generated by the modes of the $N \times \ell$ matrix $a(z)$ and the $\ell \times N$ matrix $c(z)$, with coefficients in $\C[(\Delta^\alpha)^{\pm1}]((p))$ and with the Poisson brackets
+    The \emph{oscillator algebra} $\mathcal{S}_{N,\ell}$ is the algebra of Laurent modes of $\C[a_i^\alpha,c_i^\alpha]$, generated by the modes of the $N \times \ell$ matrix $a(z)$ and the $\ell \times N$ matrix $c(z)$, with coefficients in $\C[(\Delta^\alpha)^{\pm1}](\!(p)\!)$ and with the Poisson brackets
     \begin{equation}\label{eq:starting_osc_br}
     \begin{aligned}
     \{a_1(z),a_2(w)\}&=r_\pm(z/w)a_1(z)a_2(w)-a_1(z)a_2(w)\rho_\pm(z/w), \\
@@ -1141,7 +1137,7 @@ for a constant invertible diagonal matrix $h$. This action equips $\mathcal{H}'(
     \end{equation}
     Here $C^\textup{rec} = \sum_{i=1}^N \sum_{\alpha \in \Z_\ell} e_{i\alpha} \otimes e_{\alpha i}$, where $e_{i\alpha}$ and $e_{\alpha i}$ denote the rectangular matrix units, and $\rho(z) = \frac{1}{2}(\rho_+(z)+\rho_-(z))$ with
     \begin{equation}
-        \rho_\pm(z) \coloneq \frac{1}{2} \delta(z) \sum_{\alpha \neq \beta} (\operatorname{sgn}(\beta-\alpha) \pm 1) e_{\alpha \beta} \otimes e_{\beta \alpha} \pm \bigg( \frac{1}{2} + \sum_{n \geq 1} z^{\mp n} \bigg) \sum_{\alpha \in \Z_\ell} e_{\alpha \alpha} \otimes e_{\alpha \alpha},
+        \rho_\pm(z) \coloneq \frac{1}{2} \delta(z) \sum_{\alpha \neq \beta} (\operatorname{sgn}(\beta-\alpha) \pm 1) e^{\alpha\beta} \otimes e^{\beta\alpha} \pm \bigg( \frac{1}{2} + \sum_{n \geq 1} z^{\mp n} \bigg) \sum_{\alpha \in \Z_\ell} e^{\alpha\alpha} \otimes e^{\alpha\alpha},
     \end{equation}
     satisfying the classical Yang--Baxter equation, where $\operatorname{sgn}(\beta-\alpha)$ is defined using the representatives $0,\dots,\ell-1$ of $\Z_\ell$. The Poisson brackets of the \emph{dynamical inhomogeneities} $\Delta^\alpha$ for $\alpha \in \Z_\ell$ are
     \begin{equation}\label{eq:Delta_osc_br}
@@ -1169,19 +1165,6 @@ for a constant invertible diagonal matrix $h$. This action equips $\mathcal{H}'(
     In particular, $\omega(z)$ satisfies the Semenov-Tian-Shansky bracket \eqref{eq:STSloop} with opposite sign.
 \end{prop}
 
-% This follows from~\eqref{eq:starting_osc_br} by the Leibniz rule, where the terms containing $\rho_\pm(z/w)$ cancel, and $a_1(z) C_{21}^{\textup{rec}} \delta(z/w) = (r_+(z/w)-r_-(z/w)) a_2(w)$.
-
-% \begin{proof}
-%     We insert~\eqref{eq:starting_osc_br} with the upper signs into
-%     \begin{equation}
-%         \{ \omega_1(z),a_2(w) \} = \{ a_1(z),a_2(w) \} c_1(z) + a_1(z) \{ c_1(z),a_2(w) \}.
-%     \end{equation}
-%     The terms containing $\rho_+(z/w)$ cancel, and the last term gives $a_1(z) C_{21}^\textup{rec} \delta(z/w) = \delta(z/w) s \, a_2(w) = (r_+(z/w)-r_-(z/w)) a_2(w)$, so that
-%     \begin{equation}
-%         \{ \omega_1(z),a_2(w) \} = \big( r_+(z/w) (\omega_1(z)-1) - (\omega_1(z)-1) r_-(z/w) + r_+(z/w) - r_-(z/w) \big) a_2(w).
-%     \end{equation}
-%     The bracket with $c_2(w)$ follows in the same way using the lower signs. By the Leibniz rule, $\{ \omega_1(z),\omega_2(w) \}$ is then the commutator of $r_+(z/w)\omega_1(z)-\omega_1(z)r_-(z/w)$ with $\omega_2(w)$.
-% \end{proof}
 
 \subsubsection{The Poisson reduction}
 
@@ -1192,7 +1175,7 @@ We now describe the Poisson reduction in the terms of definition~\ref{def:Poisso
         L(z) &\mapsto M(z) \star \omega(z)^{-1}.
     \end{aligned}
 \end{equation}
-We want to reduce at the ideal $I = \ker \chi_t$, where $\chi_t \colon \mathcal{O}^\flat(\mathrm{GL}_N[z^{\pm1}]^*) \to \C((p))$ is the character that evaluates at the constant diagonal matrix $L(z) = t \cdot 1$, which vanishes on Poisson brackets. We then introduce $\Nred$ as the normalizer of $J$ following remark~\ref{rmk:reductionCharacter}, and notice that the momentum map equation $M(z) \star \omega(z)^{-1} = t$ is equivalent to $M(z) = t \omega(z)$, which no longer involves the $\star$-product. We therefore make the following definition.
+We want to reduce at the ideal $I = \ker \chi_t$, where $\chi_t \colon \mathcal{O}^\flat(\mathrm{GL}_N[z^{\pm1}]^*) \to \C(\!(p)\!)$ is the character that evaluates at the constant diagonal matrix $L(z) = t \cdot 1$, which vanishes on Poisson brackets. We then introduce $\Nred$ as the normalizer of $J$ following remark~\ref{rmk:reductionCharacter}, and notice that the momentum map equation $M(z) \star \omega(z)^{-1} = t$ is equivalent to $M(z) = t \omega(z)$, which no longer involves the $\star$-product. We therefore make the following definition.
 
 \begin{definition}\label{def:ellReductions}
     Let $\mathcal{H}(\mathrm{GL}_N[z^{\pm 1}]) \otimesflat \mathcal{S}_{N,\ell}$ and $\mathcal{H}'(\mathrm{GL}_N[z^{\pm 1}]) \otimesflat \mathcal{S}_{N,\ell}$ be the algebras of Laurent modes of the generators of both factors, and let $(\mathcal{H}'(\mathrm{GL}_N[z^{\pm 1}]) \otimesflat \mathcal{S}_{N,\ell})^0$ be the subalgebra of elements of degree $0$ in the latter. Let $J \subseteq \mathcal{H}(\mathrm{GL}_N[z^{\pm 1}]) \otimesflat \mathcal{S}_{N,\ell}$ be the ideal generated by the Laurent modes of the momentum map equation $M(z) - t \omega(z)$ in each $\mathcal{O}_d$. Let $\Nred \coloneq \{ f \mid \{ J,f \} \subseteq J \}$ be its normalizer. In the same way, we define the ideal $J' \subseteq (\mathcal{H}'(\mathrm{GL}_N[z^{\pm 1}]) \otimesflat \mathcal{S}_{N,\ell})^0$ and its normalizer $\Nred'$. The Poisson reductions are
@@ -1233,9 +1216,9 @@ We want to reduce at the ideal $I = \ker \chi_t$, where $\chi_t \colon \mathcal{
 
 The action~\eqref{eq:group_action} of the loop group on $T(z)$ is given by
 \begin{equation}
-    T(z) \mapsto h(z) T(z), \qquad Q \mapsto Q, \qquad L(z) \mapsto L(z),
+    T(z) \mapsto h(z)^{-1} T(z), \qquad Q \mapsto Q, \qquad L(z) \mapsto L(z),
 \end{equation}
-up to the residual torus action~\eqref{eq:residualTorus}. After imposing $M(z) = t \omega(z)$, the action on the oscillators reduces to $a(z) \mapsto h(z) a(z)$ and $c(z) \mapsto c(z) h(z)^{-1}$ by the Poisson brackets~\eqref{eq:omega_ac}. We therefore consider the invariants
+up to the residual torus action~\eqref{eq:residualTorus}. After imposing $M(z) = t \omega(z)$, the action on the oscillators reduces to $a(z) \mapsto h(z)^{-1} a(z)$ and $c(z) \mapsto c(z) h(z)$ by the Poisson brackets~\eqref{eq:omega_ac}. We therefore consider the invariants
 \begin{equation}\label{eq:full_inv}
     A(z) \coloneq T(z)^{-1} a(z), \qquad C(z) \coloneq c(z) T(z) L(z).
 \end{equation}
@@ -1258,7 +1241,7 @@ Here and in the following, $A(z)$ is not to be confused with the generator of $\
     \begin{equation}\label{eq:mom_map_constr_L_comp}
         t^{-1} Q_i/Q_j L_{ij}(pz) - L_{ij}(z) = A_i(z) C_j(z).
     \end{equation}
-    After adjoining $(t^{-1} Q_i/Q_j - 1)^{-1}$ to the coefficient ring $\C((p))$, the unique solution of the momentum map equation is
+    After adjoining $(t^{-1} Q_i/Q_j - 1)^{-1}$ to the coefficient ring $\C(\!(p)\!)$, the unique solution of the momentum map equation is
     \begin{equation}\label{eq:Loperator_general_sol}
         L_{ij}(z) = \oint \frac{dw}{2\pi\I w} \Phi(z/w, t^{-1} Q_i/Q_j) A_i(z) C_j(z),
     \end{equation}
@@ -1390,7 +1373,7 @@ We show that these constraints are coisotropic in degree $0$ and that their norm
         \item We have $\{ K,K \} \subseteq K$. Hence the coisotropic reduction $\Nred_K/K$ is a Poisson algebra.
         \item The elements $Q_i$, $\Delta^\alpha$, $a_i^\alpha$ and $c_i^\alpha$ lie in $\Nred_K$, and their Poisson brackets in $\Nred_K/K$ are those in definition~\ref{def:ellSpinRSAlgebra}. Hence we have a map of Poisson algebras
         \begin{equation}\label{eq:pi_localization}
-            \pre{ell}{\mathcal{A}}_{N,\ell} \longrightarrow \Nred_K/K.
+            \pre{ell}{\mathcal{A}} \longrightarrow \Nred_K/K.
         \end{equation}
     \end{enumerate}
 \end{theorem}
@@ -1415,9 +1398,9 @@ We show that these constraints are coisotropic in degree $0$ and that their norm
 \end{proof}
 
 \begin{remark}
-    Using the form~\eqref{eq:Loperator_general_sol} of $L(z)$, we can see that the modes of $t_i^{-1} L_{ij}(z) t_j$ lie in $\Nred_K$ and coincide modulo $K$ with the ones of the Lax matrix of section~\ref{sec:ellipticCB},
+    Using the form~\eqref{eq:Loperator_general_sol} of $L(z)$, we can see that the modes of $t_i^{-1} L_{ij}(z) t_j$ lie in $\Nred_K$ and coincide modulo $K$ with the ones of the Lax matrix of definition~\ref{def:ellSpinRSAlgebra},
     \begin{equation}
     \label{eq:Loperator_specific_sol}
-        t_i^{-1} L_{ij}(z) t_j \equiv \sum_{\alpha \in \Z_\ell} \Phi(z/\Delta^\alpha, t^{-1} Q_i/Q_j) a_i^\alpha c_j^\alpha.
+        t_i^{-1} L_{ij}(z) t_j \equiv L_{ij}^{\textup{Lax}}(z).
     \end{equation}
 \end{remark}
