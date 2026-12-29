@@ -26,14 +26,14 @@ Throughout this thesis, the elliptic nome $p$ of the elliptic curve $E_p = \C^\t
     \end{enumerate}
 \end{definition}
 
-We work multiplicatively, with formal variables $z, w, \dots$ playing the role of coordinates on the cover $\C^\times$ of $E_p$. Concretely, we consider elliptic functions as elements of the ring $\C((z))\llbracket p \rrbracket$ and adjoin square roots of $z$ or $p$ whenever needed. We will often use the annulus
+We work multiplicatively, with formal variables $z, w, \dots$ playing the role of coordinates on the cover $\C^\times$ of $E_p$. Concretely, we consider elliptic functions as elements of the ring $\C(\!(z)\!)\llbracket p \rrbracket$ and adjoin square roots of $z$ or $p$ whenever needed. We will often use the annulus
 \begin{equation}
     A \coloneq \{ z \in \C^\times \mid |p| < |z| < 1 \}
 \end{equation}
 as the fundamental domain of $E_p$ on the cover $\C^\times$. Functions on the annulus are expanded as elements of the ring $\C\llbracket z,p/z \rrbracket$. We do not discuss issues of convergence in this thesis.
 
 \begin{definition}
-We make use of the following elements of $\C((z^{1/2}))\llbracket p \rrbracket$:
+We make use of the following elements of $\C(\!(z^{1/2})\!)\llbracket p \rrbracket$:
 \begin{enumerate}[label=(\roman*)]
 	\item The \emph{infinite $p$-Pochhammer symbol} is defined by
 	\begin{equation}
@@ -87,7 +87,7 @@ We make use of the following elements of $\C((z^{1/2}))\llbracket p \rrbracket$:
 \begin{definition}
 	The \emph{Kronecker elliptic function} is defined by
 	\begin{equation}\label{eq:kronecker}
-		\Phi(z,w) \coloneq \frac{\theta(zw)}{\theta(z) \theta(w)} \in \C((z,w))\llbracket p \rrbracket.
+		\Phi(z,w) \coloneq \frac{\theta(zw)}{\theta(z) \theta(w)} \in \C(\!(z,w)\!)\llbracket p \rrbracket.
 	\end{equation}
 	At $z = 1$ or $w = 1$, we define it by its regular part:
 	\begin{equation}
@@ -117,7 +117,7 @@ We make use of the following elements of $\C((z^{1/2}))\llbracket p \rrbracket$:
 		\end{equation}
 		\item On the annulus $A$, $\Phi(z,w)$ has the Laurent expansion
 		\begin{equation}\label{eq:kroneckerSeries}
-			\Phi(z,w) = \sum_{n \in \Z} \frac{z^n}{p^n w - 1} \in \C((w))\llbracket z,p/z \rrbracket,
+			\Phi(z,w) = \sum_{n \in \Z} \frac{z^n}{p^n w - 1} \in \C(\!(w)\!)\llbracket z,p/z \rrbracket,
 		\end{equation}
 		satisfying the quasi-periodicity
 		\begin{equation}\label{eq:kroneckerDelta}
