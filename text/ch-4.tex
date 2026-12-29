@@ -55,6 +55,15 @@ and we check that they satisfy the relations of the classical limit of the loop 
         &= \sG{rat}{\alpha\beta}(z-w) f^\alpha(z) f^\beta(w) \label{eq:yangFF}
     \end{align}
     are satisfied, where~\eqref{eq:yangEE} and~\eqref{eq:yangFF} are understood after multiplying by the denominators and up to terms $z^r w^s$ with $r \geq 0$ or $s \geq 0$.
+    The Serre relations read
+    \begin{align}
+        \sum_{\sigma \in S_2} \{ e^\alpha(z_{\sigma(1)}), \{ e^\alpha(z_{\sigma(2)}), e^{\alpha\pm1}(w) \} \} &= 0
+    \end{align}
+    when $\ell > 2$, and
+    \begin{align}
+        \sum_{\sigma \in S_3} \{ e^\alpha(z_{\sigma(1)}), \{ e^\alpha(z_{\sigma(2)}), \{ e^\alpha(z_{\sigma(3)}), e^{\alpha\pm1}(w) \} \} \} &= 0
+    \end{align}
+    when $\ell = 2$, similarly for $f^\alpha$.
 \end{prop}
 
 \begin{remark}
@@ -401,6 +410,16 @@ where $\psi^{\alpha+}(z)$ and $\psi^{\alpha-}(z)$ are the expansions of $\psi^\a
         &= \sG{hyp}{\alpha\beta}(z/w) f^\alpha(z) f^\beta(w), \label{eq:torFF}
     \end{align}
     where~\eqref{eq:torEE} and~\eqref{eq:torFF} are understood after multiplying by the denominators.
+    The Serre relations read
+    \begin{align}
+        \sum_{\sigma \in S_2} \{ e^\alpha(z_{\sigma(1)}), \{ e^\alpha(z_{\sigma(2)}), e^{\alpha\pm1}(w) \} \} &= \tfrac{1}{2} e^\alpha(z_1) e^\alpha(z_2) e^{\alpha\pm1}(w)
+    \end{align}
+    when $\ell > 2$, and
+    \begin{multline}
+        \sum_{\sigma \in S_3} \{ e^\alpha(z_{\sigma(1)}), \{ e^\alpha(z_{\sigma(2)}), \{ e^\alpha(z_{\sigma(3)}), e^{\alpha\pm1}(w) \} \} \} \\
+        = \sum_{\sigma \in S_3} e^\alpha(z_{\sigma(1)}) e^\alpha(z_{\sigma(2)}) \{ e^\alpha(z_{\sigma(3)}), e^{\alpha\pm1}(w) \}
+    \end{multline}
+    when $\ell = 2$, similarly for $f^\alpha$.
 \end{prop}
 
 \begin{remark}
