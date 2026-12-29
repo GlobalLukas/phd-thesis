@@ -22,9 +22,9 @@ as well as
 \end{equation}
 where $\kappa^{\alpha\beta}$ is the Cartan matrix of the affine Lie algebra $\widehat{\mathfrak{sl}}_\ell$.
 
-\subsection{Affine Yangian of $\mathfrak{gl}_\ell$}
+\subsection{Loop Yangian of $\mathfrak{gl}_\ell$}
 
-We start by exhibiting the affine Yangian structure of the abelianized Coulomb branch algebra $\CB{rat}{}{ab}$. To this end, define the generating series
+We start by exhibiting the loop Yangian structure of the abelianized Coulomb branch algebra $\CB{rat}{}{ab}$. To this end, define the generating series
 \begin{equation}
     e^\alpha(z) \coloneq \sum_{i=1}^N \frac{u_i^{\alpha+}}{z-\varphi_i^\alpha} \in \CB{rat}{}{ab}\llbracket z^{-1} \rrbracket, \qquad f^\alpha(z) \coloneq \sum_{i=1}^N \frac{u_i^{\alpha-}}{z-\varphi_i^\alpha} \in \CB{rat}{}{ab}\llbracket z^{-1} \rrbracket,
 \end{equation}
@@ -32,10 +32,10 @@ as well as
 \begin{equation}
     h^\alpha(z) \coloneq \frac{\chi^{\alpha+1}(z-m^{\alpha\to\alpha+1}) \chi^{\alpha-1}(z+m^{\alpha-1\to\alpha})}{\chi^\alpha(z)^2} \in \CB{rat}{}{ab}\llbracket z^{-1} \rrbracket,
 \end{equation}
-and we check that they satisfy the relations of the classical limit of the affine Yangian:
+and we check that they satisfy the relations of the classical limit of the loop Yangian:
 
 \begin{prop}
-    The generating series $e^\alpha(z),f^\alpha(z),\chi^\alpha(z)$ define a representation of the classical limit of the $N$-truncated affine Yangian of $\mathfrak{gl}_\ell$ in the sense that $\chi^\alpha(z)$ is a polynomial of degree $N$ and the relations
+    The generating series $e^\alpha(z),f^\alpha(z),\chi^\alpha(z)$ define a representation of the classical limit of the $N$-truncated loop Yangian of $\mathfrak{gl}_\ell$ in the sense that $\chi^\alpha(z)$ is a polynomial of degree $N$ and the relations
     \begin{align}
         \{ \chi^\alpha(z), \chi^\beta(w) \} &=0, \\
         \{ e^\alpha(z),f^\beta(w) \}
@@ -49,7 +49,7 @@ and we check that they satisfy the relations of the classical limit of the affin
 \end{prop}
 
 \begin{remark}
-    Via the classical GKLO representation of the abelianized Coulomb branch algebra, this representation reproduces the classical GKLO representation of the affine Yangian of $\mathfrak{gl}_\ell$ \cite{gerasimov_class_2005-1}. Let $M^\alpha \coloneq \sum_{\beta=0}^{\alpha-1} m^{\beta\to\beta+1}$ for $\alpha = 0,\dots,\ell$, so that $M^0 = 0$ and $M^\ell = \eta$. We note that $e^\alpha(z-M^\alpha),f^\alpha(z-M^\alpha)$ for $\alpha = 1,\dots,\ell-1$ and $\chi^\alpha(z-M^\alpha)$ for $\alpha = 0,\dots,\ell-1$ generate the (finite) Yangian of $\mathfrak{gl}_\ell$ with quantum determinant
+    Via the classical GKLO representation of the abelianized Coulomb branch algebra, this representation reproduces the classical GKLO representation of the loop Yangian of $\mathfrak{gl}_\ell$ \cite{gerasimov_class_2005-1}. Let $M^\alpha \coloneq \sum_{\beta=0}^{\alpha-1} m^{\beta\to\beta+1}$ for $\alpha = 0,\dots,\ell$, so that $M^0 = 0$ and $M^\ell = \eta$. We note that $e^\alpha(z-M^\alpha),f^\alpha(z-M^\alpha)$ for $\alpha = 1,\dots,\ell-1$ and $\chi^\alpha(z-M^\alpha)$ for $\alpha = 0,\dots,\ell-1$ generate the (finite) Yangian of $\mathfrak{gl}_\ell$ with quantum determinant
     \begin{equation}
         \operatorname{qdet}(z) = \prod_{\alpha=0}^{\ell-1} \frac{\chi^{\alpha+1}(z-M^{\alpha+1})}{\chi^\alpha(z-M^\alpha)} = \frac{\chi^0(z-\eta)}{\chi^0(z)}.
     \end{equation}
@@ -65,7 +65,7 @@ and we check that they satisfy the relations of the classical limit of the affin
     \begin{equation}
         H^\alpha \coloneq -\frac{1}{2\pi\I} \oint_\infty h^\alpha(z) dz = \sum_{i=1}^N (\varphi_i^{\alpha+1} + \varphi_i^{\alpha-1} - 2\varphi_i^\alpha + m^{\alpha\to\alpha+1} - m^{\alpha-1\to\alpha}),
     \end{equation}
-    define a representation of $\widehat{\mathfrak{sl}}_\ell$ in the sense that
+    define a representation of the loop algebra $\dot{\mathfrak{sl}}_\ell$ in the sense that
     \begin{align}
         \{ H^\alpha,H^\beta \} &= 0,
         \\[4pt]
@@ -145,7 +145,7 @@ Our goal is to exhibit $\CB{rat}{}{ab}$ as the Poisson algebra of the rational s
 \end{corollary}
 
 \begin{prop}
-    The Hamiltonians $H^+[n]$ are central with respect to $\widehat{\mathfrak{sl}}_\ell$:
+    The Hamiltonians $H^+[n]$ are central with respect to $\dot{\mathfrak{sl}}_\ell$:
     \begin{equation}
         \{ H^+[n], E^\alpha \} = 0, \qquad \{ H^+[n], F^\alpha \} = 0, \qquad \{ H^+[n], H^\alpha \} = 0.
     \end{equation}
@@ -175,7 +175,7 @@ Our goal is to exhibit $\CB{rat}{}{ab}$ as the Poisson algebra of the rational s
 
 \subsection{Superintegrability}
 
-We have already seen that the Hamiltonians $H^+[n]$ Poisson-commute with the generators $E^\alpha,F^\alpha,H^\alpha$, which define a representation of the loop algebra $\widehat{\mathfrak{sl}}_\ell$. It turns out that this representation factors through a representation of the loop algebra $L(\mathfrak{gl}_\ell)$ with generators $J^{\alpha\beta}[n] \in \CB{rat}{}{ab}$, which can be expressed in terms of the $L$-operators. To see this, let
+We have already seen that the Hamiltonians $H^+[n]$ Poisson-commute with the generators $E^\alpha,F^\alpha,H^\alpha$, which define a representation of the loop algebra $\dot{\mathfrak{sl}}_\ell$. It turns out that this representation factors through a representation of the loop algebra $L(\mathfrak{gl}_\ell)$ with generators $J^{\alpha\beta}[n] \in \CB{rat}{}{ab}$, which can be expressed in terms of the $L$-operators. To see this, let
 \begin{equation}
     E^{\alpha,\beta} \coloneq u^{\beta+} L^{\beta\leftarrow\alpha} e, \qquad
     F^{\alpha,\beta} \coloneq u^{\alpha-} L^{\alpha\to\beta} e,
@@ -345,7 +345,7 @@ For the hyperbolic case, we proceed in essentially the same way, starting with t
 
 \subsection{Quantum toroidal algebra of $\mathfrak{gl}_\ell$}
 
-In the case of the $K$-theoretic Coulomb branch, the affine Yangian is replaced by the quantum toroidal algebra. To see this, we introduce the generating series
+In the case of the $K$-theoretic Coulomb branch, the loop Yangian is replaced by the quantum toroidal algebra. To see this, we introduce the generating series
 \begin{equation}
     e^\alpha(z) \coloneq \sum_{i=1}^N u_i^{\alpha+} \delta(z/Q_i^\alpha) \in \CB{hyp}{}{ab}\llbracket z^{\pm 1} \rrbracket, \quad
     f^\alpha(z) \coloneq \sum_{i=1}^N u_i^{\alpha-} \delta(z/Q_i^\alpha) \in \CB{hyp}{}{ab}\llbracket z^{\pm 1} \rrbracket,
@@ -394,7 +394,7 @@ where $h^{\alpha+}(z)$ and $h^{\alpha-}(z)$ are the expansions of $h^\alpha(z)$ 
             E^\alpha \coloneq e_0^\alpha &= \sum_{i=1}^N u_i^{\alpha+}, \\ F^\alpha \coloneq f_0^\alpha &= \sum_{i=1}^N u_i^{\alpha-}, \\ K^\alpha \coloneq k_0^{\alpha-} &= (k_0^{\alpha+})^{-1} = \prod_{i=1}^N \frac{(\mu^{\alpha\to\alpha+1}/\mu^{\alpha-1\to\alpha})^{1/2} (Q_i^{\alpha+1} Q_i^{\alpha-1})^{1/2}}{Q_i^\alpha}
         \end{aligned}
     \end{equation}
-    define a representation of the classical limit of the quantum affine algebra in the sense that
+    define a representation of the classical limit of the quantum loop algebra in the sense that
     \begin{align}
         \{ K^\alpha,K^\beta \} &= 0,
         \\[4pt]
@@ -467,7 +467,7 @@ where we use the following $r$-matrices, which differ from those of \cite{arutyu
 \end{corollary}
 
 \begin{prop}
-    The Hamiltonians $H^\pm[n]$ are central in the classical limit of the quantum affine algebra:
+    The Hamiltonians $H^\pm[n]$ are central in the classical limit of the quantum loop algebra:
     \begin{equation}
         \{ H^\pm[n], E^\alpha \} = 0, \qquad \{ H^\pm[n], F^\alpha \} = 0, \qquad \{ H^\pm[n], K^\alpha \} = 0.
     \end{equation}
@@ -496,7 +496,7 @@ where we use the following $r$-matrices, which differ from those of \cite{arutyu
     where we have used $u_2^{\alpha,-} (\underline r^\alpha - P + \bar r^\alpha + \tfrac{1}{2}) e_2 = 0$ and $Z (L_2^{\alpha-1\to\alpha} - \tilde L_2^{\alpha-1\to\alpha}) e_2 = -u_2^{\alpha,-} e_2 = -F^\alpha$.
 \end{proof}
 
-In analogy with the rational case, this suggests that the central Hamiltonians $H^\pm[n]$ together with the rest of the Bethe subalgebra of the classical limit of the quantum affine algebra define a superintegrable system with the $K$-theoretic Coulomb branch as its phase space. In the next section, we identify this superintegrable model with the hyperbolic spin Ruijsenaars--Schneider model.
+In analogy with the rational case, this suggests that the central Hamiltonians $H^\pm[n]$ together with the rest of the Bethe subalgebra of the classical limit of the quantum loop algebra define a superintegrable system with the $K$-theoretic Coulomb branch as its phase space. In the next section, we identify this superintegrable model with the hyperbolic spin Ruijsenaars--Schneider model.
 
 \subsection{Equations of motion}\label{sec:hypEoms}
 
