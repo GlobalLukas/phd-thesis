@@ -20,7 +20,12 @@ as well as
 \begin{equation}
     \chi^\alpha(z) \coloneq \prod_{k=1}^N (z-\varphi_k^\alpha), \qquad \kappa^{\alpha\beta} \coloneq 2\delta^{\alpha\beta} - \delta^{\alpha+1,\beta} - \delta^{\alpha,\beta+1},
 \end{equation}
-where $\kappa^{\alpha\beta}$ is the Cartan matrix of the affine Lie algebra $\widehat{\mathfrak{sl}}_\ell$.
+where $\kappa^{\alpha\beta}$ is the Cartan matrix of the affine Lie algebra $\widehat{\mathfrak{sl}}_\ell$. Let $m^{0\to\alpha} \coloneq \sum_{\beta=0}^{\alpha-1} m^{\beta\to\beta+1}$ for $\alpha = 0,\dots,\ell$, so that $m^{0\to0} = 0$ and $m^{0\to\ell} = \eta$.
+
+Throughout this chapter, let $e_{ij}$ and $e_i$ for $i,j=1,\dots,N$ be the standard matrix units and unit vectors, and let
+\begin{equation}
+    e \coloneq \sum_{i=1}^N e_i, \qquad u^{\alpha\pm} \coloneq \sum_{i=1}^N u_i^{\alpha\pm} e_i^t, \qquad s \coloneq \sum_{i,j=1}^N e_{ij} \otimes e_{ji}, \qquad Z \coloneq \sum_{i=1}^N e_{ii} \otimes e_i^t.
+\end{equation}
 
 \subsection{Loop Yangian of $\mathfrak{gl}_\ell$}
 
@@ -49,7 +54,7 @@ and we check that they satisfy the relations of the classical limit of the loop 
 \end{prop}
 
 \begin{remark}
-    Via the classical GKLO representation of the abelianized Coulomb branch algebra, this representation reproduces the classical GKLO representation of the loop Yangian of $\mathfrak{gl}_\ell$ \cite{gerasimov_class_2005-1}. Let $m^{0\to\alpha} \coloneq \sum_{\beta=0}^{\alpha-1} m^{\beta\to\beta+1}$ for $\alpha = 0,\dots,\ell$, so that $m^{0\to0} = 0$ and $m^{0\to\ell} = \eta$. We note that $e^\alpha(z-m^{0\to\alpha}),f^\alpha(z-m^{0\to\alpha})$ for $\alpha = 1,\dots,\ell-1$ and $\chi^\alpha(z-m^{0\to\alpha})$ for $\alpha = 0,\dots,\ell-1$ generate the (finite) Yangian of $\mathfrak{gl}_\ell$ with quantum determinant
+    Via the classical GKLO representation of the abelianized Coulomb branch algebra, this representation reproduces the classical GKLO representation of the loop Yangian of $\mathfrak{gl}_\ell$ \cite{gerasimov_class_2005-1}. We note that $e^\alpha(z-m^{0\to\alpha}),f^\alpha(z-m^{0\to\alpha})$ for $\alpha = 1,\dots,\ell-1$ and $\chi^\alpha(z-m^{0\to\alpha})$ for $\alpha = 0,\dots,\ell-1$ generate the (finite) Yangian of $\mathfrak{gl}_\ell$ with quantum determinant
     \begin{equation}
         \operatorname{qdet}(z) = \prod_{\alpha=0}^{\ell-1} \frac{\chi^{\alpha+1}(z-m^{0\to\alpha+1})}{\chi^\alpha(z-m^{0\to\alpha})} = \frac{\chi^0(z-\eta)}{\chi^0(z)}.
     \end{equation}
@@ -111,7 +116,7 @@ Our goal is to exhibit $\CB{rat}{}{ab}$ as the Poisson algebra of the rational s
 
 \begin{prop}
     The one-site $L$-operators satisfy the Poisson brackets
-    \begin{align}
+    \begin{align}\label{eq:Lops}
         \{ L_1^{\alpha\rightleftarrows\alpha\pm1}, L_2^{\beta\rightleftarrows\beta\pm1} \} = \pm ( &\delta^{\alpha\beta} r^\alpha L_1^{\alpha\rightleftarrows\alpha\pm1} L_2^{\beta\rightleftarrows\beta\pm1} - \delta^{\alpha\beta} L_1^{\alpha\rightleftarrows\alpha\pm1} L_2^{\beta\rightleftarrows\beta\pm1} \underline r^{\alpha\pm1} \nonumber \\
         &+ \delta^{\alpha\pm1,\beta} L_1^{\alpha\rightleftarrows\alpha\pm1} \bar r_{21}^\beta L_2^{\beta\rightleftarrows\beta\pm1} - \delta^{\alpha,\beta\pm1} L_2^{\beta\rightleftarrows\beta\pm1} \bar r^\alpha L_1^{\alpha\rightleftarrows\alpha\pm1} ),
     \end{align}
@@ -126,7 +131,7 @@ Our goal is to exhibit $\CB{rat}{}{ab}$ as the Poisson algebra of the rational s
 
 \begin{corollary}
     The Lax matrices satisfy
-    \begin{equation}
+    \begin{equation}\label{eq:LaxBracket}
         \{ L_1^{\textup{Lax}\pm}, L_2^{\textup{Lax}\pm} \} = \pm ( r^0 L_1^{\textup{Lax}\pm} L_2^{\textup{Lax}\pm} - L_1^{\textup{Lax}\pm} L_2^{\textup{Lax}\pm} \underline r^0 + L_1^{\textup{Lax}\pm} \bar r_{21}^0 L_2^{\textup{Lax}\pm} - L_2^{\textup{Lax}\pm} \bar r^0 L_1^{\textup{Lax}\pm} ),
     \end{equation}
     which reproduces the Poisson bracket of the Lax matrix from \cite{arutyunov_hamiltonian_1998}.
@@ -134,10 +139,9 @@ Our goal is to exhibit $\CB{rat}{}{ab}$ as the Poisson algebra of the rational s
 
 \begin{proof}
     This follows from the Poisson algebra of the one-site $L$-operators and the identity
-    \begin{equation*}
-        r^\alpha + \bar r_{21}^\alpha - \bar r^\alpha - \underline r^\alpha = 0.
-        \vspace{-1.5\baselineskip}
-    \end{equation*}
+    \begin{equation}\label{eq:rIdentity}
+        r^\alpha + \bar r_{21}^\alpha - \bar r^\alpha - \underline r^\alpha = 0. \qedhere
+    \end{equation}
 \end{proof}
 
 \begin{corollary}
@@ -160,7 +164,7 @@ Our goal is to exhibit $\CB{rat}{}{ab}$ as the Poisson algebra of the rational s
             &+ \delta^{\alpha\beta} Z L_1^{\alpha\to\alpha+1} L_2^{\beta\to\beta+1} - \delta^{\alpha+1,\beta} L_1^{\alpha\to\alpha+1} Z L_2^{\beta\to\beta+1}.
         \end{aligned}
     \end{equation*}
-    with $Z = \sum_{i=1}^N e_{ii} \otimes e_i^t$. Then
+    Then
     \begin{equation*}
         \begin{aligned}
             \{ H^+[n],F^\alpha \}
@@ -178,9 +182,9 @@ Our goal is to exhibit $\CB{rat}{}{ab}$ as the Poisson algebra of the rational s
 We have already seen that the Hamiltonians $H^+[n]$ Poisson-commute with the generators $E^\alpha,F^\alpha,H^\alpha$, which define a representation of the loop algebra $\dot{\mathfrak{sl}}_\ell$. It turns out that this representation factors through a representation of the loop algebra $\dot{\mathfrak{gl}}_\ell$ with generators $J[n]^{\alpha\beta} \in \CB{rat}{}{ab}$, which can be expressed in terms of the $L$-operators. To see this, let
 \begin{equation}
     E^{\alpha,\beta} \coloneq u^{\beta+} L^{\beta\leftarrow\alpha} e, \qquad
-    F^{\alpha,\beta} \coloneq u^{\alpha-} L^{\alpha\to\beta} e,
+    F^{\alpha,\beta} \coloneq u^{\alpha-} L^{\alpha\to\beta} e.
 \end{equation}
-with $u^{\alpha\pm} = (u_1^{\alpha\pm},\dots,u_N^{\alpha\pm})$ and $e = (1,\dots,1)^t$. Then we can define
+Then we can define
 \begin{equation}
     J[0]^{\alpha\beta} \coloneq
     \begin{cases}
@@ -246,7 +250,7 @@ for $\alpha=0,\dots,\ell-1$. Notice that $a^0 = e$, in other words, we have the 
 \end{lemma}
 
 \begin{proof}
-With $m^{0\to\rho} = \sum_{\sigma=0}^{\rho-1} m^{\sigma\to\sigma+1}$ as above, so that $m^{0\to\rho+1}-m^{0\to\rho} = m^{\rho\to\rho+1}$ and $m^{0\to\ell} = \eta$, we have
+Using $m^{0\to\rho+1}-m^{0\to\rho} = m^{\rho\to\rho+1}$ and $m^{0\to\ell} = \eta$, we have
 \begin{equation*}
     \begin{aligned}
         \sum_{\rho=0}^{\ell-1} &a_i^\rho c_j^\rho
@@ -299,14 +303,14 @@ which yields the result.
 
 \begin{proof}
     Let us consider the Poisson bracket $\{ a_1^\alpha,a_2^\beta \}$ as an example, where $1$ and $2$ label auxiliary spaces. Then
-    \begin{equation*}
+    \begin{equation}\label{eq:aaBracket}
         \begin{aligned}
             \{ &a_1^\alpha,a_2^\beta \} = \sum_{\mu=0}^{\alpha-1} \sum_{\nu=0}^{\beta-1} L_1^{0\to\mu} L_2^{0\to\nu} \{ L_1^{\mu\to\mu+1}, L_2^{\nu\to\nu+1} \} L_1^{\mu+1\to\alpha} L_2^{\nu+1\to\beta} e_1 e_2 \\
             ={}& \sum_{\mu=0}^{\alpha-1} \sum_{\nu=0}^{\beta-1} \delta^{\mu\nu} L_1^{0\to\mu} L_2^{0\to\nu} r^\mu L_1^{\mu\to\alpha} L_2^{\nu\to\beta} e_1 e_2 - \sum_{\mu=1}^{\alpha} \sum_{\nu=1}^{\beta} \delta^{\mu\nu} L_1^{0\to\mu} L_2^{0\to\nu} \underline r^\mu L_1^{\mu\to\alpha} L_2^{\nu\to\beta} e_1 e_2 \\
             &+ \sum_{\mu=1}^{\alpha} \sum_{\nu=1}^{\beta-1} \delta^{\mu\nu} L_1^{0\to\mu} L_2^{0\to\nu} \bar r_{21}^\mu L_1^{\mu\to\alpha} L_2^{\nu\to\beta} e_1 e_2 - \sum_{\mu=1}^{\alpha-1} \sum_{\nu=1}^{\beta} \delta^{\mu\nu} L_1^{0\to\mu} L_2^{0\to\nu} \bar r^\mu L_1^{\mu\to\alpha} L_2^{\nu\to\beta} e_1 e_2 \\
             ={}& \delta_{\alpha>0,\beta>0} r^0 a_1^\alpha a_2^\beta = r^0 a_1^\alpha a_2^\beta,
         \end{aligned}
-    \end{equation*}
+    \end{equation}
     where we used the identities
     \begin{equation*}
         \underline r^\alpha e_1 e_2 = 0, \qquad (\underline r^\alpha + \bar r^\alpha) e_2 = 0, \qquad (\underline r^\alpha - \bar r_{21}^\alpha) e_1 = 0, \qquad r e_1 = 0, \qquad r e_2 = 0.
@@ -317,7 +321,7 @@ which yields the result.
         \{ a_1^\alpha,c_2^\beta \} ={}& {-c_2^\beta} \bar r^0 a_1^\alpha + \delta^{0\beta} Z a_1^\alpha L_2^{\textup{Lax}} - \delta^{\alpha\beta} Z e_1 L_2^{\textup{Lax}} \\
         \{ c_1^\alpha,c_2^\beta \} ={}& {-c_1^\alpha} c_2^\beta \underline r^0 - \delta^{0\beta} c_1^\alpha Z L_2^{\textup{Lax}} + \delta^{0\alpha} c_2^\beta Z_{21} L_1^{\textup{Lax}}.
     \end{align*}
-    where $Z = \sum_{i=1}^N e_{ii} \otimes e_i^t$. In components, these are the claimed Poisson brackets.
+    In components, these are the claimed Poisson brackets.
 \end{proof}
 
 \begin{remark}
@@ -336,12 +340,13 @@ The rescaling $\hat a_i^\alpha \coloneq a_i^\alpha/\sum_\rho a_i^\rho, \hat c_i^
 \end{align}
 \end{corollary}
 
-\section{Hyperbolic spin Ruijsenaars--Schneider model from 4d $\mathcal{N}=2$ gauge theory}
+\section{Hyperbolic spin Ruijsenaars--Schneider model from 4d $\mathcal{N}=2$ gauge theory}\label{sec:hypCB}
 
 For the hyperbolic case, we proceed in essentially the same way, starting with the GKLO representation of the abelianized $K$-theoretic Coulomb branch algebra $\CB{hyp}{}{ab}$. We will use essentially the same notation as in the rational case for this section, as no confusion should arise. We further set
 \begin{equation}
-    t \coloneq \prod_{\alpha \in \Z_\ell} \mu^{\alpha\to\alpha+1}, \qquad \chi^\alpha(z) \coloneq \prod_{k=1}^N ( (z/Q_k^\alpha)^{1/2}-(Q_k^\alpha/z)^{1/2} ).
+    t \coloneq \prod_{\alpha \in \Z_\ell} \mu^{\alpha\to\alpha+1}, \qquad \chi^\alpha(z) \coloneq \prod_{k=1}^N ( (z/Q_k^\alpha)^{1/2}-(Q_k^\alpha/z)^{1/2} ),
 \end{equation}
+as well as $\mu^{0\to\alpha} \coloneq \prod_{\beta=0}^{\alpha-1} \mu^{\beta\to\beta+1}$ for $\alpha = 0,\dots,\ell$, so that $\mu^{0\to0} = 1$ and $\mu^{0\to\ell} = t$.
 
 \subsection{Quantum toroidal algebra of $\mathfrak{gl}_\ell$}
 
@@ -423,12 +428,7 @@ As in the rational case, we can write down an algebra of $L$-operators:
 \end{definition}
 
 \begin{prop}
-The one-site $L$-operators satisfy the Poisson brackets
-\begin{align}\label{eq:Lops}
-    \{ L_1^{\alpha\rightleftarrows\alpha\pm1}, L_2^{\beta\rightleftarrows\beta\pm1} \} = \pm ( &\delta^{\alpha\beta} r^\alpha L_1^{\alpha\rightleftarrows\alpha\pm1} L_2^{\beta\rightleftarrows\beta\pm1} - \delta^{\alpha\beta} L_1^{\alpha\rightleftarrows\alpha\pm1} L_2^{\beta\rightleftarrows\beta\pm1} \underline r^{\alpha\pm1} \\
-    &+ \delta^{\alpha\pm1,\beta} L_1^{\alpha\rightleftarrows\alpha\pm1} \bar r_{21}^\beta L_2^{\beta\rightleftarrows\beta\pm1} - \delta^{\alpha,\beta\pm1} L_2^{\beta\rightleftarrows\beta\pm1} \bar r^\alpha L_1^{\alpha\rightleftarrows\alpha\pm1} ), \nonumber
-\end{align}
-where we use the following $r$-matrices, which differ from those of \cite{arutyunov_quantum_2019} by constant terms:
+The one-site $L$-operators satisfy the Poisson brackets~\eqref{eq:Lops} with the following $r$-matrices, which differ from those of \cite{arutyunov_quantum_2019} by constant terms:
 \begin{align}\label{eq:hypMat}
     r^\alpha &\coloneq \sum_{i \neq j} \frac{1}{Q_i^\alpha-Q_j^\alpha} (e_{ii}-e_{ij}) \otimes (Q_j^\alpha e_{jj} - Q_i^\alpha e_{ji}),
     \\
@@ -441,25 +441,16 @@ where we use the following $r$-matrices, which differ from those of \cite{arutyu
 \begin{remark}
     The $r$-matrices $r^\alpha$ and $\underline r^\alpha$ are not antisymmetric, but satisfy
     \begin{equation}
-        r^\alpha + r_{21}^\alpha = s - 1, \qquad \underline r^\alpha + \underline r_{21}^\alpha = s - 1,
+        r^\alpha + r_{21}^\alpha = s - 1, \qquad \underline r^\alpha + \underline r_{21}^\alpha = s - 1.
     \end{equation}
-    with $s = \sum_{i,j=1}^N e_{ij} \otimes e_{ji}$.
 \end{remark}
 
 \begin{corollary}
-    The Lax matrices satisfy
-    \begin{equation}
-        \{ L_1^{\textup{Lax}\pm}, L_2^{\textup{Lax}\pm} \} = \pm ( r^0 L_1^{\textup{Lax}\pm} L_2^{\textup{Lax}\pm} - L_1^{\textup{Lax}\pm} L_2^{\textup{Lax}\pm} \underline r^0 + L_1^{\textup{Lax}\pm} \bar r_{21}^0 L_2^{\textup{Lax}\pm} - L_2^{\textup{Lax}\pm} \bar r^0 L_1^{\textup{Lax}\pm} ),
-    \end{equation}
-    which reproduces the Poisson bracket of the Lax matrix from \cite{arutyunov_quantum_2019}.
+    With the $r$-matrices~\eqref{eq:hypMat}, the Lax matrices satisfy the Poisson brackets~\eqref{eq:LaxBracket}. This reproduces the Poisson bracket of the Lax matrix from \cite{arutyunov_quantum_2019}.
 \end{corollary}
 
 \begin{proof}
-    This follows from the Poisson bracket of the one-site $L$-operators using the identity
-    \begin{equation*}
-        r^\alpha + \bar r_{21}^\alpha - \bar r^\alpha - \underline r^\alpha = 0.
-        \vspace{-1.5\baselineskip}
-    \end{equation*}
+    The identity~\eqref{eq:rIdentity} also holds for the $r$-matrices~\eqref{eq:hypMat}.
 \end{proof}
 
 \begin{corollary}
@@ -483,7 +474,7 @@ where we use the following $r$-matrices, which differ from those of \cite{arutyu
             &- \delta^{\alpha+1,\beta} \big( L_1^{\alpha\to\alpha+1} Z \tilde L_2^{\beta\to\beta+1} - \tfrac{1}{2} L_1^{\alpha\to\alpha+1} u_2^{\beta+1,-} \big),
         \end{aligned}
     \end{equation*}
-    with $Z = \sum_{i=1}^N e_{ii} \otimes e_i^t$, $Q^\alpha \coloneq \operatorname{diag}(Q_1^\alpha,\dots,Q_N^\alpha)$ and the modified $L$-operators $\tilde L^{\alpha\to\alpha+1} \coloneq (\mu^{\alpha\to\alpha+1})^{-1} Q^\alpha L^{\alpha\to\alpha+1} (Q^{\alpha+1})^{-1}$ (see also section \ref{sec:hypEoms}). They satisfy $\tilde L^{\alpha\to\alpha+1} - L^{\alpha\to\alpha+1} = e u^{\alpha+1,-}$. Then, with all node labels read modulo $\ell$,
+    where $Q^\alpha \coloneq \operatorname{diag}(Q_1^\alpha,\dots,Q_N^\alpha)$ and the modified $L$-operators are given by $\tilde L^{\alpha\to\alpha+1} \coloneq (\mu^{\alpha\to\alpha+1})^{-1} Q^\alpha L^{\alpha\to\alpha+1} (Q^{\alpha+1})^{-1}$, see also section \ref{sec:hypEoms}. They satisfy $\tilde L^{\alpha\to\alpha+1} - L^{\alpha\to\alpha+1} = e u^{\alpha+1,-}$. Then, with all node labels read modulo $\ell$,
     \begin{equation*}
         \begin{aligned}
             \{ H^+[n],F^\alpha \}
@@ -514,7 +505,7 @@ for $\alpha=0,\dots,\ell-1$. Notice again that $a_i^0 = 1$ for $i=1,\dots,N$.
 \end{lemma}
 
 \begin{proof}
-    Let $\mu^{0\to\rho} \coloneq \prod_{\sigma=0}^{\rho-1} \mu^{\sigma\to\sigma+1}$ for $\rho=0,\dots,\ell$, so that $\mu^{0\to\rho+1}/\mu^{0\to\rho} = \mu^{\rho\to\rho+1}$, $\mu^{0\to0} = 1$ and $\mu^{0\to\ell} = t$. Then
+    Using $\mu^{0\to\rho+1}/\mu^{0\to\rho} = \mu^{\rho\to\rho+1}$ and $\mu^{0\to\ell} = t$, we have
     \begin{equation*}
         \begin{aligned}
             \sum_{\rho=0}^{\ell-1} &a_i^\rho c_j^\rho
@@ -569,16 +560,11 @@ The time evolution under the Hamiltonian $H \coloneq (t^{-1}-1) H^+[1]$ reproduc
 \end{prop}
 
 \begin{proof}
-    We again consider the bracket $\{ a_1^\alpha,a_2^\beta \}$ as an example. Here $1$ and $2$ again label auxiliary spaces. Then
+    We again consider the bracket $\{ a_1^\alpha,a_2^\beta \}$ as an example. The computation~\eqref{eq:aaBracket} remains valid except for the last line, which becomes
     \begin{equation*}
-        \begin{aligned}
-            \{ &a_1^\alpha,a_2^\beta \} = \sum_{\mu=0}^{\alpha-1} \sum_{\nu=0}^{\beta-1} L_1^{0\to\mu} L_2^{0\to\nu} \{ L_1^{\mu\to\mu+1}, L_2^{\nu\to\nu+1} \} L_1^{\mu+1\to\alpha} L_2^{\nu+1\to\beta} e_1 e_2 \\
-            ={}& \sum_{\mu=0}^{\alpha-1} \sum_{\nu=0}^{\beta-1} \delta^{\mu\nu} L_1^{0\to\mu} L_2^{0\to\nu} r^\mu L_1^{\mu\to\alpha} L_2^{\nu\to\beta} e_1 e_2 - \sum_{\mu=1}^{\alpha} \sum_{\nu=1}^{\beta} \delta^{\mu\nu} L_1^{0\to\mu} L_2^{0\to\nu} \underline r^\mu L_1^{\mu\to\alpha} L_2^{\nu\to\beta} e_1 e_2 \\
-            &+ \sum_{\mu=1}^{\alpha} \sum_{\nu=1}^{\beta-1} \delta^{\mu\nu} L_1^{0\to\mu} L_2^{0\to\nu} \bar r_{21}^\mu L_1^{\mu\to\alpha} L_2^{\nu\to\beta} e_1 e_2 - \sum_{\mu=1}^{\alpha-1} \sum_{\nu=1}^{\beta} \delta^{\mu\nu} L_1^{0\to\mu} L_2^{0\to\nu} \bar r^\mu L_1^{\mu\to\alpha} L_2^{\nu\to\beta} e_1 e_2 \\
-            ={}& (r^0 + \tfrac{1}{2} \delta_{0<\alpha<\beta} + \tfrac{1}{2} \delta_{0<\beta<\alpha} - \delta_{0<\beta<\alpha} s) a_1^\alpha a_2^\beta
-        \end{aligned}
+        \{ a_1^\alpha,a_2^\beta \} = (r^0 + \tfrac{1}{2} \delta_{0<\alpha<\beta} + \tfrac{1}{2} \delta_{0<\beta<\alpha} - \delta_{0<\beta<\alpha} s) a_1^\alpha a_2^\beta
     \end{equation*}
-    where we used the identities
+    due to the modified identities
     \begin{equation*}
         \underline r^\alpha e_1 e_2 = 0, \qquad (\underline r^\alpha + \bar r^\alpha - s) e_2 = -\tfrac{1}{2} e_2, \qquad (\underline r^\alpha - \bar r_{21}^\alpha) e_1 = -\tfrac{1}{2} e_1.
     \end{equation*}
@@ -593,14 +579,10 @@ The time evolution under the Hamiltonian $H \coloneq (t^{-1}-1) H^+[1]$ reproduc
         \{ a_1^\alpha,c_2^\beta \} ={}& {-c_2^\beta} \bar r^0 a_1^\alpha + \delta^{\alpha\beta} \Big( \tfrac{1}{2} a_1^\alpha c_2^\beta - Z e_1 \tilde L_2^{\textup{Lax}} + \sum_{\rho=0}^{\alpha-1} a_1^\rho c_2^\rho \Big) - \delta^{0\beta} \big( \tfrac{1}{2} a_1^\alpha c_2^\beta - Z a_1^\alpha \tilde L_2^{\textup{Lax}} \big),
         \\[6pt]
         \{ c_1^\alpha,c_2^\beta \} ={}& {-c_1^\alpha} c_2^\beta \big( \underline r^0 + \tfrac{1}{2}(1-\delta^{\alpha\beta}) + \tfrac{1}{2}(\delta^{0\alpha}-\delta^{0\beta}) - \delta_{\alpha>\beta} s \big) \\
-        &- \delta^{0\beta} c_1^\alpha Z \tilde L_2^{\textup{Lax}} + \delta^{0\alpha} c_2^\beta Z_{21} \tilde L_1^{\textup{Lax}}, \nonumber
+        &- \delta^{0\beta} c_1^\alpha Z \tilde L_2^{\textup{Lax}} + \delta^{0\alpha} c_2^\beta Z_{21} \tilde L_1^{\textup{Lax}}. \nonumber
     \end{align}
-    where $Z = \sum_{i=1}^N e_{ii} \otimes e_i^t$ and $s = \sum_{i,j=1}^N e_{ij} \otimes e_{ji}$. Writing this in components, we arrive at the claimed brackets.
+    Writing this in components, we arrive at the claimed brackets.
 \end{proof}
-
-\begin{remark}
-    We again have the constraint $a_i^0 = 1$, which restricts the ``physical'' spin degrees of freedom of the hyperbolic spin Ruijsenaars--Schneider model to $a^\alpha,c^\alpha$ for $\alpha > 0$ and notice that their Poisson brackets are quadratic.
-\end{remark}
 
 \begin{corollary}
     \def\a{\alpha}
@@ -816,7 +798,7 @@ The commutation relations \eqref{eq:totalAlg} of the Lax matrix coincide with th
 \begin{equation}\label{eq:traceFormula}
     H^\pm[n] \coloneq \Tr_{12} s_{12}^{t_2} L_1^{\textup{Lax}\pm} (\bar R_{21}^{00}(q^{\pm})^{t_2} R_{12}^{00}(q^{\pm})^{t_2} L_1^{\textup{Lax}\pm})^{n-1},
 \end{equation}
-where $s = \sum_{i,j=1}^N e_{ij} \otimes e_{ji}$ and the superscript $t_2$ denotes transposition in the auxiliary space $2$. In particular, we have $H^+[1] = \Tr L^{\textup{Lax}}$, which coincides with the defining Hamiltonian of the hyperbolic spin Ruijsenaars--Schneider model introduced in \cite{arutyunov_spin_2026} and generates at the classical level the equations of motion found by Krichever and Zabrodin \cite{krichever_spin_1995}. We remark that in terms of the 4d $\mathcal{N}=2$ necklace quiver gauge theory, the Hamiltonian $H^+[1]$ corresponds to the 't Hooft line which has charge $\square$ under all gauge nodes \cite{maruyoshi_wilsont_2021}.
+where the superscript $t_2$ denotes transposition in the auxiliary space $2$. In particular, we have $H^+[1] = \Tr L^{\textup{Lax}}$, which coincides with the defining Hamiltonian of the hyperbolic spin Ruijsenaars--Schneider model introduced in \cite{arutyunov_spin_2026} and generates at the classical level the equations of motion found by Krichever and Zabrodin \cite{krichever_spin_1995}. We remark that in terms of the 4d $\mathcal{N}=2$ necklace quiver gauge theory, the Hamiltonian $H^+[1]$ corresponds to the 't Hooft line which has charge $\square$ under all gauge nodes \cite{maruyoshi_wilsont_2021}.
 
 The Hamiltonians \eqref{eq:traceFormula} can be rewritten in terms of the generalized Macdonald operators
 \begin{equation}\label{eq:macdonald}
@@ -954,9 +936,9 @@ We now build a representation of the quantum loop algebra $U_q(\dot{\mathfrak{gl
 \end{align}
 satisfy the relations of definition~\ref{def:quantumLoopDJ}. More generally, we can use the $L$-operator algebra to define the combinations
 \begin{align}
-    E^{\alpha,\beta} \coloneq \frac{u^{\beta+} L^{\beta\leftarrow\alpha} e}{q^{1/2}-q^{-1/2}}, \qquad F^{\alpha,\beta} \coloneq \frac{u^{\alpha-} L^{\alpha\to\beta} e}{q^{1/2}-q^{-1/2}},
+    E^{\alpha,\beta} \coloneq \frac{u^{\beta+} L^{\beta\leftarrow\alpha} e}{q^{1/2}-q^{-1/2}}, \qquad F^{\alpha,\beta} \coloneq \frac{u^{\alpha-} L^{\alpha\to\beta} e}{q^{1/2}-q^{-1/2}}.
 \end{align}
-where we use the covector $u^{\alpha\pm} \coloneq (u_1^{\alpha\pm},\dots,u_N^{\alpha\pm})$ and the vector $e = (1,\dots,1)^t$. In terms of the 4d $\mathcal{N}=2$ necklace quiver gauge theory, these may be thought of as monopole operators with fundamental charge under the gauge nodes $\alpha$ to $\beta$, see \cite[\S 6.6.1]{bullimore_coulomb_2015}. From the integrable spin chain perspective, they may be thought of as the propagation of an excitation along the spin chain from site $\alpha$ to site $\beta$. Using the isomorphism between the Drinfeld--Jimbo and the RTT presentation \cite{finkelberg_shifted_2019}, we then find the zeroth and first modes of the generator matrices $T^\pm(z)$ for $\alpha,\beta = 0,\dots,\ell-1$ to be of the form
+In terms of the 4d $\mathcal{N}=2$ necklace quiver gauge theory, these may be thought of as monopole operators with fundamental charge under the gauge nodes $\alpha$ to $\beta$, see \cite[\S 6.6.1]{bullimore_coulomb_2015}. From the integrable spin chain perspective, they may be thought of as the propagation of an excitation along the spin chain from site $\alpha$ to site $\beta$. Using the isomorphism between the Drinfeld--Jimbo and the RTT presentation \cite{finkelberg_shifted_2019}, we then find the zeroth and first modes of the generator matrices $T^\pm(z)$ for $\alpha,\beta = 0,\dots,\ell-1$ to be of the form
 \begin{gather}
     T^+[0]^{\alpha\beta} =
     \begin{cases}
@@ -1017,9 +999,8 @@ We now comment on the commutation relations of the \emph{physical} spin variable
     c_1^\alpha \bar R_{21}^{00}(q)^{-1} a_2^\alpha &= q^{-1/2} a_2^\alpha c_1^\alpha + q^{-\alpha} (1-q^{-1}) \bigg[ Z_{21} e_2 \tilde L_1^{\textup{Lax}} - q^{1/2} \sum_{\rho=0}^{\alpha-1} q^\rho a_2^\rho c_1^\rho \bigg], \\[-3pt]
     c_1^\alpha \bar R_{21}^{00}(q)^{-1} a_2^\beta &= a_2^\beta c_1^\alpha, \qquad (\alpha < \beta) \\[6pt]
     c_1^\alpha c_2^\alpha &= c_2^\alpha c_1^\alpha \underline R_{12}^{00}(q)^{-1}, \\[6pt]
-    c_1^\alpha c_2^\beta &= q^{-1/2} c_2^\beta c_1^\alpha \underline R_{12}^{00}(q)^{-1}, \qquad (\alpha < \beta) \label{eq:spinRel2}
+    c_1^\alpha c_2^\beta &= q^{-1/2} c_2^\beta c_1^\alpha \underline R_{12}^{00}(q)^{-1}. \qquad (\alpha < \beta) \label{eq:spinRel2}
 \end{align}
-with $Z = \sum_{i=1}^N e_{ii} \otimes e_i^t$ as in the classical case.
 
 The commutation relations \eqref{eq:spinRel1}--\eqref{eq:spinRel2} show how the spin variables commute given definite spin states $\alpha,\beta$. Physically, however, it makes more intuitive sense to ask how the spin variables of two given particles $i,j$ interchange. This question indeed has a nice answer in the case of the physical spin vectors $c_i$, where we observe a simple exchange relation:
 \begin{equation}\label{eq:spinExchange}
@@ -1149,7 +1130,7 @@ and observe that the ideal $\mathcal{J}_{\boldsymbol{\alpha}}$ is the kernel of 
 \begin{equation}
     \sigma_{\boldsymbol{\alpha}} \colon \C[Q^{\pm 1}]_\textup{loc} \to \C[X^{\pm 1}]_\textup{loc}, \qquad Q_i^\alpha \mapsto q^{\delta(0 < \alpha_i \leq \alpha)} (\mu^{0 \to \alpha})^{-1} X_i,
 \end{equation}
-with $\mu^{0 \to \alpha} \coloneq \mu^{0 \to 1} \cdots \mu^{\alpha-1\to\alpha}$. In particular $Q_i^0 \mapsto X_i$. Furthermore, letting
+with $\mu^{0 \to \alpha}$ as in section~\ref{sec:hypCB}. In particular $Q_i^0 \mapsto X_i$. Furthermore, letting
 \begin{equation}
     \varphi_{\boldsymbol{\alpha}}(Q) \coloneq \prod_{i=1}^N \frac{\mu^{\alpha_i-1 \to \alpha_i} Q_i^{\alpha_i}-Q_i^{\alpha_i-1}}{(q-1) Q_i^{\alpha_i-1}},
 \end{equation}
@@ -1284,7 +1265,7 @@ where $::$ means that the $P_i^\alpha$ are understood to stand to the right of t
 
 \subsection{Equations of motion}\label{sec:ellEoms}
 
-We henceforth pass to the classical limit $q \to 1$ and consider the resulting Poisson algebra. We furthermore abbreviate $\Delta^\alpha \coloneq \Delta^{\alpha\to\alpha+1}$ and let $t \coloneq \prod_{\alpha \in \Z_\ell} \mu^{\alpha\to\alpha+1}$. Introduce
+We henceforth pass to the classical limit $q \to 1$ and consider the resulting Poisson algebra. We furthermore abbreviate $\Delta^\alpha \coloneq \Delta^{\alpha\to\alpha+1}$ and use $t$ as in section~\ref{sec:hypCB}. Introduce
 \begin{equation}
     Q_i \coloneq Q_i^0, \qquad a^\alpha \coloneq L^{0\to\alpha}(\Delta^\alpha) e, \qquad c^\alpha \coloneq u^{\alpha+1,-} L^{\alpha+1\to\ell}(\Delta^\alpha),
 \end{equation}
@@ -1347,8 +1328,6 @@ for $\alpha = 0,\dots,\ell-1$. Note again that $a^0 = e$. We further write $f_{i
 \begin{proof}
     \todo{[TODO: Add the proof.]}
 \end{proof}
-
-As in definition~\ref{def:ellSpinRSAlgebra}, $L_{ij}^{\textup{Lax}}(\Delta^\alpha)$ denotes the regular part of $L_{ij}^{\textup{Lax}}(z)$ at its pole $z = \Delta^\alpha$, which is given by lemma~\ref{lemma:ellLOp} with the convention $\Phi(1, w) = E_1(w)$ of appendix~\ref{app:ellipticFuncs}.
 
 \begin{remark}
     The Poisson bracket of $\pre{ell}{\mathcal{A}}$ is antisymmetric and satisfies the Jacobi identity independently of the representation in terms of the Coulomb branch variables upon imposing the constraints $a_i^0 = 1$ and $\Delta^0 = \prod_{\alpha \in \Z_\ell \setminus \{ 0 \}} (\Delta^\alpha)^{-1}$, leaving $2 N \ell + (\ell-1)$ independent generators. For $N,\ell \leq 3$, the Poisson bivector has rank $2N \ell$, and thus the Poisson bracket possesses $\ell - 1$ Casimirs.

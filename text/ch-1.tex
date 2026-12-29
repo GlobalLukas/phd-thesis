@@ -310,7 +310,7 @@ We can compactify $\R_9$ to a circle $S_9^1$ and T-dualize to get $N$ D5 branes 
 
 If we first reduce on $S_3^1$ and then T-dualize $S_9^1$, then we get 6d $\mathcal{N}=(1,1)$ super Yang--Mills theory which reduces to four-dimensional Chern--Simons theory.
 
-\section{Progression of the doctorate}
+\section{Progression of the doctorate}\label{sec:progression}
 
 As often happens in research, the starting point for this thesis was of a very different nature than what was laid out in the previous section. The research question this thesis set out to solve was to write down a Poisson algebra, Hamiltonian, and quantization for the equations of motion of the elliptic spin Ruijsenaars--Schneider integrable model found by Krichever and Zabrodin \cite{krichever_spin_1995}. We recount them here for the reader's convenience:
 \begin{equation}\label{eq:eoms}
@@ -375,7 +375,7 @@ where we used the trace inner product for the last isomorphism. We thus obtain a
 	g \mapsto hgh^{-1}, \qquad x \mapsto hxh^{-1}, \qquad a \mapsto ha, \qquad c \mapsto c h^{-1}.
 \end{equation}
 Again identifying $\mathfrak{gl}_N^* \cong \mathfrak{gl}_N$, the momentum map $\mu\colon T^* \mathrm{GL}_N \times T^* \C^{N \times \ell} \to \mathfrak{gl}_N^*$ for the action \eqref{eq:adjAction} turns out to be
-\begin{equation}
+\begin{equation}\label{eq:ratMomentumMap}
 	\mu = x - gxg^{-1} - ac.
 \end{equation}
 The phase space \eqref{eq:ratRSPhaseSpace} of the rational spin Ruijsenaars--Schneider model is obtained by imposing the momentum map equation $\mu = \eta$, where $\eta$ is the coupling constant, and quotienting by the action of $\mathrm{GL}_N$. The Poisson-commuting Hamiltonians of the Ruijsenaars--Schneider model are given by $H^\pm[n] = \Tr g^{\pm n}$. In particular, the Hamiltonian $-\eta H^+[1]$ generates the equations of motion \eqref{eq:eoms}.
@@ -433,6 +433,7 @@ For the reader's convenience, we now state the resulting Poisson algebra, which 
     \begin{equation}\label{eq:ellSpinLOp}
         L_{ij}^{\textup{Lax}}(z) \coloneq \sum_{\alpha \in \Z_\ell} \Phi(z/\Delta^\alpha, t^{-1} Q_i/Q_j) a_i^\alpha c_j^\alpha.
     \end{equation}
+    At its pole $z = \Delta^\alpha$, $L_{ij}^{\textup{Lax}}(\Delta^\alpha)$ denotes its regular part, which is given by the convention $\Phi(1, w) = E_1(w)$ of appendix~\ref{app:ellipticFuncs}.
 \end{definition}
 
 The Hamiltonian $H = \sum_{i=1}^N \sum_{\alpha \in \Z_\ell} a_i^\alpha c_i^\alpha$ generates equations of motion which reduce to~\eqref{eq:eoms} in the homogeneous limit $\Delta^\alpha \to 1$, see section~\ref{sec:ellEoms}. We obtain $\pre{ell}{\mathcal{A}}$ from the elliptic Coulomb branch of the necklace quiver in theorem~\ref{thm:ellSpinPoisson}, and from a Poisson reduction in theorem~\ref{thm:localization}.
