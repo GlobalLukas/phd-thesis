@@ -1510,7 +1510,57 @@ This identifies the space of solutions to the equations of motion of four-dimens
     for some line bundle $\mathcal{L}$ called the \emph{twist} of the multiplicative Higgs bundle.
 \end{definition}
 
-Four-dimensional Chern--Simons theory also allows for 't Hooft line defects of coweight $\lambda$ extended along curves in $\Sigma$ and sitting at specific points $z \in C$. For our purposes, we let the curves sit at points $x \in S^1$ and extend along $\R$. In this case, the automorphism of the multiplicative Higgs bundle may acquire poles at $z$ with specified coefficients. Specifically, when $G = \mathrm{PGL}_N$ and $\lambda = \varpi_1^\vee$ is the first fundamental coweight, the poles are simple with residue a rank-one matrix.
+Four-dimensional Chern--Simons theory also allows for 't Hooft line defects of coweight $\lambda$ extended along curves in $\Sigma$ and sitting at specific points $z \in C$. For our purposes, we let the curves sit at points $x \in S^1$ and extend along $\R$. In this case, the automorphism of the multiplicative Higgs bundle may acquire poles at $z$ with specified coefficients. Specifically, when $G = \mathrm{PGL}_N$ and $\lambda = \varpi_1^\vee$ is the first fundamental coweight, the poles are simple with residue a rank-one matrix. The setup is shown in figure~\ref{fig:4dCS}.
+
+\begin{figure}[ht]
+    \centering
+    \begin{tikzpicture}[
+        >=Stealth, thick, every node/.style={font=\small},
+        declare function={
+            % torus: long circle \a, short circle \b
+            tx(\a,\b)=(1.9+0.55*cos(\b))*cos(\a);
+            ty(\a,\b)=(1.9+0.55*cos(\b))*sin(\a)*0.38+0.55*sin(\b)*0.925;
+        },
+    ]
+        % cylinder
+        \def\rx{1.35} \def\ry{0.36} \def\h{1.75}
+        \fill[black!5] (-\rx,-\h) arc[start angle=180, end angle=360, x radius=\rx, y radius=\ry] -- (\rx,\h) arc[start angle=0, end angle=180, x radius=\rx, y radius=\ry] -- cycle;
+        \draw[black!60] (0,\h) ellipse[x radius=\rx, y radius=\ry];
+        \draw[black!60] (-\rx,\h) -- (-\rx,-\h) arc[start angle=180, end angle=360, x radius=\rx, y radius=\ry] -- (\rx,\h);
+        \draw[black!40, densely dashed] (\rx,-\h) arc[start angle=0, end angle=180, x radius=\rx, y radius=\ry];
+        % 't Hooft lines along R
+        \foreach \a in {222,262,318}
+            \draw[red!75!black, line width=1.2pt] ({\rx*cos(\a)},{\h+\ry*sin(\a)}) -- ({\rx*cos(\a)},{-\h+\ry*sin(\a)});
+        \node[red!75!black] at ({\rx*cos(291)},0.75) {$\cdots$};
+        % holonomy around S^1
+        \draw[green!65!black, densely dashed] (\rx,0) arc[start angle=0, end angle=180, x radius=\rx, y radius=\ry];
+        \draw[green!65!black, line width=1.4pt] (-\rx,0) arc[start angle=180, end angle=360, x radius=\rx, y radius=\ry];
+        \draw[->, green!65!black, line width=1.4pt] ({\rx*cos(283)},{\ry*sin(283)}) arc[start angle=283, end angle=296, x radius=\rx, y radius=\ry];
+        \node[green!65!black, right] at (\rx,0) {$B(z)$};
+        % coordinates
+        \draw[->] (-2.1,-\h) -- (-2.1,\h) node[above] {$\R$};
+        \node[left] at (-2.1,0) {$t$};
+        \node at (0,2.55) {$\Sigma = \R \times S^1$};
+        % product
+        \node at (3.05,0) {\large $\times$};
+        % elliptic curve
+        \begin{scope}[shift={(6.5,0)}]
+            \begin{scope}[yscale=0.38]
+                \draw[blue!60!black, line width=1.1cm+1.6pt] (0,0) circle (1.9);
+                \draw[blue!10, line width=1.1cm] (0,0) circle (1.9);
+                \draw[blue!60!black, line width=1.1cm+1.6pt] (180:1.9) arc (180:360:1.9);
+                \draw[blue!10, line width=1.1cm, line cap=round] (180:1.9) arc (180:360:1.9);
+            \end{scope}
+            \foreach \a/\b/\n/\pos in {268/40/0/right, 318/50/1/right, 168/80/{\ell-1}/right}
+                \fill[red!75!black] ({tx(\a,\b)},{ty(\a,\b)}) circle (1.8pt) node[\pos, inner sep=3pt] {$\Delta^{\n}$};
+            \node[red!75!black] at ({tx(70,118)},{ty(70,118)-0.1}) {$\cdots$};
+            \fill[green!65!black] ({tx(222,40)},{ty(222,40)}) circle (2.2pt) node[below, inner sep=4pt] {$z$};
+            \node at (0,2.55) {$C = E_p$};
+        \end{scope}
+    \end{tikzpicture}
+    \caption[Four-dimensional Chern--Simons theory]{Four-dimensional Chern--Simons theory on $\Sigma \times C$ with $\Sigma = \R \times S^1$ and $C = E_p$. The 't Hooft line defects of coweight $\varpi_1^\vee$ (red) extend along $\R$ and sit at points in $S^1$ and at the points $\Delta^\alpha \in C$. The holonomy $B(z)$ of the flat connection $A(z)$ around $S^1$ at a fixed point $z \in C$ (green) is independent of $t$ up to conjugation. As a function of $z$, it defines a multiplicative Higgs bundle on $C$, whose poles arise when $z$ meets one of the $\Delta^\alpha$.}
+    \label{fig:4dCS}
+\end{figure}
 
 \begin{definition}[\cite{elliott_multiplicative_2019}]
     Let $C$ be an algebraic curve with punctures $\Delta^0, \dots, \Delta^{\ell-1}$ decorated by first fundamental coweights $\varpi_1^\vee$. A multiplicative $\mathrm{PGL}_N$-Higgs bundle on $C$ \emph{with poles} is a holomorphic vector bundle $\mathscr V \to C \setminus \{ \Delta^0,\dots,\Delta^{\ell-1} \}$ together with an isomorphism
