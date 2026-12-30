@@ -1530,13 +1530,13 @@ Four-dimensional Chern--Simons theory also allows for 't Hooft line defects of c
         \draw[black!40, densely dashed] (\rx,-\h) arc[start angle=0, end angle=180, x radius=\rx, y radius=\ry];
         % 't Hooft lines along R
         \foreach \a in {222,262,318}
-            \draw[red!75!black, line width=1.2pt] ({\rx*cos(\a)},{\h+\ry*sin(\a)}) -- ({\rx*cos(\a)},{-\h+\ry*sin(\a)});
-        \node[red!75!black] at ({\rx*cos(291)},0.75) {$\cdots$};
+            \draw[figred, line width=1.2pt] ({\rx*cos(\a)},{\h+\ry*sin(\a)}) -- ({\rx*cos(\a)},{-\h+\ry*sin(\a)});
+        \node[figred] at ({\rx*cos(291)},0.75) {$\cdots$};
         % holonomy around S^1
-        \draw[green!65!black, densely dashed] (\rx,0) arc[start angle=0, end angle=180, x radius=\rx, y radius=\ry];
-        \draw[green!65!black, line width=1.4pt] (-\rx,0) arc[start angle=180, end angle=360, x radius=\rx, y radius=\ry];
-        \draw[->, green!65!black, line width=1.4pt] ({\rx*cos(283)},{\ry*sin(283)}) arc[start angle=283, end angle=296, x radius=\rx, y radius=\ry];
-        \node[green!65!black, right] at (\rx,0) {$B(z)$};
+        \draw[figgreen, densely dashed] (\rx,0) arc[start angle=0, end angle=180, x radius=\rx, y radius=\ry];
+        \draw[figgreen, line width=1.4pt] (-\rx,0) arc[start angle=180, end angle=360, x radius=\rx, y radius=\ry];
+        \draw[->, figgreen, line width=1.4pt] ({\rx*cos(283)},{\ry*sin(283)}) arc[start angle=283, end angle=296, x radius=\rx, y radius=\ry];
+        \node[figgreen, right] at (\rx,0) {$B(z)$};
         % coordinates
         \draw[->] (-2.1,-\h) -- (-2.1,\h) node[above] {$\R$};
         \node[left] at (-2.1,0) {$t$};
@@ -1546,19 +1546,19 @@ Four-dimensional Chern--Simons theory also allows for 't Hooft line defects of c
         % elliptic curve
         \begin{scope}[shift={(6.5,0)}]
             \begin{scope}[yscale=0.38]
-                \draw[blue!60!black, line width=1.1cm+1.6pt] (0,0) circle (1.9);
-                \draw[blue!10, line width=1.1cm] (0,0) circle (1.9);
-                \draw[blue!60!black, line width=1.1cm+1.6pt] (180:1.9) arc (180:360:1.9);
-                \draw[blue!10, line width=1.1cm, line cap=round] (180:1.9) arc (180:360:1.9);
+                \draw[figblue, line width=1.1cm+1.6pt] (0,0) circle (1.9);
+                \draw[figblue!13, line width=1.1cm] (0,0) circle (1.9);
+                \draw[figblue, line width=1.1cm+1.6pt] (180:1.9) arc (180:360:1.9);
+                \draw[figblue!13, line width=1.1cm, line cap=round] (180:1.9) arc (180:360:1.9);
             \end{scope}
             \foreach \a/\b/\n/\pos in {268/40/0/right, 318/50/1/right, 168/80/{\ell-1}/right}
-                \fill[red!75!black] ({tx(\a,\b)},{ty(\a,\b)}) circle (1.8pt) node[\pos, inner sep=3pt] {$\Delta^{\n}$};
-            \node[red!75!black] at ({tx(70,118)},{ty(70,118)-0.1}) {$\cdots$};
-            \fill[green!65!black] ({tx(222,40)},{ty(222,40)}) circle (2.2pt) node[below, inner sep=4pt] {$z$};
+                \fill[figred] ({tx(\a,\b)},{ty(\a,\b)}) circle (1.8pt) node[\pos, inner sep=3pt] {$\Delta^{\n}$};
+            \node[figred] at ({tx(70,118)},{ty(70,118)-0.1}) {$\cdots$};
+            \fill[figgreen] ({tx(222,40)},{ty(222,40)}) circle (2.2pt) node[below, inner sep=4pt] {$z$};
             \node at (0,2.55) {$C = E_p$};
         \end{scope}
     \end{tikzpicture}
-    \caption[Four-dimensional Chern--Simons theory]{Four-dimensional Chern--Simons theory on $\Sigma \times C$ with $\Sigma = \R \times S^1$ and $C = E_p$. The 't Hooft line defects of coweight $\varpi_1^\vee$ (red) extend along $\R$ and sit at points in $S^1$ and at the points $\Delta^\alpha \in C$. The holonomy $B(z)$ of the flat connection $A(z)$ around $S^1$ at a fixed point $z \in C$ (green) is independent of $t$ up to conjugation. As a function of $z$, it defines a multiplicative Higgs bundle on $C$, whose poles arise when $z$ meets one of the $\Delta^\alpha$.}
+    \caption[Four-dimensional Chern--Simons theory]{Four-dimensional Chern--Simons theory on $\Sigma \times C$ with $\Sigma = \R \times S^1$ and $C = E_p$. The 't Hooft line defects of coweight $\varpi_1^\vee$ (red) extend along $\R$ and sit at points in $S^1$ and at the points $\Delta^\alpha \in C$. The holonomy $B(z)$ of the flat connection $A(z)$ around $S^1$ at a fixed point $z \in C$ (turquoise) is independent of $t$ up to conjugation. As a function of $z$, it defines a multiplicative Higgs bundle on $C$, whose poles arise when $z$ meets one of the $\Delta^\alpha$.}
     \label{fig:4dCS}
 \end{figure}
 
