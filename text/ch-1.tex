@@ -235,15 +235,19 @@ Table~\ref{table:intSysNecklace} exhibits the dictionary that the remainder of t
 
 The advantage of this identification is uniformity. Poisson structures for spin Ruijsenaars--Schneider models have so far been produced one degeneration at a time and by different means: by Hamiltonian reduction in the rational case~\cite{arutyunov_hamiltonian_1998}, by quasi-Hamiltonian reduction in the hyperbolic case, and in the elliptic case only on the spectral data of the Lax matrix~\cite{krichever_elliptic_1998}, with no expression in the natural variables $x_i$, $a_i^\alpha$, $c_i^\alpha$ beyond $N=2$~\cite{soloviev_hamiltonian_2008}. The Coulomb branch construction is indifferent to this distinction: the same quiver, evaluated in the appropriate cohomology theory, yields the Poisson algebra together with a commuting family of Hamiltonians, and its quantization is obtained by replacing the Coulomb branch with its quantization.
 
-\section{Brane construction}\label{sec:branes}
+\section{Brane configuration}\label{sec:branes}
 
-From the point of view of mathematical physics, it is useful to locate the results of this thesis in a big picture, connecting it to the intricate web of dualities and correspondences between quantum field theories, string theories, $M$-theory, integrable models, and so on. To this end, we recall the brane construction described in \cite[\S 5]{maruyoshi_wilsont_2021}, which provides an overarching framework and vantage point in and from which the results of this thesis may be understood.
+From the point of view of mathematical physics, it is useful to locate the results of this thesis in a big picture, connecting it to the intricate web of dualities and correspondences between quantum field theories, string theories, $M$-theory, integrable models, and so on. To this end, we recall the brane configuration described in \cite[\S 5]{maruyoshi_wilsont_2021}, which should be understood as providing a non-rigorous overarching framework and vantage point in and from which the results of this thesis may be understood.
 
 Concretely, we start out with $M$-theory on the eleven-dimensional spacetime
 \begin{equation*}
-\R_0 \times \R_{12}^2 \times_\epsilon S_3^1 \times_{-\epsilon} \R_{45}^2 \times S_6^1 \times \R_{789}^3 \times S_{10}^1,
+\R_0 \times \C_{12} \times_q S_3^1 \times_{q^{-1}} \C_{45} \times S_6^1 \times \R_{789}^3 \times S_{10}^1,
 \end{equation*}
-where the subscript $\epsilon$ on the cartesian products indicates an $\epsilon$-twisted cartesian product. We put $N$ M5 branes in dimensions 0,1,2,3,6,10. Their world volume theory is the 6d $\mathcal{N}=(2,0)$ superconformal field theory of type $A_{N-1}$ on $\R_0 \times \R_{12}^2 \times_\epsilon S_3^1 \times E_{6,10}$, where $E_{6,10} = S_6^1 \times S_{10}^1$ is the class $\mathcal{S}$ compactification torus. We then place $\ell$ M5 branes in dimensions 0,1,2,3,8,9 at positions $\Delta^\alpha$ in $E_{6,10}$, which create codimension two defects in the 6d theory corresponding to the punctures of the compactification torus. Wilson--'t Hooft lines are M2 branes at specific $t \in \R_0$ and $\theta \in S_{10}^1$ with extent $S_3^1 \times S_6^1 \times \R_8^{\geq 0}$. The configuration is depicted in figure~\ref{fig:branes}.
+where the subscripts indicate the dimensions in which the spaces extend and the subscript $q$ on the cartesian products indicates an $q$-twisted cartesian product. Concretely,
+\begin{equation}
+    \C_{12} \times_q S_3^1 \times_{q^{-1}} \C_{45} \coloneq (\C \times [0,1] \times \C)/((z,1,w) \sim (qz,0,q^{-1}w))
+\end{equation}
+We then put $N$ M5 branes in dimensions 0, 1, 2, 3, 6, 10. Their world volume theory is the 6d $\mathcal{N}=(2,0)$ superconformal quantum field theory of type $A_{N-1}$ on $\R_0 \times \C_{12} \times_q S_3^1 \times T_{6,10}^2$, where $T_{6,10}^2 = S_6^1 \times S_{10}^1$ is a torus which is interpreted as the class $\mathcal{S}$ compactification surface. We then place $\ell$ M5 branes in dimensions 0, 1, 2, 3, 8, 9 at specific punctures $z^\alpha$ in $T_{6,10}^2$. The class $\mathcal{S}$ theory resulting from shrinking $T_{6,10}^2$ to a point is the effective 4d $\mathcal{N}=2$ quantum field theory on $\R_0 \times \C_{12} \times_q S_3^1$, which is the 4d $\mathcal{N}=2$ necklace quiver gauge theory with $\ell$ nodes of rank $N$. This theory allows for the insertion of Wilson--'t Hooft line defects, which in the brane construction correspond to the insertion of M2 branes at specific times $t \in \R_0$ and $\theta \in S_{10}^1$ with extent in $S_3^1 \times S_6^1 \times \R_8^{\geq 0}$. The configuration is depicted in figure~\ref{fig:branes}.
 
 \begin{figure}[ht]
     \centering
@@ -266,14 +270,14 @@ where the subscript $\epsilon$ on the cartesian products indicates an $\epsilon$
         \draw[blue!60!black,thick,idA] (0,\Lt,0) -- (\Ls,\Lt,0);
         \draw[blue!60!black,thick,idB] (0,0,0) -- (0,\Lt,0);
         \draw[blue!60!black,thick,idB] (\Ls,0,0) -- (\Ls,\Lt,0);
-        \node[blue!60!black,anchor=north] at (0.5*\Ls,0,0) {$N$ M5 branes along $E_{6,10}$};
+        \node[blue!60!black,anchor=north] at (0.5*\Ls,0,0) {$N$ M5 branes along $T_{6,10}$};
         % punctures
         \foreach \a/\b/\n in \punctures {
             \fill[red!75!black] (\a,\b,0) circle (1.6pt);
         }
-        \node[red!75!black,anchor=north west,inner sep=1pt] at (1.2,0.9,0) {$\Delta^0$};
-        \node[red!75!black,anchor=north west,inner sep=1pt] at (2.9,2.8,0) {$\Delta^1$};
-        \node[red!75!black,anchor=north west,inner sep=1pt] at (4.9,1.1,0) {$\Delta^{\ell-1}$};
+        \node[red!75!black,anchor=north west,inner sep=1pt] at (1.2,0.9,0) {$z^0$};
+        \node[red!75!black,anchor=north west,inner sep=1pt] at (2.9,2.8,0) {$z^1$};
+        \node[red!75!black,anchor=north west,inner sep=1pt] at (4.9,1.1,0) {$z^{\ell-1}$};
         \node[red!75!black] at (4.5,2.5,0) {$\cdots$};
         % upper halves behind the M2 brane (x^10 > theta)
         \draw[very thick,red!75!black] (2.9,2.8,0) -- (2.9,2.8,\top);
@@ -285,7 +289,7 @@ where the subscript $\epsilon$ on the cartesian products indicates an $\epsilon$
         % upper halves in front of the M2 brane (x^10 < theta)
         \draw[very thick,red!75!black] (1.2,0.9,0) -- (1.2,0.9,\top);
         \draw[very thick,red!75!black] (4.9,1.1,0) -- (4.9,1.1,\top);
-        \node[red!75!black,anchor=west,align=left] at (\Ls+1.6,0,2.4) {$\ell$ M5 branes at $\Delta^\alpha\in E_{6,10}$ \\ along $\R_{8}$};
+        \node[red!75!black,anchor=west,align=left] at (\Ls+1.6,0,2.4) {$\ell$ M5 branes at $z^\alpha\in T_{6,10}$ \\ along $\R_{8}$};
         \draw[red!75!black,->,thin] (\Ls+1.55,0,2.4) to[bend right=12] (4.97,1.1,2.1);
         % axes
         \begin{scope}[shift={(-2.6,0,-1.2)},->,thick]
@@ -302,13 +306,15 @@ where the subscript $\epsilon$ on the cartesian products indicates an $\epsilon$
         $\ell$ M5 & $\times$ & $\times$ & $\times$ & $\times$ & & & & & $\times$ & $\times$ & \\
         M2 & & & & $\times$ & & & $\times$ & & $\times$ & &
     \end{tabular}
-    \caption[Brane construction]{Brane configuration of \cite[\S 5]{maruyoshi_wilsont_2021}, drawn in the directions $x^6$, $x^{10}$ and $x^8$; the common directions $0,1,2,3$ are suppressed. The $N$ M5 branes wrap the torus $E_{6,10}$ (opposite edges of the fundamental domain are identified as indicated by the arrows), the $\ell$ M5 branes intersect it at the punctures $\Delta^\alpha$, and the M2 brane wraps $S_6^1$ at $x^{10}=\theta$ and ends on the $N$ M5 branes. The table lists the directions spanned by each brane.}
+    \caption[Brane construction]{Brane configuration of \cite[\S 5]{maruyoshi_wilsont_2021}, drawn in the directions $x^6$, $x^{10}$ and $x^8$; the common directions $0,1,2,3$ are suppressed. The $N$ M5 branes wrap the torus $T_{6,10}$ (opposite edges of the fundamental domain are identified as indicated by the arrows), the $\ell$ M5 branes intersect it at the punctures $z^\alpha$, and the M2 brane wraps $S_6^1$ at $x^{10}=\theta$ and ends on the $N$ M5 branes. The table lists the directions spanned by each brane.}
     \label{fig:branes}
 \end{figure}
 
-We can compactify $\R_9$ to a circle $S_9^1$ and T-dualize to get $N$ D5 branes and $\ell$ NS5 branes. The M2 branes turn into D3 branes. The intersection of the D5 and NS5 branes is described by 5d $\mathcal{N}=1$ necklace quiver theory.
+Given this brane configuration, we can perform various operations on it to obtain various related theories. We start by dimensional reduction where $S_{10}^1$ shrinks to a point, turning the $N$ M5 branes into D4 branes and the $\ell$ M5 branes into NS5 branes. while the M2 branes turn into D2 branes, all living in type IIA string theory. We may then compactify $\R_9$ to a circle $S_9^1$ and apply $T$-duality to $S_9^1$, which turns the D4 branes into D5 branes and preserves the NS5 branes, while the D2 branes turn into D3 branes, all living in type IIB string theory. The effective quantum field theory living at the intersection of the D5 and NS5 branes is 5d $\mathcal{N}=1$ necklace quiver theory on $\R_0 \times \C_{12} \times_q S_3^1 \times \check S_9^1$, where $\check S_9^1$ is the $T$-dual circle. The D3 branes appear as 't Hooft surface defects extended along $S_3^1 \times \tilde{S}_9^1$.
 
-If we first reduce on $S_3^1$ and then T-dualize $S_9^1$, then we get 6d $\mathcal{N}=(1,1)$ super Yang--Mills theory which reduces to four-dimensional Chern--Simons theory.
+If we instead start with the original $M$-theory brane configuration, shrinking $S_3^1$ to a point, the $N$ and $\ell$ M5 branes turn into $N$ and $\ell$ D4 branes, while the M2 branes turn into F1 strings, all living in type IIA string theory. If we then compactify $\R_9$ and apply $T$-duality to the resulting circle $S_9^1$, we obtain $N$ D5 branes and $\ell$ D3 branes, while the F1 strings are preserved, all living in type IIB string theory. The $N$ D5 branes naively support 6d $\mathcal{N}=(1,1)$ $\mathrm{U}(N)$ super Yang--Mills theory on $\R_0 \times \C_{12} \times S_6^1 \times S_{10}^1 \times \check S_9^1$. However, the $q$-twisting localizes its path integral, reducing the theory to four-dimensional Chern--Simons theory on $\R_0 \times S_6^1 \times \check S_9^1 \times S_{10}^1$, which is topological on $\Sigma = \R_0 \times S_6^1$ and holomorphic on $C = \check S_9^1 \times S_{10}^1$. From the point of view of four-dimensional Chern--Simons theory, the $\ell$ D3 branes turn into 't Hooft line defects of the first fundamental coweight extended along $\R_0$ and the F1 strings turn into Wilson line defects of the first fundamental weight extended along $S_6^1$.
+
+Lastly, we mention that the $N$ D5 branes and $\ell$ D3 branes upon shrinking $T_{6,10}^2 \times \check S_9^1$ to a point yields 3d $\mathcal{N}=4$ Jordan quiver gauge theory of rank $N$ with $\ell$ flavors on $\R_0 \times \C_{12}$, where the F1 strings are Wilson line defects. Under the $S$-duality of type IIB string theory, the $N$ D5 branes turn into $N$ NS5 branes and the $\ell$ D3 branes are preserved, while the F1 strings become D1 branes. This yields the mirror dual 3d $\mathcal{N}=4$ necklace quiver gauge theory with $\ell$ nodes of rank $N$, where the D1 branes are 't Hooft line defects, also known as vortex line defects.
 
 \section{Progression of the doctorate}\label{sec:progression}
 
