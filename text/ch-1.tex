@@ -205,9 +205,9 @@ The main results of this thesis can be understood as a natural continuation of t
     ]
         \def\r{1.9}
         % gauge nodes, clockwise starting from the top
-        \foreach \k/\n in {0/0, 1/1, 2/2, 4/\ell-1} {
+        \foreach \k/\n/\s in {0/0/0, 1/1/0, 2/2/0.14, 4/\ell-1/0} {
             \node[gauge] at (90-72*\k:\r) {$N$};
-            \path (90-72*\k:\r-0.35) node[anchor=90-72*\k, inner sep=2.5pt, font=\scriptsize, figblue] {$\alpha=\n$};
+            \path (90-72*\k:\r-0.35) ++(0,\s) node[anchor=90-72*\k, inner sep=2.5pt, font=\scriptsize, figblue] {$\alpha=\n$};
         }
         \node at (90-72*3:\r) {$\cdots$};
         % bifundamental hypermultiplets
