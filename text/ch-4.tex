@@ -897,7 +897,80 @@ the relations \eqref{eq:oneSiteLAlg} together with equation \eqref{eq:dynamicalT
 \begin{equation}\label{eq:totalAlg}
     R_{12}^{00}(q^{\pm}) L_2^{\textup{Lax}\pm} \bar R_{12}^{00}(q^{\pm})^{-1} L_1^{\textup{Lax}\pm} = L_1^{\textup{Lax}\pm} \bar R_{21}^{00}(q^{\pm})^{-1} L_2^{\textup{Lax}\pm} \underline R_{12}^{00}(q^{\pm}),
 \end{equation}
-which exactly reproduces the $L$-operator algebra of the spinless model found in \cite{arutyunov_quantum_2019}.
+which exactly reproduces the $L$-operator algebra of the spinless model found in \cite{arutyunov_quantum_2019}. A diagrammatic derivation is shown in figure~\ref{fig:Lopalgebra}.
+
+\begin{figure}[ht]
+    \centering
+    \tikzset{
+        rmat/.style={>=Stealth, line width=1.1pt, every node/.style={font=\footnotesize}},
+        la/.style={red!75!black, ->}, lb/.style={blue!70!black, ->},
+        lbl/.style={below, text height=1.4ex, text depth=0.4ex}, top/.style={above, text height=1.4ex, text depth=0.4ex},
+        dyn/.style={black!12}, qline/.style={black, line width=2.2pt},
+    }
+    \begin{subfigure}{0.53\textwidth}
+        \centering
+        \begin{tikzpicture}[rmat]
+            \fill[dyn] (-0.75,-0.9) -- (0.75,-0.9) -- (0.75,0.2) -- (-0.75,-0.2) -- cycle;
+            \draw[qline] (-0.75,-0.2) -- (0.75,0.2);
+            \draw[la] (0,-0.9) node[lbl] {$\alpha\pm1$} -- (0,0.9) node[top] {$\alpha$};
+            \node at (0,-1.85) {$L_1^{\alpha\rightleftarrows\alpha\pm1}$};
+            \begin{scope}[xshift=3.7cm]
+                \fill[dyn] (-1.05,-0.9) -- (1.05,-0.9) -- (1.05,0.28) -- (-1.05,-0.28) -- cycle;
+                \draw[qline] (-1.05,-0.28) -- (1.05,0.28);
+                \draw[la] (-0.5,-0.9) node[lbl] {$\alpha\pm1$} -- (-0.5,0.9) node[top] {$\alpha$};
+                \draw[lb] (0.5,-0.9) node[lbl] {$\beta\pm1$} -- (0.5,0.9) node[top] {$\beta$};
+                \node at (0,-1.85) {$L_2^{\beta\rightleftarrows\beta\pm1} \bar R_{12}^{\beta\pm1,\alpha}(q^{\pm1})^{-1} L_1^{\alpha\rightleftarrows\alpha\pm1}$};
+            \end{scope}
+        \end{tikzpicture}
+        \caption{The one-site $L$-operators}
+    \end{subfigure}\hfill
+    \begin{subfigure}{0.45\textwidth}
+        \centering
+        \begin{tikzpicture}[rmat]
+            \fill[dyn] (-1.05,-1.25) -- (1.05,-1.25) -- (1.05,-0.3) -- (-1.05,-0.8) -- cycle;
+            \draw[qline] (-1.05,-0.8) -- (1.05,-0.3);
+            \draw[la] (-0.5,-1.25) node[lbl] {$\alpha\pm1$} -- (-0.5,-0.2) to[out=90, in=-90] (0.5,1) -- (0.5,1.25) node[top] {$\alpha$};
+            \draw[lb] (0.5,-1.25) node[lbl] {$\beta\pm1$} -- (0.5,-0.2) to[out=90, in=-90] (-0.5,1) -- (-0.5,1.25) node[top] {$\beta$};
+            \node at (1.5,0) {$=$};
+            \begin{scope}[xshift=3cm]
+                \fill[dyn] (-1.05,-1.25) -- (1.05,-1.25) -- (1.05,0.8) -- (-1.05,0.3) -- cycle;
+                \draw[qline] (-1.05,0.3) -- (1.05,0.8);
+                \draw[la] (-0.5,-1.25) node[lbl] {$\alpha\pm1$} to[out=90, in=-90] (0.5,0.1) -- (0.5,1.25) node[top] {$\alpha$};
+                \draw[lb] (0.5,-1.25) node[lbl] {$\beta\pm1$} to[out=90, in=-90] (-0.5,0.1) -- (-0.5,1.25) node[top] {$\beta$};
+            \end{scope}
+        \end{tikzpicture}
+        \caption{Exchange relation~\eqref{eq:oneSiteLAlg}}
+    \end{subfigure}
+
+    \vspace{12pt}
+    \begin{subfigure}{\textwidth}
+        \centering
+        \begin{tikzpicture}[rmat]
+            % four layers of height \h: gray (node 2 = 0), white (1), gray (1), white (0)
+            \def\h{1.2} \def\w{0.95} \def\x{0.45} \def\tilt{0.2}
+            \foreach \p/\a/\b in {0/{3*\h+0.3}/{4*\h+0.1}, 1/{2*\h+0.05}/{3*\h-0.25}, 2/{\h+0.25}/{2*\h-0.05}, 3/0/{\h-0.25}} {
+                \begin{scope}[xshift=\p*3.1cm]
+                    \fill[dyn] (-\w,0) -- (\w,0) -- (\w,\h+\tilt) -- (-\w,\h-\tilt) -- cycle;
+                    \fill[dyn] (-\w,2*\h) -- (\w,2*\h) -- (\w,3*\h+\tilt) -- (-\w,3*\h-\tilt) -- cycle;
+                    \draw[qline] (-\w,\h-\tilt) -- (\w,\h+\tilt);
+                    \draw[qline] (-\w,3*\h-\tilt) -- (\w,3*\h+\tilt);
+                    \draw[la] (-\x,0) -- (-\x,{\a}) to[out=90, in=-90] (\x,{\b}) -- (\x,4*\h+0.45);
+                    \draw[lb] (\x,0) -- (\x,{\a}) to[out=90, in=-90] (-\x,{\b}) -- (-\x,4*\h+0.45);
+                \end{scope}
+            }
+            \foreach \p/\e in {0/{eq:oneSiteLAlg}, 1/{eq:dynamicalTwistRel}, 2/{eq:oneSiteLAlg}}
+                \node at (3.1*\p+1.55,2*\h) [label={[font=\scriptsize, inner sep=1pt]above:\eqref{\e}}] {$=$};
+            % labels
+            \node[anchor=east] at (-\w-0.1,\h-\tilt) {$L^{1\to2}$};
+            \node[anchor=east] at (-\w-0.1,3*\h-\tilt) {$L^{0\to1}$};
+            \node at (0,-0.5) {$R_{12}^{00} L_2^{\textup{Lax}} (\bar R_{12}^{00})^{-1} L_1^{\textup{Lax}}$};
+            \node at (9.3,-0.5) {$L_1^{\textup{Lax}} (\bar R_{21}^{00})^{-1} L_2^{\textup{Lax}} \underline R_{12}^{00}$};
+        \end{tikzpicture}
+        \caption{Exchange relation~\eqref{eq:totalAlg} of the Lax matrix $L^{\textup{Lax}} = L^{0\to1} L^{1\to2}$ for $\ell=2$}
+    \end{subfigure}
+    \caption[Diagrams of the $L$-operator relations]{Diagrammatic representation of the $L$-operator algebra in the conventions of figure~\ref{fig:Rmatrelations}, where the red and the blue line correspond to the auxiliary spaces 1 and 2, respectively. (a) An $L$-operator is a line crossing a thick line, which separates a gray background from a white one. The label of the line changes from $\alpha\pm1$ to $\alpha$. If two lines cross the thick line, the left one crosses it first, and the twist $\bar R^{-1}$ is inserted in between. (b) The exchange relation moves the crossing through the thick line. (c) The Lax matrix is a line crossing several thick lines and returning from white to gray in between, where two lines returning to gray describe the inverse of the twist. Moving the crossing through all layers yields the exchange relation of the Lax matrix. The dependence on $q$ is suppressed.}
+    \label{fig:Lopalgebra}
+\end{figure}
 
 \subsection{Commuting Hamiltonians}\label{sec:Hamiltonians}
 
