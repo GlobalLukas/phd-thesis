@@ -4,7 +4,7 @@
 % !TEX spellcheck = en-US
 % !BIB program = biber
 
-\chapter{Spin Ruijsenaars--Schneider models from Hamiltonian and Poisson reduction} \label{chap:spinRSRed}
+\chapter{Spin Ruijsenaars--Schneider models from Hamiltonian reduction} \label{chap:spinRSRed}
 
 \begin{chapterabstract}
 	\todo{TODO}
@@ -946,19 +946,19 @@ which corresponds to the parametrization $A(z) = T(z) Q T^{-1}(pz)$ with constan
         \node[box] (H) at (0,0) {$\mathcal{H}(\mathrm{GL}_N[z^{\pm1}]) \otimesflat \mathcal{S}_{N,\ell}$ \\[2pt] $A(z),\ B(z),\ a(z),\ c(z),\ \Delta^\alpha$};
         \node[box] (Hp) at (\x,0) {$(\mathcal{H}'(\mathrm{GL}_N[z^{\pm1}]) \otimesflat \mathcal{S}_{N,\ell})^0$ \\[2pt] $T(z),\ L(z),\ Q_i,\ a(z),\ c(z),\ \Delta^\alpha$};
         \node[box] (N) at (0,-2.7) {$\Nred_J/J$};
-        \node[box] (Np) at (\x,-2.7) {$\Nred_{J'}/J'$ \\[2pt] $A(z) = T(z)^{-1} a(z),\ Q_i,\ \Delta^\alpha,$ \\ $C(z) = c(z) T(z) L(z)$};
-        \node[box] (Nh) at (\x,-5.4) {$\widehat{\Nred_{J'}/J'}$ \\[2pt] $A_i^\alpha(\Delta^\alpha) = \sum_n A_{i,n}^\alpha,\ C_{i,n}^\alpha,\ Q_i,\ \Delta^\alpha$};
+        \node[box] (Np) at (\x,-2.7) {$\Nred_{J'}/J'$ \\[2pt] $A(z) = T(z)^{-1} a(z),\ Q_i,$ \\ $C(z) = c(z) T(z) L(z),\ \Delta^\alpha$};
+        \node[box] (Nh) at (\x,-5.4) {$\widehat{\Nred_{J'}/J'}$ \\[2pt] $A_{i,n}^\alpha,\ C_{i,n}^\alpha,\ Q_i,\ \Delta^\alpha$};
         \node[box] (NK) at (\x,-8.1) {$\Nred_K/K$ \\[2pt] $a_i^\alpha,\ c_i^\alpha,\ Q_i,\ \Delta^\alpha$};
-        \node[model] (A) at (0,-8.1) {\textbf{elliptic spin RS model} \\ $\pre{ell}{\mathcal{A}}$ (definition~\ref{def:ellSpinRSAlgebra})};
-        \draw[->] (H) -- node[lab, above] {$A(z) = T(z) Q T(pz)^{-1}$ \\ $B(z) = T(z) L(z) T(z)^{-1}$} node[lab, below] {proposition~\ref{prop:TT_bracket}} (Hp);
+        \node[model] (A) at (0,-8.1) {elliptic spin RS model \\ $\pre{ell}{\mathcal{A}}$ (definition~\ref{def:ellSpinRSAlgebra})};
+        \draw[->] (H) -- node[lab, above] {$\!\!\!A(z) \mapsto T(z) Q T(pz)^{-1}$ \\ $B(z) \mapsto T(z) L(z) T(z)^{-1}$} node[lab, below] {proposition~\ref{prop:TT_bracket}} (Hp);
         \draw[->] (N) -- node[lab, above] {proposition~\ref{prop:reductionMap}} (Np);
         \draw[->, dashed] (H) -- node[lab, right] {Poisson reduction \\ at $M(z) = t \omega(z)$} (N);
         \draw[->, dashed] (Hp) -- node[lab, left] {Poisson reduction \\ at $M(z) = t \omega(z)$} (Np);
-        \draw[->, dashed] (Np) -- node[lab, left] {convergent sums \\ (definition~\ref{def:convergentSums})} (Nh);
+        \draw[->, dashed] (Np) -- node[lab, left] {completion \\ (definition~\ref{def:convergentSums})} (Nh);
         \draw[->, dashed] (Nh) -- node[lab, left] {coisotropic reduction \\ at $C_{i,m}^\alpha = C_{i,n}^\alpha$} (NK);
         \draw[double, double distance=2pt] (NK) -- node[lab, above] {same Poisson brackets} node[lab, below] {theorem~\ref{thm:localization}} (A);
     \end{tikzpicture}
-    \caption[Steps of the elliptic Poisson reduction]{The steps of the Poisson reduction of this section, together with the variables used in each step. The solid arrows are maps of Poisson algebras. The dashed arrows are not maps, but indicate a reduction or a completion of a subalgebra. From $\Nred_{J'}/J'$ on, only products of degree $0$ in the variables are considered.}
+    \caption[Steps of the elliptic Poisson reduction]{The steps of the Poisson reduction of this section, together with the variables used in each step. The solid arrows are maps of Poisson algebras. The dashed arrows are not maps, but indicate a reduction or a completion. From $\Nred_{J'}/J'$ on, only products of degree $0$ in the variables are considered.}
     \label{fig:reductionSteps}
 \end{figure}
 
