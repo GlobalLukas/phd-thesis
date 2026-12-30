@@ -326,17 +326,17 @@ Given this brane configuration, we can perform various operations on it to obtai
         % brane configurations
         \node[brane] (M) at (-1.6,0) {\textbf{$M$-theory} \\ $N$ M5, $\ell$ M5, M2};
         \node[brane] (Al) at (-5.7,-2.4) {\textbf{type IIA} \\ $N$ D4, $\ell$ NS5, D2};
-        \node[brane] (Ar) at (3.5,-2.4) {\textbf{type IIA} \\ $N$ D4, $\ell$ D4, F1};
+        \node[brane] (Ar) at (3.415,-2.4) {\textbf{type IIA} \\ $N$ D4, $\ell$ D4, F1};
         \node[brane] (Bl) at (-5.7,-5.3) {\textbf{type IIB} \\ $N$ D5, $\ell$ NS5, D3};
-        \node[brane] (Bd) at (1.8,-5.3) {\textbf{type IIB} \\ $N$ D3, $\ell$ D5, F1};
-        \node[brane] (Br) at (5.2,-5.3) {\textbf{type IIB} \\ $N$ D5, $\ell$ D3, F1};
+        \node[brane] (Bd) at (1.75,-5.3) {\textbf{type IIB} \\ $N$ D3, $\ell$ D5, F1};
+        \node[brane] (Br) at (5.08,-5.3) {\textbf{type IIB} \\ $N$ D5, $\ell$ D3, F1};
         % effective theories
         \node[theory] (5d) at (-5.7,-7.8) {\textbf{5d $\mathcal{N}=1$} \\ \textbf{necklace quiver} \\ $\R_0 \times \C_{12} \times_q S_3^1 \times \check S_9^1$};
         \node[theory] (4d) at (-1.6,-7.8) {\textbf{4d $\mathcal{N}=2$} \\ \textbf{necklace quiver} \\ $\R_0 \times \C_{12} \times_q S_3^1$};
-        \node[theory] (CSd) at (1.8,-7.8) {\textbf{4d Chern--Simons} \\ \textbf{for $\mathrm{GL}_\ell$} \\ $\R_0 \times \R_8 \times S_9^1 \times \check S_{10}^1$};
-        \node[theory] (CS) at (5.2,-7.8) {\textbf{4d Chern--Simons} \\ \textbf{for $\mathrm{GL}_N$} \\ $\R_0 \times S_6^1 \times \check S_9^1 \times S_{10}^1$};
+        \node[theory] (CSd) at (1.75,-7.8) {\textbf{4d Chern--Simons} \\ \textbf{for $\mathrm{GL}_\ell$} \\ $\R_0 \times \R_8 \times S_9^1 \times \check S_{10}^1$};
+        \node[theory] (CS) at (5.08,-7.8) {\textbf{4d Chern--Simons} \\ \textbf{for $\mathrm{GL}_N$} \\ $\R_0 \times S_6^1 \times \check S_9^1 \times S_{10}^1$};
         \node[theory] (3dn) at (-1.6,-10.8) {\textbf{3d $\mathcal{N}=4$} \\ \textbf{necklace quiver} \\ $\R_0 \times \C_{12}$};
-        \node[theory] (3dj) at (5.2,-10.8) {\textbf{3d $\mathcal{N}=4$} \\ \textbf{Jordan quiver} \\ $\R_0 \times \C_{12}$};
+        \node[theory] (3dj) at (5.08,-10.8) {\textbf{3d $\mathcal{N}=4$} \\ \textbf{Jordan quiver} \\ $\R_0 \times \C_{12}$};
         % dualities and reductions
         \draw[->] (M.west) -| node[lab, pos=0.25, above] {shrink $S_{10}^1$} (Al.north);
         \draw[->] (M.east) -| node[lab, pos=0.25, above] {shrink $S_3^1$} (Ar.north);
@@ -351,7 +351,7 @@ Given this brane configuration, we can perform various operations on it to obtai
         \draw[->] (5d) -- node[lab, above] {shrink} node[lab, below] {$\check S_9^1$} (4d);
         \draw[->] (4d) -- node[lab, left] {shrink $S_3^1$} (3dn);
         \draw[<->] (CSd.south) -- ++(0,-0.4) -| node[lab, pos=0.25, below] {Fourier--Mukai duality} (CS.south);
-        \draw[->] (Br.east) -- ++(0.15,0) |- node[lab, pos=0.25, rotate=90, below] {shrink $T_{6,10}^2 \times \check S_9^1$} (3dj.east);
+        \draw[->] (Br.east) -- ++(0.27,0) |- node[lab, pos=0.25, rotate=90, below] {shrink $T_{6,10}^2 \times \check S_9^1$} (3dj.east);
         \draw[<->] (3dn) -- node[lab, above] {mirror symmetry} (3dj);
     \end{tikzpicture}
     \caption[Theories arising from the brane configuration]{Effective quantum field theories (blue) arising from the $M$-theory brane configuration of figure~\ref{fig:branes} via dimensional reductions and dualities (grey). The circles $\check S_9^1$ and $\check S_{10}^1$ are $T$-dual to $S_9^1$ and $S_{10}^1$, the necklace quivers have $\ell$ nodes of rank $N$, and the Jordan quiver has rank $N$ and $\ell$ flavors.}
