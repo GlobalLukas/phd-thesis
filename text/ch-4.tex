@@ -10,7 +10,7 @@
 	\todo{TODO}
 \end{chapterabstract}
 
-\section{Rational spin Ruijsenaars--Schneider model from 3d $\mathcal{N}=4$ gauge theory}
+\section{Rational spin Ruijsenaars--Schneider model from 3d $\mathcal{N}=4$ gauge theory}\label{sec:ratCB}
 
 In this section, we derive the Poisson algebra of observables of the rational spin Ruijsenaars--Schneider model from the abelianized Coulomb branch algebra of the necklace quiver with $\ell$ nodes of rank $N$, which we abbreviate by $\CB{rat}{}{ab}$. We fix the bifundamental masses $m^{\alpha\to\alpha+1} \in \C$ for $\alpha \in \Z_\ell$ and introduce the coupling constant
 \begin{equation}
@@ -708,9 +708,65 @@ We now present the Poisson brackets of the quantum current and collective spin v
     It can be checked that the rational degeneration of these Poisson brackets yields the Poisson bracket found in \cite{arutyunov_hamiltonian_1998} and that the form of the Poisson brackets of the collective spin variables matches the conjecture put forth in \emph{loc.\ cit.}
 \end{remark}
 
-\section{Quantization of the hyperbolic spin Ruijsenaars--Schneider model}
+\section{Quantization of the hyperbolic spin Ruijsenaars--Schneider model}\label{sec:hypQuant}
 
-This section exploits the fact that the abelianized $K$-theoretic Coulomb branch algebra of the necklace quiver is the Poisson algebra of observables of the hyperbolic spin Ruijsenaars--Schneider model to quantize said model using the quantized abelianized $K$-theoretic Coulomb branch algebra. We begin by quantizing the $L$-operator algebra of the classical case.
+This section exploits the fact that the abelianized $K$-theoretic Coulomb branch algebra of the necklace quiver is the Poisson algebra of observables of the hyperbolic spin Ruijsenaars--Schneider model to quantize said model using the quantized abelianized $K$-theoretic Coulomb branch algebra. In terms of the 4d $\mathcal{N}=2$ necklace quiver gauge theory, the quantization corresponds to the $q$-twist of the spacetime shown in figure~\ref{fig:spacetime}. We begin by quantizing the $L$-operator algebra of the classical case.
+
+\begin{figure}[ht]
+    \centering
+    \begin{tikzpicture}[
+        >=Stealth, thick, every node/.style={font=\small},
+        declare function={
+            % point on the torus, x^6 = #1 (long circle), x^10 = #2 (short circle)
+            tx(\a,\b)=(1.65+0.51*cos(\b))*cos(\a);
+            ty(\a,\b)=(1.65+0.51*cos(\b))*sin(\a)*0.5+0.51*sin(\b)*0.866;
+        },
+    ]
+        % ---- R_0 x C_12 ----
+        \draw (0,-1.75) -- (0,-0.12);
+        \fill[black!8, opacity=0.9] (-1.95,-0.7) -- (0.95,-0.7) -- (1.95,0.7) -- (-0.95,0.7) -- cycle;
+        \draw[black!50, thin] (-1.95,-0.7) -- (0.95,-0.7) -- (1.95,0.7) -- (-0.95,0.7) -- cycle;
+        \draw[->] (0,0) -- (0,2) node[above] {$\R_0$};
+        \node[black!60, anchor=west, inner sep=2pt] at (1.6,-0.05) {$\C_{12}$};
+        \draw[->, black!70] (75:0.9 and 0.35) arc[start angle=75, end angle=-255, x radius=0.9, y radius=0.35];
+        \node[black!70, inner sep=1pt] at (-1.07,-0.38) {$q$};
+        \foreach \y in {-1.25,0,0.85,1.45}
+            \fill[green!65!black] (0,\y) circle (2.4pt);
+        % ---- S^1_3 ----
+        \node at (2.85,0) {\large $\times_q$};
+        \draw[green!65!black, line width=1.6pt] (4.15,0) circle (0.75);
+        \node at (4.15,0) {$S_3^1$};
+        % ---- class S torus ----
+        \node at (5.45,0) {\large $\times$};
+        \begin{scope}[shift={(8.7,0)}]
+            \begin{scope}[yscale=0.5]
+                \draw[blue!60!black, line width=1.02cm+1.6pt] (0,0) circle (1.65);
+                \draw[blue!12, line width=1.02cm] (0,0) circle (1.65);
+                \draw[blue!60!black, line width=1.02cm+1.6pt] (180:1.65) arc (180:360:1.65);
+                \draw[blue!12, line width=1.02cm, line cap=round] (180:1.65) arc (180:360:1.65);
+            \end{scope}
+            % cutting circles along S^1_10, one for each gauge node
+            \foreach \a/\s in {245/-57.5, 295/-57.5, 180/0, 0/0}
+                \draw[blue!60!black, densely dashed] plot[domain=\s:\s+180, samples=40] ({tx(\a,\x)},{ty(\a,\x)});
+            % M2 brane along S^1_6
+            \draw[green!65!black, line width=1.4pt] plot[domain=0:360, samples=90] ({tx(\x,95)},{ty(\x,95)});
+            % punctures
+            \foreach \a/\b/\n in {212/45/0, 270/35/1, 328/45/2}
+                \fill[red!75!black] ({tx(\a,\b)},{ty(\a,\b)}) circle (2pt) node[below, inner sep=3pt] {$z^{\n}$};
+            \fill[red!75!black] ({tx(140,125)},{ty(140,125)}) circle (2pt) node[below, inner sep=2pt] {\scriptsize $z^{\ell-1}$};
+            \node[red!75!black] at ({tx(75,125)},{ty(75,125)}) {$\cdots$};
+            % labels
+            \node[blue!60!black, anchor=north] at (245:1.87 and 1.38) {\scriptsize $\alpha=1$};
+            \node[blue!60!black, anchor=north] at (295:1.87 and 1.38) {\scriptsize $\alpha=2$};
+            \node[blue!60!black, anchor=south east, inner sep=1pt] at (-2.08,0.3) {\scriptsize $\alpha=0$};
+            \node[blue!60!black, anchor=south west, inner sep=1pt] at (2.08,0.3) {\scriptsize $\alpha=3$};
+            \node[anchor=south] at (-1.35,1.12) {$T_{6,10}^2$};
+            \draw[green!65!black, thin] ({tx(60,95)},{ty(60,95)}) -- (1.2,1.5) node[above, inner sep=2pt] {$S_6^1 \times \{ \theta \}$};
+        \end{scope}
+    \end{tikzpicture}
+    \caption[Line defects in the 4d $\mathcal{N}=2$ necklace quiver gauge theory]{The spacetime $\R_0 \times \C_{12} \times_q S_3^1$ of the 4d $\mathcal{N}=2$ necklace quiver gauge theory and the class $\mathcal{S}$ compactification torus $T_{6,10}^2$. The plane $\C_{12}$ is rotated by $q$ after going around $S_3^1$ once. The line defects (green) wrap $S_3^1$ and sit at the origin of $\C_{12}$, so that they are ordered along $\R_0$. Their fusion algebra is the quantized $K$-theoretic Coulomb branch algebra. On the torus, the 't Hooft line of charge $\varpi_1^\vee$ under all gauge nodes wraps $S_6^1$ at a point $\theta \in S_{10}^1$. The dashed circles along $S_{10}^1$ correspond to the gauge nodes $\alpha$ and the punctures $z^\alpha$ (red) to the bifundamental hypermultiplets $\alpha \to \alpha+1$.}
+    \label{fig:spacetime}
+\end{figure}
 
 \subsection{$L$-operator algebra}\label{sec:LOpAlgebra}
 
@@ -843,7 +899,7 @@ The commutation relations \eqref{eq:totalAlg} of the Lax matrix coincide with th
 \begin{equation}\label{eq:traceFormula}
     H^\pm[n] \coloneq \Tr_{12} s_{12}^{t_2} L_1^{\textup{Lax}\pm} (\bar R_{21}^{00}(q^{\pm})^{t_2} R_{12}^{00}(q^{\pm})^{t_2} L_1^{\textup{Lax}\pm})^{n-1},
 \end{equation}
-where the superscript $t_2$ denotes transposition in the auxiliary space $2$. In particular, we have $H^+[1] = \Tr L^{\textup{Lax}}$, which coincides with the defining Hamiltonian of the hyperbolic spin Ruijsenaars--Schneider model introduced in \cite{arutyunov_spin_2026} and generates at the classical level the equations of motion found by Krichever and Zabrodin \cite{krichever_spin_1995}. We remark that in terms of the 4d $\mathcal{N}=2$ necklace quiver gauge theory, the Hamiltonian $H^+[1]$ corresponds to the 't Hooft line which has charge $\square$ under all gauge nodes \cite{maruyoshi_wilsont_2021}.
+where the superscript $t_2$ denotes transposition in the auxiliary space $2$. In particular, we have $H^+[1] = \Tr L^{\textup{Lax}}$, which coincides with the defining Hamiltonian of the hyperbolic spin Ruijsenaars--Schneider model introduced in \cite{arutyunov_spin_2026} and generates at the classical level the equations of motion found by Krichever and Zabrodin \cite{krichever_spin_1995}. We remark that in terms of the 4d $\mathcal{N}=2$ necklace quiver gauge theory, the Hamiltonian $H^+[1]$ corresponds to the 't Hooft line which has charge $\varpi_1^\vee$ under all gauge nodes \cite{maruyoshi_wilsont_2021}, see figure~\ref{fig:spacetime}.
 
 The Hamiltonians \eqref{eq:traceFormula} can be rewritten in terms of the generalized Macdonald operators
 \begin{equation}\label{eq:macdonald}

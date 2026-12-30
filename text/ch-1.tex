@@ -197,24 +197,26 @@ The main results of this thesis can be understood as a natural continuation of t
 \begin{equation}
     G_c = \prod_{\alpha \in \Z_\ell} \mathrm{U}(N)_\alpha, \qquad V = \bigoplus_{\alpha \in \Z_\ell} V_\alpha^\vee \otimes V_{\alpha+1}.
 \end{equation}
-\begin{figure}[h]
+\begin{figure}[ht]
     \centering
-    \def\l{6}
-    \def\radius{1.2cm}
-    \begin{tikzpicture}[>=Stealth, thick, every node/.style={font=\small}]
-        \node[circle,draw,inner sep=1.5pt] (v1) at ({360*(0)/\l}:\radius) {$N$};
-        \node[circle,draw,inner sep=1.5pt] (v2) at ({360*(1)/\l}:\radius) {$N$};
-        \node[circle,draw,inner sep=1.5pt] (v3) at ({360*(2)/\l}:\radius) {$N$};
-        \node[circle,draw,inner sep=1.5pt] (v4) at ({360*(3)/\l}:\radius) {$N$};
-        \node (v5) at ({360*(4)/\l}:\radius) {$\cdots$};
-        \node[circle,draw,inner sep=1.5pt] (v6) at ({360*(5)/\l}:\radius) {$N$};
-        
-        \foreach \i in {1,...,\l} {
-            \pgfmathtruncatemacro{\next}{int(mod(\i,\l)+1)}
-            \draw[->, shorten >=2pt, shorten <=2pt] (v\i) to[bend right=14] (v\next);
+    \begin{tikzpicture}[
+        >=Stealth, thick, every node/.style={font=\small},
+        gauge/.style={circle, draw=blue!60!black, fill=blue!7, inner sep=0pt, minimum size=0.7cm},
+    ]
+        \def\r{1.9}
+        % gauge nodes, clockwise starting from the top
+        \foreach \k/\n in {0/0, 1/1, 2/2, 4/\ell-1} {
+            \node[gauge] at (90-72*\k:\r) {$N$};
+            \path (90-72*\k:\r-0.35) node[anchor=90-72*\k, inner sep=2.5pt, font=\scriptsize, blue!60!black] {$\alpha=\n$};
+        }
+        \node at (90-72*3:\r) {$\cdots$};
+        % bifundamental hypermultiplets
+        \foreach \k/\d/\m in {0/0.6/{0\to1}, 1/0.6/{1\to2}, 2/0.4/{2\to3}, 3/0.8/{\ell-2\to\ell-1}, 4/0.65/{\ell-1\to0}} {
+            \draw[->] (75-72*\k:\r) arc[start angle=75-72*\k, end angle=33-72*\k, radius=\r];
+            \node at (54-72*\k:\r+\d) {$m^{\m}$};
         }
     \end{tikzpicture}
-    \caption[The necklace quiver]{The necklace quiver with $\ell$ nodes of rank $N$.}
+    \caption[The necklace quiver]{The necklace quiver with $\ell$ nodes of rank $N$. The nodes are labeled by $\alpha \in \Z_\ell$, and $m^{\alpha\to\alpha+1}$ denotes the mass of the bifundamental hypermultiplet associated to the arrow $\alpha\to\alpha+1$.}
     \label{fig:quiver}
 \end{figure}
 Among other things, the results of this thesis show that the Coulomb branches of necklace quiver gauge theories with $\ell$ nodes of rank $N$ are the phase spaces of the spin Ruijsenaars--Schneider models of $N$ particles with $\ell$ spin states. However, care should be taken, as the Hamiltonians defining the spin Ruijsenaars--Schneider models are actually \emph{spectrally dual} to the Hamiltonians Seiberg--Witten theory would dictate. The precise meaning of this statement will be explained in the main text.
@@ -282,10 +284,10 @@ We then put $N$ M5 branes in dimensions 0, 1, 2, 3, 6, 10. Their world volume th
         % upper halves behind the M2 brane (x^10 > theta)
         \draw[very thick,red!75!black] (2.9,2.8,0) -- (2.9,2.8,\top);
         % M2 brane: S^1_6 x R_8^{>=0} at x^10 = theta
-        \fill[green!50!black,opacity=0.15] (0,\th,0) -- (\Ls,\th,0) -- (\Ls,\th,\top-0.3) -- (0,\th,\top-0.3) -- cycle;
-        \draw[green!40!black,thick] (0,\th,0) -- (\Ls,\th,0);
-        \draw[green!40!black,dashed] (0,\th,0) -- (0,\th,\top-0.3) (\Ls,\th,0) -- (\Ls,\th,\top-0.3);
-        \node[green!30!black,anchor=east,align=right] at (-0.15,\th,\top-0.8) {M2 brane at $x^{10}=\theta$\\ along $S_6^1 \times \R_8^{\geq0}$};
+        \fill[green!65!black,opacity=0.15] (0,\th,0) -- (\Ls,\th,0) -- (\Ls,\th,\top-0.3) -- (0,\th,\top-0.3) -- cycle;
+        \draw[green!65!black,thick] (0,\th,0) -- (\Ls,\th,0);
+        \draw[green!65!black,dashed] (0,\th,0) -- (0,\th,\top-0.3) (\Ls,\th,0) -- (\Ls,\th,\top-0.3);
+        \node[green!65!black,anchor=east,align=right] at (-0.15,\th,\top-0.8) {M2 brane at $x^{10}=\theta$\\ along $S_6^1 \times \R_8^{\geq0}$};
         % upper halves in front of the M2 brane (x^10 < theta)
         \draw[very thick,red!75!black] (1.2,0.9,0) -- (1.2,0.9,\top);
         \draw[very thick,red!75!black] (4.9,1.1,0) -- (4.9,1.1,\top);
@@ -485,5 +487,52 @@ For the reader's convenience, we now state the resulting Poisson algebra, which 
 The Hamiltonian $H = \sum_{i=1}^N \sum_{\alpha \in \Z_\ell} a_i^\alpha c_i^\alpha$ generates equations of motion which reduce to~\eqref{eq:eoms} in the homogeneous limit $\Delta^\alpha \to 1$, see section~\ref{sec:ellEoms}. We obtain $\pre{ell}{\mathcal{A}}$ from the elliptic Coulomb branch of the necklace quiver in theorem~\ref{thm:ellSpinPoisson}, and from a Poisson reduction in theorem~\ref{thm:localization}.
 
 \section{Structure of the thesis}
+
+The models considered in this thesis and the ways in which we obtain them are summarized in figure~\ref{fig:overview}.
+
+\begin{figure}[ht]
+    \centering
+    \begin{tikzpicture}[
+        >=Stealth, thick, every node/.style={font=\footnotesize},
+        box/.style={draw, rounded corners=2pt, align=center, text width=3.7cm, minimum height=1.5cm, inner sep=3pt},
+        red/.style={box, draw=black!60, fill=black!4},
+        model/.style={box, draw=red!75!black, fill=red!5},
+        theory/.style={box, draw=blue!60!black, fill=blue!7},
+        lab/.style={font=\scriptsize, align=left, inner sep=4pt},
+        side/.style={font=\footnotesize, align=center, rotate=90},
+    ]
+        \def\x{4.75}
+        % columns
+        \node[font=\small\bfseries] at (0,1.25) {rational};
+        \node[font=\small\bfseries] at (\x,1.25) {hyperbolic};
+        \node[font=\small\bfseries] at (2*\x,1.25) {elliptic};
+        % reductions
+        \node[red] (Rr) at (0,0) {cotangent bundle \\ $T^* \mathrm{GL}_N \times T^* \C^{N \times \ell}$};
+        \node[red, dashed] (Rh) at (\x,0) {Heisenberg double \\ of $\mathrm{GL}_N$};
+        \node[red] (Re) at (2*\x,0) {Heisenberg double \\ of $\mathrm{GL}_N[z^{\pm1}]$};
+        % models
+        \node[model] (Mr) at (0,-3) {\textbf{rational spin RS} \\ loop Yangian of $\mathfrak{gl}_\ell$};
+        \node[model] (Mh) at (\x,-3) {\textbf{hyperbolic spin RS} \\ quantum toroidal \\ algebra of $\mathfrak{gl}_\ell$};
+        \node[model] (Me) at (2*\x,-3) {\textbf{elliptic spin RS} \\ Poisson algebra $\pre{ell}{\mathcal{A}}$ \\ (definition~\ref{def:ellSpinRSAlgebra})};
+        % Coulomb branches
+        \node[theory] (Cr) at (0,-6) {3d $\mathcal{N}=4$ on $\R^3$ \\ Borel--Moore homology};
+        \node[theory] (Ch) at (\x,-6) {4d $\mathcal{N}=2$ on $\R^3 \times S^1$ \\ $K$-theory};
+        \node[theory] (Ce) at (2*\x,-6) {5d $\mathcal{N}=1$ on $\R^3 \times T^2$ \\ elliptic Borel--Moore \\ homology};
+        % arrows
+        \draw[->] (Rr) -- node[lab, right] {section~\ref{sec:ratRed} \\ (quantum)} (Mr);
+        \draw[->, dashed] (Rh) -- node[lab, right] {\cite{arutyunov_hyperbolic_2020} \\ (classical)} (Mh);
+        \draw[->] (Re) -- node[lab, right] {section~\ref{sec:Elliptic_Poisson_Red} \\ (classical)} (Me);
+        \draw[->] (Cr) -- node[lab, right] {section~\ref{sec:ratCB} \\ (classical)} (Mr);
+        \draw[->] (Ch) -- node[lab, right] {section~\ref{sec:hypCB} (classical) \\ section~\ref{sec:hypQuant} (quantum)} (Mh);
+        \draw[->] (Ce) -- node[lab, right] {section~\ref{sec:ellipticCB} \\ (partly quantum)} (Me);
+        \draw[->, black!60] (Me) -- (Mh);
+        \draw[->, black!60] (Mh) -- (Mr);
+        % rows
+        \node[side] at (-2.5,0) {\textbf{reduction} \\ chapter~\ref{chap:spinRSRed}};
+        \node[side] at (-2.5,-6) {\textbf{Coulomb branch} \\ chapter~\ref{chap:spinRSCB}};
+    \end{tikzpicture}
+    \caption[Overview of the thesis]{The spin Ruijsenaars--Schneider (RS) models considered in this thesis (red), obtained by reduction (grey) and from the Coulomb branches of the necklace quiver gauge theories (blue). The horizontal arrows are degeneration limits, and the dashed arrow is not part of this thesis. In the elliptic case, the Hamiltonians are quantized, but the spin variables are only treated classically. The background is given in section~\ref{sec:HamRed} for the reductions, in section~\ref{sec:CB} for the Coulomb branches, and in section~\ref{sec:specialAlgebras} for the algebras.}
+    \label{fig:overview}
+\end{figure}
 
 \todo{TODO}
