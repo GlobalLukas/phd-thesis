@@ -894,7 +894,7 @@ The agreement of the Poisson algebras coming from the Poisson reduction discusse
         % poles of B(z)
         \foreach \a/\r/\n/\pos in {278/2.1/0/right, 350/1.75/1/right, 165/1.5/{\ell-1}/below}
             \fill[figred] (\a:\r) circle (1.8pt) node[\pos, inner sep=3pt] {$\Delta^{\n}$};
-        \node[figred] at (78:1.65) {$\cdots$};
+        \node[figred] at (90:1.73) {$\cdots$};
         % gluing
         \draw[->, very thick, black!60] (3,0) -- node[above, black] {glue} node[below, black, font=\footnotesize] {$z \sim pz$} (4.3,0);
         % torus E_p
@@ -910,9 +910,9 @@ The agreement of the Poisson algebras coming from the Poisson reduction discusse
             \draw[figblue, very thick] plot[domain=-58.5:121.5, samples=40] ({tx(222,\x)},{ty(222,\x)});
             \node[figblue, anchor=north east, inner sep=1pt] at (-1.5,-1.0) {$A(z)$};
             % poles
-            \foreach \a/\b/\n/\pos in {268/40/0/right, 318/50/1/right, 168/80/{\ell-1}/right}
+            \foreach \a/\b/\n/\pos in {268/40/0/right, 318/50/1/right, 155/130/{\ell-1}/right}
                 \fill[figred] ({tx(\a,\b)},{ty(\a,\b)}) circle (1.8pt) node[\pos, inner sep=3pt] {$\Delta^{\n}$};
-            \node[figred] at ({tx(70,118)},{ty(70,118)-0.1}) {$\cdots$};
+            \node[figred] at (0,0.72) {$\cdots$};
             \node at (0,1.6) {$E_p = \C^\times/p^\Z$};
         \end{scope}
     \end{tikzpicture}
