@@ -362,7 +362,9 @@ Suppose we are handed a Poisson algebra $\mathcal{A}$, which we interpret as the
 	In this thesis, we only need the case where $I$ is the kernel of a character $\chi\colon \mathcal{O}(G^*) \to \C$ vanishing on all Poisson brackets. In this case, $\Nred_J = \{ f \in \mathcal{A} \mid \{ J, f \} \subseteq J \}$ is the normalizer, since $h - \chi(h) \in I$ for any $h \in \mathcal{O}(G^*)$.
 \end{remark}
 
-\todo{[TODO: Also explain coisotropic reductions, \emph{i.e.}\ the Poisson algebra $\Nred_K/K$ for an ideal $K$ with $\{ K,K \} \subseteq K$ and its normalizer $\Nred_K$, as used in section~\ref{sec:finite_dim}.]}
+\begin{remark}\label{rmk:coisotropicReduction}
+	The normalizer also makes sense without a group action. Let $K$ be an ideal of a Poisson algebra $\mathcal{A}$ which is \emph{coisotropic}, meaning $\{ K,K \} \subseteq K$, and let $\Nred_K \coloneq \{ f \in \mathcal{A} \mid \{ K,f \} \subseteq K \}$ be its normalizer. Then $K \subseteq \Nred_K$, and by the Leibniz rule and the Jacobi identity, as in the proof of proposition~\ref{prop:reductionPoisson}, $\Nred_K$ is a Poisson subalgebra of $\mathcal{A}$ with Poisson ideal $K$. The Poisson algebra $\Nred_K/K$ is called the \emph{coisotropic reduction} of $\mathcal{A}$ by $K$. The ideal $J$ of remark~\ref{rmk:reductionCharacter} is a special case. We use coisotropic reduction for an ideal $K$ which does not come from a momentum map in section~\ref{sec:finite_dim}.
+\end{remark}
 
 \begin{example}\label{ex:PoissonRed}
 	\begin{enumerate}[label=(\roman*)]
