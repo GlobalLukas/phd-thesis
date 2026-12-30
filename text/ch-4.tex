@@ -1587,6 +1587,31 @@ for $\alpha = 0,\dots,\ell-1$. Note again that $a^0 = e$. We further write $f_{i
     \end{enumerate}
 \end{prop}
 
-\subsection{Class $\mathcal{S}_k$ and the elliptic spin Ruijsenaars--Schneider model}
+\subsection{Class $\mathcal{S}_k$ and the elliptic spin Ruijsenaars--Schneider model}\label{sec:classSk}
 
-\todo{TODO}
+We close this chapter with an interpretation of the Hamiltonians $S^\pm[n](z)$ in terms of four-dimensional gauge theory, following \cite{arutyunov_elliptic_2026}. Recall from section~\ref{sec:susy} that the 4d $\mathcal{N}=1$ theories of class $\mathcal{S}_k$ are obtained by compactifying the 6d $\mathcal{N}=(1,0)$ theory of $N$ M5 branes probing $\C^2/\Z_k$ on a punctured Riemann surface. We set $k=\ell$. Near a puncture, the surface looks like the half-cylinder $\R_{\geq 0} \times S^1$, and the reduction of the 6d theory on this $S^1$ is expected to give the 5d $\mathcal{N}=1$ necklace quiver theory with $\ell$ nodes of rank $N$ \cite{gaiotto_n1_2015}. Correspondingly, a \emph{maximal} puncture contributes a flavor symmetry $\mathrm{SU}(N)^\ell$ to the 4d theory, with one factor for every node of the necklace quiver.
+
+The \emph{supersymmetric index} of a 4d $\mathcal{N}=1$ theory is its partition function on $S^3 \times S^1$. It is a function of two parameters $p$ and $q$ and of the coordinates on a maximal torus of the flavor symmetry group, called \emph{fugacities}. The insertion of certain surface defects near a maximal puncture acts on the index by commuting difference operators in the fugacities of this puncture. For theories of class $\mathcal{S}$, that is for $\ell=1$, these operators are the Hamiltonians of the elliptic spinless Ruijsenaars--Schneider model \cite{gaiotto_bootstrapping_2013,bullimore_superconformal_2014}. For $N=2$ and arbitrary $\ell$, the simplest surface defects give $2\ell$ difference operators, which were computed in \cite{gaiotto_n1_2015} for $\ell=2$ and in \cite{maruyoshi_surface_2016} for arbitrary $\ell$, and identified with transfer matrices in \cite{maruyoshi_surface_2016,yagi_surface_2017}. We now show that all of them are values of the single Hamiltonian $S^-[1](z)$ at different spectral parameters.
+
+Let $N=2$. The fugacities of the maximal puncture are $x_\alpha$ for $\alpha \in \Z_\ell$, one for every factor of $\mathrm{SU}(2)^\ell$. The remaining flavor symmetry has the fugacities $\beta_\alpha$ and $\gamma_\alpha$ for $\alpha \in \Z_\ell$, subject to $\prod_{\alpha \in \Z_\ell} \beta_\alpha = \prod_{\alpha \in \Z_\ell} \gamma_\alpha = 1$, and one further fugacity, which we write as $pq t^{1/\ell}$.\footnote{This fugacity is denoted by $t$ in \cite{gaiotto_n1_2015,maruyoshi_surface_2016}.} We identify
+\begin{equation}\label{eq:classSkDictionary}
+    \frac{Q_1^\alpha}{Q_2^\alpha} = x_\alpha^2, \qquad \mu^{\alpha-1\to\alpha} = t^{1/\ell} \beta_\alpha, \qquad \Delta^{\alpha-1\to\alpha} = \gamma_\alpha^2,
+\end{equation}
+which is consistent with $\prod_{\alpha \in \Z_\ell} \mu^{\alpha-1\to\alpha} = t$ and $\prod_{\alpha \in \Z_\ell} \Delta^{\alpha-1\to\alpha} = 1$. The inhomogeneities can be treated as parameters here, since they commute with $S^\pm[n](z)$.
+
+\begin{prop}\label{prop:classSk}
+    Let $N=2$. Under the identification \eqref{eq:classSkDictionary}, the difference operators of \cite[eqs. (5.6), (5.7)]{maruyoshi_surface_2016} associated with the fugacities $\beta_\alpha$ and $\gamma_\alpha$ agree, up to factors independent of $x_0,\dots,x_{\ell-1}$, with $S^-[1](z)$ at the respective spectral parameters
+    \begin{equation}\label{eq:classSkPoints}
+        z = (pq)^{-1} (\mu^{\alpha-1\to\alpha})^{-2}, \qquad z = pq (\Delta^{\alpha-1\to\alpha})^{-1}.
+    \end{equation}
+\end{prop}
+
+\begin{proof}
+    For $N=2$ and $n=1$, the summands of \eqref{eq:ellMacdonald} are labeled by signs $s_\alpha \in \{ \pm 1 \}$ with $s_\alpha = 1$ for $I_\alpha = \{ 1 \}$ and $s_\alpha=-1$ for $I_\alpha = \{ 2 \}$. On functions of $x_0,\dots,x_{\ell-1}$, we obtain
+    \begin{equation}
+        S^-[1](z) = \sum_{s_0,\dots,s_{\ell-1} = \pm 1} \prod_{\alpha \in \Z_\ell} \frac{\theta(z \mu^{\alpha-1\to\alpha} \gamma_\alpha x_\alpha^{s_\alpha} x_{\alpha-1}^{-s_{\alpha-1}}) \, \theta((\mu^{\alpha-1\to\alpha})^{-1} \gamma_\alpha x_{\alpha-1}^{s_{\alpha-1}} x_\alpha^{s_\alpha})}{\theta(z \gamma_\alpha^2) \, \theta(x_\alpha^{2s_\alpha})} \prod_{\alpha \in \Z_\ell} T_\alpha^{s_\alpha},
+    \end{equation}
+    where $T_\alpha$ shifts $x_\alpha$ to $q^{1/2} x_\alpha$. The claim follows by inserting \eqref{eq:classSkPoints} and comparing the summands, using that $\theta$ is odd and quasi-periodic, and that the theta function of \cite{maruyoshi_surface_2016} is a constant multiple of $z^{1/2} \theta(z)$. The resulting powers of $x_\alpha$ cancel in every summand.
+\end{proof}
+
+In particular, the $2\ell-1$ independent fugacities $t$, $\beta_\alpha$ and $\gamma_\alpha$ are precisely the parameters of the elliptic spin Ruijsenaars--Schneider model, namely the bifundamental masses and the inhomogeneities. For arbitrary $N$ and $n$, the Hamiltonians $S^\pm[n](z)$ are natural candidates for the difference operators of more general surface defects. This leads to the proposal of \cite{arutyunov_elliptic_2026} that the elliptic spin Ruijsenaars--Schneider model with $\ell=k$ spin states is the integrable system governing the supersymmetric indices of the theories of class $\mathcal{S}_k$, in the same way as the spinless model does for class $\mathcal{S}$.
