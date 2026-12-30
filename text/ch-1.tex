@@ -201,7 +201,7 @@ The main results of this thesis can be understood as a natural continuation of t
     \centering
     \def\l{6}
     \def\radius{1.2cm}
-    \begin{tikzpicture}[>=Stealth, every node/.style={font=\small}]
+    \begin{tikzpicture}[>=Stealth, thick, every node/.style={font=\small}]
         \node[circle,draw,inner sep=1.5pt] (v1) at ({360*(0)/\l}:\radius) {$N$};
         \node[circle,draw,inner sep=1.5pt] (v2) at ({360*(1)/\l}:\radius) {$N$};
         \node[circle,draw,inner sep=1.5pt] (v3) at ({360*(2)/\l}:\radius) {$N$};
@@ -247,7 +247,7 @@ where the subscripts indicate the dimensions in which the spaces extend and the 
 \begin{equation}
     \C_{12} \times_q S_3^1 \times_{q^{-1}} \C_{45} \coloneq (\C \times [0,1] \times \C)/((z,1,w) \sim (qz,0,q^{-1}w))
 \end{equation}
-We then put $N$ M5 branes in dimensions 0, 1, 2, 3, 6, 10. Their world volume theory is the 6d $\mathcal{N}=(2,0)$ superconformal quantum field theory of type $A_{N-1}$ on $\R_0 \times \C_{12} \times_q S_3^1 \times T_{6,10}^2$, where $T_{6,10}^2 = S_6^1 \times S_{10}^1$ is a torus which is interpreted as the class $\mathcal{S}$ compactification surface. We then place $\ell$ M5 branes in dimensions 0, 1, 2, 3, 8, 9 at specific punctures $z^\alpha$ in $T_{6,10}^2$. The class $\mathcal{S}$ theory resulting from shrinking $T_{6,10}^2$ to a point is the effective 4d $\mathcal{N}=2$ quantum field theory on $\R_0 \times \C_{12} \times_q S_3^1$, which is the 4d $\mathcal{N}=2$ necklace quiver gauge theory with $\ell$ nodes of rank $N$. This theory allows for the insertion of Wilson--'t Hooft line defects, which in the brane construction correspond to the insertion of M2 branes at specific times $t \in \R_0$ and $\theta \in S_{10}^1$ with extent in $S_3^1 \times S_6^1 \times \R_8^{\geq 0}$. The configuration is depicted in figure~\ref{fig:branes}.
+We then put $N$ M5 branes in dimensions 0, 1, 2, 3, 6, 10. Their world volume theory is the 6d $\mathcal{N}=(2,0)$ superconformal quantum field theory of type $A_{N-1}$ on $\R_0 \times \C_{12} \times_q S_3^1 \times T_{6,10}^2$, where $T_{6,10}^2 = S_6^1 \times S_{10}^1$ is a torus which is interpreted as the class $\mathcal{S}$ compactification surface. We then place $\ell$ M5 branes in dimensions 0, 1, 2, 3, 8, 9 at specific punctures $z^\alpha$ in $T_{6,10}^2$. The class $\mathcal{S}$ theory resulting from shrinking $T_{6,10}^2$ to a point is the effective 4d $\mathcal{N}=2$ quantum field theory on $\R_0 \times \C_{12} \times_q S_3^1$, which is the 4d $\mathcal{N}=2$ necklace quiver gauge theory with $\ell$ nodes of rank $N$. This theory allows for the insertion of Wilson--'t Hooft line defects, which in the brane construction correspond to the insertion of M2 branes at specific times $t \in \R_0$ and $\theta \in S_{10}^1$ with extent in $S_3^1 \times S_6^1 \times \R_8^{\geq 0}$. Shrinking $S_3^1$ to a point yields 3d $\mathcal{N}=4$ necklace quiver gauge theory. The configuration is depicted in figure~\ref{fig:branes}.
 
 \begin{figure}[ht]
     \centering
@@ -352,7 +352,7 @@ Given this brane configuration, we can perform various operations on it to obtai
 
 If we instead start with the original $M$-theory brane configuration, shrinking $S_3^1$ to a point, the $N$ and $\ell$ M5 branes turn into $N$ and $\ell$ D4 branes, while the M2 branes turn into F1 strings, all living in type IIA string theory. If we then compactify $\R_9$ and apply $T$-duality to the resulting circle $S_9^1$, we obtain $N$ D5 branes and $\ell$ D3 branes, while the F1 strings are preserved, all living in type IIB string theory. The $N$ D5 branes naively support 6d $\mathcal{N}=(1,1)$ $\mathrm{U}(N)$ super Yang--Mills theory on $\R_0 \times \C_{12} \times S_6^1 \times S_{10}^1 \times \check S_9^1$. However, the $q$-twisting localizes its path integral, reducing the theory to four-dimensional Chern--Simons theory on $\R_0 \times S_6^1 \times \check S_9^1 \times S_{10}^1$, which is topological on $\Sigma = \R_0 \times S_6^1$ and holomorphic on $C = \check S_9^1 \times S_{10}^1$. From the point of view of four-dimensional Chern--Simons theory, the $\ell$ D3 branes turn into 't Hooft line defects of the first fundamental coweight extended along $\R_0$ and located at the inhomogeneities $\Delta^\alpha \in C$, and the F1 strings turn into Wilson line defects of the first fundamental weight extended along $S_6^1$.
 
-Lastly, we mention that upon shrinking $T_{6,10}^2 \times \check S_9^1$ to a point, the $N$ D5 branes and $\ell$ D3 branes yield 3d $\mathcal{N}=4$ Jordan quiver gauge theory of rank $N$ with $\ell$ flavors on $\R_0 \times \C_{12}$, where the F1 strings, which wrap $S_6^1$, become local operators. To obtain the mirror dual theory, we apply $T$-duality to $S_{10}^1$ instead of $S_9^1$ after shrinking $S_3^1$. This yields $N$ D3 branes in dimensions 0, 1, 2, 6 and $\ell$ D5 branes in dimensions 0, 1, 2, 8, 9, 10, where dimension 10 is now the $T$-dual circle, while the F1 strings are preserved. Under the $S$-duality of type IIB string theory, the $\ell$ D5 branes turn into $\ell$ NS5 branes and the $N$ D3 branes are preserved, while the F1 strings become D1 branes. Since the $N$ D3 branes wrap $S_6^1$ and intersect the $\ell$ NS5 branes, shrinking $S_6^1$ to a point yields 3d $\mathcal{N}=4$ necklace quiver gauge theory with $\ell$ nodes of rank $N$ on $\R_0 \times \C_{12}$, where the D1 branes become monopole operators. Strictly speaking, the mirror dual of the Jordan quiver gauge theory is the necklace quiver gauge theory with one additional fundamental flavor at one of the nodes, which corresponds to an additional D5 brane that is absent in our configuration.
+Lastly, we mention that upon shrinking $T_{6,10}^2 \times \check S_9^1$ to a point, the $N$ D5 branes and $\ell$ D3 branes yield 3d $\mathcal{N}=4$ Jordan quiver gauge theory of rank $N$ with $\ell$ flavors on $\R_0 \times \C_{12}$, where the F1 strings, which wrap $S_6^1$, become local operators. Its mirror dual theory is 3d $\mathcal{N}=4$ necklace quiver gauge theory with $\ell$ nodes of rank $N$ on $\R_0 \times \C_{12}$, where the D1 branes become monopole operators. Strictly speaking, the mirror dual of the Jordan quiver gauge theory is the necklace quiver gauge theory with one additional fundamental flavor at one of the nodes, which corresponds to an additional D5 brane that is absent in our configuration.
 
 \section{Progression of the doctorate}\label{sec:progression}
 
@@ -463,16 +463,18 @@ For the reader's convenience, we now state the resulting Poisson algebra, which 
         a_i^0 = 1, \qquad \prod_{\alpha \in \Z_\ell} \Delta^\alpha = 1.
     \end{equation}
     Here $\Phi$ is the Kronecker elliptic function of appendix~\ref{app:ellipticFuncs}. The Poisson brackets are
-    \begin{align}
+    \begin{equation}
+    \begin{aligned}
         \{ Q_i,Q_j \} ={}& 0, \qquad \{ Q_i,a_j^\alpha \} = 0, \qquad \{ Q_i,c_j^\alpha \} = \delta_{ij} Q_i c_j^\alpha, \\[4pt]
         \{ a_i^\alpha,a_j^\beta \}
-        ={}& E_1(Q_i/Q_j) a_i^\alpha a_j^\beta - \Phi(\Delta^\beta/\Delta^\alpha, Q_j/Q_i) a_j^\alpha a_i^\beta \nonumber \\ &+ \Phi(\Delta^0/\Delta^\alpha, Q_j/Q_i) a_j^\alpha a_j^\beta - \Phi(\Delta^0/\Delta^\beta, Q_i/Q_j) a_i^\alpha a_i^\beta, \\[4pt]
+        ={}& E_1(Q_i/Q_j) a_i^\alpha a_j^\beta - \Phi(\Delta^\beta/\Delta^\alpha, Q_j/Q_i) a_j^\alpha a_i^\beta \\ &+ \Phi(\Delta^0/\Delta^\alpha, Q_j/Q_i) a_j^\alpha a_j^\beta - \Phi(\Delta^0/\Delta^\beta, Q_i/Q_j) a_i^\alpha a_i^\beta, \\[4pt]
         \{ a_i^\alpha,c_j^\beta \}
-        ={}& {-E_1(Q_i/Q_j)} a_i^\alpha c_j^\beta - \Phi(\Delta^0/\Delta^\alpha, Q_j/Q_i) a_j^\alpha c_j^\beta \nonumber \\ &- \delta^{\alpha\beta} L_{ij}^{\textup{Lax}}(\Delta^\alpha) + \delta^{0\beta} L_{ij}^{\textup{Lax}}(\Delta^0) a_i^\alpha, \\[4pt]
+        ={}& {-E_1(Q_i/Q_j)} a_i^\alpha c_j^\beta - \Phi(\Delta^0/\Delta^\alpha, Q_j/Q_i) a_j^\alpha c_j^\beta - \delta^{\alpha\beta} L_{ij}^{\textup{Lax}}(\Delta^\alpha) + \delta^{0\beta} L_{ij}^{\textup{Lax}}(\Delta^0) a_i^\alpha, \\[4pt]
         \{ c_i^\alpha,c_j^\beta \}
-        ={}& E_1(Q_i/Q_j) c_i^\alpha c_j^\beta + \Phi(\Delta^\beta/\Delta^\alpha, Q_i/Q_j) c_j^\alpha c_i^\beta \nonumber \\ &+ \delta^{\alpha0} L_{ji}^{\textup{Lax}}(\Delta^0) c_j^\beta - \delta^{0\beta} L_{ij}^{\textup{Lax}}(\Delta^0) c_i^\alpha, \\[4pt]
+        ={}& E_1(Q_i/Q_j) c_i^\alpha c_j^\beta + \Phi(\Delta^\beta/\Delta^\alpha, Q_i/Q_j) c_j^\alpha c_i^\beta + \delta^{\alpha0} L_{ji}^{\textup{Lax}}(\Delta^0) c_j^\beta - \delta^{0\beta} L_{ij}^{\textup{Lax}}(\Delta^0) c_i^\alpha, \\[4pt]
         \{ \Delta^\alpha,Q_i \} ={}& 0, \quad \{ \Delta^\alpha,a_i^\beta \} = \delta^{\alpha\beta} \Delta^\alpha a_i^\beta, \quad \{ \Delta^\alpha,c_i^\beta \} = -\delta^{\alpha\beta} \Delta^\alpha c_i^\beta \quad (\alpha \neq 0).
-    \end{align}
+    \end{aligned}
+    \end{equation}
     where
     \begin{equation}\label{eq:ellSpinLOp}
         L_{ij}^{\textup{Lax}}(z) \coloneq \sum_{\alpha \in \Z_\ell} \Phi(z/\Delta^\alpha, t^{-1} Q_i/Q_j) a_i^\alpha c_j^\alpha.
