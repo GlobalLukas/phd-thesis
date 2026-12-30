@@ -10,7 +10,7 @@
 	\todo{TODO}
 \end{chapterabstract}
 
-\section{Rational spin Ruijsenaars--Schneider model from 3d $\mathcal{N}=4$ gauge theory}
+\section{Rational spin Ruijsenaars--Schneider model from 3d $\mathcal{N}=4$ gauge theory}\label{sec:ratCB}
 
 In this section, we derive the Poisson algebra of observables of the rational spin Ruijsenaars--Schneider model from the abelianized Coulomb branch algebra of the necklace quiver with $\ell$ nodes of rank $N$, which we abbreviate by $\CB{rat}{}{ab}$. We fix the bifundamental masses $m^{\alpha\to\alpha+1} \in \C$ for $\alpha \in \Z_\ell$ and introduce the coupling constant
 \begin{equation}
@@ -708,9 +708,65 @@ We now present the Poisson brackets of the quantum current and collective spin v
     It can be checked that the rational degeneration of these Poisson brackets yields the Poisson bracket found in \cite{arutyunov_hamiltonian_1998} and that the form of the Poisson brackets of the collective spin variables matches the conjecture put forth in \emph{loc.\ cit.}
 \end{remark}
 
-\section{Quantization of the hyperbolic spin Ruijsenaars--Schneider model}
+\section{Quantization of the hyperbolic spin Ruijsenaars--Schneider model}\label{sec:hypQuant}
 
-This section exploits the fact that the abelianized $K$-theoretic Coulomb branch algebra of the necklace quiver is the Poisson algebra of observables of the hyperbolic spin Ruijsenaars--Schneider model to quantize said model using the quantized abelianized $K$-theoretic Coulomb branch algebra. We begin by quantizing the $L$-operator algebra of the classical case.
+This section exploits the fact that the abelianized $K$-theoretic Coulomb branch algebra of the necklace quiver is the Poisson algebra of observables of the hyperbolic spin Ruijsenaars--Schneider model to quantize said model using the quantized abelianized $K$-theoretic Coulomb branch algebra. In terms of the 4d $\mathcal{N}=2$ necklace quiver gauge theory, the quantization corresponds to the $q$-twist of the spacetime shown in figure~\ref{fig:spacetime}. We begin by quantizing the $L$-operator algebra of the classical case.
+
+\begin{figure}[ht]
+    \centering
+    \begin{tikzpicture}[
+        >=Stealth, thick, every node/.style={font=\small},
+        declare function={
+            % point on the torus, x^6 = #1 (long circle), x^10 = #2 (short circle)
+            tx(\a,\b)=(1.65+0.51*cos(\b))*cos(\a);
+            ty(\a,\b)=(1.65+0.51*cos(\b))*sin(\a)*0.5+0.51*sin(\b)*0.866;
+        },
+    ]
+        % ---- R_0 x C_12 ----
+        \draw (0,-1.75) -- (0,-0.12);
+        \fill[black!8, opacity=0.9] (-1.95,-0.7) -- (0.95,-0.7) -- (1.95,0.7) -- (-0.95,0.7) -- cycle;
+        \draw[black!50, thin] (-1.95,-0.7) -- (0.95,-0.7) -- (1.95,0.7) -- (-0.95,0.7) -- cycle;
+        \draw[->] (0,0) -- (0,2) node[above] {$\R_0$};
+        \node[black!60, anchor=west, inner sep=2pt] at (1.6,-0.05) {$\C_{12}$};
+        \draw[->, black!70] (75:0.9 and 0.35) arc[start angle=75, end angle=-255, x radius=0.9, y radius=0.35];
+        \node[black!70, inner sep=1pt] at (-1.07,-0.38) {$q$};
+        \foreach \y in {-1.25,0,0.85,1.45}
+            \fill[figgreen] (0,\y) circle (2.4pt);
+        % ---- S^1_3 ----
+        \node at (2.85,0) {\large $\times_q$};
+        \draw[figgreen, line width=1.6pt] (4.15,0) circle (0.75);
+        \node at (4.15,0) {$S_3^1$};
+        % ---- class S torus ----
+        \node at (5.45,0) {\large $\times$};
+        \begin{scope}[shift={(8.7,0)}]
+            \begin{scope}[yscale=0.5]
+                \draw[figblue, line width=1.02cm+1.6pt] (0,0) circle (1.65);
+                \draw[figblue!15, line width=1.02cm] (0,0) circle (1.65);
+                \draw[figblue, line width=1.02cm+1.6pt] (180:1.65) arc (180:360:1.65);
+                \draw[figblue!15, line width=1.02cm, line cap=round] (180:1.65) arc (180:360:1.65);
+            \end{scope}
+            % cutting circles along S^1_10, one for each gauge node
+            \foreach \a/\s in {245/-57.5, 295/-57.5, 180/0, 0/0}
+                \draw[figblue, densely dashed] plot[domain=\s:\s+180, samples=40] ({tx(\a,\x)},{ty(\a,\x)});
+            % M2 brane along S^1_6
+            \draw[figgreen, line width=1.4pt] plot[domain=0:360, samples=90] ({tx(\x,95)},{ty(\x,95)});
+            % punctures
+            \foreach \a/\b/\n in {212/45/0, 270/35/1, 328/45/2}
+                \fill[figred] ({tx(\a,\b)},{ty(\a,\b)}) circle (2pt) node[below, inner sep=3pt] {$z^{\n}$};
+            \fill[figred] ({tx(140,125)},{ty(140,125)}) circle (2pt) node[right, inner sep=3pt] {\scriptsize $z^{\ell-1}$};
+            \node[figred] at (0,0.79) {$\cdots$};
+            % labels
+            \node[figblue, anchor=north] at (245:1.87 and 1.38) {\scriptsize $\alpha=1$};
+            \node[figblue, anchor=north] at (295:1.87 and 1.38) {\scriptsize $\alpha=2$};
+            \node[figblue, anchor=south east, inner sep=1pt] at (-2.28,0.3) {\scriptsize $\alpha=0$};
+            \node[figblue, anchor=south west, inner sep=1pt] at (2.28,0.3) {\scriptsize $\alpha=3$};
+            \node[anchor=south] at (-1.35,1.12) {$T_{6,10}^2$};
+            \draw[figgreen, thin] ({tx(60,95)},{ty(60,95)}) -- (1.2,1.5) node[above, inner sep=2pt] {$S_6^1 \times \{ \theta \}$};
+        \end{scope}
+    \end{tikzpicture}
+    \caption[Line defects in the 4d $\mathcal{N}=2$ necklace quiver gauge theory]{The spacetime $\R_0 \times \C_{12} \times_q S_3^1$ of the 4d $\mathcal{N}=2$ necklace quiver gauge theory and the class $\mathcal{S}$ compactification torus $T_{6,10}^2$. The plane $\C_{12}$ is rotated by $q$ after going around $S_3^1$ once. The line defects (turquoise) wrap $S_3^1$ and sit at the origin of $\C_{12}$, so that they are ordered along $\R_0$. Their fusion algebra is the quantized $K$-theoretic Coulomb branch algebra. On the torus, the 't Hooft line of charge $\varpi_1^\vee$ under all gauge nodes wraps $S_6^1$ at a point $\theta \in S_{10}^1$. The dashed circles along $S_{10}^1$ correspond to the gauge nodes $\alpha$ and the punctures $z^\alpha$ (red) to the bifundamental hypermultiplets $\alpha \to \alpha+1$.}
+    \label{fig:spacetime}
+\end{figure}
 
 \subsection{$L$-operator algebra}\label{sec:LOpAlgebra}
 
@@ -748,82 +804,88 @@ where the role of the dynamical parameters is played by the variables $Q_i^\alph
 These relations are shown diagrammatically in figure \ref{fig:Rmatrelations}.
 \begin{figure}[t]
     \centering
-    \begin{subfigure}{0.32\textwidth}
-    \centering
-    \begin{tikzpicture}[>=Stealth,thick,scale=0.75]
-        \draw[->] (0.3,-1) -- (0.3,1);
-        \draw[->] (-1,-1) -- (1,1);
-        \draw[->] (1,-1) -- (-1,1);
-        \node[below] at (-1,-1) {\footnotesize $\alpha$};
-        \node[below] at (0.3,-1) {\footnotesize $\beta$};
-        \node[below] at (1,-1) {\footnotesize $\gamma$};
-        
-        \node at (1.5,0) {$=$};
-        
-        \begin{scope}[xshift=3cm]
-            \draw[->] (-0.3,-1) -- (-0.3,1);
-            \draw[->] (-1,-1) -- (1,1);
-            \draw[->] (1,-1) -- (-1,1);
-            \node[below] at (-1,-1) {\footnotesize $\alpha$};
-            \node[below] at (-0.3,-1) {\footnotesize $\beta$};
-            \node[below] at (1,-1) {\footnotesize $\gamma$};
-        \end{scope}
-    \end{tikzpicture}
-    \caption{}
+    \tikzset{
+        rmat/.style={>=Stealth, line width=1.1pt, every node/.style={font=\footnotesize}},
+        la/.style={figred, ->}, lb/.style={figblue, ->}, lc/.style={figgreen, ->},
+        lbl/.style={below, text height=1.4ex, text depth=0.4ex}, dyn/.style={black!12}, face/.style={font=\scriptsize, black!75, inner sep=0pt},
+    }
+    \begin{subfigure}{0.55\textwidth}
+        \centering
+        \begin{tikzpicture}[rmat]
+            \draw[la] (-0.65,-0.8) node[lbl] {$\alpha$} -- (0.65,0.8);
+            \draw[lb] (0.65,-0.8) node[lbl] {$\beta$} -- (-0.65,0.8);
+            \node at (0,-1.7) {$R_{12}^{\alpha\beta}(q)$};
+            \begin{scope}[xshift=2.6cm]
+                \fill[dyn] (-0.95,-0.8) rectangle (0.95,0.8);
+                \draw[la] (-0.65,-0.8) node[lbl] {$\alpha$} -- (0.65,0.8);
+                \draw[lb] (0.65,-0.8) node[lbl] {$\beta$} -- (-0.65,0.8);
+                \node[face] at (0.62,0) {$Q$};
+                \node at (0,-1.7) {$\underline R_{12}^{\alpha\beta}(q)$};
+            \end{scope}
+            \begin{scope}[xshift=5.2cm]
+                \fill[dyn] (-0.95,-0.8) rectangle (0.95,0);
+                \draw[lb] (-0.4,-0.8) node[lbl] {$\beta$} -- (-0.4,0.8);
+                \draw[la] (0.4,-0.8) node[lbl] {$\alpha$} -- (0.4,0.8);
+                \node[face] at (0.7,-0.4) {$Q$};
+                \node at (0,-1.7) {$\bar R_{12}^{\alpha\beta}(q)$};
+            \end{scope}
+        \end{tikzpicture}
+        \caption{The $R$-matrices}
+    \end{subfigure}\hfill
+    \begin{subfigure}{0.43\textwidth}
+        \centering
+        \begin{tikzpicture}[rmat]
+            \draw[la] (-1.05,-1.05) node[lbl] {$\alpha$} -- (1.05,1.05);
+            \draw[lb] (0.5,-1.05) node[lbl] {$\beta$} -- (0.5,1.05);
+            \draw[lc] (1.05,-1.05) node[lbl] {$\gamma$} -- (-1.05,1.05);
+            \node at (1.55,0) {$=$};
+            \begin{scope}[xshift=3.1cm]
+                \draw[la] (-1.05,-1.05) node[lbl] {$\alpha$} -- (1.05,1.05);
+                \draw[lb] (-0.5,-1.05) node[lbl] {$\beta$} -- (-0.5,1.05);
+                \draw[lc] (1.05,-1.05) node[lbl] {$\gamma$} -- (-1.05,1.05);
+            \end{scope}
+        \end{tikzpicture}
+        \caption{Yang--Baxter equation}
     \end{subfigure}
-    \begin{subfigure}{0.32\textwidth}
-    \centering
-    \begin{tikzpicture}[>=Stealth,thick,scale=0.75]
-        \draw[gray!30!white,fill=gray!30!white] (-1,-1) rectangle (1,1);
-        \draw[gray!30!white,fill=gray!30!white] (2,-1) rectangle (4,1);
-    
-        \draw[->] (0.3,-1) -- (0.3,1);
-        \draw[->] (-1,-1) -- (1,1);
-        \draw[->] (1,-1) -- (-1,1);
-        \node[below] at (-1,-1) {\footnotesize $\alpha$};
-        \node[below] at (0.3,-1) {\footnotesize $\beta$};
-        \node[below] at (1,-1) {\footnotesize $\gamma$};
-        \node[gray] at (0.6,0) {\scriptsize $Q$};
-        
-        \node at (1.5,0) {$=$};
-        
-        \begin{scope}[xshift=3cm]
-            \draw[->] (-0.3,-1) -- (-0.3,1);
-            \draw[->] (-1,-1) -- (1,1);
-            \draw[->] (1,-1) -- (-1,1);
-            \node[below] at (-1,-1) {\footnotesize $\alpha$};
-            \node[below] at (-0.3,-1) {\footnotesize $\beta$};
-            \node[below] at (1,-1) {\footnotesize $\gamma$};
-            \node[gray] at (0.5,0) {\scriptsize $Q$};
-        \end{scope}
-    \end{tikzpicture}
-    \caption{}
-    \end{subfigure}
-    \begin{subfigure}{0.32\textwidth}
-    \centering
-    \begin{tikzpicture}[>=Stealth,thick,scale=0.75]
-        \draw[gray!30!white,fill=gray!30!white] (-1,-1) rectangle (1,0);
-        \draw[gray!30!white,fill=gray!30!white] (2,-1) rectangle (4,0);
-    
-        \draw[->] (-0.7,-1) -- (1,0.7);
-        \draw[->] (0.7,-1) -- (-1,0.7);
-        \node[below] at (-0.7,-1) {\footnotesize $\alpha$};
-        \node[below] at (0.7,-1) {\footnotesize $\beta$};
-        \node[gray] at (0.5,-0.3) {\scriptsize $Q$};
-        
-        \node at (1.5,0) {$=$};
 
-        \begin{scope}[xshift=3cm]
-            \draw[->] (-1,-0.7) -- (0.7,1);
-            \draw[->] (1,-0.7) -- (-0.7,1);
-            \node[left] at (-1,-0.7) {\footnotesize $\alpha$};
-            \node[right] at (1,-0.7) {\footnotesize $\beta$};
-            \node[gray] at (0.82,-0.225) {\scriptsize $Q$};
-        \end{scope}
-    \end{tikzpicture}
-    \caption{}
+    \vspace{12pt}
+    \begin{subfigure}{0.55\textwidth}
+        \centering
+        \begin{tikzpicture}[rmat]
+            \fill[dyn] (-1.6,-1.4) rectangle (1.6,1.4);
+            \draw[la] (-1.4,-1.4) node[lbl] {$\alpha$} -- (1.4,1.4);
+            \draw[lb] (0.72,-1.4) node[lbl] {$\beta$} -- (0.72,1.4);
+            \draw[lc] (1.4,-1.4) node[lbl] {$\gamma$} -- (-1.4,1.4);
+            \node[face] at (1.2,0) {$Q$};
+            \node at (2,0) {$=$};
+            \begin{scope}[xshift=4cm]
+                \fill[dyn] (-1.6,-1.4) rectangle (1.6,1.4);
+                \draw[la] (-1.4,-1.4) node[lbl] {$\alpha$} -- (1.4,1.4);
+                \draw[lb] (-0.72,-1.4) node[lbl] {$\beta$} -- (-0.72,1.4);
+                \draw[lc] (1.4,-1.4) node[lbl] {$\gamma$} -- (-1.4,1.4);
+                \node[face] at (1.0,0) {$Q$};
+            \end{scope}
+        \end{tikzpicture}
+        \caption{Dynamical Yang--Baxter equation}
+    \end{subfigure}\hfill
+    \begin{subfigure}{0.43\textwidth}
+        \centering
+        \begin{tikzpicture}[rmat]
+            \fill[dyn] (-1.05,-1.4) rectangle (1.05,0.45);
+            \draw[la] (-0.5,-1.4) node[lbl] {$\alpha$} to[out=90, in=-90] (0.5,0.1) -- (0.5,1.4);
+            \draw[lb] (0.5,-1.4) node[lbl] {$\beta$} to[out=90, in=-90] (-0.5,0.1) -- (-0.5,1.4);
+            \node[face] at (0.78,-0.65) {$Q$};
+            \node at (1.5,0) {$=$};
+            \begin{scope}[xshift=3cm]
+                \fill[dyn] (-1.05,-1.4) rectangle (1.05,-0.45);
+                \draw[la] (-0.5,-1.4) node[lbl] {$\alpha$} -- (-0.5,-0.2) to[out=90, in=-90] (0.5,1.15) -- (0.5,1.4);
+                \draw[lb] (0.5,-1.4) node[lbl] {$\beta$} -- (0.5,-0.2) to[out=90, in=-90] (-0.5,1.15) -- (-0.5,1.4);
+                \node[face] at (0.78,-0.9) {$Q$};
+            \end{scope}
+        \end{tikzpicture}
+        \caption{Twist relation~\eqref{eq:dynamicalTwistRel}}
     \end{subfigure}
-    \caption[Diagrams of the $R$-matrix relations]{Diagrammatic representation of the three relations satisfied by the $R$-matrices. (a) The Yang--Baxter equation for the $R$-matrix $R^{\alpha\beta}(q)$, which is depicted as a crossing of two lines labeled by $\alpha$ and $\beta$ on a white background. (b) The dynamical Yang--Baxter equation for the dynamical $R$-matrix $\underline R^{\alpha\beta}(q)$, which is depicted as a crossing of two lines labeled by $\alpha$ and $\beta$ on a gray background. The faces with a gray background are labeled by the dynamical parameters $Q$, with their values determined from the reference face (labeled $Q$) by $q$-shifting $Q^\alpha$ when passing over a line labeled $\alpha$. (c) The twist relation for the dynamical twist $\bar R^{\alpha\beta}(q)$, which is depicted as two lines labeled by $\alpha$ and $\beta$ crossing from a gray to a white background. Composition is read from bottom to top.}
+    \caption[Diagrams of the $R$-matrix relations]{Diagrammatic representation of the $R$-matrices and their relations. The lines labeled $\alpha$, $\beta$, $\gamma$ correspond to the auxiliary spaces 1, 2, 3, and composition is read from bottom to top. (a) $R^{\alpha\beta}(q)$ and $\underline R^{\alpha\beta}(q)$ are crossings on a white and on a gray background, respectively, and the dynamical twist $\bar R^{\alpha\beta}(q)$ describes two lines passing from a gray to a white background. The faces with a gray background carry the dynamical parameters, with their values determined from the reference face (labeled $Q$) by $q$-shifting $Q^\alpha$ when passing over a line labeled $\alpha$.}
     \label{fig:Rmatrelations}
 \end{figure}
 
@@ -835,7 +897,80 @@ the relations \eqref{eq:oneSiteLAlg} together with equation \eqref{eq:dynamicalT
 \begin{equation}\label{eq:totalAlg}
     R_{12}^{00}(q^{\pm}) L_2^{\textup{Lax}\pm} \bar R_{12}^{00}(q^{\pm})^{-1} L_1^{\textup{Lax}\pm} = L_1^{\textup{Lax}\pm} \bar R_{21}^{00}(q^{\pm})^{-1} L_2^{\textup{Lax}\pm} \underline R_{12}^{00}(q^{\pm}),
 \end{equation}
-which exactly reproduces the $L$-operator algebra of the spinless model found in \cite{arutyunov_quantum_2019}.
+which exactly reproduces the $L$-operator algebra of the spinless model found in \cite{arutyunov_quantum_2019}. A diagrammatic derivation is shown in figure~\ref{fig:Lopalgebra}.
+
+\begin{figure}[ht]
+    \centering
+    \tikzset{
+        rmat/.style={>=Stealth, line width=1.1pt, every node/.style={font=\footnotesize}},
+        la/.style={figred, ->}, lb/.style={figblue, ->},
+        lbl/.style={below, text height=1.4ex, text depth=0.4ex}, top/.style={above, text height=1.4ex, text depth=0.4ex},
+        dyn/.style={black!12}, qline/.style={black, line width=2.2pt},
+    }
+    \begin{subfigure}{0.53\textwidth}
+        \centering
+        \begin{tikzpicture}[rmat]
+            \fill[dyn] (-0.75,-0.9) -- (0.75,-0.9) -- (0.75,0.2) -- (-0.75,-0.2) -- cycle;
+            \draw[qline] (-0.75,-0.2) -- (0.75,0.2);
+            \draw[la] (0,-0.9) node[lbl] {$\alpha\pm1$} -- (0,0.9) node[top] {$\alpha$};
+            \node at (0,-1.85) {$L_1^{\alpha\rightleftarrows\alpha\pm1}$};
+            \begin{scope}[xshift=3.7cm]
+                \fill[dyn] (-1.05,-0.9) -- (1.05,-0.9) -- (1.05,0.28) -- (-1.05,-0.28) -- cycle;
+                \draw[qline] (-1.05,-0.28) -- (1.05,0.28);
+                \draw[la] (-0.5,-0.9) node[lbl] {$\alpha\pm1$} -- (-0.5,0.9) node[top] {$\alpha$};
+                \draw[lb] (0.5,-0.9) node[lbl] {$\beta\pm1$} -- (0.5,0.9) node[top] {$\beta$};
+                \node at (0,-1.85) {$L_2^{\beta\rightleftarrows\beta\pm1} \bar R_{12}^{\beta\pm1,\alpha}(q^{\pm1})^{-1} L_1^{\alpha\rightleftarrows\alpha\pm1}$};
+            \end{scope}
+        \end{tikzpicture}
+        \caption{The one-site $L$-operators}
+    \end{subfigure}\hfill
+    \begin{subfigure}{0.45\textwidth}
+        \centering
+        \begin{tikzpicture}[rmat]
+            \fill[dyn] (-1.05,-1.25) -- (1.05,-1.25) -- (1.05,-0.3) -- (-1.05,-0.8) -- cycle;
+            \draw[qline] (-1.05,-0.8) -- (1.05,-0.3);
+            \draw[la] (-0.5,-1.25) node[lbl] {$\alpha\pm1$} -- (-0.5,-0.2) to[out=90, in=-90] (0.5,1) -- (0.5,1.25) node[top] {$\alpha$};
+            \draw[lb] (0.5,-1.25) node[lbl] {$\beta\pm1$} -- (0.5,-0.2) to[out=90, in=-90] (-0.5,1) -- (-0.5,1.25) node[top] {$\beta$};
+            \node at (1.5,0) {$=$};
+            \begin{scope}[xshift=3cm]
+                \fill[dyn] (-1.05,-1.25) -- (1.05,-1.25) -- (1.05,0.8) -- (-1.05,0.3) -- cycle;
+                \draw[qline] (-1.05,0.3) -- (1.05,0.8);
+                \draw[la] (-0.5,-1.25) node[lbl] {$\alpha\pm1$} to[out=90, in=-90] (0.5,0.1) -- (0.5,1.25) node[top] {$\alpha$};
+                \draw[lb] (0.5,-1.25) node[lbl] {$\beta\pm1$} to[out=90, in=-90] (-0.5,0.1) -- (-0.5,1.25) node[top] {$\beta$};
+            \end{scope}
+        \end{tikzpicture}
+        \caption{Exchange relation~\eqref{eq:oneSiteLAlg}}
+    \end{subfigure}
+
+    \vspace{12pt}
+    \begin{subfigure}{\textwidth}
+        \centering
+        \begin{tikzpicture}[rmat]
+            % four layers of height \h: gray (node 2 = 0), white (1), gray (1), white (0)
+            \def\h{1.2} \def\w{0.95} \def\x{0.45} \def\tilt{0.2}
+            \foreach \p/\a/\b in {0/{3*\h+0.3}/{4*\h+0.1}, 1/{2*\h+0.05}/{3*\h-0.25}, 2/{\h+0.25}/{2*\h-0.05}, 3/0/{\h-0.25}} {
+                \begin{scope}[xshift=\p*3.1cm]
+                    \fill[dyn] (-\w,0) -- (\w,0) -- (\w,\h+\tilt) -- (-\w,\h-\tilt) -- cycle;
+                    \fill[dyn] (-\w,2*\h) -- (\w,2*\h) -- (\w,3*\h+\tilt) -- (-\w,3*\h-\tilt) -- cycle;
+                    \draw[qline] (-\w,\h-\tilt) -- (\w,\h+\tilt);
+                    \draw[qline] (-\w,3*\h-\tilt) -- (\w,3*\h+\tilt);
+                    \draw[la] (-\x,0) -- (-\x,{\a}) to[out=90, in=-90] (\x,{\b}) -- (\x,4*\h+0.45);
+                    \draw[lb] (\x,0) -- (\x,{\a}) to[out=90, in=-90] (-\x,{\b}) -- (-\x,4*\h+0.45);
+                \end{scope}
+            }
+            \foreach \p/\e in {0/{eq:oneSiteLAlg}, 1/{eq:dynamicalTwistRel}, 2/{eq:oneSiteLAlg}}
+                \node at (3.1*\p+1.55,2*\h) [label={[font=\scriptsize, inner sep=1pt]above:\eqref{\e}}] {$=$};
+            % labels
+            \node[anchor=east] at (-\w-0.1,\h-\tilt) {$L^{1\to2}$};
+            \node[anchor=east] at (-\w-0.1,3*\h-\tilt) {$L^{0\to1}$};
+            \node at (0,-0.5) {$R_{12}^{00} L_2^{\textup{Lax}} (\bar R_{12}^{00})^{-1} L_1^{\textup{Lax}}$};
+            \node at (9.3,-0.5) {$L_1^{\textup{Lax}} (\bar R_{21}^{00})^{-1} L_2^{\textup{Lax}} \underline R_{12}^{00}$};
+        \end{tikzpicture}
+        \caption{Exchange relation~\eqref{eq:totalAlg} of the Lax matrix $L^{\textup{Lax}} = L^{0\to1} L^{1\to2}$ for $\ell=2$}
+    \end{subfigure}
+    \caption[Diagrams of the $L$-operator relations]{Diagrammatic representation of the $L$-operator algebra in the conventions of figure~\ref{fig:Rmatrelations}, where the red and the blue line correspond to the auxiliary spaces 1 and 2, respectively. (a) An $L$-operator is a line crossing a thick line, which separates a gray background from a white one. The label of the line changes from $\alpha\pm1$ to $\alpha$. If two lines cross the thick line, the left one crosses it first, and the twist $\bar R^{-1}$ is inserted in between. (b) The exchange relation moves the crossing through the thick line. (c) The Lax matrix is a line crossing several thick lines and returning from white to gray in between, where two lines returning to gray describe the inverse of the twist. Moving the crossing through all layers yields the exchange relation of the Lax matrix. The dependence on $q$ is suppressed.}
+    \label{fig:Lopalgebra}
+\end{figure}
 
 \subsection{Commuting Hamiltonians}\label{sec:Hamiltonians}
 
@@ -843,7 +978,7 @@ The commutation relations \eqref{eq:totalAlg} of the Lax matrix coincide with th
 \begin{equation}\label{eq:traceFormula}
     H^\pm[n] \coloneq \Tr_{12} s_{12}^{t_2} L_1^{\textup{Lax}\pm} (\bar R_{21}^{00}(q^{\pm})^{t_2} R_{12}^{00}(q^{\pm})^{t_2} L_1^{\textup{Lax}\pm})^{n-1},
 \end{equation}
-where the superscript $t_2$ denotes transposition in the auxiliary space $2$. In particular, we have $H^+[1] = \Tr L^{\textup{Lax}}$, which coincides with the defining Hamiltonian of the hyperbolic spin Ruijsenaars--Schneider model introduced in \cite{arutyunov_spin_2026} and generates at the classical level the equations of motion found by Krichever and Zabrodin \cite{krichever_spin_1995}. We remark that in terms of the 4d $\mathcal{N}=2$ necklace quiver gauge theory, the Hamiltonian $H^+[1]$ corresponds to the 't Hooft line which has charge $\square$ under all gauge nodes \cite{maruyoshi_wilsont_2021}.
+where the superscript $t_2$ denotes transposition in the auxiliary space $2$. In particular, we have $H^+[1] = \Tr L^{\textup{Lax}}$, which coincides with the defining Hamiltonian of the hyperbolic spin Ruijsenaars--Schneider model introduced in \cite{arutyunov_spin_2026} and generates at the classical level the equations of motion found by Krichever and Zabrodin \cite{krichever_spin_1995}. We remark that in terms of the 4d $\mathcal{N}=2$ necklace quiver gauge theory, the Hamiltonian $H^+[1]$ corresponds to the 't Hooft line which has charge $\varpi_1^\vee$ under all gauge nodes \cite{maruyoshi_wilsont_2021}, see figure~\ref{fig:spacetime}.
 
 The Hamiltonians \eqref{eq:traceFormula} can be rewritten in terms of the generalized Macdonald operators
 \begin{equation}\label{eq:macdonald}
@@ -901,9 +1036,9 @@ where $::$ means that the $P_i^\alpha$ are understood to stand to the right of t
     
       % strands (drawn before the sites so that dots sit on top)
       \foreach \col/\a/\b/\c/\d/\e in {
-          red!75!black/2/1/2/1/2,
-          blue!70!black/4/3/5/4/4,
-          green!50!black/5/6/7/6/5}{
+          figred/2/1/2/1/2,
+          figblue/4/3/5/4/4,
+          figgreen/5/6/7/6/5}{
         \draw[strand, \col] (\a,\yA) to[out=90,in=-90] (\b,\yB)
                                     to[out=90,in=-90] (\c,\yC);
         \draw[strand, \col, dash pattern=on 3pt off 3pt]
@@ -1175,7 +1310,7 @@ and observe that the ideal $\mathcal{J}_{\boldsymbol{\alpha}}$ is the kernel of 
 \begin{equation}
     \sigma_{\boldsymbol{\alpha}} \colon \C[Q^{\pm 1}]_\textup{loc} \to \C[X^{\pm 1}]_\textup{loc}, \qquad Q_i^\alpha \mapsto q^{\delta(0 < \alpha_i \leq \alpha)} (\mu^{0 \to \alpha})^{-1} X_i,
 \end{equation}
-with $\mu^{0 \to \alpha}$ as in section~\ref{sec:hypCB}. In particular $Q_i^0 \mapsto X_i$. Furthermore, letting
+with $\mu^{0 \to \alpha}$ as in section~\ref{sec:hypCB}. In particular $Q_i^0 \mapsto X_i$. This is illustrated in figure~\ref{fig:spinStates}. Furthermore, letting
 \begin{equation}
     \varphi_{\boldsymbol{\alpha}}(Q) \coloneq \prod_{i=1}^N \frac{\mu^{\alpha_i-1 \to \alpha_i} Q_i^{\alpha_i}-Q_i^{\alpha_i-1}}{(q-1) Q_i^{\alpha_i-1}},
 \end{equation}
@@ -1198,6 +1333,41 @@ we find $\sigma_{\boldsymbol{\beta}}(\varphi_{\boldsymbol{\alpha}}(Q)) = \delta_
     \end{equation}
     are mutually inverse.
 \end{prop}
+
+\begin{figure}[ht]
+    \centering
+    \begin{tikzpicture}[
+        >=Stealth, thick, every node/.style={font=\small},
+        x=1.5cm, y=1cm,
+        site/.style={circle, inner sep=0pt, minimum size=5pt},
+    ]
+        % example: N = 3, l = 5, spin state (alpha_1,alpha_2,alpha_3) = (3,1,0)
+        \def\jump{0.55}
+        % nodes of the necklace
+        \foreach \a in {0,...,5}
+            \draw[black!25, thin] (\a,-0.1) -- (\a,4.5);
+        \foreach \a in {0,...,4}
+            \node[below] at (\a,-0.15) {$\a$};
+        \node[below] at (5,-0.15) {$5 \equiv 0$};
+        \draw[->] (-0.35,-0.1) -- (5.75,-0.1) node[right] {$\alpha$};
+        \draw[->] (-0.35,-0.1) -- (-0.35,4.6) node[above] {$\mu^{0\to\alpha} Q_i^\alpha$};
+        % particles: height / node after the jump / colour / particle / spin
+        \foreach \h/\s/\c/\i/\n in {3.5/3/{figred}/1/3, 2/1/{figblue}/2/1, 0.5/5/{figgreen}/3/0} {
+            \pgfmathtruncatemacro{\p}{\s-1}
+            \draw[\c, line width=1.2pt] (0,\h) -- (\p,\h);
+            \draw[\c, line width=1.2pt] (\p,\h) -- (\s,\h+\jump);
+            \draw[\c, line width=1.2pt] (\s,\h+\jump) -- (5,\h+\jump);
+            \foreach \a in {0,...,\p} \node[site, fill=\c] at (\a,\h) {};
+            \foreach \a in {\s,...,5} \node[site, fill=\c] at (\a,\h+\jump) {};
+            \node[\c, left, fill=white, inner sep=2pt] at (-0.42,\h) {$X_\i$};
+            \node[\c, right, inner sep=6pt] at (5,\h+\jump) {$q X_\i$};
+            \node[\c, right] at (6.1,\h+\jump/2) {$\alpha_\i = \n$};
+            \node[\c, above left, inner sep=2pt] at (\s-0.5,\h+\jump/2) {$q$};
+        }
+    \end{tikzpicture}
+    \caption[Spin states of the reduced hyperbolic model]{The spin state $\boldsymbol{\alpha} = (3,1,0)$ for $N=3$ particles and $\ell=5$. Modulo the ideal $\mathcal{J}_{\boldsymbol{\alpha}}$, the variables $\mu^{0\to\alpha} Q_i^\alpha$ of the $i$th particle (drawn on a logarithmic scale) are constant along the necklace, except for one jump by $q$ upon reaching the node $\alpha_i$. Going around the necklace once thus multiplies them by $q$, which requires $t = q$. The position $\alpha_i \in \Z_\ell$ of the jump is the spin of the particle and corresponds to the basis vector $e_{\alpha_i}$ of $\C^\ell$.}
+    \label{fig:spinStates}
+\end{figure}
 
 \begin{definition}
     The \emph{reduced quantum hyperbolic spin Ruijsenaars--Schneider model} is defined on the reduced state space
