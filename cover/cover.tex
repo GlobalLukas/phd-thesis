@@ -1,0 +1,63 @@
+% !TEX root = ../main.tex
+% !TEX encoding = UTF-8 Unicode
+% !TEX TS-program = pdflatexmk
+% !TEX spellcheck = en-US
+% !BIB program = biber
+
+% Texts of the front cover, the back cover and the spine, used by main.tex and by cover/print.tex. See cover/README.md.
+% All positions are in mm. On the front and back cover, they are measured from the lower left corner of the page.
+
+\definecolor{coverink}{HTML}{17142E}
+\definecolor{coverpaper}{HTML}{FAF8F4}
+\providecolor{figred}{HTML}{EB4A3A}   % only used in cover/print.tex, otherwise taken from conf/thesisconf.tex
+\providecolor{figgreen}{HTML}{00A38D}
+\tikzset{covertext/.style={x=1mm, y=1mm, every node/.style={inner sep=0pt, outer sep=0pt}, text=coverink}}
+
+\newcommand{\frontcovertext}{%
+    \node[anchor=base west, font=\fontsize{36}{36}\selectfont\bfseries] at (20,265) {Spin Ruijsenaars--Schneider};
+    \node[anchor=base west, font=\fontsize{36}{36}\selectfont\bfseries] at (20,250) {models from supersymmetric};
+    \node[anchor=base west, font=\fontsize{36}{36}\selectfont\bfseries] at (20,235) {gauge theories};
+    \node[anchor=base west, font=\fontsize{18}{18}\selectfont\itshape] at (20,216) {Lukas Hardi};
+}
+
+\newcommand{\backcovertext}{%
+    % summary of the thesis (placeholder)
+    \node[anchor=north west, text width=128mm, align=left, execute at begin node={\hyphenpenalty=10000\relax}, font=\fontsize{12.5}{18}\selectfont] at (20,271) {%
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.\\[9pt]
+        Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.};
+    % about the author (placeholder)
+    \draw[figred, line width=1.6pt] (20,178) -- (32,178);
+    \node[anchor=north west, text width=60mm, align=left, execute at begin node={\hyphenpenalty=10000\relax}, font=\fontsize{10}{14.5}\selectfont] at (20,172) {%
+        {\bfseries About the author}\\[3pt]
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation.};
+    % about the cover
+    \draw[figgreen, line width=1.6pt] (92,178) -- (104,178);
+    \node[anchor=north west, text width=60mm, align=left, execute at begin node={\hyphenpenalty=10000\relax}, font=\fontsize{10}{14.5}\selectfont] at (92,172) {%
+        {\bfseries About the cover}\\[3pt]
+        The curves are the worldlines of 14 particles, simulated with the equations of motion of the elliptic spin Ruijsenaars--Schneider model. Time runs upwards, and the colors indicate the spin states of the particles.};
+}
+
+% Text of the spine, only used in cover/print.tex. It reads from top to bottom, and the origin is the middle of the spine at
+% the lower edge of the page. The curves end at the height 190.
+\newcommand{\spinetext}{%
+    \node[anchor=mid west, rotate=-90, font=\fontsize{11}{11}\selectfont] at (0,284) {{\itshape Lukas Hardi}\hspace{5mm}{\bfseries Spin Ruijsenaars--Schneider models}};
+}
+
+% Pages of the thesis: \coverpage{artwork}{text}{label of the page in the PDF}
+\newcommand{\coverpage}[3]{%
+    \clearpage
+    \hypersetup{pageanchor=false}%
+    \thispdfpagelabel{#3}%
+    \thispagestyle{empty}%
+    \begin{tikzpicture}[remember picture, overlay]
+        \fill[coverpaper] ([shift={(-1mm,-1mm)}]current page.south west) rectangle ([shift={(1mm,1mm)}]current page.north east);
+        \node[inner sep=0pt] at (current page.center) {\includegraphics[width=210mm, height=297mm]{#1}};
+        \begin{scope}[shift={(current page.south west)}, covertext]
+            #2
+        \end{scope}
+    \end{tikzpicture}%
+    \clearpage
+    \hypersetup{pageanchor=true}%
+}
+\newcommand{\frontcover}{\coverpage{cover/artwork-front}{\frontcovertext}{Cover}}
+\newcommand{\backcover}{\coverpage{cover/artwork-back}{\backcovertext}{Back cover}}

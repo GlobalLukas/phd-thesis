@@ -2,3 +2,8 @@
 .aux/
 # stray bibliography logs written next to main.tex
 main.blg
+
+# compiling cover/print.tex
+cover/print.aux
+cover/print.log
+cover/print.synctex.gz

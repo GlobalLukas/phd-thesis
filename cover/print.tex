@@ -1,0 +1,36 @@
+% !TEX encoding = UTF-8 Unicode
+% !TEX TS-program = pdflatexmk
+% !TEX spellcheck = en-US
+
+% The unfolded cover for the print shop: back cover, spine and front cover on one page, with bleed. See README.md.
+% The width of the spine and the bleed are set by artwork.py, which writes dimensions.tex and artwork-print.pdf.
+\documentclass{article}
+\input{dimensions}
+\usepackage{calc}
+\newlength{\coverwidth}\setlength{\coverwidth}{420mm + \coverspine mm + \coverbleed mm * 2}
+\newlength{\coverheight}\setlength{\coverheight}{297mm + \coverbleed mm * 2}
+\usepackage[paperwidth=\coverwidth, paperheight=\coverheight, margin=0mm]{geometry}
+\usepackage[sb]{libertinus}
+\usepackage[T1]{fontenc}
+\usepackage{tikz}
+\usepackage{xfp}
+\pagestyle{empty}
+\input{cover}
+
+% tell the print shop where to cut (in PDF points)
+\edef\trimleft{\fpeval{round(\coverbleed*72/25.4,3)}}
+\edef\trimright{\fpeval{round((\coverbleed+420+\coverspine)*72/25.4,3)}}
+\edef\trimtop{\fpeval{round((\coverbleed+297)*72/25.4,3)}}
+\edef\trimbox{/TrimBox [\trimleft\space\trimleft\space\trimright\space\trimtop]}
+\pdfpageattr\expandafter{\trimbox}
+
+\begin{document}\noindent
+\begin{tikzpicture}[remember picture, overlay, x=1mm, y=1mm]
+    \node[inner sep=0pt] at (current page.center) {\includegraphics[width=\coverwidth, height=\coverheight]{artwork-print}};
+    \begin{scope}[shift={(current page.south west)}]
+        \begin{scope}[shift={(\coverbleed, \coverbleed)}, covertext]\backcovertext\end{scope}
+        \begin{scope}[shift={(\coverbleed+210+\coverspine/2, \coverbleed)}, covertext]\spinetext\end{scope}
+        \begin{scope}[shift={(\coverbleed+210+\coverspine, \coverbleed)}, covertext]\frontcovertext\end{scope}
+    \end{scope}
+\end{tikzpicture}
+\end{document}
