@@ -66,6 +66,10 @@ and we check that they satisfy the relations of the classical limit of the loop 
     when $\ell = 2$, similarly for $f^\alpha$.
 \end{prop}
 
+\begin{proof}
+    The relations except for the Serre relations follow directly from the Poisson brackets of proposition~\ref{prop:necklace_rat_coords}, using the partial fraction decomposition of $h^\alpha(z)$. Using lemma~\ref{lemma:smallRank}, the proof of the Serre relations reduces to a computer algebra check of the cases $N \leq 2$, $\ell=3$ and $N \leq 3$, $\ell=2$, see corollary~\ref{cor:smallRankSerre}.
+\end{proof}
+
 \begin{remark}
     Via the classical GKLO representation of the abelianized Coulomb branch algebra, this representation reproduces the classical GKLO representation of the loop Yangian of $\mathfrak{gl}_\ell$ \cite{gerasimov_class_2005-1}. We note that $e^\alpha(z-m^{0\to\alpha}),f^\alpha(z-m^{0\to\alpha})$ for $\alpha = 1,\dots,\ell-1$ and $\chi^\alpha(z-m^{0\to\alpha})$ for $\alpha = 0,\dots,\ell-1$ generate the (finite) Yangian of $\mathfrak{gl}_\ell$ with quantum determinant
     \begin{equation}
@@ -154,7 +158,7 @@ Our goal is to exhibit $\CB{rat}{}{ab}$ as the Poisson algebra of the rational s
 \end{prop}
 
 \begin{proof}
-    We defer the proof to the elliptic quantum case.
+    Using lemma~\ref{lemma:smallRank}, the proof reduces to a computer algebra check of the cases $N=2$, $\ell=2,3$ and $N=4$, $\ell=1$, see corollary~\ref{cor:smallRankL}.
 \end{proof}
 
 \begin{remark}\label{rmk:ratReflection}
@@ -434,6 +438,10 @@ where $\psi^{\alpha+}(z)$ and $\psi^{\alpha-}(z)$ are the expansions of $\psi^\a
     when $\ell = 2$, similarly for $f^\alpha$.
 \end{prop}
 
+\begin{proof}
+    The relations except for the Serre relations follow directly from the Poisson brackets of $\CB{hyp}{}{ab}$, using the partial fraction decomposition of $\psi^\alpha(z)$. Using lemma~\ref{lemma:smallRank}, the proof of the Serre relations reduces to a computer algebra check of the cases $N \leq 2$, $\ell=3$ and $N \leq 3$, $\ell=2$, see corollary~\ref{cor:smallRankSerre}.
+\end{proof}
+
 \begin{remark}
     This is the classical limit of the GKLO representation of the quantum toroidal algebra of $\mathfrak{gl}_\ell$ discussed in \cite{tsymbaliuk_difference_2023}.
 \end{remark}
@@ -496,7 +504,7 @@ The $L$-operators satisfy the Poisson brackets~\eqref{eq:Lops} with the followin
 \end{prop}
 
 \begin{proof}
-    We defer the proof to the elliptic quantum case.
+    Using lemma~\ref{lemma:smallRank}, the proof reduces to a computer algebra check of the cases $N=2$, $\ell=2,3$ and $N=4$, $\ell=1$, see corollary~\ref{cor:smallRankL}.
 \end{proof}
 
 \begin{remark}\label{rmk:hypReflectionCl}
@@ -826,7 +834,7 @@ The main tool for obtaining the classical hyperbolic spin Ruijsenaars--Schneider
 \end{prop}
 
 \begin{proof}
-    We defer the proof to the elliptic case.
+    Using lemma~\ref{lemma:smallRank}, the proof reduces to a computer algebra check of the cases $N=2$, $\ell=2,3$ and $N=4$, $\ell=1$, see corollary~\ref{cor:smallRankL}.
 \end{proof}
 
 \begin{remark}
@@ -849,7 +857,7 @@ The main tool for obtaining the classical hyperbolic spin Ruijsenaars--Schneider
 \end{prop}
 
 \begin{proof}
-    \todo{TODO}
+    If $\alpha$, $\beta$ and $\gamma$ are not all equal, the relations are trivial. Otherwise, using lemma~\ref{lemma:smallRank}, the proof reduces to a computer algebra check of the case $N=3$, since the column indices of the coefficients of the $R$-matrices occur among their row indices.
 \end{proof}
 
 \begin{remark}
@@ -1249,7 +1257,7 @@ We now build a representation of the quantum loop algebra $U_q(\dot{\mathfrak{gl
 \end{prop}
 
 \begin{proof}
-    \todo{TODO}
+    The relations involving $t^\alpha$ and the commutators $[E^\alpha,F^\beta]$ and, for $\alpha-\beta \neq 0,\pm1$, $[E^\alpha,E^\beta]$ and $[F^\alpha,F^\beta]$ follow directly from the relations of $\CB{hyp}{q}{ab}$, using a partial fraction decomposition for $[E^\alpha,F^\alpha]$. Using lemma~\ref{lemma:smallRank}, the proof of the Serre relations reduces to a computer algebra check of the cases $N \leq 2$, $\ell=3$ and $N \leq 3$, $\ell=2$, see corollary~\ref{cor:smallRankSerre}.
 \end{proof}
 
 \begin{definition}
@@ -1449,6 +1457,7 @@ where $\Phi(z, 1) = E_1(z)$ as in appendix~\ref{app:ellipticFuncs}. The $R$-matr
 \begin{equation}
     R^{\alpha\beta}(z, w;q) = \bar R^{\alpha\beta}(z;q) \underline R^{\alpha\beta}(z/w;q) \bar R_{21}^{\beta\alpha}(w;q)^{-1}.
 \end{equation}
+Using lemma~\ref{lemma:smallRank}, the proof of this relation reduces to a computer algebra check of the case $N=2$.
 
 \begin{prop}\label{prop:ellLOpAlg}
     The $L$-operators satisfy the commutation relations
@@ -1462,48 +1471,11 @@ where $\Phi(z, 1) = E_1(z)$ as in appendix~\ref{app:ellipticFuncs}. The $R$-matr
 \end{prop}
 
 \begin{proof}
-    For simplicity, let $\ell > 2$, $Q_i \coloneq Q_i^\alpha$, $Q_j' \coloneq \mu^{\alpha\to\alpha+1} Q_j^{\alpha+1}$, $u_j \coloneq u_j^{\alpha-}$, $u_j' \coloneq u_j^{\alpha+1,-}$ and $\Delta \coloneq \Delta^{\alpha\to\alpha+1}$, so $L_{ij}^{\alpha\to\alpha+1}(z) = \Phi(z/\Delta, Q_i/Q_j') u_j'$. By \eqref{eq:QuantCBuuRel} and \eqref{eq:ellQSF}, we have
-    \begin{align}
-        \theta(Q_l/Q_j') \, u_l u_j' &= \theta(q^{-1} Q_l/Q_j') \, u_j' u_l, \label{eq:uuNeighbors} \\
-        \Phi(q, Q_l'/Q_j') \, u_j' u_l' &= \Phi(q, Q_j'/Q_l') \, u_l' u_j' \qquad (j \neq l). \label{eq:uuSame}
-    \end{align}
-    Everything else follows from the Fay identity of appendix~\ref{app:ellipticFuncs}, for example in the form
-    \begin{equation}\label{eq:FayL}
-        \Phi(q, x/y) \Phi(q^{-1} z, x) - \Phi(z, x/y) \Phi(q^{-1} z, y) = -\Phi(q^{-1}, y) \Phi(z, x).
-    \end{equation}
-
-    \noindent \emph{The case $\alpha \neq \beta$.} Here, $R_{12}^{\alpha\beta} = \underline R_{12}^{\alpha+1,\beta+1} = 1$. If $\beta \neq \alpha \pm 1$, all factors commute, so by symmetry, it suffices to consider $\beta = \alpha-1$. Writing $\bar R^{\alpha\alpha}(z/\Delta;q) = \sum_l \bar R_l \otimes e_{ll}$, we have to show
-    \begin{equation}
-        u_l \sum_{m=1}^N (\bar R_l^{-1})_{im} L_{mj}^{\alpha\to\alpha+1}(z) = L_{ij}^{\alpha\to\alpha+1}(z) \, u_l.
-    \end{equation}
-    Moving $u_l$ to the left replaces $Q_l$ by $q Q_l$ and $\Delta$ by $q \Delta$. By \eqref{eq:uuNeighbors}, the claim is therefore equivalent to
-    \begin{equation}
-        \sum_{m=1}^N (\bar R_l)_{im} \, \Phi(q^{-1} z/\Delta, q^{\delta_{lm}} Q_m/Q_j') = \frac{\theta(Q_l/Q_j')}{\theta(q Q_l/Q_j')} \Phi(z/\Delta, Q_i/Q_j'),
-    \end{equation}
-    which is \eqref{eq:FayL} with $z/\Delta$ in place of $z$, $x = Q_i/Q_j'$ and $y = q Q_l/Q_j'$.
-
-    \smallskip
-
-    \noindent \emph{The case $\alpha = \beta$.} Here, $\bar R_{12}^{\alpha+1,\alpha} = \bar R_{21}^{\alpha,\alpha+1} = 1$. Moving $u_j'$ to the right replaces $Q_j'$ by $q^{-1} Q_j'$ and $\Delta$ by $q \Delta$. We multiply \eqref{eq:ellLOpAlg} by $\Phi(z/w,q)$ and move all $u_j'$ to the right. For $j \neq l$, by \eqref{eq:uuSame}, the two sides have the coefficients $A \, u_l' u_j'$ and $B \, u_l' u_j'$ of $e_{ij} \otimes e_{kl}$ with
-    \begin{align}
-        A \coloneq{}& ( \Phi(q, \tfrac{Q_i}{Q_k}) \Phi(\tfrac{z}{q\Delta}, \tfrac{Q_i}{Q_j'}) - \Phi(\tfrac{z}{\Delta}, \tfrac{Q_i}{Q_k}) \Phi(\tfrac{z}{q\Delta}, \tfrac{Q_k}{Q_j'}) ) \Phi(\tfrac{w}{\Delta}, \tfrac{Q_k}{Q_l'}) \nonumber \\
-        &+ ( \Phi(\tfrac{z}{w}, \tfrac{Q_i}{Q_k}) \Phi(\tfrac{z}{q\Delta}, \tfrac{Q_k}{Q_j'}) + \Phi(\tfrac{w}{q\Delta}, \tfrac{Q_k}{Q_i}) \Phi(\tfrac{z}{q\Delta}, \tfrac{Q_i}{Q_j'}) ) \Phi(\tfrac{w}{\Delta}, \tfrac{Q_i}{Q_l'}), \\
-        B \coloneq{}& \Phi(q, \tfrac{Q_j'}{Q_l'}) \Phi(\tfrac{z}{\Delta}, \tfrac{Q_i}{Q_j'}) \Phi(\tfrac{w}{q\Delta}, \tfrac{Q_k}{Q_l'}) + \Phi(\tfrac{z}{w}, \tfrac{Q_l'}{Q_j'}) \Phi(\tfrac{z}{\Delta}, \tfrac{Q_i}{Q_l'}) \Phi(\tfrac{w}{q\Delta}, \tfrac{Q_k}{Q_j'}).
-    \end{align}
-    For $i \neq k$, applying the Fay identity to both brackets yields
-    \begin{equation}
-        A = -\Phi(q^{-1}, \tfrac{Q_k}{Q_j'}) \Phi(\tfrac{w}{\Delta}, \tfrac{Q_k}{Q_l'}) \Phi(\tfrac{z}{\Delta}, \tfrac{Q_i}{Q_j'}) + \Phi(\tfrac{z}{w}, \tfrac{Q_i}{Q_j'}) \Phi(\tfrac{w}{\Delta}, \tfrac{Q_i}{Q_l'}) \Phi(\tfrac{w}{q\Delta}, \tfrac{Q_k}{Q_j'}).
-    \end{equation}
-    We apply the Fay identity once more to the first two factors of each term:
-    \begin{align}
-        -\Phi(q^{-1}, \tfrac{Q_k}{Q_j'}) \Phi(\tfrac{w}{\Delta}, \tfrac{Q_k}{Q_l'}) &= \Phi(q, \tfrac{Q_j'}{Q_l'}) \Phi(\tfrac{w}{q\Delta}, \tfrac{Q_k}{Q_l'}) - \Phi(\tfrac{w}{\Delta}, \tfrac{Q_j'}{Q_l'}) \Phi(\tfrac{w}{q\Delta}, \tfrac{Q_k}{Q_j'}), \\
-        \Phi(\tfrac{z}{w}, \tfrac{Q_i}{Q_j'}) \Phi(\tfrac{w}{\Delta}, \tfrac{Q_i}{Q_l'}) &= \Phi(\tfrac{z}{w}, \tfrac{Q_l'}{Q_j'}) \Phi(\tfrac{z}{\Delta}, \tfrac{Q_i}{Q_l'}) + \Phi(\tfrac{w}{\Delta}, \tfrac{Q_j'}{Q_l'}) \Phi(\tfrac{z}{\Delta}, \tfrac{Q_i}{Q_j'}).
-    \end{align}
-    After inserting this into $A$, the first terms on the right hand sides yield the two terms of $B$, while the contributions of the second terms cancel. Thus $A = B$, and the case $i = k$ follows in the limit $Q_k \to Q_i$. The case $j = l$ is the specialization of $A = B$ to $Q_j' = q^{-1} Q_l'$, where the first term of $B$ vanishes.
+    Using lemma~\ref{lemma:smallRank}, the proof reduces to a computer algebra check of the cases $N=2$, $\ell=2,3$ and $N=4$, $\ell=1$, see corollary~\ref{cor:smallRankL}.
 \end{proof}
 
 \begin{remark}
-    Up to a constant factor, the $L$-operators \eqref{eq:LmOp} and the $R$-matrices of the hyperbolic case are obtained by setting $p = 0$ and taking first $w \to 0$ then $z \to 0$. This proves the relations \eqref{eq:oneSiteLAlg}. The Poisson brackets \eqref{eq:Lops} follow in the classical limit, and in the rational case by a further degeneration.
+    Up to a constant factor, the $L$-operators \eqref{eq:LmOp} and the $R$-matrices of the hyperbolic case are obtained by setting $p = 0$ and taking first $w \to 0$ then $z \to 0$. The relations \eqref{eq:ellLOpAlg} then reduce to \eqref{eq:oneSiteLAlg}. The Poisson brackets \eqref{eq:Lops} follow in the classical limit, and in the rational case by a further degeneration.
 \end{remark}
 
 \begin{remark}
@@ -1612,11 +1584,11 @@ The equations of motion and the Lax equation are now a consequence of the Poisso
 \end{corollary}
 
 \begin{proof}
-    The second expression for $H$ follows from lemma~\ref{lemma:ellLOp} and the quasi-periodicity \eqref{eq:kroneckerDelta}. The equations of motion follow from the Leibniz rule, and the Lax equation additionally from the Fay identities of appendix~\ref{app:ellipticFuncs}.
+    The second expression for $H$ follows from lemma~\ref{lemma:ellLOp} and the quasi-periodicity \eqref{eq:kroneckerDelta}. The equations of motion follow from the Leibniz rule. Using lemma~\ref{lemma:smallRank}, the proof of the Lax equation reduces to a computer algebra check of the cases $N,\ell \leq 3$, see corollary~\ref{cor:smallRankA}.
 \end{proof}
 
 \begin{remark}
-    The Poisson bracket of $\pre{ell}{\mathcal{A}}$ is antisymmetric and satisfies the Jacobi identity independently of the representation in terms of the Coulomb branch variables upon imposing the constraints $a_i^0 = 1$ and $\Delta^0 = \prod_{\alpha \in \Z_\ell \setminus \{ 0 \}} (\Delta^\alpha)^{-1}$, leaving $2 N \ell + (\ell-1)$ independent generators. For $N,\ell \leq 3$, the Poisson bivector has rank $2N \ell$, and thus the Poisson bracket possesses $\ell - 1$ Casimirs.
+    The Poisson bracket of $\pre{ell}{\mathcal{A}}$ is antisymmetric and satisfies the Jacobi identity independently of the representation in terms of the Coulomb branch variables upon imposing the constraints $a_i^0 = 1$ and $\Delta^0 = \prod_{\alpha \in \Z_\ell \setminus \{ 0 \}} (\Delta^\alpha)^{-1}$, leaving $2 N \ell + (\ell-1)$ independent generators. Using lemma~\ref{lemma:smallRank}, the proof of the Jacobi identity reduces to a computer algebra check of the cases $N \leq 3$, $\ell \leq 4$, see corollary~\ref{cor:smallRankA}. For $N,\ell \leq 3$, the Poisson bivector has rank $2N \ell$, and thus the Poisson bracket possesses $\ell - 1$ Casimirs.
 \end{remark}
 
 \begin{remark}
