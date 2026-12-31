@@ -1565,11 +1565,13 @@ Four-dimensional Chern--Simons theory also allows for 't Hooft line defects of c
 \end{figure}
 
 \begin{definition}[\cite{elliott_multiplicative_2019}]
-    Let $C$ be an algebraic curve with punctures $\Delta^0, \dots, \Delta^{\ell-1}$ decorated by first fundamental coweights $\varpi_1^\vee$. A multiplicative $\mathrm{PGL}_N$-Higgs bundle on $C$ \emph{with poles} is a holomorphic vector bundle $\mathscr V \to C \setminus \{ \Delta^0,\dots,\Delta^{\ell-1} \}$ together with an isomorphism
+    Let $C$ be an algebraic curve with punctures $\Delta^0, \dots, \Delta^{\ell-1}$ decorated by first fundamental coweights $\varpi_1^\vee$. A multiplicative $\mathrm{PGL}_N$-Higgs bundle on $C$ \emph{with poles} is a holomorphic vector bundle $\mathscr V \to C$ together with a homomorphism
     \begin{equation}
-        B \colon \mathscr{V}|_{C \setminus \{ \Delta^0,\dots,\Delta^{\ell-1} \}} \overset \sim\longrightarrow \mathscr{V}|_{C \setminus \{ \Delta^0,\dots,\Delta^{\ell-1} \}} \otimes \mathcal{L}
+        B \colon \mathscr{V}|_{C \setminus \{ \Delta^0,\dots,\Delta^{\ell-1} \}} \longrightarrow \mathscr{V}|_{C \setminus \{ \Delta^0,\dots,\Delta^{\ell-1} \}} \otimes \mathcal{L}
     \end{equation}
-    for some twist $\mathcal{L}$ such that $B(z) = \frac{R^\alpha}{z-\Delta^\alpha} + O(1)$ with $R^\alpha$ of rank one near the puncture $z = \Delta^\alpha$.
+    for some twist $\mathcal{L}$ such that $B(z)$ is invertible for generic $z$ and $B(z) = \frac{R^\alpha}{z-\Delta^\alpha} + O(1)$ with $R^\alpha$ of rank one near the puncture $z = \Delta^\alpha$.
 \end{definition}
+
+If $C$ is compact and $\mathcal{L}$ has degree zero, $\det B(z)$ has as many zeros as poles. At the zeros, $B(z)$ is regular but not invertible, which corresponds to additional 't Hooft line defects of the opposite coweight $-\varpi_1^\vee$.
 
 The relevance of multiplicative Higgs bundles to this thesis will become clear in section \ref{sec:Elliptic_Poisson_Red}. Importantly, the moduli space of multiplicative Higgs bundles comes equipped with a natural Poisson structure. The moduli space of multiplicative Higgs bundles then becomes the phase space of an integrable system, the \emph{multiplicative Hitchin system}. Section \ref{sec:Elliptic_Poisson_Red} shows that, in the special case where $C = E_p$ with punctures $\Delta^0,\dots,\Delta^{\ell-1}$ decorated by $\varpi_1^\vee$, $\omega = \frac{dz}{z}$ and $G = \mathrm{PGL}_N$, the subspace of degree-zero $\mathcal{L}_t$-twisted multiplicative Higgs bundles becomes the phase space of the elliptic spin Ruijsenaars--Schneider model.
