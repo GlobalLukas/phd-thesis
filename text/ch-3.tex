@@ -407,7 +407,7 @@ may equivalently be written as
 \begin{equation}\label{eq:exchangeRel}
 C^1(z_1) C^2(z_2) = \hat{\mathsf{R}}^{12}(z_1-z_2) C^2(z_2) C^1(z_1),
 \end{equation}
-where $\hat{\mathsf{R}}^{12}(z) = \frac{z+\hbar P^{12}}{z+\hbar}$ is Yang's unitary $R$-matrix acting in spin space $\C^\ell \otimes \C^\ell$. The upper indices in equation \eqref{eq:exchangeRel} denote auxiliary spin spaces.
+where $\hat{\mathsf{R}}^{12}(z) = \frac{z+\hbar \mathsf{P}^{12}}{z+\hbar}$ is Yang's unitary $R$-matrix acting in spin space $\C^\ell \otimes \C^\ell$. The upper indices in equation \eqref{eq:exchangeRel} denote auxiliary spin spaces.
 \end{prop}
 
 \begin{remark}\label{rem:FZAlg}
@@ -503,7 +503,7 @@ which may be written in auxiliary space notation as a Faddeev--Zamolodchikov-typ
 \begin{equation}
 A^1(z_1) \frac{\mathsf{R}^{12}(z_1-z_2-\eta;\hbar)}{z_1-z_2-\eta} B^2(z_2) = B^2(z_2) A^1(z_1) + \frac{z_1-z_2}{z_1-z_2-\eta} \delta(z_1,z_2),
 \end{equation}
-where we used Yang's $R$-matrix $\mathsf{R}(z;\hbar) = z + \hbar P$ of definition~\ref{def:YangianRTT}. However, despite these suggestive formulas, it is at this moment unclear to us how to find a good set of generators of the algebra of physical operators corresponding to this gauge fixing.
+where we used Yang's $R$-matrix $\mathsf{R}(z;\hbar) = z + \hbar \mathsf{P}$ of definition~\ref{def:YangianRTT}. However, despite these suggestive formulas, it is at this moment unclear to us how to find a good set of generators of the algebra of physical operators corresponding to this gauge fixing.
 
 \subsection{The reduced algebra} \label{subsection:reducedAlgebra}
 
@@ -557,7 +557,7 @@ For any $\epsilon \in \C^\times$, we have
 \frac{\mathsf{R}^{21}(x_{ji};\hbar)}{x_{ji}} S_i^1 \frac{\mathsf{R}^{12}(x_{ij}-\eta;\hbar)}{x_{ij}-\eta} S_j^2 &= S_j^2 \frac{\mathsf{R}^{21}(x_{ji}-\eta;\hbar)}{x_{ji}-\eta} S_i^1 \frac{\mathsf{R}^{12}(x_{ij};\hbar)}{x_{ij}}, \quad (i \neq j) \\ \label{eq:SSrelation2}
 \mathsf{R}^{21}(\epsilon;\hbar) S_i^1 \mathsf{R}^{12}(-\eta;\hbar) S_i^2 &= S_i^2 \mathsf{R}^{21}(-\eta;\hbar) S_i^1 \mathsf{R}^{12}(\epsilon;\hbar),
 \end{align}
-where $x_{ij} \coloneq x_i-x_j$, $\mathsf{R}(z;\hbar) = z + \hbar P$ is Yang's $R$-matrix of definition~\ref{def:YangianRTT}, and we have used auxiliary space notation in spin space.
+where $x_{ij} \coloneq x_i-x_j$, $\mathsf{R}(z;\hbar) = z + \hbar \mathsf{P}$ is Yang's $R$-matrix of definition~\ref{def:YangianRTT}, and we have used auxiliary space notation in spin space.
 \end{prop}
 
 \begin{proof}
@@ -700,7 +700,7 @@ The generator matrices $T(z)$ and $\bar{T}(z)$ satisfy the relations
 \bar{T}^1(z_1) \bar{T}^2(z_2) \hat{\mathsf{R}}^{12}(z_1-z_2) &= \hat{\mathsf{R}}^{12}(z_1-z_2) \bar{T}^2(z_2) \bar{T}^1(z_1) \\
 \bar{T}^1(z_1) \hat{\mathsf{R}}^{21}(z_2-z_1-\eta) T^2(z_2) &= T^2(z_2) \hat{\mathsf{R}}^{21}(z_2-z_1-\eta) \bar{T}^1(z_1).
 \end{align}
-with $\bar{T}(z-\eta) = T(z)^{-1}$ and $\hat{\mathsf{R}}^{12}(z) = \frac{z+\hbar P^{12}}{z+\hbar}$.
+with $\bar{T}(z-\eta) = T(z)^{-1}$ and $\hat{\mathsf{R}}^{12}(z) = \frac{z+\hbar \mathsf{P}^{12}}{z+\hbar}$.
 \end{theorem}
 
 Having established the loop algebra and Yangian relations, we may now determine their cross relation via the commutator between the Yangian and the quantum current:

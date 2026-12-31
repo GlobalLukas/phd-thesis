@@ -1684,9 +1684,9 @@ we find $\sigma_{\boldsymbol{\beta}}(\varphi_{\boldsymbol{\alpha}}(Q)) = \delta_
 \begin{remark}\label{rmk:particleExchange}
     Of the action of $W = S_N^{\Z_\ell}$ on $\mathbb{k}[Q^{\pm 1}]_\textup{loc}\llbracket p \rrbracket$, only the diagonal subgroup $S_N$ preserves the ideal $\mathcal{J}$ and therefore descends to the reduced state space. We call this diagonal subgroup the \emph{particle exchange symmetry}. Concretely, let $S_{ij}$ denote the element of the diagonal subgroup of $W$ which exchanges the lower indices $i$ and $j$. Physically, this operator exchanges the $i$th and $j$th particle. Under the isomorphism $\sigma$, we have
     \begin{equation}
-        \sigma S_{ij} \sigma^{-1} = s_{ij} P_{ij},
+        \sigma S_{ij} \sigma^{-1} = s_{ij} \mathsf{P}_{ij},
     \end{equation}
-    where $s_{ij}$ exchanges the particle positions $X_i$ and $X_j$, while $P_{ij}$ exchanges the $i$th and $j$th tensor factors of $(\C^\ell)^{\otimes N}$. Since $S^\pm[n]$ commutes with the action of $W$, it follows in particular that the reduced Hamiltonians $S_\textup{red}^\pm[n]$ commute with $s_{ij} P_{ij}$. We may therefore restrict to the subspace which is invariant under the particle exchange operators $s_{ij} P_{ij}$. We call this subspace the \emph{physical state space} of the model.
+    where $s_{ij}$ exchanges the particle positions $X_i$ and $X_j$, while $\mathsf{P}_{ij}$ exchanges the $i$th and $j$th tensor factors of $(\C^\ell)^{\otimes N}$. Since $S^\pm[n]$ commutes with the action of $W$, it follows in particular that the reduced Hamiltonians $S_\textup{red}^\pm[n]$ commute with $s_{ij} \mathsf{P}_{ij}$. We may therefore restrict to the subspace which is invariant under the particle exchange operators $s_{ij} \mathsf{P}_{ij}$. We call this subspace the \emph{physical state space} of the model.
 \end{remark}
 
 We now compare the reduced model to the model of \cite{klabbers_deformed_2024}, which we state for arbitrary $\ell$. \emph{Felder's dynamical (braid-like) $R$-matrix} in spin space is
@@ -1709,26 +1709,26 @@ where $P_i$ is the $q$-shift operator in $X_i$. In \cite{klabbers_deformed_2024}
 For $N=2$, we find that the two models are related by a \emph{Drinfeld twist}. To define the Drinfeld twist, we represent the elements of $\Z_\ell$ by $1,\dots,\ell$ and let
 \begin{equation}\label{eq:ellTwist}
     \begin{aligned}
-        F(x) \coloneq{}& \sum_{\alpha \leq \beta} e^{\alpha\alpha} \otimes e^{\beta\beta} + \sum_{\alpha > \beta} (e^{\alpha\alpha} \otimes e^{\beta\beta}) P_{12} \check{\mathsf{R}}_{12}(x).
+        F(x) \coloneq{}& \sum_{\alpha \leq \beta} e^{\alpha\alpha} \otimes e^{\beta\beta} + \sum_{\alpha > \beta} (e^{\alpha\alpha} \otimes e^{\beta\beta}) \mathsf{P}_{12} \check{\mathsf{R}}_{12}(x).
     \end{aligned}
 \end{equation}
 
 \begin{lemma}\label{lemma:ellTwist}
     The twist $F(x)$ is invertible and satisfies
     \begin{equation}\label{eq:ellTwistRel}
-        \check{\mathsf{R}}_{12}(x) = F(x^{-1})^{-1} P_{12} F(x).
+        \check{\mathsf{R}}_{12}(x) = F(x^{-1})^{-1} \mathsf{P}_{12} F(x).
     \end{equation}
-    Conjugation by $F(X_1/X_2)$ therefore turns the particle exchange operator $s_{12} \check{\mathsf{R}}_{12}(X_1/X_2)$ into the particle exchange operator $s_{12} P_{12}$ of remark~\ref{rmk:particleExchange}.
+    Conjugation by $F(X_1/X_2)$ therefore turns the particle exchange operator $s_{12} \check{\mathsf{R}}_{12}(X_1/X_2)$ into the particle exchange operator $s_{12} \mathsf{P}_{12}$ of remark~\ref{rmk:particleExchange}.
 \end{lemma}
 
 \begin{proof}
-    The twist is triangular with invertible diagonal entries, hence invertible. Let $E_\leq \coloneq \sum_{\alpha \leq \beta} e^{\alpha\alpha} \otimes e^{\beta\beta}$, and similarly for the other relations $<$, $\geq$, and $>$. Since $P_{12} \check{\mathsf{R}}_{12}(x)$ acts as the identity on $e_\alpha \otimes e_\alpha$, we have
+    The twist is triangular with invertible diagonal entries, hence invertible. Let $E_\leq \coloneq \sum_{\alpha \leq \beta} e^{\alpha\alpha} \otimes e^{\beta\beta}$, and similarly for the other relations $<$, $\geq$, and $>$. Since $\mathsf{P}_{12} \check{\mathsf{R}}_{12}(x)$ acts as the identity on $e_\alpha \otimes e_\alpha$, we have
     \begin{equation}
-        F(x) = E_\leq + E_> P_{12} \check{\mathsf{R}}_{12}(x) = E_< + E_\geq P_{12} \check{\mathsf{R}}_{12}(x).
+        F(x) = E_\leq + E_> \mathsf{P}_{12} \check{\mathsf{R}}_{12}(x) = E_< + E_\geq \mathsf{P}_{12} \check{\mathsf{R}}_{12}(x).
     \end{equation}
-    Using $P_{12} E_\leq = E_\geq P_{12}$, $P_{12} E_> P_{12} = E_<$ and unitarity, we obtain
+    Using $\mathsf{P}_{12} E_\leq = E_\geq \mathsf{P}_{12}$, $\mathsf{P}_{12} E_> \mathsf{P}_{12} = E_<$ and unitarity, we obtain
     \begin{equation}
-        P_{12} F(x^{-1}) \check{\mathsf{R}}_{12}(x) = P_{12} E_\leq \check{\mathsf{R}}_{12}(x) + P_{12} E_> P_{12} = E_\geq P_{12} \check{\mathsf{R}}_{12}(x) + E_< = F(x). \qedhere
+        \mathsf{P}_{12} F(x^{-1}) \check{\mathsf{R}}_{12}(x) = \mathsf{P}_{12} E_\leq \check{\mathsf{R}}_{12}(x) + \mathsf{P}_{12} E_> \mathsf{P}_{12} = E_\geq \mathsf{P}_{12} \check{\mathsf{R}}_{12}(x) + E_< = F(x). \qedhere
     \end{equation}
 \end{proof}
 
@@ -1740,7 +1740,7 @@ For $N=2$, we find that the two models are related by a \emph{Drinfeld twist}. T
 \end{theorem}
 
 \begin{proof}
-    We abbreviate $x \coloneq X_1/X_2$. The two summands of $D_1$ are exchanged under conjugation by $s_{12} \check{\mathsf{R}}_{12}(x)$. Both sides of the claimed equation commute with $s_{12} P_{12}$, which exchanges the components $(\alpha,\beta)$ and $(\beta,\alpha)$. Therefore, it suffices to compare the components $(\alpha,\beta)$ with $\alpha \leq \beta$ of $F(x) D_1 f$ and $S_\textup{red}^+[1] g$, where $f = \sum_{\alpha,\beta \in \Z_\ell} f_{(\alpha,\beta)} |(\alpha,\beta)\rangle$ and $g \coloneq F(x) f$. By \eqref{eq:ellTwist}, we have
+    We abbreviate $x \coloneq X_1/X_2$. The two summands of $D_1$ are exchanged under conjugation by $s_{12} \check{\mathsf{R}}_{12}(x)$. Both sides of the claimed equation commute with $s_{12} \mathsf{P}_{12}$, which exchanges the components $(\alpha,\beta)$ and $(\beta,\alpha)$. Therefore, it suffices to compare the components $(\alpha,\beta)$ with $\alpha \leq \beta$ of $F(x) D_1 f$ and $S_\textup{red}^+[1] g$, where $f = \sum_{\alpha,\beta \in \Z_\ell} f_{(\alpha,\beta)} |(\alpha,\beta)\rangle$ and $g \coloneq F(x) f$. By \eqref{eq:ellTwist}, we have
     \begin{equation}
         (F(x) D_1 f)_{(\alpha,\beta)} = (D_1 f)_{(\alpha,\beta)}, \qquad g_{(\alpha,\beta)} = f_{(\alpha,\beta)}, \qquad g_{(\beta,\alpha)} = (\check{\mathsf{R}}_{12}(x) f)_{(\alpha,\beta)}.
     \end{equation}
@@ -1781,7 +1781,7 @@ For $N=2$, we find that the two models are related by a \emph{Drinfeld twist}. T
 \begin{conjecture}
     For any $N$, there is an invertible matrix $F$ depending on $X_1,\dots,X_N$ with
     \begin{equation}
-        F \, s_{i,i+1} \check{\mathsf{R}}_{i,i+1}(X_i/X_{i+1}) F^{-1} = s_{i,i+1} P_{i,i+1}, \qquad S_\textup{red}^+[1] = \frac{\theta(q)}{1-q^{-1}} F D_1 F^{-1}.
+        F \, s_{i,i+1} \check{\mathsf{R}}_{i,i+1}(X_i/X_{i+1}) F^{-1} = s_{i,i+1} \mathsf{P}_{i,i+1}, \qquad S_\textup{red}^+[1] = \frac{\theta(q)}{1-q^{-1}} F D_1 F^{-1}.
     \end{equation}
 \end{conjecture}
 
@@ -1790,7 +1790,7 @@ For $N=2$, we find that the two models are related by a \emph{Drinfeld twist}. T
     \begin{equation}\label{eq:phys_state_space}
         \C[X_1^{\pm 1},\dots,X_N^{\pm 1}] \otimes_{H_N} (\C^\ell)^{\otimes N}.
     \end{equation}
-    Here, the relative tensor product is taken with respect to certain left and right actions of the Hecke algebra $H_N$ of type $A_{N-1}$, see \cite[\S 3.1.1]{lamers_spinruijsenaars_2022} for details. It may equivalently be read as the subspace of $\C[X_1^{\pm 1},\dots,X_N^{\pm 1}] \otimes (\C^\ell)^{\otimes N}$ which is invariant under the particle exchange operators $s_{ij} \check{\mathsf{R}}_{ij}(X_j/X_i)$, where $\check{\mathsf{R}}(z)$ is the standard $R$-matrix of two vector representations of the quantum loop algebra. Following \cite{maillet_drinfeld_1996} in the case $\ell = 2$, there is a Drinfeld twist which satisfies the analog of \eqref{eq:ellTwistRel} for this $R$-matrix, and which therefore relates these particle exchange operators to $s_{ij} P_{ij}$.
+    Here, the relative tensor product is taken with respect to certain left and right actions of the Hecke algebra $H_N$ of type $A_{N-1}$, see \cite[\S 3.1.1]{lamers_spinruijsenaars_2022} for details. It may equivalently be read as the subspace of $\C[X_1^{\pm 1},\dots,X_N^{\pm 1}] \otimes (\C^\ell)^{\otimes N}$ which is invariant under the particle exchange operators $s_{ij} \check{\mathsf{R}}_{ij}(X_j/X_i)$, where $\check{\mathsf{R}}(z)$ is the standard $R$-matrix of two vector representations of the quantum loop algebra. Following \cite{maillet_drinfeld_1996} in the case $\ell = 2$, there is a Drinfeld twist which satisfies the analog of \eqref{eq:ellTwistRel} for this $R$-matrix, and which therefore relates these particle exchange operators to $s_{ij} \mathsf{P}_{ij}$.
 \end{remark}
 
 \begin{remark}\label{rmk:redBranes}
