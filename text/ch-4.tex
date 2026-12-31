@@ -1184,9 +1184,9 @@ We now comment on the commutation relations of the \emph{physical} spin variable
 
 The commutation relations \eqref{eq:spinRel1}--\eqref{eq:spinRel2} show how the spin variables commute given definite spin states $\alpha,\beta$. Physically, however, it makes more intuitive sense to ask how the spin variables of two given particles $i,j$ interchange. This question indeed has a nice answer in the case of the physical spin vectors $c_i$, where we observe a simple exchange relation:
 \begin{equation}\label{eq:spinExchange}
-    c_i^1 c_i^2 = R^{12}(-1) c_i^2 c_i^1, \qquad c_i^1 c_j^2 = R^{12}(Q_j^0/Q_i^0) c_j^2 c_i^1, \qquad (i \neq j)
+    c_i^1 c_i^2 = \hat{\mathsf{R}}^{12}(-1) c_i^2 c_i^1, \qquad c_i^1 c_j^2 = \hat{\mathsf{R}}^{12}(Q_j^0/Q_i^0) c_j^2 c_i^1, \qquad (i \neq j)
 \end{equation}
-with $R(z) \coloneq (1-qz)^{-1} \mathsf{R}(z;q)$ the unitary normalization of the trigonometric $R$-matrix \eqref{eq:trigRMat} for $\mathfrak{gl}_{\ell-1}$. However, a similar formula for the physical spin covectors $a_i$ is not available, repeating the pattern remarked upon in remark \ref{rem:FZAlg} in the rational degeneration.
+with $\hat{\mathsf{R}}(z) \coloneq (1-qz)^{-1} \mathsf{R}(z;q)$ the unitary normalization of the trigonometric $R$-matrix \eqref{eq:trigRMat} for $\mathfrak{gl}_{\ell-1}$. However, a similar formula for the physical spin covectors $a_i$ is not available, repeating the pattern remarked upon in remark \ref{rem:FZAlg} in the rational degeneration.
 
 We now finish the discussion of the quantization of the physical spin variables by giving their quantum equations of motion (the Heisenberg equations). This can be done simply by utilizing the commutation relations \eqref{eq:oneSiteLAlg}. For example, we can compute
 \begin{align}
@@ -1590,47 +1590,73 @@ we find $\sigma_{\boldsymbol{\beta}}(\varphi_{\boldsymbol{\alpha}}(Q)) = \delta_
     where $s_{ij}$ exchanges the particle positions $X_i$ and $X_j$, while $P_{ij}$ exchanges the $i$th and $j$th tensor factors of $(\C^\ell)^{\otimes N}$. Since $S^\pm[n](z)$ commutes with the action of $W$, it follows in particular that the reduced Hamiltonians $S_\textup{red}^\pm[n](z)$ commute with $s_{ij} P_{ij}$. We may therefore restrict to the subspace which is invariant under the particle exchange operators $s_{ij} P_{ij}$. We call this subspace the \emph{physical state space} of the model.
 \end{remark}
 
-We now compare the reduced model to the model of \cite{klabbers_deformed_2024}, which we state for arbitrary $\ell$. For a vector $\Psi = \sum_{\boldsymbol{\alpha}} \Psi_{\boldsymbol{\alpha}} |\boldsymbol{\alpha}\rangle$, let
+We now compare the reduced model to the model of \cite{klabbers_deformed_2024}, which we state for arbitrary $\ell$. \emph{Felder's dynamical $R$-matrix} in spin space is
 \begin{equation}\label{eq:KLRmat}
-    (\check R_{i,i+1}(x) \Psi)_{\boldsymbol{\alpha}} \coloneq
-    \begin{cases}
-        \Psi_{\boldsymbol{\alpha}} & \text{if } \alpha_i = \alpha_{i+1}, \\
-        \displaystyle \frac{\Phi(x,\lambda)}{\Phi(x,q)} \Psi_{\boldsymbol{\alpha}} + \frac{\Phi(q,\lambda)}{\Phi(x,q)} \Psi_{\boldsymbol{\alpha}'} & \text{if } \alpha_i \neq \alpha_{i+1},
-    \end{cases}
+    \begin{aligned}
+        \check{\mathsf{R}}(x;\lambda) \coloneq{}& \sum_{\alpha \in \Z_\ell} e^{\alpha\alpha} \otimes e^{\alpha\alpha} \\
+        &+ \sum_{\alpha \neq \beta} \bigg( \frac{\Phi(x,\lambda_\beta/\lambda_\alpha)}{\Phi(x,q)} e^{\alpha\alpha} \otimes e^{\beta\beta} + \frac{\Phi(q,\lambda_\beta/\lambda_\alpha)}{\Phi(x,q)} e^{\alpha\beta} \otimes e^{\beta\alpha} \bigg),
+    \end{aligned}
 \end{equation}
-where $\boldsymbol{\alpha}'$ is obtained from $\boldsymbol{\alpha}$ by exchanging $\alpha_i$ and $\alpha_{i+1}$. This is Felder's dynamical $R$-matrix, and we choose its dynamical parameters to be
+where $\lambda = (\lambda_\alpha)_{\alpha \in \Z_\ell}$ are the dynamical parameters. We let $\check{\mathsf{R}}_{i,i+1}(x)$ be the operator which acts on $|\boldsymbol{\alpha}\rangle$ by $\check{\mathsf{R}}(x;\lambda)$ in the $i$th and $(i+1)$st tensor factors, where the dynamical parameters are
 \begin{equation}\label{eq:KLDynPar}
-    \lambda \coloneq \frac{\Delta^{\alpha_{i+1}-1\to\alpha_{i+1}}}{\Delta^{\alpha_i-1\to\alpha_i}} \prod_{j < i} q^{\delta(\alpha_j=\alpha_{i+1})-\delta(\alpha_j=\alpha_i)},
+    \lambda_\alpha \coloneq q^{|\{ j < i \mid \alpha_j = \alpha \}|} \Delta^{\alpha-1\to\alpha}
 \end{equation}
-with the values of remark~\ref{rmk:redInhom}. The Hamiltonian of \cite[eq. (31)]{klabbers_deformed_2024} is
+with the values of the inhomogeneities given in remark~\ref{rmk:redInhom}. It satisfies the unitarity relation $\check{\mathsf{R}}_{i,i+1}(x) \check{\mathsf{R}}_{i,i+1}(x^{-1}) = 1$. The Hamiltonian of \cite[eq. (31)]{klabbers_deformed_2024} is
 \begin{equation}
-    D_1 \coloneq \sum_{i=1}^N \prod_{j(\neq i)} \frac{\theta(q X_i/X_j)}{\theta(X_i/X_j)} \, \check R_{i-1,i}(X_i/X_{i-1}) \cdots \check R_{12}(X_i/X_1) \, \Gamma_i \, \check R_{12}(X_1/X_i) \cdots \check R_{i-1,i}(X_{i-1}/X_i),
+    D_1 \coloneq \sum_{i=1}^N \prod_{j(\neq i)} \frac{\theta(q X_i/X_j)}{\theta(X_i/X_j)} \, \check{\mathsf{R}}_{i-1,i}(X_i/X_{i-1}) \cdots \check{\mathsf{R}}_{12}(X_i/X_1) \, \Gamma_i \, \check{\mathsf{R}}_{12}(X_1/X_i) \cdots \check{\mathsf{R}}_{i-1,i}(X_{i-1}/X_i),
 \end{equation}
-where $\Gamma_i$ replaces $X_i$ by $q^{-1} X_i$. In \cite{klabbers_deformed_2024}, the shift of $\Gamma_i$ and the parameter $q$ of the $R$-matrix are independent, and we consider the case where they are related as above. The physical state space of this model consists of the vectors $\Psi$ which satisfy
-\begin{equation}\label{eq:KLPhys}
-    s_{i,i+1} \check R_{i,i+1}(X_i/X_{i+1}) \Psi = \Psi.
+where $\Gamma_i$ replaces $X_i$ by $q^{-1} X_i$. In \cite{klabbers_deformed_2024}, the shift of $\Gamma_i$ and the parameter $q$ of the $R$-matrix are independent, and we consider the case where they are related as above. The physical state space of this model consists of the vectors which are invariant under the particle exchange operators $s_{i,i+1} \check{\mathsf{R}}_{i,i+1}(X_i/X_{i+1})$.
+
+For $N=2$, the two models are related by a \emph{Drinfeld twist}. To define it, we represent the elements of $\Z_\ell$ by $1,\dots,\ell$ and let
+\begin{equation}\label{eq:ellTwist}
+    \begin{aligned}
+        F(x) \coloneq{}& \sum_{\alpha \leq \beta} e^{\alpha\alpha} \otimes e^{\beta\beta} + \sum_{\alpha > \beta} (e^{\alpha\alpha} \otimes e^{\beta\beta}) P_{12} \check{\mathsf{R}}_{12}(x) \\
+        ={}& \sum_{\alpha \leq \beta} e^{\alpha\alpha} \otimes e^{\beta\beta} + \sum_{\alpha < \beta} \bigg( \frac{\Phi(x,\lambda_\beta/\lambda_\alpha)}{\Phi(x,q)} e^{\beta\alpha} \otimes e^{\alpha\beta} + \frac{\Phi(q,\lambda_\beta/\lambda_\alpha)}{\Phi(x,q)} e^{\beta\beta} \otimes e^{\alpha\alpha} \bigg).
+    \end{aligned}
 \end{equation}
 
+\begin{lemma}\label{lemma:ellTwist}
+    For generic masses, the twist $F(x)$ is invertible and satisfies
+    \begin{equation}\label{eq:ellTwistRel}
+        \check{\mathsf{R}}_{12}(x) = F(x^{-1})^{-1} P_{12} F(x).
+    \end{equation}
+    Conjugation by $F(X_1/X_2)$ therefore turns the particle exchange operator $s_{12} \check{\mathsf{R}}_{12}(X_1/X_2)$ into the particle exchange operator $s_{12} P_{12}$ of remark~\ref{rmk:particleExchange}.
+\end{lemma}
+
+\begin{proof}
+    The twist is triangular with invertible diagonal entries. Let $E_\leq \coloneq \sum_{\alpha \leq \beta} e^{\alpha\alpha} \otimes e^{\beta\beta}$, and similarly for the other relations. Since $P_{12} \check{\mathsf{R}}_{12}(x)$ acts as the identity on $e_\alpha \otimes e_\alpha$, we have
+    \begin{equation}
+        F(x) = E_\leq + E_> P_{12} \check{\mathsf{R}}_{12}(x) = E_< + E_\geq P_{12} \check{\mathsf{R}}_{12}(x).
+    \end{equation}
+    Using $P_{12} E_\leq = E_\geq P_{12}$, $P_{12} E_> P_{12} = E_<$ and unitarity, we obtain
+    \begin{equation}
+        P_{12} F(x^{-1}) \check{\mathsf{R}}_{12}(x) = P_{12} E_\leq \check{\mathsf{R}}_{12}(x) + P_{12} E_> P_{12} = E_\geq P_{12} \check{\mathsf{R}}_{12}(x) + E_< = F(x). \qedhere
+    \end{equation}
+\end{proof}
+
 \begin{theorem}\label{thm:redKL}
-    Let $N=2$ and let the masses be generic. There is an isomorphism between the physical state space \eqref{eq:KLPhys} and the physical state space of the reduced elliptic spin Ruijsenaars--Schneider model which intertwines $-\theta(q) D_1$ and $H_\textup{red}$.
+    Let $N=2$ and let the masses be generic. Then
+    \begin{equation}
+        H_\textup{red} = -\theta(q) F(X_1/X_2) D_1 F(X_1/X_2)^{-1}.
+    \end{equation}
 \end{theorem}
 
 \begin{proof}
-    In this proof, we represent the elements of $\Z_\ell$ by $1,\dots,\ell$ and abbreviate $\mu^\alpha \coloneq \mu^{\alpha-1\to\alpha}$ and $x \coloneq X_1/X_2$. A vector $f$ in the physical state space of the reduced model satisfies $f_{(b,a)}(X_1,X_2) = f_{(a,b)}(X_2,X_1)$, and is therefore determined by the functions $f_{(a,b)}$ for $a \leq b$. The same is true for a vector $\Psi$ satisfying \eqref{eq:KLPhys}: For $a < b$, abbreviate $\psi \coloneq \Psi_{(a,b)}$ and $\lambda \coloneq \Delta^{b-1\to b}/\Delta^{a-1\to a} = (\mu^b/\mu^a)^2$. The component of \eqref{eq:KLPhys} at $(a,b)$ gives
-    \begin{equation}\label{eq:KLElim}
-        \Psi_{(b,a)}(X_1,X_2) = \frac{\Phi(x,q)}{\Phi(q,\lambda)} \psi(X_2,X_1) - \frac{\Phi(x,\lambda)}{\Phi(q,\lambda)} \psi(X_1,X_2),
-    \end{equation}
-    and the component at $(b,a)$ is then satisfied due to the unitarity relation $\check R_{12}(x) \check R_{12}(x^{-1}) = 1$. We therefore obtain an isomorphism by setting $f_{(a,b)} = \Psi_{(a,b)}$ for $a \leq b$. By unitarity, conjugation by $s_{12} \check R_{12}(x)$ exchanges the two summands of $D_1$, so that $D_1$ preserves \eqref{eq:KLPhys}. It remains to compare the action of both operators on $\psi$.
-
-    For $D_1$, we use $\check R_{12}(x) \Psi(X_1,X_2) = \Psi(X_2,X_1)$ to obtain
+    We abbreviate $x \coloneq X_1/X_2$ and $\mu^\alpha \coloneq \mu^{\alpha-1\to\alpha}$. Inserting \eqref{eq:ellTwistRel} into $D_1$ gives
     \begin{equation}
-        (D_1 \Psi)(X_1,X_2) = \frac{\theta(qx)}{\theta(x)} \Psi(q^{-1} X_1,X_2) + \frac{\theta(q x^{-1})}{\theta(x^{-1})} \check R_{12}(x^{-1}) \Psi(q^{-1} X_2,X_1).
+        F(x) D_1 F(x)^{-1} = \frac{\theta(qx)}{\theta(x)} F(x) \Gamma_1 F(x)^{-1} + \frac{\theta(q x^{-1})}{\theta(x^{-1})} P_{12} F(x^{-1}) \Gamma_2 F(x^{-1})^{-1} P_{12}.
     \end{equation}
-    For $a<b$, we insert \eqref{eq:KLElim} at the point $(q^{-1} X_2,X_1)$, and use $\frac{\theta(q x^{-1})}{\theta(x^{-1})} = \theta(q) \Phi(x^{-1},q)$ to find
+    Conjugation by $s_{12} P_{12}$ exchanges both summands, so this operator commutes with $s_{12} P_{12}$, and so does $H_\textup{red}$ by remark~\ref{rmk:particleExchange}. It therefore suffices to compare the components $(a,b)$ with $a \leq b$ of both operators applied to a vector $f = \sum_{a,b} f_{(a,b)} |(a,b)\rangle$.
+
+    Let $a < b$ and $\lambda \coloneq \lambda_b/\lambda_a = (\mu^b/\mu^a)^2$. By \eqref{eq:ellTwist}, the operator $F(x)F(y)^{-1}$ preserves the component $f_{(a,b)}$ and maps
+    \begin{equation}
+        f_{(b,a)} \mapsto \frac{\Phi(x,\lambda)-\Phi(y,\lambda)}{\Phi(x,q)} f_{(a,b)} + \frac{\Phi(y,q)}{\Phi(x,q)} f_{(b,a)}.
+    \end{equation}
+    Together with $\frac{\theta(q x^{-1})}{\theta(x^{-1})} = \theta(q) \Phi(x^{-1},q)$ and $\theta(q) \Phi((qx)^{-1},q) = \frac{\theta(x)}{\theta(qx)}$, we find
     \begin{equation}\label{eq:D1psi}
         \begin{aligned}
-            (D_1 \Psi)_{(a,b)} ={}& \frac{\theta(qx)}{\theta(x)} \psi(q^{-1} X_1,X_2) + \frac{\theta(x)}{\theta(qx)} \psi(X_1,q^{-1} X_2) \\
-            &+ \theta(q) \big( \Phi(x^{-1},\lambda) - \Phi((qx)^{-1},\lambda) \big) \psi(q^{-1} X_2,X_1).
+            (F(x) D_1 F(x)^{-1} f)_{(a,b)} ={}& \frac{\theta(qx)}{\theta(x)} f_{(a,b)}(q^{-1} X_1,X_2) + \frac{\theta(x)}{\theta(qx)} f_{(a,b)}(X_1,q^{-1} X_2) \\
+            &+ \theta(q) \big( \Phi(x^{-1},\lambda) - \Phi((qx)^{-1},\lambda) \big) f_{(b,a)}(X_1,q^{-1} X_2).
         \end{aligned}
     \end{equation}
 
@@ -1638,23 +1664,27 @@ where $\Gamma_i$ replaces $X_i$ by $q^{-1} X_i$. In \cite{klabbers_deformed_2024
     \begin{equation}\label{eq:SredN2}
         \begin{aligned}
             (S_\textup{red}^+[1](z) f)_{(a,b)}
-            ={}& \frac{\theta(z/(\mu^a)^2)}{\theta(qz/(\mu^a)^2)} \frac{\theta(qx)}{\theta(x)} \psi(q^{-1} X_1,X_2) + \frac{\theta(z/(\mu^b)^2)}{\theta(qz/(\mu^b)^2)} \frac{\theta(x)}{\theta(qx)} \psi(X_1,q^{-1} X_2) \\
-            &- \frac{\theta(q)^2}{\theta(x) \theta(qx)} \frac{\theta(z/((\mu^a)^2 x)) \, \theta(qxz/(\mu^b)^2)}{\theta(qz/(\mu^a)^2) \, \theta(qz/(\mu^b)^2)} \psi(q^{-1} X_2,X_1).
+            ={}& \frac{\theta(z/(\mu^a)^2)}{\theta(qz/(\mu^a)^2)} \frac{\theta(qx)}{\theta(x)} f_{(a,b)}(q^{-1} X_1,X_2) \\
+            &+ \frac{\theta(z/(\mu^b)^2)}{\theta(qz/(\mu^b)^2)} \frac{\theta(x)}{\theta(qx)} f_{(a,b)}(X_1,q^{-1} X_2) \\
+            &- \frac{\theta(q)^2}{\theta(x) \theta(qx)} \frac{\theta(z/((\mu^a)^2 x)) \, \theta(qxz/(\mu^b)^2)}{\theta(qz/(\mu^a)^2) \, \theta(qz/(\mu^b)^2)} f_{(b,a)}(X_1,q^{-1} X_2).
         \end{aligned}
     \end{equation}
     The poles are at $z = \Delta^{a-1\to a} = q^{-1} (\mu^a)^2$ and $z = \Delta^{b-1\to b} = q^{-1} (\mu^b)^2$. The residues of the first two coefficients are $-\theta(q) \frac{\theta(qx)}{\theta(x)}$ and $-\theta(q) \frac{\theta(x)}{\theta(qx)}$. The sum of the two residues of the third coefficient is
     \begin{equation}
         -\frac{\theta(q)^2}{\theta(x) \theta(qx)} \frac{\theta(x) \theta(\lambda/(qx)) - \theta(qx) \theta(\lambda/x)}{\theta(\lambda)} = -\theta(q)^2 \big( \Phi(x^{-1},\lambda) - \Phi((qx)^{-1},\lambda) \big).
     \end{equation}
-    Comparing with \eqref{eq:D1psi}, we see that $(H_\textup{red} f)_{(a,b)} = -\theta(q) (D_1 \Psi)_{(a,b)}$. For $a = b$, only the summands with constant $I_\alpha$ contribute, and we obtain
+    Comparing with \eqref{eq:D1psi} proves the claim for $a < b$. For $a = b$, the twist acts as the identity. Only the summands with constant $I_\alpha$ contribute, and we obtain
     \begin{equation}
-        (S_\textup{red}^+[1](z) f)_{(a,a)} = \frac{\theta(qz/(\mu^a)^2)}{\theta(q^2z/(\mu^a)^2)} (D_1 \Psi)_{(a,a)},
+        (S_\textup{red}^+[1](z) f)_{(a,a)} = \frac{\theta(qz/(\mu^a)^2)}{\theta(q^2z/(\mu^a)^2)} (D_1 f)_{(a,a)},
     \end{equation}
-    whose only pole is at $z = \Delta^{a-1\to a} = q^{-2} (\mu^a)^2$ with residue $-\theta(q) (D_1 \Psi)_{(a,a)}$.
+    whose only pole is at $z = \Delta^{a-1\to a} = q^{-2} (\mu^a)^2$ with residue $-\theta(q) (D_1 f)_{(a,a)}$.
 \end{proof}
 
 \begin{conjecture}
-    Theorem~\ref{thm:redKL} holds for arbitrary $N$.
+    For arbitrary $N$, there is an invertible matrix $F$ depending on $X_1,\dots,X_N$ with
+    \begin{equation}
+        F \, s_{i,i+1} \check{\mathsf{R}}_{i,i+1}(X_i/X_{i+1}) F^{-1} = s_{i,i+1} P_{i,i+1}, \qquad H_\textup{red} = -\theta(q) F D_1 F^{-1}.
+    \end{equation}
 \end{conjecture}
 
 \begin{remark}\label{rmk:redHyp}
@@ -1662,11 +1692,7 @@ where $\Gamma_i$ replaces $X_i$ by $q^{-1} X_i$. In \cite{klabbers_deformed_2024
     \begin{equation}\label{eq:phys_state_space}
         \C[X_1^{\pm 1},\dots,X_N^{\pm 1}] \otimes_{H_N} (\C^\ell)^{\otimes N}.
     \end{equation}
-    Here, the relative tensor product is taken with respect to certain left and right actions of the Hecke algebra $H_N$ of type $A_{N-1}$, see \cite[\S 3.1.1]{lamers_spinruijsenaars_2022} for details. It may equivalently be read as the subspace of $\C[X_1^{\pm 1},\dots,X_N^{\pm 1}] \otimes (\C^\ell)^{\otimes N}$ which is invariant under the particle exchange operators $s_{ij} \check R_{ij}(X_j/X_i)$, where $\check R(z)$ is the standard $R$-matrix of two vector representations of the quantum loop algebra. Following \cite{maillet_drinfeld_1996} in the case $\ell = 2$, there is a Drinfeld twist $F(z)$ such that
-    \begin{equation}
-        \check R_{12}(z) = F(z^{-1})^{-1} P_{12} F(z).
-    \end{equation}
-    This Drinfeld twist therefore turns the particle exchange operators $s_{ij} P_{ij}$ into the particle exchange operators $s_{ij} \check R_{ij}(X_j/X_i)$. The isomorphism in the proof of theorem~\ref{thm:redKL} is an elliptic analog of this twist. We conjecture that the reduced hyperbolic Hamiltonians acting on the physical state space reproduce the spin Macdonald operators after this twist. The conjecture holds in the cases $N=2$ and $\ell=1,2,3,4$.
+    Here, the relative tensor product is taken with respect to certain left and right actions of the Hecke algebra $H_N$ of type $A_{N-1}$, see \cite[\S 3.1.1]{lamers_spinruijsenaars_2022} for details. It may equivalently be read as the subspace of $\C[X_1^{\pm 1},\dots,X_N^{\pm 1}] \otimes (\C^\ell)^{\otimes N}$ which is invariant under the particle exchange operators $s_{ij} \check{\mathsf{R}}_{ij}(X_j/X_i)$, where $\check{\mathsf{R}}(z)$ is the standard $R$-matrix of two vector representations of the quantum loop algebra. Following \cite{maillet_drinfeld_1996} in the case $\ell = 2$, there is a Drinfeld twist which satisfies the analog of \eqref{eq:ellTwistRel} for this $R$-matrix, and which therefore relates these particle exchange operators to $s_{ij} P_{ij}$. We conjecture that the reduced hyperbolic Hamiltonians acting on the physical state space reproduce the spin Macdonald operators after this twist. The conjecture holds in the cases $N=2$ and $\ell=1,2,3,4$.
 \end{remark}
 
 \begin{remark}\label{rmk:redBranes}
