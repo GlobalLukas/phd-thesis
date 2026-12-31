@@ -1291,7 +1291,7 @@ where $\Phi(z, 1) = E_1(z)$ as in appendix~\ref{app:ellipticFuncs}. The $R$-matr
 \end{prop}
 
 \begin{proof}
-    For simplicity, we assume $\ell > 2$. Abbreviate $Q_i \coloneq Q_i^\alpha$, $Q_j' \coloneq \mu^{\alpha\to\alpha+1} Q_j^{\alpha+1}$, $u_j \coloneq u_j^{\alpha-}$, $u_j' \coloneq u_j^{\alpha+1,-}$ and $\Delta \coloneq \Delta^{\alpha\to\alpha+1}$, so that $L_{ij}^{\alpha\to\alpha+1}(z) = \Phi(z/\Delta, Q_i/Q_j') \, u_j'$. By \eqref{eq:QuantCBuuRel} and \eqref{eq:ellQSF}, we have
+    For simplicity, let $\ell > 2, Q_i \coloneq Q_i^\alpha$, $Q_j' \coloneq \mu^{\alpha\to\alpha+1} Q_j^{\alpha+1}$, $u_j \coloneq u_j^{\alpha-}$, $u_j' \coloneq u_j^{\alpha+1,-}$ and $\Delta \coloneq \Delta^{\alpha\to\alpha+1}$, so $L_{ij}^{\alpha\to\alpha+1}(z) = \Phi(z/\Delta, Q_i/Q_j') u_j'$. By \eqref{eq:QuantCBuuRel} and \eqref{eq:ellQSF}, we have
     \begin{align}
         \theta(Q_l/Q_j') \, u_l u_j' &= \theta(q^{-1} Q_l/Q_j') \, u_j' u_l, \label{eq:uuNeighbors} \\
         \Phi(q, Q_l'/Q_j') \, u_j' u_l' &= \Phi(q, Q_j'/Q_l') \, u_l' u_j' \qquad (j \neq l). \label{eq:uuSame}
@@ -1301,7 +1301,7 @@ where $\Phi(z, 1) = E_1(z)$ as in appendix~\ref{app:ellipticFuncs}. The $R$-matr
         \Phi(q, x/y) \Phi(q^{-1} z, x) - \Phi(z, x/y) \Phi(q^{-1} z, y) = -\Phi(q^{-1}, y) \Phi(z, x).
     \end{equation}
 
-    \emph{The case $\alpha \neq \beta$.} Here, $R_{12}^{\alpha\beta} = \underline R_{12}^{\alpha+1,\beta+1} = 1$. If $\beta \neq \alpha \pm 1$, all factors commute, so by symmetry, it suffices to consider $\beta = \alpha-1$. Writing $\bar R^{\alpha\alpha}(z/\Delta;q) = \sum_l \bar R_l \otimes e_{ll}$, we have to show
+    \noindent \emph{The case $\alpha \neq \beta$.} Here, $R_{12}^{\alpha\beta} = \underline R_{12}^{\alpha+1,\beta+1} = 1$. If $\beta \neq \alpha \pm 1$, all factors commute, so by symmetry, it suffices to consider $\beta = \alpha-1$. Writing $\bar R^{\alpha\alpha}(z/\Delta;q) = \sum_l \bar R_l \otimes e_{ll}$, we have to show
     \begin{equation}
         u_l \sum_{m=1}^N (\bar R_l^{-1})_{im} L_{mj}^{\alpha\to\alpha+1}(z) = L_{ij}^{\alpha\to\alpha+1}(z) \, u_l.
     \end{equation}
@@ -1311,7 +1311,9 @@ where $\Phi(z, 1) = E_1(z)$ as in appendix~\ref{app:ellipticFuncs}. The $R$-matr
     \end{equation}
     which is \eqref{eq:FayL} with $z/\Delta$ in place of $z$, $x = Q_i/Q_j'$ and $y = q Q_l/Q_j'$.
 
-    \emph{The case $\alpha = \beta$.} Here, $\bar R_{12}^{\alpha+1,\alpha} = \bar R_{21}^{\alpha,\alpha+1} = 1$. Moving $u_j'$ to the right replaces $Q_j'$ by $q^{-1} Q_j'$ and $\Delta$ by $q \Delta$. We multiply \eqref{eq:ellLOpAlg} by $\Phi(z/w,q)$ and move all $u_j'$ to the right. For $j \neq l$, by \eqref{eq:uuSame}, the two sides have the coefficients $A \, u_l' u_j'$ and $B \, u_l' u_j'$ of $e_{ij} \otimes e_{kl}$ with
+    \smallskip
+
+    \noindent \emph{The case $\alpha = \beta$.} Here, $\bar R_{12}^{\alpha+1,\alpha} = \bar R_{21}^{\alpha,\alpha+1} = 1$. Moving $u_j'$ to the right replaces $Q_j'$ by $q^{-1} Q_j'$ and $\Delta$ by $q \Delta$. We multiply \eqref{eq:ellLOpAlg} by $\Phi(z/w,q)$ and move all $u_j'$ to the right. For $j \neq l$, by \eqref{eq:uuSame}, the two sides have the coefficients $A \, u_l' u_j'$ and $B \, u_l' u_j'$ of $e_{ij} \otimes e_{kl}$ with
     \begin{align}
         A \coloneq{}& ( \Phi(q, \tfrac{Q_i}{Q_k}) \Phi(\tfrac{z}{q\Delta}, \tfrac{Q_i}{Q_j'}) - \Phi(\tfrac{z}{\Delta}, \tfrac{Q_i}{Q_k}) \Phi(\tfrac{z}{q\Delta}, \tfrac{Q_k}{Q_j'}) ) \Phi(\tfrac{w}{\Delta}, \tfrac{Q_k}{Q_l'}) \nonumber \\
         &+ ( \Phi(\tfrac{z}{w}, \tfrac{Q_i}{Q_k}) \Phi(\tfrac{z}{q\Delta}, \tfrac{Q_k}{Q_j'}) + \Phi(\tfrac{w}{q\Delta}, \tfrac{Q_k}{Q_i}) \Phi(\tfrac{z}{q\Delta}, \tfrac{Q_i}{Q_j'}) ) \Phi(\tfrac{w}{\Delta}, \tfrac{Q_i}{Q_l'}), \\
@@ -1441,10 +1443,6 @@ for $\alpha = 0,\dots,\ell-1$. Note again that $a^0 = e$. We further write $f_{i
     from the algebra of definition~\ref{def:ellSpinRSAlgebra} to the abelianized elliptic Coulomb branch algebra of the necklace quiver, which sends $t$, $Q_i$, $\Delta^\alpha$, $a_i^\alpha$ and $c_i^\alpha$ to the elements of the same name. On coefficients, it is the embedding of the ring $\RF{ell}{}$ of definition~\ref{def:ellSpinRSAlgebra} into the one of section~\ref{sec:KellCB}.
 \end{theorem}
 
-\begin{proof}
-    \todo{[TODO: Add the proof.]}
-\end{proof}
-
 \begin{remark}
     The Poisson bracket of $\pre{ell}{\mathcal{A}}$ is antisymmetric and satisfies the Jacobi identity independently of the representation in terms of the Coulomb branch variables upon imposing the constraints $a_i^0 = 1$ and $\Delta^0 = \prod_{\alpha \in \Z_\ell \setminus \{ 0 \}} (\Delta^\alpha)^{-1}$, leaving $2 N \ell + (\ell-1)$ independent generators. For $N,\ell \leq 3$, the Poisson bivector has rank $2N \ell$, and thus the Poisson bracket possesses $\ell - 1$ Casimirs.
 \end{remark}
@@ -1494,15 +1492,15 @@ We return to the quantum model of section~\ref{sec:ellHamiltonians} and work ove
 \begin{equation}
     \mathbb{k} \coloneq \C(q^{1/2},(\mu^{\alpha\to\alpha+1})^{1/2} \mid \alpha \in \Z_\ell)
 \end{equation}
-of rational functions in the formal parameters. For this section, we also remove the spectral parameter $z$ and consider the Hamiltonians
+of rational functions in the formal parameters. For this section, we also get rid of the spectral parameter $z$ and consider the Hamiltonians
 \begin{equation}\label{eq:constTerm}
     S^\pm[n] \coloneq \oint \frac{dz}{2\pi\I z} S^\pm[n](z),
 \end{equation}
-where the contour integral extracts the constant term of the expansion in $z$. Explicitly, these are given by \eqref{eq:ellMacdonald} with the factor containing $z$ replaced by its constant term. The Hamiltonians $S^+[n]$ commute among each other, and so do the Hamiltonians $S^-[n]$.
+corresponding to the constant term of the expansion in $z$.
 
 \begin{remark}
     \begin{enumerate}[label=(\roman*)]
-        \item Modulo $p$, the Hamiltonians $S^\pm[n](z)$ are regular at $z=0$, and $S^\pm[n]$ is their value at $z=0$. This value is precisely the hyperbolic Hamiltonian $S^\pm[n]$ of equation~\eqref{eq:macdonald}, which justifies the notation. For $p \neq 0$, the limit $z \to 0$ does not exist.
+        \item Modulo $p$, the Hamiltonians $S^\pm[n](z)$ are regular at $z=0$, and $S^\pm[n]$ is their value at $z=0$. This value is precisely the hyperbolic Hamiltonian $S^\pm[n]$ of equation~\eqref{eq:macdonald}, which justifies the notation.
         \item By \eqref{eq:ellHam}, $(t^{-1}-1) S^+[1]$ is the quantization of the Hamiltonian $H$ which generates the equations of motion \eqref{eq:ellEoms}.
     \end{enumerate}
 \end{remark}
@@ -1587,11 +1585,11 @@ Since $\mathcal J \subseteq \mathcal J_{\boldsymbol\alpha}$, it follows that the
 \end{equation}
 which is divisible by $Q_i^{\alpha-1} - \mu^{\alpha-1 \to \alpha} Q_i^\alpha$. Since $\beta_i \neq \alpha$, this is a generator of $\mathcal J_{\boldsymbol\beta}$ up to a sign, and therefore $c_{I_0,\dots,I_{\ell-1}}^-[n] \in \mathcal J_{\boldsymbol\beta}$. The analogous statement holds for $S^+[n]$.
 \end{enumerate}
-Thus every summand of $S^\pm[n]$ maps $\mathcal J$ into $\mathcal J_{\boldsymbol\beta}$ for all $\boldsymbol\beta \in \Z_\ell^N$, and $S^\pm[n]$ preserves $\mathcal{J}$.
+Thus every summand of $S^\pm[n]$ maps $\mathcal J$ into $\mathcal J_{\boldsymbol\beta}$ for all $\boldsymbol\beta \in \Z_\ell^N$.
 \end{proof}
 
 \begin{corollary}
-    The Hamiltonians $S^\pm[n]$ have a well-defined action on the reduced state space
+    $S^\pm[n]$ has a well-defined action on the reduced state space
     \begin{equation}
         \mathbb{k}[Q^{\pm 1}]_\textup{loc}\llbracket p \rrbracket/\mathcal{J} \cong \bigoplus_{\boldsymbol{\alpha} \in \Z_\ell^N} \mathbb{k}[Q^{\pm 1}]_\textup{loc}\llbracket p \rrbracket/\mathcal{J}_{\boldsymbol{\alpha}}.
     \end{equation}
@@ -1681,7 +1679,6 @@ we find $\sigma_{\boldsymbol{\beta}}(\varphi_{\boldsymbol{\alpha}}(Q)) = \delta_
     \begin{equation}
         (\mu^{\alpha-1\to\alpha})^N q^{-N_\alpha}, \qquad N_\alpha \coloneq |\{ i \mid \alpha_i = \alpha \}|.
     \end{equation}
-    Since the inhomogeneities commute with the Hamiltonians, the latter preserve the numbers $N_\alpha$.
 \end{remark}
 
 \begin{remark}\label{rmk:particleExchange}
@@ -1692,24 +1689,24 @@ we find $\sigma_{\boldsymbol{\beta}}(\varphi_{\boldsymbol{\alpha}}(Q)) = \delta_
     where $s_{ij}$ exchanges the particle positions $X_i$ and $X_j$, while $P_{ij}$ exchanges the $i$th and $j$th tensor factors of $(\C^\ell)^{\otimes N}$. Since $S^\pm[n]$ commutes with the action of $W$, it follows in particular that the reduced Hamiltonians $S_\textup{red}^\pm[n]$ commute with $s_{ij} P_{ij}$. We may therefore restrict to the subspace which is invariant under the particle exchange operators $s_{ij} P_{ij}$. We call this subspace the \emph{physical state space} of the model.
 \end{remark}
 
-We now compare the reduced model to the model of \cite{klabbers_deformed_2024}, which we state for arbitrary $\ell$. \emph{Felder's dynamical $R$-matrix} in spin space is
+We now compare the reduced model to the model of \cite{klabbers_deformed_2024}, which we state for arbitrary $\ell$. \emph{Felder's dynamical (braid-like) $R$-matrix} in spin space is
 \begin{equation}\label{eq:KLRmat}
     \begin{aligned}
         \check{\mathsf{R}}(x;\lambda) \coloneq{}& \sum_{\alpha \in \Z_\ell} e^{\alpha\alpha} \otimes e^{\alpha\alpha} \\
         &+ \sum_{\alpha \neq \beta} \bigg( \frac{\Phi(x,\lambda_\beta/\lambda_\alpha)}{\Phi(x,q)} e^{\alpha\alpha} \otimes e^{\beta\beta} + \frac{\Phi(q,\lambda_\beta/\lambda_\alpha)}{\Phi(x,q)} e^{\alpha\beta} \otimes e^{\beta\alpha} \bigg),
     \end{aligned}
 \end{equation}
-where $\lambda = (\lambda_\alpha)_{\alpha \in \Z_\ell}$ are the dynamical parameters. We let $\check{\mathsf{R}}_{i,i+1}(x)$ be the operator which acts on $|\boldsymbol{\alpha}\rangle$ by $\check{\mathsf{R}}(x;\lambda)$ in the $i$th and $(i+1)$st tensor factors, where the dynamical parameters are
+where $\lambda = (\lambda_\alpha)_{\alpha \in \Z_\ell}$ are the dynamical parameters. We let $\check{\mathsf{R}}_{i,i+1}(x)$ be the operator which acts on $|\boldsymbol{\alpha}\rangle$ by $\check{\mathsf{R}}(x;\lambda)$ in the $i$th and $(i+1)$st tensor factors with the dynamical parameters specialized to
 \begin{equation}\label{eq:KLDynPar}
     \lambda_\alpha \coloneq q^{|\{ j < i \mid \alpha_j = \alpha \}|} \Delta^{\alpha-1\to\alpha}
 \end{equation}
-with the values of the inhomogeneities given in remark~\ref{rmk:redInhom}. It satisfies the unitarity relation $\check{\mathsf{R}}_{i,i+1}(x) \check{\mathsf{R}}_{i,i+1}(x^{-1}) = 1$. The Hamiltonian of \cite[eq. (31)]{klabbers_deformed_2024} is
+It satisfies the unitarity relation $\check{\mathsf{R}}_{i,i+1}(x) \check{\mathsf{R}}_{i,i+1}(x^{-1}) = 1$. The Hamiltonian of \cite[eq. (31)]{klabbers_deformed_2024} is given by
 \begin{equation}
     D_1 \coloneq \sum_{i=1}^N \prod_{j(\neq i)} \frac{\theta(q X_i/X_j)}{\theta(X_i/X_j)} \, \check{\mathsf{R}}_{i-1,i}(X_i/X_{i-1}) \cdots \check{\mathsf{R}}_{12}(X_i/X_1) \, P_i^{-1} \, \check{\mathsf{R}}_{12}(X_1/X_i) \cdots \check{\mathsf{R}}_{i-1,i}(X_{i-1}/X_i),
 \end{equation}
-where $P_i$ replaces $X_i$ by $q X_i$. In \cite{klabbers_deformed_2024}, the shift of $P_i$ and the parameter $q$ of the $R$-matrix are independent, and we consider the case where they are related as above. The physical state space of this model consists of the vectors which are invariant under the particle exchange operators $s_{i,i+1} \check{\mathsf{R}}_{i,i+1}(X_i/X_{i+1})$.
+where $P_i$ is the $q$-shift operator in $X_i$. The physical state space of the model of \cite{klabbers_deformed_2024} consists of the vectors which are invariant under the particle exchange operators $s_{i,i+1} \check{\mathsf{R}}_{i,i+1}(X_i/X_{i+1})$.
 
-For $N=2$, the two models are related by a \emph{Drinfeld twist}. To define it, we represent the elements of $\Z_\ell$ by $1,\dots,\ell$ and let
+For $N=2$, we find that the two models are related by a \emph{Drinfeld twist}. To define the Drinfeld twist, we represent the elements of $\Z_\ell$ by $1,\dots,\ell$ and let
 \begin{equation}\label{eq:ellTwist}
     \begin{aligned}
         F(x) \coloneq{}& \sum_{\alpha \leq \beta} e^{\alpha\alpha} \otimes e^{\beta\beta} + \sum_{\alpha > \beta} (e^{\alpha\alpha} \otimes e^{\beta\beta}) P_{12} \check{\mathsf{R}}_{12}(x).
@@ -1725,7 +1722,7 @@ For $N=2$, the two models are related by a \emph{Drinfeld twist}. To define it, 
 \end{lemma}
 
 \begin{proof}
-    The twist is triangular with invertible diagonal entries. Let $E_\leq \coloneq \sum_{\alpha \leq \beta} e^{\alpha\alpha} \otimes e^{\beta\beta}$, and similarly for the other relations. Since $P_{12} \check{\mathsf{R}}_{12}(x)$ acts as the identity on $e_\alpha \otimes e_\alpha$, we have
+    Let $E_\leq \coloneq \sum_{\alpha \leq \beta} e^{\alpha\alpha} \otimes e^{\beta\beta}$, and similarly for the other relations $<$, $\geq$, and $>$. Since $P_{12} \check{\mathsf{R}}_{12}(x)$ acts as the identity on $e_\alpha \otimes e_\alpha$, we have
     \begin{equation}
         F(x) = E_\leq + E_> P_{12} \check{\mathsf{R}}_{12}(x) = E_< + E_\geq P_{12} \check{\mathsf{R}}_{12}(x).
     \end{equation}
