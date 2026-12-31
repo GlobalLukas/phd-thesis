@@ -1402,35 +1402,35 @@ We return to the quantum model of section~\ref{sec:ellHamiltonians}, where $q$ a
 \begin{equation}
     \tilde S^\pm[n](z) \coloneq \prod_{\alpha \in \Z_\ell} \theta(z/\Delta^{\alpha\rightleftarrows\alpha\pm1}) \, S^\pm[n](z).
 \end{equation}
-The model describes particles carrying spin degrees of freedom which are \emph{non-compact}\footnote{The term \emph{non-compact} is physics terminology which is used to describe the standard polynomial representation $\C[x]$ of $\mathfrak{sl}_2$ as opposed to the vector representation $\C^2$ of $\mathfrak{sl}_2$, which is called \emph{compact}.}. Specifically, let
+The quantum elliptic spin Ruijsenaars--Schneider model with these Hamiltonians describes particles carrying spin degrees of freedom which are \emph{non-compact}\footnote{The term \emph{non-compact} is physics terminology which is used to describe the standard polynomial representation $\C[x]$ of $\mathfrak{sl}_2$ as opposed to the vector representation $\C^2$ of $\mathfrak{sl}_2$, which is called \emph{compact}.}. Specifically, let
 \begin{equation}
     \C[Q^{\pm 1}]_\textup{loc} \coloneq \C[(Q_i^\alpha)^{\pm 1} \mid i \in \{ 1,\dots,N \}, \alpha \in \Z_\ell][(Q_i^\alpha-q^n Q_k^\alpha)^{-1} \mid i \neq k, n \in \Z].
 \end{equation}
-By \eqref{eq:oddTheta}, we have $\theta(x) = x^{-1/2} (x-1) u(x)$, where $u(x)$ is an invertible power series in $p$ whose coefficients are Laurent polynomials in $x$. The half-integer powers of the $Q_i^\alpha$ cancel in every summand of \eqref{eq:ellMacdonald}, and so the Hamiltonians $\tilde S^\pm[n](z)$ naturally act on $\C[Q^{\pm 1}]_\textup{loc}\llbracket p \rrbracket$. Here and in the following, $z^{\pm 1/2}$ is adjoined to the coefficients without indicating it in the notation. Importantly, the Hamiltonians have the following property:
+The Hamiltonians $\tilde S^\pm[n](z)$ naturally act on $\C[Q^{\pm 1}]_\textup{loc}\llbracket p \rrbracket$. Importantly, the Hamiltonians have the following property:
 
 \begin{lemma}
-    The Hamiltonians $\tilde S^\pm[n](z)$ commute with the action of $W \coloneq S_N^{\Z_\ell}$, where the $\alpha$th symmetric group factor $S_N$ permutes the variables $Q_i^\alpha$ for $i \in \{ 1,\dots, N \}$.
+    The Hamiltonians Hamiltonians $\tilde S^\pm[n](z)$ commute with the action of $W \coloneq S_N^{\Z_\ell}$, where the $\alpha$th symmetric group factor $S_N$ permutes the variables $Q_i^\alpha$ for $i \in \{ 1,\dots, N \}$.
 \end{lemma}
 
 \begin{proof}
     The action of $W$ simply permutes the summands of the sum over sequences of subsets $I_0,\dots,I_{\ell-1}$, \emph{cf.}~\eqref{eq:ellMacdonald}.
 \end{proof}
 
-\begin{corollary}
-    The Hamiltonians $\tilde S^\pm[n](z)$ preserve the space $\C[Q^{\pm 1}]^W\llbracket p \rrbracket$ of power series in $p$ whose coefficients are $W$-invariant Laurent polynomials.
-\end{corollary}
+% \begin{corollary}
+%     The Hamiltonians $\tilde S^\pm[n](z)$ preserve the space $\C[Q^{\pm 1}]^W\llbracket p \rrbracket$ of power series in $p$ whose coefficients are $W$-invariant Laurent polynomials.
+% \end{corollary}
 
-\begin{proof}
-    Consider a power series $f \in \C[Q^{\pm 1}]^W\llbracket p \rrbracket$. Due to the structure of the denominators of the coefficients in $\tilde S^\pm[n](z)$, \emph{cf.}~\eqref{eq:ellMacdonald}, we can write
-    \begin{equation}
-        \tilde S^\pm[n](z) f = \frac{g}{\Delta}, \qquad \Delta \coloneq \prod_{\alpha \in \Z_\ell} \prod_{i < j} (Q_i^\alpha-Q_j^\alpha),
-    \end{equation}
-    where the coefficients of the power series $g$ are Laurent polynomials. We then find
-    \begin{equation}
-        w \cdot \frac{g}{\Delta} = w \cdot \tilde S^\pm[n](z) f = \tilde S^\pm[n](z)(w \cdot f) = \tilde S^\pm[n](z) f = \frac{g}{\Delta}
-    \end{equation}
-    for all $w \in W$. Since $\Delta$ is antisymmetric, \emph{i.e.}~$w \cdot \Delta = \operatorname{sgn}(w) \Delta$, it follows that $g$ is also antisymmetric. But antisymmetric Laurent polynomials are divisible by $\Delta$, and so the coefficients of $\frac{g}{\Delta}$ are Laurent polynomials.
-\end{proof}
+% \begin{proof}
+%     Consider a power series $f \in \C[Q^{\pm 1}]^W\llbracket p \rrbracket$. Due to the structure of the denominators of the coefficients in $\tilde S^\pm[n](z)$, \emph{cf.}~\eqref{eq:ellMacdonald}, we can write
+%     \begin{equation}
+%         \tilde S^\pm[n](z) f = \frac{g}{\Delta}, \qquad \Delta \coloneq \prod_{\alpha \in \Z_\ell} \prod_{i < j} (Q_i^\alpha-Q_j^\alpha),
+%     \end{equation}
+%     where the coefficients of the power series $g$ are Laurent polynomials. We then find
+%     \begin{equation}
+%         w \cdot \frac{g}{\Delta} = w \cdot \tilde S^\pm[n](z) f = \tilde S^\pm[n](z)(w \cdot f) = \tilde S^\pm[n](z) f = \frac{g}{\Delta}
+%     \end{equation}
+%     for all $w \in W$. Since $\Delta$ is antisymmetric, \emph{i.e.}~$w \cdot \Delta = \operatorname{sgn}(w) \Delta$, it follows that $g$ is also antisymmetric. But antisymmetric Laurent polynomials are divisible by $\Delta$, and so the coefficients of $\frac{g}{\Delta}$ are Laurent polynomials.
+% \end{proof}
 
 In contrast, the paper \cite{klabbers_deformed_2024} defines an a priori distinct quantum elliptic spin Ruijsenaars--Schneider model for $\ell = 2$, whose Hamiltonians are matrix-valued difference operators built from Felder's dynamical $R$-matrix. There, the spin degrees of freedom are \emph{compact}, \emph{i.e.}~every particle carries a spin valued in the vector representation $\C^\ell$. We now describe a reduction of our model where the spins are also valued in the vector representation, and compare the two.
 
@@ -1584,9 +1584,7 @@ we find $\sigma_{\boldsymbol{\beta}}(\varphi_{\boldsymbol{\alpha}}(Q)) = \delta_
 \end{remark}
 
 \begin{remark}\label{rmk:particleExchange}
-    Of the action of $W = S_N^{\Z_\ell}$ on $\C[Q^{\pm 1}]_\textup{loc}\llbracket p \rrbracket$, only the diagonal subgroup $S_N$ preserves the ideal $\mathcal{J}$ and therefore descends to the reduced state space. We call this diagonal subgroup the \emph{particle exchange symmetry}.
-
-    Concretely, let $S_{ij}$ denote the element of the diagonal subgroup of $W$ which exchanges the lower indices $i$ and $j$. Physically, this operator exchanges the $i$th and $j$th particle. Under the isomorphism $\sigma$, we have
+    Of the action of $W = S_N^{\Z_\ell}$ on $\C[Q^{\pm 1}]_\textup{loc}\llbracket p \rrbracket$, only the diagonal subgroup $S_N$ preserves the ideal $\mathcal{J}$ and therefore descends to the reduced state space. We call this diagonal subgroup the \emph{particle exchange symmetry}. Concretely, let $S_{ij}$ denote the element of the diagonal subgroup of $W$ which exchanges the lower indices $i$ and $j$. Physically, this operator exchanges the $i$th and $j$th particle. Under the isomorphism $\sigma$, we have
     \begin{equation}
         \sigma S_{ij} \sigma^{-1} = s_{ij} P_{ij},
     \end{equation}
@@ -1657,7 +1655,7 @@ where $\Gamma_i$ replaces $X_i$ by $q^{-1} X_i$. In \cite{klabbers_deformed_2024
 \end{proof}
 
 \begin{conjecture}
-    Theorem~\ref{thm:redKL} holds for arbitrary $N$. We have verified this numerically for $(N,\ell) = (3,2)$, $(3,3)$ and $(4,2)$.
+    Theorem~\ref{thm:redKL} holds for arbitrary $N$.
 \end{conjecture}
 
 \begin{remark}\label{rmk:redHyp}
@@ -1673,15 +1671,13 @@ where $\Gamma_i$ replaces $X_i$ by $q^{-1} X_i$. In \cite{klabbers_deformed_2024
 \end{remark}
 
 \begin{remark}\label{rmk:redBranes}
-    The reduced model has a heuristic interpretation in terms of the dual four-dimensional Chern--Simons theory with gauge group $\mathrm{GL}_\ell$ of section~\ref{sec:branes}. There, the $i$th particle is a D3 brane wrapping the circle $S_6^1$, which intersects the $\ell$ D5 branes, and $Q_i^\alpha$ is the position of its segment between the D5 branes $\alpha$ and $\alpha+1$ on the dual curve $S_9^1 \times \check S_{10}^1$. The relations~\eqref{eq:ideal_rel} state that the D3 brane passes through all D5 branes except for the D5 brane $\alpha_i$, where it breaks and its two ends are separated by $q$. Figure~\ref{fig:spinStates} can therefore be read as a picture of the D3 branes.
+    The reduced model has a heuristic interpretation in terms of the dual four-dimensional Chern--Simons theory with gauge group $\mathrm{GL}_\ell$ of section~\ref{sec:branes}. There, the $i$th particle is a D3 brane wrapping the circle $S_6^1$, which intersects the $\ell$ D5 branes, and $Q_i^\alpha$ is the position of its segment between the D5 branes $\alpha$ and $\alpha+1$ on the dual curve $S_9^1 \times \check S_{10}^1$.
 
     From the point of view of the $\mathrm{GL}_\ell$ theory, the D3 brane is a pair of 't Hooft lines of opposite coweights $\pm\varpi_1^\vee$ separated by $t$. In the rational case, this is reflected in the identity
     \begin{equation}
         \det(1 + c(z-x)^{-1}a) = \prod_{i=1}^N \frac{z-x_i-\eta}{z-x_i},
     \end{equation}
-    which follows from the momentum map equation $x - gxg^{-1} - ac = \eta$ of section~\ref{sec:progression}, where $x_1,\dots,x_N$ are the eigenvalues of $x$. For $\ell=2$, it is argued in \cite[\S 9.3.2]{costello_qoperators_2024} that such a pair of 't Hooft lines is equivalent to a Wilson line in a Verma module. At $t=q$, the Verma module should be replaced by its finite-dimensional quotient $\C^\ell$, so that the $N$ particles become $N$ Wilson lines in the vector representation, whose spectral parameters $X_i$ are dynamical. This explains the state space $\mathcal{H}_\textup{red}$.
-
-    It also explains the appearance of Felder's dynamical $R$-matrix: By \cite[\S 5]{costello_unification_2020}, this is the $R$-matrix associated with the crossing of two Wilson lines of the $\mathrm{GL}_\ell$ theory on an elliptic curve, where the dynamical parameters describe the $\mathrm{GL}_\ell$-bundle of degree $0$ on this curve. According to section~\ref{sec:branes}, this bundle is given by the inhomogeneities, in agreement with \eqref{eq:KLDynPar}.
+    which follows from the momentum map equation $x - gxg^{-1} - ac = \eta$ of section~\ref{sec:progression}, where $x_1,\dots,x_N$ are the eigenvalues of $x$. For $\ell=2$, it is argued in \cite[\S 9.3.2]{costello_qoperators_2024} that such a pair of 't Hooft lines is equivalent to a Wilson line in a Verma module. At $t=q$, the Verma module should be replaced by its finite-dimensional quotient $\C^\ell$, so that the $N$ particles become $N$ Wilson lines in the vector representation, whose spectral parameters $X_i$ are dynamical. This explains the state space $\mathcal{H}_\textup{red}$ as well as the appearance of Felder's dynamical $R$-matrix. By \cite[\S 5]{costello_unification_2020}, this is the $R$-matrix associated with the crossing of two Wilson lines of the $\mathrm{GL}_\ell$ theory on an elliptic curve, where the dynamical parameters describe the $\mathrm{GL}_\ell$-bundle of degree $0$ on this curve. According to section~\ref{sec:branes}, this bundle is given by the inhomogeneities, in agreement with \eqref{eq:KLDynPar}.
 \end{remark}
 
 \subsection{Class $\mathcal{S}_k$ and the elliptic spin Ruijsenaars--Schneider model}\label{sec:classSk}
