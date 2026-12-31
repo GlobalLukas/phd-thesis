@@ -20,6 +20,7 @@
 % PDF output (ie equal margins, no extra blank pages, for online publication with debug options):
 % \documentclass[hidelinks, a4paper, nobind, phd, debugbibkeys]{conf/uhhltthesis}
 % PDF output (ie equal margins, no extra blank pages, for online publication):
+\pdfminorversion=6
 \documentclass[hidelinks, a4paper, nobind, phd]{conf/uhhltthesis}
 
 % Your full degree name.  (But remember that DPhils aren't "in" anything.  They're just DPhils.)
@@ -81,6 +82,7 @@
 
 \usepackage{float}
 \usepackage{stmaryrd}
+\SetSymbolFont{stmry}{bold}{U}{stmry}{m}{n} % the font has no bold version
 \usepackage{enumitem}
 \setlist[enumerate]{itemsep=-1mm}
 
@@ -122,6 +124,8 @@
 
 % Pages are roman numbered from here, though page numbers are invisible until ToC
 \begin{romanpages}
+
+\hypersetup{pageanchor=false}
 
 % Title page is created here (includes affidavit)
 \maketitle
@@ -168,6 +172,7 @@
 % This is where the whole-document ToC appears:
 {%
   \setcounter{page}{0}%
+  \hypersetup{pageanchor=true}%
   %
   \hypersetup{%
 	  linkcolor=black%
