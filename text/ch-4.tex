@@ -1305,7 +1305,7 @@ for $\alpha = 0,\dots,\ell-1$. Note again that $a^0 = e$. We further write $f_{i
 \begin{theorem}
     The time evolution under the Hamiltonian
     \begin{equation}\label{eq:ellHam}
-        H \coloneq \oint \frac{dz}{2\pi\I z} \Tr \big( t^{-1} L^{\textup{Lax}}(pz) - L^{\textup{Lax}}(z) \big) = \sum_{i=1}^N \sum_{\alpha \in \Z_\ell} f_{ii}^\alpha
+        H \coloneq \oint \frac{dz}{2\pi\I z} \Tr( t^{-1} L^{\textup{Lax}}(pz) - L^{\textup{Lax}}(z)) = \sum_{i=1}^N \sum_{\alpha \in \Z_\ell} f_{ii}^\alpha
     \end{equation}
     reproduces the equations of motion
     \begin{equation}\label{eq:ellEoms}
@@ -1603,15 +1603,14 @@ where $\lambda = (\lambda_\alpha)_{\alpha \in \Z_\ell}$ are the dynamical parame
 \end{equation}
 with the values of the inhomogeneities given in remark~\ref{rmk:redInhom}. It satisfies the unitarity relation $\check{\mathsf{R}}_{i,i+1}(x) \check{\mathsf{R}}_{i,i+1}(x^{-1}) = 1$. The Hamiltonian of \cite[eq. (31)]{klabbers_deformed_2024} is
 \begin{equation}
-    D_1 \coloneq \sum_{i=1}^N \prod_{j(\neq i)} \frac{\theta(q X_i/X_j)}{\theta(X_i/X_j)} \, \check{\mathsf{R}}_{i-1,i}(X_i/X_{i-1}) \cdots \check{\mathsf{R}}_{12}(X_i/X_1) \, \Gamma_i \, \check{\mathsf{R}}_{12}(X_1/X_i) \cdots \check{\mathsf{R}}_{i-1,i}(X_{i-1}/X_i),
+    D_1 \coloneq \sum_{i=1}^N \prod_{j(\neq i)} \frac{\theta(q X_i/X_j)}{\theta(X_i/X_j)} \, \check{\mathsf{R}}_{i-1,i}(X_i/X_{i-1}) \cdots \check{\mathsf{R}}_{12}(X_i/X_1) \, P_i \, \check{\mathsf{R}}_{12}(X_1/X_i) \cdots \check{\mathsf{R}}_{i-1,i}(X_{i-1}/X_i),
 \end{equation}
-where $\Gamma_i$ replaces $X_i$ by $q^{-1} X_i$. In \cite{klabbers_deformed_2024}, the shift of $\Gamma_i$ and the parameter $q$ of the $R$-matrix are independent, and we consider the case where they are related as above. The physical state space of this model consists of the vectors which are invariant under the particle exchange operators $s_{i,i+1} \check{\mathsf{R}}_{i,i+1}(X_i/X_{i+1})$.
+where $P_i$ replaces $X_i$ by $q^{-1} X_i$. In \cite{klabbers_deformed_2024}, the shift of $P_i$ and the parameter $q$ of the $R$-matrix are independent, and we consider the case where they are related as above. The physical state space of this model consists of the vectors which are invariant under the particle exchange operators $s_{i,i+1} \check{\mathsf{R}}_{i,i+1}(X_i/X_{i+1})$.
 
 For $N=2$, the two models are related by a \emph{Drinfeld twist}. To define it, we represent the elements of $\Z_\ell$ by $1,\dots,\ell$ and let
 \begin{equation}\label{eq:ellTwist}
     \begin{aligned}
-        F(x) \coloneq{}& \sum_{\alpha \leq \beta} e^{\alpha\alpha} \otimes e^{\beta\beta} + \sum_{\alpha > \beta} (e^{\alpha\alpha} \otimes e^{\beta\beta}) P_{12} \check{\mathsf{R}}_{12}(x) \\
-        ={}& \sum_{\alpha \leq \beta} e^{\alpha\alpha} \otimes e^{\beta\beta} + \sum_{\alpha < \beta} \bigg( \frac{\Phi(x,\lambda_\beta/\lambda_\alpha)}{\Phi(x,q)} e^{\beta\alpha} \otimes e^{\alpha\beta} + \frac{\Phi(q,\lambda_\beta/\lambda_\alpha)}{\Phi(x,q)} e^{\beta\beta} \otimes e^{\alpha\alpha} \bigg).
+        F(x) \coloneq{}& \sum_{\alpha \leq \beta} e^{\alpha\alpha} \otimes e^{\beta\beta} + \sum_{\alpha > \beta} (e^{\alpha\alpha} \otimes e^{\beta\beta}) P_{12} \check{\mathsf{R}}_{12}(x).
     \end{aligned}
 \end{equation}
 
@@ -1644,9 +1643,9 @@ For $N=2$, the two models are related by a \emph{Drinfeld twist}. To define it, 
 \begin{proof}
     We abbreviate $x \coloneq X_1/X_2$ and $\mu^\alpha \coloneq \mu^{\alpha-1\to\alpha}$. Inserting \eqref{eq:ellTwistRel} into $D_1$ gives
     \begin{equation}
-        F(x) D_1 F(x)^{-1} = \frac{\theta(qx)}{\theta(x)} F(x) \Gamma_1 F(x)^{-1} + \frac{\theta(q x^{-1})}{\theta(x^{-1})} P_{12} F(x^{-1}) \Gamma_2 F(x^{-1})^{-1} P_{12}.
+        F(x) D_1 F(x)^{-1} = \frac{\theta(qx)}{\theta(x)} F(x) P_1 F(x)^{-1} + \frac{\theta(q x^{-1})}{\theta(x^{-1})} P_{12} F(x^{-1}) P_2 F(x^{-1})^{-1} P_{12}.
     \end{equation}
-    Conjugation by $s_{12} P_{12}$ exchanges both summands, so this operator commutes with $s_{12} P_{12}$, and so does $H_\textup{red}$ by remark~\ref{rmk:particleExchange}. It therefore suffices to compare the components $(a,b)$ with $a \leq b$ of both operators applied to a vector $f = \sum_{a,b} f_{(a,b)} |(a,b)\rangle$.
+    Conjugation by $s_{12} P_{12}$ exchanges both summands, so this operator commutes with $s_{12} P_{12}$, and so does $H_\textup{red}$ by remark~\ref{rmk:particleExchange}. It therefore suffices to compare the components $(a,b)$ with $a \leq b$ of both operators applied to some $f = \sum_{a,b} f_{(a,b)} |(a,b)\rangle$.
 
     Let $a < b$ and $\lambda \coloneq \lambda_b/\lambda_a = (\mu^b/\mu^a)^2$. By \eqref{eq:ellTwist}, the operator $F(x)F(y)^{-1}$ preserves the component $f_{(a,b)}$ and maps
     \begin{equation}
@@ -1656,7 +1655,7 @@ For $N=2$, the two models are related by a \emph{Drinfeld twist}. To define it, 
     \begin{equation}\label{eq:D1psi}
         \begin{aligned}
             (F(x) D_1 F(x)^{-1} f)_{(a,b)} ={}& \frac{\theta(qx)}{\theta(x)} f_{(a,b)}(q^{-1} X_1,X_2) + \frac{\theta(x)}{\theta(qx)} f_{(a,b)}(X_1,q^{-1} X_2) \\
-            &+ \theta(q) \big( \Phi(x^{-1},\lambda) - \Phi((qx)^{-1},\lambda) \big) f_{(b,a)}(X_1,q^{-1} X_2).
+            &+ \theta(q) ( \Phi(x^{-1},\lambda) - \Phi((qx)^{-1},\lambda) ) f_{(b,a)}(X_1,q^{-1} X_2).
         \end{aligned}
     \end{equation}
 
@@ -1673,7 +1672,7 @@ For $N=2$, the two models are related by a \emph{Drinfeld twist}. To define it, 
     \begin{equation}
         -\frac{\theta(q)^2}{\theta(x) \theta(qx)} \frac{\theta(x) \theta(\lambda/(qx)) - \theta(qx) \theta(\lambda/x)}{\theta(\lambda)} = -\theta(q)^2 \big( \Phi(x^{-1},\lambda) - \Phi((qx)^{-1},\lambda) \big).
     \end{equation}
-    Comparing with \eqref{eq:D1psi} proves the claim for $a < b$. For $a = b$, the twist acts as the identity. Only the summands with constant $I_\alpha$ contribute, and we obtain
+    Comparing these residues with \eqref{eq:D1psi} proves the claim for $a < b$. For $a = b$, the twist acts as the identity, so only the summands with constant $I_\alpha$ contribute, and we obtain
     \begin{equation}
         (S_\textup{red}^+[1](z) f)_{(a,a)} = \frac{\theta(qz/(\mu^a)^2)}{\theta(q^2z/(\mu^a)^2)} (D_1 f)_{(a,a)},
     \end{equation}
@@ -1681,7 +1680,7 @@ For $N=2$, the two models are related by a \emph{Drinfeld twist}. To define it, 
 \end{proof}
 
 \begin{conjecture}
-    For arbitrary $N$, there is an invertible matrix $F$ depending on $X_1,\dots,X_N$ with
+    For any $N$, there is an invertible matrix $F$ depending on $X_1,\dots,X_N$ with
     \begin{equation}
         F \, s_{i,i+1} \check{\mathsf{R}}_{i,i+1}(X_i/X_{i+1}) F^{-1} = s_{i,i+1} P_{i,i+1}, \qquad H_\textup{red} = -\theta(q) F D_1 F^{-1}.
     \end{equation}
@@ -1692,33 +1691,26 @@ For $N=2$, the two models are related by a \emph{Drinfeld twist}. To define it, 
     \begin{equation}\label{eq:phys_state_space}
         \C[X_1^{\pm 1},\dots,X_N^{\pm 1}] \otimes_{H_N} (\C^\ell)^{\otimes N}.
     \end{equation}
-    Here, the relative tensor product is taken with respect to certain left and right actions of the Hecke algebra $H_N$ of type $A_{N-1}$, see \cite[\S 3.1.1]{lamers_spinruijsenaars_2022} for details. It may equivalently be read as the subspace of $\C[X_1^{\pm 1},\dots,X_N^{\pm 1}] \otimes (\C^\ell)^{\otimes N}$ which is invariant under the particle exchange operators $s_{ij} \check{\mathsf{R}}_{ij}(X_j/X_i)$, where $\check{\mathsf{R}}(z)$ is the standard $R$-matrix of two vector representations of the quantum loop algebra. Following \cite{maillet_drinfeld_1996} in the case $\ell = 2$, there is a Drinfeld twist which satisfies the analog of \eqref{eq:ellTwistRel} for this $R$-matrix, and which therefore relates these particle exchange operators to $s_{ij} P_{ij}$. We conjecture that the reduced hyperbolic Hamiltonians acting on the physical state space reproduce the spin Macdonald operators after this twist. The conjecture holds in the cases $N=2$ and $\ell=1,2,3,4$.
+    Here, the relative tensor product is taken with respect to certain left and right actions of the Hecke algebra $H_N$ of type $A_{N-1}$, see \cite[\S 3.1.1]{lamers_spinruijsenaars_2022} for details. It may equivalently be read as the subspace of $\C[X_1^{\pm 1},\dots,X_N^{\pm 1}] \otimes (\C^\ell)^{\otimes N}$ which is invariant under the particle exchange operators $s_{ij} \check{\mathsf{R}}_{ij}(X_j/X_i)$, where $\check{\mathsf{R}}(z)$ is the standard $R$-matrix of two vector representations of the quantum loop algebra. Following \cite{maillet_drinfeld_1996} in the case $\ell = 2$, there is a Drinfeld twist which satisfies the analog of \eqref{eq:ellTwistRel} for this $R$-matrix, and which therefore relates these particle exchange operators to $s_{ij} P_{ij}$.
 \end{remark}
 
 \begin{remark}\label{rmk:redBranes}
-    The reduced model has a heuristic interpretation in terms of the dual four-dimensional Chern--Simons theory with gauge group $\mathrm{GL}_\ell$ of section~\ref{sec:branes}. There, the $i$th particle is a D3 brane wrapping the circle $S_6^1$, which intersects the $\ell$ D5 branes, and $Q_i^\alpha$ is the position of its segment between the D5 branes $\alpha$ and $\alpha+1$ on the dual curve $S_9^1 \times \check S_{10}^1$.
-
-    A D3 brane which ends on the D5 branes is a 't Hooft line of coweight $\varpi_1^\vee$ or $-\varpi_1^\vee$ in the $\mathrm{GL}_\ell$ theory, depending on the side on which it ends. The D3 brane of the $i$th particle therefore is a pair of 't Hooft lines of opposite coweights, which are separated by $t$. In the rational case, they are visible as the poles and zeros of the determinant
-    \begin{equation}
-        \det(1 + c(z-x)^{-1}a) = \prod_{i=1}^N \frac{z-x_i-\eta}{z-x_i},
-    \end{equation}
-    which follows from the momentum map equation $x - gxg^{-1} - ac = \eta$ of section~\ref{sec:progression}, where $x_1,\dots,x_N$ are the eigenvalues of $x$. For $\ell=2$, it is argued in \cite[\S 9.3.2]{costello_qoperators_2024} that such a pair of 't Hooft lines is equivalent to a Wilson line in a Verma module. At $t=q$, the Verma module should be replaced by its finite-dimensional quotient $\C^\ell$, so that the $N$ particles become $N$ Wilson lines in the vector representation, whose spectral parameters $X_i$ are dynamical. This explains the state space $\mathcal{H}_\textup{red}$ as well as the appearance of Felder's dynamical $R$-matrix. By \cite[\S 5]{costello_unification_2020}, this is the $R$-matrix associated with the crossing of two Wilson lines of the $\mathrm{GL}_\ell$ theory on an elliptic curve, where the dynamical parameters describe the $\mathrm{GL}_\ell$-bundle of degree $0$ on this curve. According to section~\ref{sec:branes}, this bundle is given by the inhomogeneities, in agreement with \eqref{eq:KLDynPar}.
+    The reduced model has a heuristic interpretation in terms of the dual four-dimensional Chern--Simons theory with gauge group $\mathrm{GL}_\ell$ of section~\ref{sec:branes}. There, the $i$th particle is a D3 brane which intersects the $\ell$ D5 branes. The D3 brane of the $i$th particle should be interpreted as a pair of 't Hooft lines of opposite coweights $\pm\varpi_1^\vee$ which are separated by $t$. For $\ell=2$, it is argued in \cite[\S 9.3.2]{costello_qoperators_2024} that such a pair of 't Hooft lines is equivalent to a Wilson line in a Verma module. At $t=q$, the Verma module should be replaced by its finite-dimensional quotient $\C^\ell$, so that the $N$ particles become $N$ Wilson lines in the vector representation, whose spectral parameters $X_i$ are dynamical. This explains the state space $\mathcal{H}_\textup{red}$ as well as the appearance of Felder's dynamical $R$-matrix. By \cite[\S 5]{costello_unification_2020}, this is the $R$-matrix associated with the crossing of two Wilson lines of the $\mathrm{GL}_\ell$ theory on an elliptic curve, where the dynamical parameters describe the $\mathrm{GL}_\ell$-bundle of degree $0$ on this curve. According to section~\ref{sec:branes}, this bundle is given by the inhomogeneities, in agreement with the form of the dynamical parameters \eqref{eq:KLDynPar}.
 \end{remark}
 
 \subsection{Class $\mathcal{S}_k$ and the elliptic spin Ruijsenaars--Schneider model}\label{sec:classSk}
 
-We close this chapter with an interpretation of the Hamiltonians $S^\pm[n](z)$ in terms of four-dimensional gauge theory, following \cite{arutyunov_elliptic_2026}. Recall from section~\ref{sec:susy} that the 4d $\mathcal{N}=1$ theories of class $\mathcal{S}_k$ are obtained by compactifying the 6d $\mathcal{N}=(1,0)$ theory of $N$ M5 branes probing $\C^2/\Z_k$ on a punctured Riemann surface. We set $k=\ell$. Near a puncture, the surface looks like the half-cylinder $\R_{\geq 0} \times S^1$, and the reduction of the 6d theory on this $S^1$ is expected to give the 5d $\mathcal{N}=1$ necklace quiver theory with $\ell$ nodes of rank $N$ \cite{gaiotto_mathcaln1_2015}. Correspondingly, a \emph{maximal} puncture contributes a flavor symmetry $\mathrm{SU}(N)^\ell$ to the 4d theory, with one factor for every node of the necklace quiver.
+We close this chapter with an interpretation of the Hamiltonians $S^\pm[n](z)$ in terms of class $\mathcal{S}_k$ theories, following \cite{arutyunov_elliptic_2026}. Recall from section~\ref{sec:susy} that the 4d $\mathcal{N}=1$ theories of class $\mathcal{S}_k$ are obtained by compactifying the 6d $\mathcal{N}=(1,0)$ theory of $N$ M5 branes probing $\C^2/\Z_k$ on a punctured Riemann surface. We set $k=\ell$. Near a puncture, the surface looks like the half-cylinder $\R_{\geq 0} \times S^1$, and the reduction of the 6d theory on this $S^1$ is expected to give the 5d $\mathcal{N}=1$ necklace quiver theory with $\ell$ nodes of rank $N$ \cite{gaiotto_mathcaln1_2015}. %Correspondingly, a \emph{maximal} puncture contributes a flavor symmetry $\mathrm{SU}(N)^\ell$ to the 4d theory, with one factor for every node of the necklace quiver.
 
-The \emph{supersymmetric index} of a 4d $\mathcal{N}=1$ theory is its partition function on $S^3 \times S^1$. It is a function of two parameters $p$ and $q$ and of the coordinates on a maximal torus of the flavor symmetry group, called \emph{fugacities}. The insertion of certain surface defects near a maximal puncture acts on the index by commuting difference operators in the fugacities of this puncture. For theories of class $\mathcal{S}$, that is for $\ell=1$, these operators are the Hamiltonians of the elliptic spinless Ruijsenaars--Schneider model \cite{gaiotto_bootstrapping_2013,bullimore_superconformal_2014}. For $N=2$ and arbitrary $\ell$, the simplest surface defects give $2\ell$ difference operators, which were computed in \cite{gaiotto_mathcaln1_2015} for $\ell=2$ and in \cite{maruyoshi_surface_2016} for arbitrary $\ell$, and identified with transfer matrices in \cite{maruyoshi_surface_2016,yagi_surface_2017}. We now show that all of them are values of the single Hamiltonian $S^-[1](z)$ at different spectral parameters.
+The \emph{supersymmetric index} of a 4d $\mathcal{N}=1$ theory is its partition function on $S^3 \times S^1$. It is a function of two parameters $p$ and $q$ and of the coordinates on a maximal torus of the flavor symmetry group, called \emph{fugacities}. The insertion of certain surface defects near a puncture acts on the supersymmetric index by commuting difference operators in the fugacities of this puncture. For theories of class $\mathcal{S}$, that is for $\ell=1$, these operators are the Hamiltonians of the elliptic spinless Ruijsenaars--Schneider model \cite{gaiotto_bootstrapping_2013,bullimore_superconformal_2014}. For $N=2$ and arbitrary $\ell$, the simplest surface defects give $2\ell$ difference operators, which were computed in \cite{gaiotto_mathcaln1_2015} for $\ell=2$ and in \cite{maruyoshi_surface_2016} for arbitrary $\ell$, and identified with transfer matrices in \cite{maruyoshi_surface_2016,yagi_surface_2017}. We now show that all of them are values of the Hamiltonian $S^-[1](z)$ at different spectral parameters.
 
-Let $N=2$. The fugacities of the maximal puncture are $x_\alpha$ for $\alpha \in \Z_\ell$, one for every factor of $\mathrm{SU}(2)^\ell$. The remaining flavor symmetry has the fugacities $\beta_\alpha$ and $\gamma_\alpha$ for $\alpha \in \Z_\ell$, subject to $\prod_{\alpha \in \Z_\ell} \beta_\alpha = \prod_{\alpha \in \Z_\ell} \gamma_\alpha = 1$, and one further fugacity, which we write as $pq t^{1/\ell}$.\footnote{This fugacity is denoted by $t$ in \cite{gaiotto_mathcaln1_2015,maruyoshi_surface_2016}.} We identify
+Let $N=2$ and follow \cite{gaiotto_mathcaln1_2015}. The fugacities of the maximal puncture are $x_\alpha$ for $\alpha \in \Z_\ell$, one for every factor of $\mathrm{SU}(2)^\ell$. The flavor symmetry has the fugacities $\beta_\alpha$ and $\gamma_\alpha$ for $\alpha \in \Z_\ell$, subject to $\prod_{\alpha \in \Z_\ell} \beta_\alpha = \prod_{\alpha \in \Z_\ell} \gamma_\alpha = 1$, and one further fugacity, which we write as $pq t^{1/\ell}$.\footnote{This fugacity is denoted by $t$ in \cite{gaiotto_mathcaln1_2015,maruyoshi_surface_2016}.} We identify
 \begin{equation}\label{eq:classSkDictionary}
-    \frac{Q_1^\alpha}{Q_2^\alpha} = x_\alpha^2, \qquad \mu^{\alpha-1\to\alpha} = t^{1/\ell} \beta_\alpha, \qquad \Delta^{\alpha-1\to\alpha} = \gamma_\alpha^2,
+    Q_1^\alpha/Q_2^\alpha = x_\alpha^2, \qquad \mu^{\alpha-1\to\alpha} = t^{1/\ell} \beta_\alpha, \qquad \Delta^{\alpha-1\to\alpha} = \gamma_\alpha^2.
 \end{equation}
-which is consistent with $\prod_{\alpha \in \Z_\ell} \mu^{\alpha-1\to\alpha} = t$ and $\prod_{\alpha \in \Z_\ell} \Delta^{\alpha-1\to\alpha} = 1$. The inhomogeneities can be treated as parameters here, since they commute with $S^\pm[n](z)$.
 
 \begin{prop}\label{prop:classSk}
-    Let $N=2$. Under the identification \eqref{eq:classSkDictionary}, the difference operators of \cite[eqs. (5.6), (5.7)]{maruyoshi_surface_2016} associated with the fugacities $\beta_\alpha$ and $\gamma_\alpha$ agree, up to factors independent of $x_0,\dots,x_{\ell-1}$, with $S^-[1](z)$ at the respective spectral parameters
+    Under the identification \eqref{eq:classSkDictionary}, the difference operators of \cite[eqs. (5.6), (5.7)]{maruyoshi_surface_2016} associated with the fugacities $\beta_\alpha$ and $\gamma_\alpha$ agree, up to factors independent of $x_0,\dots,x_{\ell-1}$, with $S^-[1](z)$ at the respective spectral parameters
     \begin{equation}\label{eq:classSkPoints}
         z = (pq)^{-1} (\mu^{\alpha-1\to\alpha})^{-2}, \qquad z = pq (\Delta^{\alpha-1\to\alpha})^{-1}.
     \end{equation}
@@ -1727,9 +1719,11 @@ which is consistent with $\prod_{\alpha \in \Z_\ell} \mu^{\alpha-1\to\alpha} = t
 \begin{proof}
     For $N=2$ and $n=1$, the summands of \eqref{eq:ellMacdonald} are labeled by signs $s_\alpha \in \{ \pm 1 \}$ with $s_\alpha = 1$ for $I_\alpha = \{ 1 \}$ and $s_\alpha=-1$ for $I_\alpha = \{ 2 \}$. On functions of $x_0,\dots,x_{\ell-1}$, we obtain
     \begin{equation}
-        S^-[1](z) = \sum_{s_0,\dots,s_{\ell-1} = \pm 1} \prod_{\alpha \in \Z_\ell} \frac{\theta(z \mu^{\alpha-1\to\alpha} \gamma_\alpha x_\alpha^{s_\alpha} x_{\alpha-1}^{-s_{\alpha-1}}) \, \theta((\mu^{\alpha-1\to\alpha})^{-1} \gamma_\alpha x_{\alpha-1}^{s_{\alpha-1}} x_\alpha^{s_\alpha})}{\theta(z \gamma_\alpha^2) \, \theta(x_\alpha^{2s_\alpha})} \prod_{\alpha \in \Z_\ell} T_\alpha^{s_\alpha},
+        S^-[1](z) = \sum_{s_0,\dots,s_{\ell-1} = \pm 1} \prod_{\alpha \in \Z_\ell} \frac{\theta(z \mu^{\alpha-1\to\alpha} \gamma_\alpha x_\alpha^{s_\alpha} x_{\alpha-1}^{-s_{\alpha-1}}) \, \theta((\mu^{\alpha-1\to\alpha})^{-1} \gamma_\alpha x_{\alpha-1}^{s_{\alpha-1}} x_\alpha^{s_\alpha})}{\theta(z \gamma_\alpha^2) \, \theta(x_\alpha^{2s_\alpha})} \prod_{\alpha \in \Z_\ell} q^{x_\alpha \partial_{x_\alpha}/2},
     \end{equation}
-    where $T_\alpha$ shifts $x_\alpha$ to $q^{1/2} x_\alpha$. The claim follows by inserting \eqref{eq:classSkPoints} and comparing the summands, using that $\theta$ is odd and quasi-periodic, and that the theta function of \cite{maruyoshi_surface_2016} is a constant multiple of $z^{1/2} \theta(z)$. The resulting powers of $x_\alpha$ cancel in every summand.
+    The claim follows by inserting \eqref{eq:classSkPoints} and comparing the summands, using that $\theta$ is odd and quasi-periodic.
 \end{proof}
 
-In particular, the $2\ell-1$ independent fugacities $t$, $\beta_\alpha$ and $\gamma_\alpha$ are precisely the parameters of the elliptic spin Ruijsenaars--Schneider model, namely the bifundamental masses and the inhomogeneities. For arbitrary $N$ and $n$, the Hamiltonians $S^\pm[n](z)$ are natural candidates for the difference operators of more general surface defects. This leads to the proposal of \cite{arutyunov_elliptic_2026} that the elliptic spin Ruijsenaars--Schneider model with $\ell=k$ spin states is the integrable system governing the supersymmetric indices of the theories of class $\mathcal{S}_k$, in the same way as the spinless model does for class $\mathcal{S}$.
+\begin{remark}
+    In particular, the $2\ell-1$ independent fugacities $t$, $\beta_\alpha$ and $\gamma_\alpha$ are precisely the parameters of the elliptic spin Ruijsenaars--Schneider model, namely the bifundamental masses and the inhomogeneities. For arbitrary $N$ and $n$, the Hamiltonians $S^\pm[n](z)$ are natural candidates for the difference operators of more general surface defects. This leads to the proposal that the elliptic spin Ruijsenaars--Schneider model with $\ell=k$ spin states is the integrable system governing the supersymmetric indices of the theories of class $\mathcal{S}_k$, in the same way as the spinless model does for class $\mathcal{S}$.
+\end{remark}
