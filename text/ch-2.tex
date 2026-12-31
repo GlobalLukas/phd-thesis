@@ -1239,11 +1239,13 @@ The quantized elliptic Coulomb branch algebra of the necklace quiver has a diffe
     of proposition \ref{prop:CB_GKLO} factors through the following explicit map to the quantized abelianized $K$-theoretic Coulomb branch algebra
     \begin{equation}
         \begin{aligned}
-            \CB{hyp}{q}{loc} &\to \CB{hyp}{q}{ab}, \quad
-            f \in \RF{hyp}{q}^W \mapsto f, \quad [R_{G,V}^{\varpi_{1,\alpha}^{\vee,\pm}}] \mapsto (-1)^{N_\alpha} \sum_{i=1}^{N_\alpha} u_i^{\alpha\pm}
+            \CB{hyp}{q}{loc} &\to \CB{hyp}{q}{ab}, \qquad
+            f \in \RF{hyp}{q}^W \mapsto f, \\
+            [R_{G,V}^{\varpi_{1,\alpha}^{\vee,+}}] &\mapsto (-1)^{\sum_{\alpha\to\alpha^+} N_{\alpha^+}} \sum_{i=1}^{N_\alpha} u_i^{\alpha+}, \qquad
+            [R_{G,V}^{\varpi_{1,\alpha}^{\vee,-}}] \mapsto (-1)^{N_\alpha} \sum_{i=1}^{N_\alpha} u_i^{\alpha-}
         \end{aligned}
     \end{equation}
-    via the $K$-theoretic limit $\pre{hyp}{\rho}_q$ above, where $\varpi_{1,\alpha}^{\vee,\pm}$ denote the first fundamental and dual first fundamental coweights of the $\alpha$th factor $\mathrm{GL}_N$ of the complexified gauge group.
+    via the $K$-theoretic limit $\pre{hyp}{\rho}_q$ above, where $\varpi_{1,\alpha}^{\vee,\pm}$ denote the first fundamental and dual first fundamental coweights of the $\alpha$th factor $\mathrm{GL}_{N_\alpha}$ of the complexified gauge group.
 \end{prop}
 
 \begin{proof}
