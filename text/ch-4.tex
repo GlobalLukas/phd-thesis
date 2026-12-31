@@ -1603,9 +1603,9 @@ where $\lambda = (\lambda_\alpha)_{\alpha \in \Z_\ell}$ are the dynamical parame
 \end{equation}
 with the values of the inhomogeneities given in remark~\ref{rmk:redInhom}. It satisfies the unitarity relation $\check{\mathsf{R}}_{i,i+1}(x) \check{\mathsf{R}}_{i,i+1}(x^{-1}) = 1$. The Hamiltonian of \cite[eq. (31)]{klabbers_deformed_2024} is
 \begin{equation}
-    D_1 \coloneq \sum_{i=1}^N \prod_{j(\neq i)} \frac{\theta(q X_i/X_j)}{\theta(X_i/X_j)} \, \check{\mathsf{R}}_{i-1,i}(X_i/X_{i-1}) \cdots \check{\mathsf{R}}_{12}(X_i/X_1) \, P_i \, \check{\mathsf{R}}_{12}(X_1/X_i) \cdots \check{\mathsf{R}}_{i-1,i}(X_{i-1}/X_i),
+    D_1 \coloneq \sum_{i=1}^N \prod_{j(\neq i)} \frac{\theta(q X_i/X_j)}{\theta(X_i/X_j)} \, \check{\mathsf{R}}_{i-1,i}(X_i/X_{i-1}) \cdots \check{\mathsf{R}}_{12}(X_i/X_1) \, P_i^{-1} \, \check{\mathsf{R}}_{12}(X_1/X_i) \cdots \check{\mathsf{R}}_{i-1,i}(X_{i-1}/X_i),
 \end{equation}
-where $P_i$ replaces $X_i$ by $q^{-1} X_i$. In \cite{klabbers_deformed_2024}, the shift of $P_i$ and the parameter $q$ of the $R$-matrix are independent, and we consider the case where they are related as above. The physical state space of this model consists of the vectors which are invariant under the particle exchange operators $s_{i,i+1} \check{\mathsf{R}}_{i,i+1}(X_i/X_{i+1})$.
+where $P_i$ replaces $X_i$ by $q X_i$. In \cite{klabbers_deformed_2024}, the shift of $P_i$ and the parameter $q$ of the $R$-matrix are independent, and we consider the case where they are related as above. The physical state space of this model consists of the vectors which are invariant under the particle exchange operators $s_{i,i+1} \check{\mathsf{R}}_{i,i+1}(X_i/X_{i+1})$.
 
 For $N=2$, the two models are related by a \emph{Drinfeld twist}. To define it, we represent the elements of $\Z_\ell$ by $1,\dots,\ell$ and let
 \begin{equation}\label{eq:ellTwist}
@@ -1643,7 +1643,7 @@ For $N=2$, the two models are related by a \emph{Drinfeld twist}. To define it, 
 \begin{proof}
     We abbreviate $x \coloneq X_1/X_2$ and $\mu^\rho \coloneq \mu^{\rho-1\to\rho}$ for $\rho \in \Z_\ell$. Inserting \eqref{eq:ellTwistRel} into $D_1$ gives
     \begin{equation}
-        F(x) D_1 F(x)^{-1} = \frac{\theta(qx)}{\theta(x)} F(x) P_1 F(x)^{-1} + \frac{\theta(q x^{-1})}{\theta(x^{-1})} P_{12} F(x^{-1}) P_2 F(x^{-1})^{-1} P_{12}.
+        F(x) D_1 F(x)^{-1} = \frac{\theta(qx)}{\theta(x)} F(x) P_1^{-1} F(x)^{-1} + \frac{\theta(q x^{-1})}{\theta(x^{-1})} P_{12} F(x^{-1}) P_2^{-1} F(x^{-1})^{-1} P_{12}.
     \end{equation}
     Conjugation by $s_{12} P_{12}$ exchanges both summands, so this operator commutes with $s_{12} P_{12}$, and so does $H_\textup{red}$ by remark~\ref{rmk:particleExchange}. It therefore suffices to compare the components $(\alpha,\beta)$ with $\alpha \leq \beta$ of both operators applied to some $f = \sum_{\alpha,\beta \in \Z_\ell} f_{(\alpha,\beta)} |(\alpha,\beta)\rangle$.
 
@@ -1672,7 +1672,7 @@ For $N=2$, the two models are related by a \emph{Drinfeld twist}. To define it, 
     \begin{equation}
         -\frac{\theta(q)^2}{\theta(x) \theta(qx)} \frac{\theta(x) \theta(\lambda/(qx)) - \theta(qx) \theta(\lambda/x)}{\theta(\lambda)} = -\theta(q)^2 \big( \Phi(x^{-1},\lambda) - \Phi((qx)^{-1},\lambda) \big).
     \end{equation}
-    Comparing these residues with \eqref{eq:D1psi} proves the claim for $\alpha < \beta$. For $\alpha = \beta$, the twist acts as the identity, so only the summands with constant $I_\rho$ contribute, and we obtain
+    Comparing these residues with \eqref{eq:D1psi} proves the claim for $\alpha < \beta$. For $\alpha = \beta$, the twist acts as the identity, and only the summands with constant $I_\rho$ contribute. We obtain
     \begin{equation}
         (S_\textup{red}^+[1](z) f)_{(\alpha,\alpha)} = \frac{\theta(qz/(\mu^\alpha)^2)}{\theta(q^2z/(\mu^\alpha)^2)} (D_1 f)_{(\alpha,\alpha)},
     \end{equation}
