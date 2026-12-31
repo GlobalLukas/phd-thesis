@@ -1384,7 +1384,7 @@ where $::$ means that the $P_i^\alpha$ are understood to stand to the right of t
 \subsection{Equations of motion}\label{sec:ellEoms}
 
 We henceforth pass to the classical limit $q \to 1$ and consider the resulting Poisson algebra. We furthermore abbreviate $\Delta^\alpha \coloneq \Delta^{\alpha\to\alpha+1}$ and use $t$ as in section~\ref{sec:hypCB}. Introduce
-\begin{equation}
+\begin{equation}\label{eq:spinVars}
     Q_i \coloneq Q_i^0, \qquad a^\alpha \coloneq L^{0\to\alpha}(\Delta^\alpha) e, \qquad c^\alpha \coloneq u^{\alpha+1,-} L^{\alpha+1\to\ell}(\Delta^\alpha),
 \end{equation}
 for $\alpha = 0,\dots,\ell-1$. Note again that $a^0 = e$. We further write $f_{ij}^\alpha \coloneq a_i^\alpha c_j^\alpha$.
@@ -1401,7 +1401,7 @@ for $\alpha = 0,\dots,\ell-1$. Note again that $a^0 = e$. We further write $f_{i
     \begin{equation}\label{eq:ellHam}
         H \coloneq \oint \frac{dz}{2\pi\I z} \Tr( t^{-1} L^{\textup{Lax}}(pz) - L^{\textup{Lax}}(z)) = \sum_{i=1}^N \sum_{\alpha \in \Z_\ell} f_{ii}^\alpha
     \end{equation}
-    reproduces the equations of motion
+    gives the equations of motion
     \begin{equation}\label{eq:ellEoms}
         \begin{aligned}
             \dot Q_i
@@ -1443,6 +1443,10 @@ for $\alpha = 0,\dots,\ell-1$. Note again that $a^0 = e$. We further write $f_{i
     from the algebra of definition~\ref{def:ellSpinRSAlgebra} to the abelianized elliptic Coulomb branch algebra of the necklace quiver, which sends $t$, $Q_i$, $\Delta^\alpha$, $a_i^\alpha$ and $c_i^\alpha$ to the elements of the same name. On coefficients, it is the embedding of the ring $\RF{ell}{}$ of definition~\ref{def:ellSpinRSAlgebra} into the one of section~\ref{sec:KellCB}.
 \end{theorem}
 
+\begin{proof}
+    Apply the Leibniz rule to the combinations \eqref{eq:spinVars}.
+\end{proof}
+
 \begin{remark}
     The Poisson bracket of $\pre{ell}{\mathcal{A}}$ is antisymmetric and satisfies the Jacobi identity independently of the representation in terms of the Coulomb branch variables upon imposing the constraints $a_i^0 = 1$ and $\Delta^0 = \prod_{\alpha \in \Z_\ell \setminus \{ 0 \}} (\Delta^\alpha)^{-1}$, leaving $2 N \ell + (\ell-1)$ independent generators. For $N,\ell \leq 3$, the Poisson bivector has rank $2N \ell$, and thus the Poisson bracket possesses $\ell - 1$ Casimirs.
 \end{remark}
@@ -1466,11 +1470,15 @@ for $\alpha = 0,\dots,\ell-1$. Note again that $a^0 = e$. We further write $f_{i
     \end{equation}
 \end{prop}
 
+\begin{proof}
+    Apply the Leibniz rule.
+\end{proof}
+
 \begin{prop}
     \begin{enumerate}[label=(\roman*)]
         \item For generic inhomogeneities, the $\mathfrak{sl}_\ell$-invariants $Q_i$ and $f_{ij}$ do not form a closed Poisson subalgebra, generating terms of the form $f_{ij}^\alpha$.
         \item In the homogeneous limit $\Delta^\alpha \to 1$, the generated terms of the form $f_{ij}^\alpha$ vanish. Concretely, we obtain
-        \begin{equation}
+        \begin{equation}\label{eq:ffbracket}
             \begin{aligned}
                 \{ f_{ij},f_{kl} \}
                 ={}& (E_1(Q_i/Q_k)+E_1(Q_j/Q_l)-E_1(Q_i/Q_l)-E_1(Q_j/Q_k)) f_{ij} f_{kl} \\
@@ -1482,9 +1490,23 @@ for $\alpha = 0,\dots,\ell-1$. Note again that $a^0 = e$. We further write $f_{i
                 &+ f_{ij} (E_1(t Q_l/Q_j) f_{jl}-E_1(t Q_l/Q_i) f_{il}).
             \end{aligned}
         \end{equation}
-        However, this bracket does not satisfy the Jacobi identity, although its hyperbolic and rational limits do.
+        However, this bracket does not satisfy the Jacobi identity, although its hyperbolic and rational limits do. Therefore, at the elliptic level, the Poisson structure crucially relies on the presence of dynamical inhomogeneities.
     \end{enumerate}
 \end{prop}
+
+\begin{proof}
+    \begin{enumerate}[label=(\roman*)]
+        \item This follows directly from the Poisson bracket \eqref{eq:ellInvBracket}.
+        \item Near the homogeneous limit, the Jacobiator of the Poisson bracket \eqref{eq:ellInvBracket} admits an $\epsilon$-expansion of the schematic form
+        \begin{equation}
+            \begin{aligned}
+            \{ \{ &f_{ij}, f_{kl} \} ,f_{mn} \} + \text{cycl.}\\
+            ={}& \{ \eqref{eq:ffbracket}, f_{mn} \} + \epsilon \{ c_{ijkl}, f_{mn} \} + O(\epsilon^2) + \text{cycl.},
+            \end{aligned}
+        \end{equation}
+        where $c_{ijkl}$ can only be expressed in terms of the individual $f_{ij}^\alpha$. Their Poisson brackets generate singular terms that combine with the explicit factor of $\epsilon$ in front of $c_{ijkl}$ and critically contribute to the vanishing of $J(f_{ij},f_{kl},f_{mn})$ in the homogeneous limit. These terms are not visible from the homogeneous bracket \eqref{eq:ffbracket}, which therefore fails to satisfy the Jacobi identity.
+    \end{enumerate}
+\end{proof}
 
 \subsection{The reduced elliptic spin Ruijsenaars--Schneider model}\label{sec:redEll}
 
@@ -1801,7 +1823,7 @@ For $N=2$, we find that the two models are related by a \emph{Drinfeld twist}. T
 
 We close this chapter with an interpretation of the Hamiltonians $S^\pm[n](z)$ in terms of class $\mathcal{S}_k$ theories, following \cite{arutyunov_elliptic_2026}. Recall from section~\ref{sec:susy} that the 4d $\mathcal{N}=1$ theories of class $\mathcal{S}_k$ are obtained by compactifying the 6d $\mathcal{N}=(1,0)$ theory of $N$ M5 branes probing $\C^2/\Z_k$ on a punctured Riemann surface. We set $k=\ell$. Near a puncture, the surface looks like the half-cylinder $\R_{\geq 0} \times S^1$, and the reduction of the 6d theory on this $S^1$ is expected to give the 5d $\mathcal{N}=1$ necklace quiver theory with $\ell$ nodes of rank $N$ \cite{gaiotto_mathcaln1_2015}. %Correspondingly, a \emph{maximal} puncture contributes a flavor symmetry $\mathrm{SU}(N)^\ell$ to the 4d theory, with one factor for every node of the necklace quiver.
 
-The \emph{supersymmetric index} of a 4d $\mathcal{N}=1$ theory is its partition function on $S^3 \times S^1$. It is a function of two parameters $p$ and $q$ and of the coordinates on a maximal torus of the flavor symmetry group, called \emph{fugacities}. The insertion of certain surface defects near a puncture acts on the supersymmetric index by commuting difference operators in the fugacities of this puncture. For theories of class $\mathcal{S}$, that is for $\ell=1$, these operators are the Hamiltonians of the elliptic spinless Ruijsenaars--Schneider model \cite{gaiotto_bootstrapping_2013,bullimore_superconformal_2014}. For $N=2$ and arbitrary $\ell$, the simplest surface defects give $2\ell$ difference operators, which were computed in \cite{gaiotto_mathcaln1_2015} for $\ell=2$ and in \cite{maruyoshi_surface_2016} for arbitrary $\ell$, and identified with transfer matrices in \cite{maruyoshi_surface_2016,yagi_surface_2017}. We now show that all of them are values of the Hamiltonian $S^-[1](z)$ at different spectral parameters.
+The supersymmetric index of a 4d $\mathcal{N}=1$ theory is its partition function on $S^3 \times S^1$. It is a function of two parameters $p$ and $q$ and of the coordinates on a maximal torus of the flavor symmetry group, called \emph{fugacities}. The insertion of certain surface defects near a puncture acts on the supersymmetric index by commuting difference operators in the fugacities of this puncture. For theories of class $\mathcal{S}$, that is for $\ell=1$, these operators are the Hamiltonians of the elliptic spinless Ruijsenaars--Schneider model \cite{gaiotto_bootstrapping_2013,bullimore_superconformal_2014}. For $N=2$ and arbitrary $\ell$, the simplest surface defects give $2\ell$ difference operators, which were computed in \cite{gaiotto_mathcaln1_2015} for $\ell=2$ and in \cite{maruyoshi_surface_2016} for arbitrary $\ell$, and identified with transfer matrices in \cite{maruyoshi_surface_2016,yagi_surface_2017}. We now show that all of them are values of the Hamiltonian $S^-[1](z)$ at different spectral parameters.
 
 Let $N=2$ and follow \cite{gaiotto_mathcaln1_2015}. The fugacities of the maximal puncture are $x_\alpha$ for $\alpha \in \Z_\ell$, one for every factor of $\mathrm{SU}(2)^\ell$. The flavor symmetry has the fugacities $\beta_\alpha$ and $\gamma_\alpha$ for $\alpha \in \Z_\ell$, subject to $\prod_{\alpha \in \Z_\ell} \beta_\alpha = \prod_{\alpha \in \Z_\ell} \gamma_\alpha = 1$, and one further fugacity, which we write as $pq t^{1/\ell}$.\footnote{This fugacity is denoted by $t$ in \cite{gaiotto_mathcaln1_2015,maruyoshi_surface_2016}.} We identify
 \begin{equation}\label{eq:classSkDictionary}
@@ -1820,7 +1842,7 @@ Let $N=2$ and follow \cite{gaiotto_mathcaln1_2015}. The fugacities of the maxima
     \begin{equation}
         S^-[1](z) = \sum_{s_0,\dots,s_{\ell-1} = \pm 1} \prod_{\alpha \in \Z_\ell} \frac{\theta(z \mu^{\alpha-1\to\alpha} \gamma_\alpha x_\alpha^{s_\alpha} x_{\alpha-1}^{-s_{\alpha-1}}) \, \theta((\mu^{\alpha-1\to\alpha})^{-1} \gamma_\alpha x_{\alpha-1}^{s_{\alpha-1}} x_\alpha^{s_\alpha})}{\theta(z \gamma_\alpha^2) \, \theta(x_\alpha^{2s_\alpha})} \prod_{\alpha \in \Z_\ell} q^{x_\alpha \partial_{x_\alpha}/2},
     \end{equation}
-    The claim follows by inserting \eqref{eq:classSkPoints} and comparing the summands, using that $\theta$ is odd and quasi-periodic.
+    The claim follows by inserting \eqref{eq:classSkPoints} and comparing.
 \end{proof}
 
 \begin{remark}
