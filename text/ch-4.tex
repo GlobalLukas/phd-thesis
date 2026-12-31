@@ -1641,42 +1641,42 @@ For $N=2$, the two models are related by a \emph{Drinfeld twist}. To define it, 
 \end{theorem}
 
 \begin{proof}
-    We abbreviate $x \coloneq X_1/X_2$ and $\mu^\alpha \coloneq \mu^{\alpha-1\to\alpha}$. Inserting \eqref{eq:ellTwistRel} into $D_1$ gives
+    We abbreviate $x \coloneq X_1/X_2$ and $\mu^\rho \coloneq \mu^{\rho-1\to\rho}$ for $\rho \in \Z_\ell$. Inserting \eqref{eq:ellTwistRel} into $D_1$ gives
     \begin{equation}
         F(x) D_1 F(x)^{-1} = \frac{\theta(qx)}{\theta(x)} F(x) P_1 F(x)^{-1} + \frac{\theta(q x^{-1})}{\theta(x^{-1})} P_{12} F(x^{-1}) P_2 F(x^{-1})^{-1} P_{12}.
     \end{equation}
-    Conjugation by $s_{12} P_{12}$ exchanges both summands, so this operator commutes with $s_{12} P_{12}$, and so does $H_\textup{red}$ by remark~\ref{rmk:particleExchange}. It therefore suffices to compare the components $(a,b)$ with $a \leq b$ of both operators applied to some $f = \sum_{a,b} f_{(a,b)} |(a,b)\rangle$.
+    Conjugation by $s_{12} P_{12}$ exchanges both summands, so this operator commutes with $s_{12} P_{12}$, and so does $H_\textup{red}$ by remark~\ref{rmk:particleExchange}. It therefore suffices to compare the components $(\alpha,\beta)$ with $\alpha \leq \beta$ of both operators applied to some $f = \sum_{\alpha,\beta \in \Z_\ell} f_{(\alpha,\beta)} |(\alpha,\beta)\rangle$.
 
-    Let $a < b$ and $\lambda \coloneq \lambda_b/\lambda_a = (\mu^b/\mu^a)^2$. By \eqref{eq:ellTwist}, the operator $F(x)F(y)^{-1}$ preserves the component $f_{(a,b)}$ and maps
+    Let $\alpha < \beta$ and $\lambda \coloneq \lambda_\beta/\lambda_\alpha = (\mu^\beta/\mu^\alpha)^2$. By \eqref{eq:ellTwist}, the operator $F(x)F(y)^{-1}$ preserves the component $f_{(\alpha,\beta)}$ and maps
     \begin{equation}
-        f_{(b,a)} \mapsto \frac{\Phi(x,\lambda)-\Phi(y,\lambda)}{\Phi(x,q)} f_{(a,b)} + \frac{\Phi(y,q)}{\Phi(x,q)} f_{(b,a)}.
+        f_{(\beta,\alpha)} \mapsto \frac{\Phi(x,\lambda)-\Phi(y,\lambda)}{\Phi(x,q)} f_{(\alpha,\beta)} + \frac{\Phi(y,q)}{\Phi(x,q)} f_{(\beta,\alpha)}.
     \end{equation}
     Together with $\frac{\theta(q x^{-1})}{\theta(x^{-1})} = \theta(q) \Phi(x^{-1},q)$ and $\theta(q) \Phi((qx)^{-1},q) = \frac{\theta(x)}{\theta(qx)}$, we find
     \begin{equation}\label{eq:D1psi}
         \begin{aligned}
-            (F(x) D_1 F(x)^{-1} f)_{(a,b)} ={}& \frac{\theta(qx)}{\theta(x)} f_{(a,b)}(q^{-1} X_1,X_2) + \frac{\theta(x)}{\theta(qx)} f_{(a,b)}(X_1,q^{-1} X_2) \\
-            &+ \theta(q) ( \Phi(x^{-1},\lambda) - \Phi((qx)^{-1},\lambda) ) f_{(b,a)}(X_1,q^{-1} X_2).
+            (F(x) D_1 F(x)^{-1} f)_{(\alpha,\beta)} ={}& \frac{\theta(qx)}{\theta(x)} f_{(\alpha,\beta)}(q^{-1} X_1,X_2) + \frac{\theta(x)}{\theta(qx)} f_{(\alpha,\beta)}(X_1,q^{-1} X_2) \\
+            &+ \theta(q) ( \Phi(x^{-1},\lambda) - \Phi((qx)^{-1},\lambda) ) f_{(\beta,\alpha)}(X_1,q^{-1} X_2).
         \end{aligned}
     \end{equation}
 
-    For the reduced model, we evaluate \eqref{eq:ellMacdonald} for $n=1$ modulo $\mathcal{J}_{(a,b)}$. The factor of a summand corresponding to $\alpha$ contains $\theta(\mu^\alpha Q_i^\alpha/Q_i^{\alpha-1})$ whenever $I_{\alpha-1} \neq \{ i \} = I_\alpha$, which vanishes unless $\alpha$ is the spin state of the particle $i$. The remaining summands are $I_\alpha = \{ 1 \}$ for all $\alpha$, $I_\alpha = \{ 2 \}$ for all $\alpha$, and $I_\alpha = \{ 1 \}$ if and only if $a \leq \alpha < b$. They give
+    For the reduced model, we evaluate \eqref{eq:ellMacdonald} for $n=1$ modulo $\mathcal{J}_{(\alpha,\beta)}$. The factor of a summand corresponding to $\rho$ contains $\theta(\mu^\rho Q_i^\rho/Q_i^{\rho-1})$ whenever $I_{\rho-1} \neq \{ i \} = I_\rho$, which vanishes unless $\rho$ is the spin state of the particle $i$. The remaining summands are $I_\rho = \{ 1 \}$ for all $\rho$, $I_\rho = \{ 2 \}$ for all $\rho$, and $I_\rho = \{ 1 \}$ if and only if $\alpha \leq \rho < \beta$. They give
     \begin{equation}\label{eq:SredN2}
         \begin{aligned}
-            (S_\textup{red}^+[1](z) f)_{(a,b)}
-            ={}& \frac{\theta(z/(\mu^a)^2)}{\theta(qz/(\mu^a)^2)} \frac{\theta(qx)}{\theta(x)} f_{(a,b)}(q^{-1} X_1,X_2) \\
-            &+ \frac{\theta(z/(\mu^b)^2)}{\theta(qz/(\mu^b)^2)} \frac{\theta(x)}{\theta(qx)} f_{(a,b)}(X_1,q^{-1} X_2) \\
-            &- \frac{\theta(q)^2}{\theta(x) \theta(qx)} \frac{\theta(z/((\mu^a)^2 x)) \, \theta(qxz/(\mu^b)^2)}{\theta(qz/(\mu^a)^2) \, \theta(qz/(\mu^b)^2)} f_{(b,a)}(X_1,q^{-1} X_2).
+            (S_\textup{red}^+[1](z) f)_{(\alpha,\beta)}
+            ={}& \frac{\theta(z/(\mu^\alpha)^2)}{\theta(qz/(\mu^\alpha)^2)} \frac{\theta(qx)}{\theta(x)} f_{(\alpha,\beta)}(q^{-1} X_1,X_2) \\
+            &+ \frac{\theta(z/(\mu^\beta)^2)}{\theta(qz/(\mu^\beta)^2)} \frac{\theta(x)}{\theta(qx)} f_{(\alpha,\beta)}(X_1,q^{-1} X_2) \\
+            &- \frac{\theta(q)^2}{\theta(x) \theta(qx)} \frac{\theta(z/((\mu^\alpha)^2 x)) \, \theta(qxz/(\mu^\beta)^2)}{\theta(qz/(\mu^\alpha)^2) \, \theta(qz/(\mu^\beta)^2)} f_{(\beta,\alpha)}(X_1,q^{-1} X_2).
         \end{aligned}
     \end{equation}
-    The poles are at $z = \Delta^{a-1\to a} = q^{-1} (\mu^a)^2$ and $z = \Delta^{b-1\to b} = q^{-1} (\mu^b)^2$. The residues of the first two coefficients are $-\theta(q) \frac{\theta(qx)}{\theta(x)}$ and $-\theta(q) \frac{\theta(x)}{\theta(qx)}$. The sum of the two residues of the third coefficient is
+    The poles are at $z = \Delta^{\alpha-1\to\alpha} = q^{-1} (\mu^\alpha)^2$ and $z = \Delta^{\beta-1\to\beta} = q^{-1} (\mu^\beta)^2$. The residues of the first two coefficients are $-\theta(q) \frac{\theta(qx)}{\theta(x)}$ and $-\theta(q) \frac{\theta(x)}{\theta(qx)}$. The sum of the two residues of the third coefficient is
     \begin{equation}
         -\frac{\theta(q)^2}{\theta(x) \theta(qx)} \frac{\theta(x) \theta(\lambda/(qx)) - \theta(qx) \theta(\lambda/x)}{\theta(\lambda)} = -\theta(q)^2 \big( \Phi(x^{-1},\lambda) - \Phi((qx)^{-1},\lambda) \big).
     \end{equation}
-    Comparing these residues with \eqref{eq:D1psi} proves the claim for $a < b$. For $a = b$, the twist acts as the identity, so only the summands with constant $I_\alpha$ contribute, and we obtain
+    Comparing these residues with \eqref{eq:D1psi} proves the claim for $\alpha < \beta$. For $\alpha = \beta$, the twist acts as the identity, so only the summands with constant $I_\rho$ contribute, and we obtain
     \begin{equation}
-        (S_\textup{red}^+[1](z) f)_{(a,a)} = \frac{\theta(qz/(\mu^a)^2)}{\theta(q^2z/(\mu^a)^2)} (D_1 f)_{(a,a)},
+        (S_\textup{red}^+[1](z) f)_{(\alpha,\alpha)} = \frac{\theta(qz/(\mu^\alpha)^2)}{\theta(q^2z/(\mu^\alpha)^2)} (D_1 f)_{(\alpha,\alpha)},
     \end{equation}
-    whose only pole is at $z = \Delta^{a-1\to a} = q^{-2} (\mu^a)^2$ with residue $-\theta(q) (D_1 f)_{(a,a)}$.
+    whose only pole is at $z = \Delta^{\alpha-1\to\alpha} = q^{-2} (\mu^\alpha)^2$ with residue $-\theta(q) (D_1 f)_{(\alpha,\alpha)}$.
 \end{proof}
 
 \begin{conjecture}
