@@ -1302,18 +1302,18 @@ More generally, the transfer matrices belong to families of Hamiltonians $S^\pm[
 where $::$ means that the $P_i^\alpha$ are understood to stand to the right of the $Q_i^\alpha$.
 
 \begin{prop}
-    The coefficients of the quantum spectral curve \eqref{eq:ellQsc} are given by
+    The Hamiltonians $S^+[n](z)$ are given by
     \begin{equation}\label{eq:ellMacdonald}
         \begin{aligned}
-            S^\pm[n](z) ={} \sum_{\substack{I_0,\dots,I_{\ell-1} \subseteq \{ 1,\dots,N \} \\ |I_\alpha|=n}} &\prod_{\alpha \in \Z_\ell} \frac{\theta(z/\Sigma_{I, \pm}^\alpha)}{\theta(z/\Delta^{\alpha\rightleftarrows\alpha\pm1})} \\
-            \times &\prod_{\alpha \in \Z_\ell} \frac{\prod_{i \in I_\alpha,k \notin I_{\alpha\mp1}} \theta(\mu^{\alpha\mp1\rightleftarrows\alpha} Q_i^\alpha/Q_k^{\alpha\mp1})}{\prod_{i \in I_\alpha,k \notin I_\alpha} \theta(Q_i^\alpha/Q_k^\alpha)} \prod_{\alpha \in \Z_\ell} \prod_{i \in I_\alpha} (P_i^\alpha)^{\mp1},
+            S^+[n](z) ={} \sum_{\substack{I_0,\dots,I_{\ell-1} \subseteq \{ 1,\dots,N \} \\ |I_\alpha|=n}} &\prod_{\alpha \in \Z_\ell} \frac{\theta(z/\Sigma_I^{\alpha\to\alpha+1})}{\theta(z/\Delta^{\alpha\to\alpha+1})} \\
+            \times &\prod_{\alpha \in \Z_\ell} \frac{\prod_{i \in I_{\alpha+1},k \notin I_\alpha} \theta(\mu^{\alpha\to\alpha+1} Q_i^{\alpha+1}/Q_k^\alpha)}{\prod_{i \in I_\alpha,k \notin I_\alpha} \theta(Q_i^\alpha/Q_k^\alpha)} \prod_{\alpha \in \Z_\ell} \prod_{i \in I_\alpha} (P_i^\alpha)^{-1},
         \end{aligned}
     \end{equation}
     where
     \begin{equation}
-        \Sigma_{I,\pm}^\alpha \coloneq (\mu^{\alpha\mp1\rightleftarrows\alpha})^n \frac{\prod_{i \notin I_{\alpha\mp1}} Q_i^{\alpha\mp1}}{\prod_{i \notin I_\alpha} Q_i^\alpha},
+        \Sigma_I^{\alpha\to\alpha+1} \coloneq (\mu^{\alpha\to\alpha+1})^n \frac{\prod_{i \notin I_\alpha} Q_i^\alpha}{\prod_{i \notin I_{\alpha+1}} Q_i^{\alpha+1}}.
     \end{equation}
-    and $\alpha \rightleftarrows \alpha\pm1$ denotes the arrow $\alpha\to\alpha+1$ for the upper sign and the arrow $\alpha\leftarrow\alpha-1$ for the lower sign.
+    The Hamiltonians $S^-[n](z) = \varsigma(S^+[n](z^{-1}))$ are obtained from \eqref{eq:ellMacdonald} by replacing the arrows $\alpha\to\alpha+1$ by $\alpha\leftarrow\alpha-1$, the nodes $\alpha+1$ by $\alpha-1$, and $(P_i^\alpha)^{-1}$ by $P_i^\alpha$.
 \end{prop}
 
 \begin{remark}
