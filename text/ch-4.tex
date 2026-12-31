@@ -1311,17 +1311,17 @@ where $\Phi(z, 1) = E_1(z)$ as in appendix~\ref{app:ellipticFuncs}. The $R$-matr
     \end{equation}
     which is \eqref{eq:FayL} with $z/\Delta$ in place of $z$, $x = Q_i/Q_j'$ and $y = q Q_l/Q_j'$.
 
-    \emph{The case $\alpha = \beta$.} Here, $\bar R_{12}^{\alpha+1,\alpha} = \bar R_{21}^{\alpha,\alpha+1} = 1$. Moving $u_j'$ to the right replaces $Q_j'$ by $q^{-1} Q_j'$ and $\Delta$ by $q \Delta$. We multiply \eqref{eq:ellLOpAlg} by $\Phi(z/w,q)$, move all $u_j'$ to the right, and only then replace $z$ and $w$ by $\Delta z$ and $\Delta w$. For $j \neq l$, by \eqref{eq:uuSame}, the two sides have the coefficients $A \, u_l' u_j'$ and $B \, u_l' u_j'$ of $e_{ij} \otimes e_{kl}$ with
+    \emph{The case $\alpha = \beta$.} Here, $\bar R_{12}^{\alpha+1,\alpha} = \bar R_{21}^{\alpha,\alpha+1} = 1$. Moving $u_j'$ to the right replaces $Q_j'$ by $q^{-1} Q_j'$ and $\Delta$ by $q \Delta$. We multiply \eqref{eq:ellLOpAlg} by $\Phi(z/w,q)$ and move all $u_j'$ to the right. For $j \neq l$, by \eqref{eq:uuSame}, the two sides have the coefficients $A \, u_l' u_j'$ and $B \, u_l' u_j'$ of $e_{ij} \otimes e_{kl}$ with
     \begin{align}
-        A \coloneq{}& ( \Phi(q, \tfrac{Q_i}{Q_k}) \Phi(q^{-1} z, \tfrac{Q_i}{Q_j'}) - \Phi(z, \tfrac{Q_i}{Q_k}) \Phi(q^{-1} z, \tfrac{Q_k}{Q_j'}) ) \Phi(w, \tfrac{Q_k}{Q_l'}) \nonumber \\
-        &+ ( \Phi(\tfrac{z}{w}, \tfrac{Q_i}{Q_k}) \Phi(q^{-1} z, \tfrac{Q_k}{Q_j'}) + \Phi(q^{-1} w, \tfrac{Q_k}{Q_i}) \Phi(q^{-1} z, \tfrac{Q_i}{Q_j'}) ) \Phi(w, \tfrac{Q_i}{Q_l'}), \\
-        B \coloneq{}& \Phi(q, \tfrac{Q_j'}{Q_l'}) \Phi(z, \tfrac{Q_i}{Q_j'}) \Phi(q^{-1} w, \tfrac{Q_k}{Q_l'}) + \Phi(\tfrac{z}{w}, \tfrac{Q_l'}{Q_j'}) \Phi(z, \tfrac{Q_i}{Q_l'}) \Phi(q^{-1} w, \tfrac{Q_k}{Q_j'}).
+        A \coloneq{}& ( \Phi(q, \tfrac{Q_i}{Q_k}) \Phi(\tfrac{z}{q\Delta}, \tfrac{Q_i}{Q_j'}) - \Phi(\tfrac{z}{\Delta}, \tfrac{Q_i}{Q_k}) \Phi(\tfrac{z}{q\Delta}, \tfrac{Q_k}{Q_j'}) ) \Phi(\tfrac{w}{\Delta}, \tfrac{Q_k}{Q_l'}) \nonumber \\
+        &+ ( \Phi(\tfrac{z}{w}, \tfrac{Q_i}{Q_k}) \Phi(\tfrac{z}{q\Delta}, \tfrac{Q_k}{Q_j'}) + \Phi(\tfrac{w}{q\Delta}, \tfrac{Q_k}{Q_i}) \Phi(\tfrac{z}{q\Delta}, \tfrac{Q_i}{Q_j'}) ) \Phi(\tfrac{w}{\Delta}, \tfrac{Q_i}{Q_l'}), \\
+        B \coloneq{}& \Phi(q, \tfrac{Q_j'}{Q_l'}) \Phi(\tfrac{z}{\Delta}, \tfrac{Q_i}{Q_j'}) \Phi(\tfrac{w}{q\Delta}, \tfrac{Q_k}{Q_l'}) + \Phi(\tfrac{z}{w}, \tfrac{Q_l'}{Q_j'}) \Phi(\tfrac{z}{\Delta}, \tfrac{Q_i}{Q_l'}) \Phi(\tfrac{w}{q\Delta}, \tfrac{Q_k}{Q_j'}).
     \end{align}
     For $i \neq k$, applying the Fay identity to both brackets yields
     \begin{equation}
-        A = -\Phi(q^{-1}, \tfrac{Q_k}{Q_j'}) \Phi(w, \tfrac{Q_k}{Q_l'}) \Phi(z, \tfrac{Q_i}{Q_j'}) + \Phi(\tfrac{z}{w}, \tfrac{Q_i}{Q_j'}) \Phi(w, \tfrac{Q_i}{Q_l'}) \Phi(q^{-1} w, \tfrac{Q_k}{Q_j'}).
+        A = -\Phi(q^{-1}, \tfrac{Q_k}{Q_j'}) \Phi(\tfrac{w}{\Delta}, \tfrac{Q_k}{Q_l'}) \Phi(\tfrac{z}{\Delta}, \tfrac{Q_i}{Q_j'}) + \Phi(\tfrac{z}{w}, \tfrac{Q_i}{Q_j'}) \Phi(\tfrac{w}{\Delta}, \tfrac{Q_i}{Q_l'}) \Phi(\tfrac{w}{q\Delta}, \tfrac{Q_k}{Q_j'}).
     \end{equation}
-    Applying it again to the first two factors of each term yields the two terms of $B$ and additionally $\mp \Phi(w, \tfrac{Q_j'}{Q_l'}) \Phi(z, \tfrac{Q_i}{Q_j'}) \Phi(q^{-1} w, \tfrac{Q_k}{Q_j'})$, which cancel. Thus $A = B$, and the case $i = k$ follows in the limit $Q_k \to Q_i$. The case $j = l$ is the specialization of $A = B$ to $Q_j' = q^{-1} Q_l'$, where the first term of $B$ vanishes.
+    Applying it again to the first two factors of each term yields the two terms of $B$ and additionally $\mp \Phi(\tfrac{w}{\Delta}, \tfrac{Q_j'}{Q_l'}) \Phi(\tfrac{z}{\Delta}, \tfrac{Q_i}{Q_j'}) \Phi(\tfrac{w}{q\Delta}, \tfrac{Q_k}{Q_j'})$, which cancel. Thus $A = B$, and the case $i = k$ follows in the limit $Q_k \to Q_i$. The case $j = l$ is the specialization of $A = B$ to $Q_j' = q^{-1} Q_l'$, where the first term of $B$ vanishes.
 \end{proof}
 
 \begin{remark}
