@@ -1291,7 +1291,7 @@ where $\Phi(z, 1) = E_1(z)$ as in appendix~\ref{app:ellipticFuncs}. The $R$-matr
 \end{prop}
 
 \begin{proof}
-    For simplicity, let $\ell > 2, Q_i \coloneq Q_i^\alpha$, $Q_j' \coloneq \mu^{\alpha\to\alpha+1} Q_j^{\alpha+1}$, $u_j \coloneq u_j^{\alpha-}$, $u_j' \coloneq u_j^{\alpha+1,-}$ and $\Delta \coloneq \Delta^{\alpha\to\alpha+1}$, so $L_{ij}^{\alpha\to\alpha+1}(z) = \Phi(z/\Delta, Q_i/Q_j') u_j'$. By \eqref{eq:QuantCBuuRel} and \eqref{eq:ellQSF}, we have
+    For simplicity, let $\ell > 2$, $Q_i \coloneq Q_i^\alpha$, $Q_j' \coloneq \mu^{\alpha\to\alpha+1} Q_j^{\alpha+1}$, $u_j \coloneq u_j^{\alpha-}$, $u_j' \coloneq u_j^{\alpha+1,-}$ and $\Delta \coloneq \Delta^{\alpha\to\alpha+1}$, so $L_{ij}^{\alpha\to\alpha+1}(z) = \Phi(z/\Delta, Q_i/Q_j') u_j'$. By \eqref{eq:QuantCBuuRel} and \eqref{eq:ellQSF}, we have
     \begin{align}
         \theta(Q_l/Q_j') \, u_l u_j' &= \theta(q^{-1} Q_l/Q_j') \, u_j' u_l, \label{eq:uuNeighbors} \\
         \Phi(q, Q_l'/Q_j') \, u_j' u_l' &= \Phi(q, Q_j'/Q_l') \, u_l' u_j' \qquad (j \neq l). \label{eq:uuSame}
@@ -1704,7 +1704,7 @@ It satisfies the unitarity relation $\check{\mathsf{R}}_{i,i+1}(x) \check{\maths
 \begin{equation}
     D_1 \coloneq \sum_{i=1}^N \prod_{j(\neq i)} \frac{\theta(q X_i/X_j)}{\theta(X_i/X_j)} \, \check{\mathsf{R}}_{i-1,i}(X_i/X_{i-1}) \cdots \check{\mathsf{R}}_{12}(X_i/X_1) \, P_i^{-1} \, \check{\mathsf{R}}_{12}(X_1/X_i) \cdots \check{\mathsf{R}}_{i-1,i}(X_{i-1}/X_i),
 \end{equation}
-where $P_i$ is the $q$-shift operator in $X_i$. The physical state space of the model of \cite{klabbers_deformed_2024} consists of the vectors which are invariant under the particle exchange operators $s_{i,i+1} \check{\mathsf{R}}_{i,i+1}(X_i/X_{i+1})$.
+where $P_i$ is the $q$-shift operator in $X_i$. In \cite{klabbers_deformed_2024}, the shift of $P_i$ and the parameter $q$ of the $R$-matrix are independent, and we consider the case where they are related as above. The physical state space of the model of \cite{klabbers_deformed_2024} consists of the vectors which are invariant under the particle exchange operators $s_{i,i+1} \check{\mathsf{R}}_{i,i+1}(X_i/X_{i+1})$.
 
 For $N=2$, we find that the two models are related by a \emph{Drinfeld twist}. To define the Drinfeld twist, we represent the elements of $\Z_\ell$ by $1,\dots,\ell$ and let
 \begin{equation}\label{eq:ellTwist}
@@ -1722,7 +1722,7 @@ For $N=2$, we find that the two models are related by a \emph{Drinfeld twist}. T
 \end{lemma}
 
 \begin{proof}
-    Let $E_\leq \coloneq \sum_{\alpha \leq \beta} e^{\alpha\alpha} \otimes e^{\beta\beta}$, and similarly for the other relations $<$, $\geq$, and $>$. Since $P_{12} \check{\mathsf{R}}_{12}(x)$ acts as the identity on $e_\alpha \otimes e_\alpha$, we have
+    The twist is triangular with invertible diagonal entries. Let $E_\leq \coloneq \sum_{\alpha \leq \beta} e^{\alpha\alpha} \otimes e^{\beta\beta}$, and similarly for the other relations $<$, $\geq$, and $>$. Since $P_{12} \check{\mathsf{R}}_{12}(x)$ acts as the identity on $e_\alpha \otimes e_\alpha$, we have
     \begin{equation}
         F(x) = E_\leq + E_> P_{12} \check{\mathsf{R}}_{12}(x) = E_< + E_\geq P_{12} \check{\mathsf{R}}_{12}(x).
     \end{equation}
