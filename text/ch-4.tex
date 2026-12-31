@@ -1321,7 +1321,12 @@ where $\Phi(z, 1) = E_1(z)$ as in appendix~\ref{app:ellipticFuncs}. The $R$-matr
     \begin{equation}
         A = -\Phi(q^{-1}, \tfrac{Q_k}{Q_j'}) \Phi(\tfrac{w}{\Delta}, \tfrac{Q_k}{Q_l'}) \Phi(\tfrac{z}{\Delta}, \tfrac{Q_i}{Q_j'}) + \Phi(\tfrac{z}{w}, \tfrac{Q_i}{Q_j'}) \Phi(\tfrac{w}{\Delta}, \tfrac{Q_i}{Q_l'}) \Phi(\tfrac{w}{q\Delta}, \tfrac{Q_k}{Q_j'}).
     \end{equation}
-    Applying it again to the first two factors of each term yields the two terms of $B$ and additionally $\mp \Phi(\tfrac{w}{\Delta}, \tfrac{Q_j'}{Q_l'}) \Phi(\tfrac{z}{\Delta}, \tfrac{Q_i}{Q_j'}) \Phi(\tfrac{w}{q\Delta}, \tfrac{Q_k}{Q_j'})$, which cancel. Thus $A = B$, and the case $i = k$ follows in the limit $Q_k \to Q_i$. The case $j = l$ is the specialization of $A = B$ to $Q_j' = q^{-1} Q_l'$, where the first term of $B$ vanishes.
+    We apply the Fay identity once more to the first two factors of each term:
+    \begin{align}
+        -\Phi(q^{-1}, \tfrac{Q_k}{Q_j'}) \Phi(\tfrac{w}{\Delta}, \tfrac{Q_k}{Q_l'}) &= \Phi(q, \tfrac{Q_j'}{Q_l'}) \Phi(\tfrac{w}{q\Delta}, \tfrac{Q_k}{Q_l'}) - \Phi(\tfrac{w}{\Delta}, \tfrac{Q_j'}{Q_l'}) \Phi(\tfrac{w}{q\Delta}, \tfrac{Q_k}{Q_j'}), \\
+        \Phi(\tfrac{z}{w}, \tfrac{Q_i}{Q_j'}) \Phi(\tfrac{w}{\Delta}, \tfrac{Q_i}{Q_l'}) &= \Phi(\tfrac{z}{w}, \tfrac{Q_l'}{Q_j'}) \Phi(\tfrac{z}{\Delta}, \tfrac{Q_i}{Q_l'}) + \Phi(\tfrac{w}{\Delta}, \tfrac{Q_j'}{Q_l'}) \Phi(\tfrac{z}{\Delta}, \tfrac{Q_i}{Q_j'}).
+    \end{align}
+    After inserting this into $A$, the first terms on the right hand sides yield the two terms of $B$, while the contributions of the second terms cancel. Thus $A = B$, and the case $i = k$ follows in the limit $Q_k \to Q_i$. The case $j = l$ is the specialization of $A = B$ to $Q_j' = q^{-1} Q_l'$, where the first term of $B$ vanishes.
 \end{proof}
 
 \begin{remark}
