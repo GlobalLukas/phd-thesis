@@ -1052,10 +1052,10 @@ We now restrict our attention to quiver gauge theories whose quiver is an ADE qu
     \begin{equation}
         \varphi_i^\alpha \mapsto -\varphi_i^{-\alpha}, \qquad u_i^{\alpha\pm} \mapsto u_i^{-\alpha\mp}, \qquad m^{\alpha\to\alpha+1} \mapsto m^{-\alpha-1 \to -\alpha}.
     \end{equation}
-    This also holds for the $K$-theoretic and elliptic counterparts introduced in the next section.
+    This also holds for the $K$-theoretic and elliptic counterparts introduced in the next section, where $Q_i^\alpha \mapsto (Q_i^{-\alpha})^{-1}$ and $\mu^{\alpha\to\alpha+1} \mapsto \mu^{-\alpha-1\to-\alpha}$, while $q$ is preserved. We denote the reflection automorphism by $\varsigma$.
 \end{remark}
 
-\subsection{$K$-theoretic and elliptic Coulomb branches}\label{sec:KellCB}
+\subsection{\texorpdfstring{$K$}{K}-theoretic and elliptic Coulomb branches}\label{sec:KellCB}
 
 The BFN construction of Coulomb branches of 3d $\mathcal{N}=4$ gauge theories possesses natural hyperbolic and elliptic deformations. Namely, instead of taking the equivariant Borel--Moore homology of the BFN space $R_{G,V}$, we can take the equivariant $K$-theory $K_{\tilde G}(-)$, or the equivariant elliptic Borel--Moore homology $E_{\tilde G}(-)$\footnote{Equivariant elliptic Borel--Moore homology takes values in quasi-coherent sheaves over the underlying elliptic curve rather than modules.}. We let $q$ denote the multiplicative equivariant parameter of loop rotation.
 
@@ -1198,7 +1198,7 @@ The quantized elliptic Coulomb branch algebra of the necklace quiver has a diffe
     be the algebra of $q$-difference operators on $\RF{ell}{q}$. Then
     \begin{equation}\label{eq:ell_GKLO_rep}
         \begin{aligned}
-            \pre{ell}{\rho}_q \colon \CB{ell}{q}{ab} &\to \DO{ell}{q}, \qquad f \in \RF{ell}{q} \mapsto f, \quad u_i^{\alpha\pm} \mapsto \frac{\prod_{k=1}^N \theta(\mu^{\alpha\pm1 \leftrightarrows \alpha} Q_i^\alpha/Q_k^{\alpha\pm1})}{\prod_{k(\neq i)} \theta(Q_i^\alpha/Q_k^\alpha)} (P_i^\alpha)^{\pm 1},
+            \pre{ell}{\rho}_q \colon \CB{ell}{q}{ab} &\to \DO{ell}{q}, \quad f \in \RF{ell}{q} \mapsto f, \quad u_i^{\alpha\pm} \mapsto \pm \frac{\prod_{k=1}^N \theta(\mu^{\alpha\pm1 \leftrightarrows \alpha} Q_i^\alpha/Q_k^{\alpha\pm1})}{\prod_{k(\neq i)} \theta(Q_i^\alpha/Q_k^\alpha)} (P_i^\alpha)^{\pm 1},
         \end{aligned}
     \end{equation}
     is an injective algebra homomorphism.
@@ -1239,11 +1239,13 @@ The quantized elliptic Coulomb branch algebra of the necklace quiver has a diffe
     of proposition \ref{prop:CB_GKLO} factors through the following explicit map to the quantized abelianized $K$-theoretic Coulomb branch algebra
     \begin{equation}
         \begin{aligned}
-            \CB{hyp}{q}{loc} &\to \CB{hyp}{q}{ab}, \quad
-            f \in \RF{hyp}{q}^W \mapsto f, \quad [R_{G,V}^{\varpi_{1,\alpha}^{\vee,\pm}}] \mapsto (-1)^{N_\alpha} \sum_{i=1}^{N_\alpha} u_i^{\alpha\pm}
+            \CB{hyp}{q}{loc} &\to \CB{hyp}{q}{ab}, \qquad
+            f \in \RF{hyp}{q}^W \mapsto f, \\
+            [R_{G,V}^{\varpi_{1,\alpha}^{\vee,+}}] &\mapsto (-1)^{\sum_{\alpha\to\alpha^+} N_{\alpha^+}} \sum_{i=1}^{N_\alpha} u_i^{\alpha+}, \qquad
+            [R_{G,V}^{\varpi_{1,\alpha}^{\vee,-}}] \mapsto (-1)^{N_\alpha} \sum_{i=1}^{N_\alpha} u_i^{\alpha-}
         \end{aligned}
     \end{equation}
-    via the $K$-theoretic limit $\pre{hyp}{\rho}_q$ above, where $\varpi_{1,\alpha}^{\vee,\pm}$ denote the first fundamental and dual first fundamental coweights of the $\alpha$th factor $\mathrm{GL}_N$ of the complexified gauge group.
+    via the $K$-theoretic limit $\pre{hyp}{\rho}_q$ above, where $\varpi_{1,\alpha}^{\vee,\pm}$ denote the first fundamental and dual first fundamental coweights of the $\alpha$th factor $\mathrm{GL}_{N_\alpha}$ of the complexified gauge group.
 \end{prop}
 
 \begin{proof}
@@ -1254,7 +1256,7 @@ The quantized elliptic Coulomb branch algebra of the necklace quiver has a diffe
 
 In this section, we recall the presentations of various algebras associated to $\mathfrak{gl}_\ell$. From the point of view of the spin Ruijsenaars--Schneider model, $\mathfrak{gl}_\ell$ is the spin rotation symmetry which acts on the spin indices $\alpha \in \Z_\ell$. We let $\ell \geq 2$, excluding the spinless case $\ell=1$. In the spinless case, the presentations of the loop Yangian and quantum toroidal algebra have to be modified in a non-trivial way, and we will not mention it here.
 
-\subsection{The Yangian of $\mathfrak{gl}_\ell$}\label{sec:Yangian}
+\subsection{The Yangian of \texorpdfstring{$\mathfrak{gl}_\ell$}{gl\_\unichar{"2113}}}\label{sec:Yangian}
 
 \begin{definition}[RTT presentation \cite{faddeev_quantization_1989,molev_yangians_2007}]\label{def:YangianRTT}
     Let
@@ -1283,7 +1285,7 @@ In this section, we recall the presentations of various algebras associated to $
     \end{equation}
 \end{remark}
 
-\subsection{The loop Yangian of $\mathfrak{gl}_\ell$}\label{sec:affineYangian}
+\subsection{The loop Yangian of \texorpdfstring{$\mathfrak{gl}_\ell$}{gl\_\unichar{"2113}}}\label{sec:affineYangian}
 
 We denote by
 \begin{equation}
@@ -1353,7 +1355,7 @@ the Cartan matrix of affine type $A_{\ell-1}^{(1)}$.
     \end{enumerate}
 \end{remark}
 
-\subsection{The quantum loop algebra of $\mathfrak{gl}_\ell$}\label{sec:quantumLoopDef}
+\subsection{The quantum loop algebra of \texorpdfstring{$\mathfrak{gl}_\ell$}{gl\_\unichar{"2113}}}\label{sec:quantumLoopDef}
 
 \begin{definition}[Drinfeld--Jimbo presentation \cite{drinfeld_hopf_1985,jimbo_qdifference_1985,finkelberg_shifted_2019}]\label{def:quantumLoopDJ}
     The \emph{quantum loop algebra} $U_q(\dot{\mathfrak{gl}}_\ell)$ is the algebra over $\C(q^{1/2})$ generated by $E^\alpha$, $F^\alpha$ and $(t^\alpha)^{\pm 1}$ for $\alpha \in \Z_\ell$, subject to the relations
@@ -1403,7 +1405,7 @@ the Cartan matrix of affine type $A_{\ell-1}^{(1)}$.
     The isomorphism between the two presentations is given explicitly in \cite{finkelberg_shifted_2019} for $U_q(\mathfrak{gl}_\ell)$, and it extends naturally to $U_q(\dot{\mathfrak{gl}}_\ell)$, see also \cite{ding_isomorphism_1993} for the comparison of the RTT presentation with the Drinfeld current presentation and \cite{tsymbaliuk_shuffle_2023} for an overview. Compared to \cite{finkelberg_shifted_2019}, we use the transposed generator matrices, which is why $\mathsf{R}(w/z;q)$ instead of $\mathsf{R}(z/w;q)$ appears in~\eqref{eq:RTT} and $T^+[0]$ is lower triangular.
 \end{remark}
 
-\subsection{The quantum toroidal algebra of $\mathfrak{gl}_\ell$}\label{sec:quantumToroidal}
+\subsection{The quantum toroidal algebra of \texorpdfstring{$\mathfrak{gl}_\ell$}{gl\_\unichar{"2113}}}\label{sec:quantumToroidal}
 
 \begin{definition}[Drinfeld current presentation]\label{def:quantumToroidal}
     Let $N \geq 0$ be an integer and $t \coloneq \prod_{\alpha \in \Z_\ell} \mu^{\alpha\to\alpha+1}$. The \emph{quantum toroidal algebra} $U_{q,t}(\ddot{\mathfrak{gl}}_\ell)$ with trivial central charges is the algebra over the field $\C(q^{1/2}, (\mu^{\alpha\to\alpha+1})^{1/2})$ generated by $e_r^\alpha$, $f_r^\alpha$ for $r \in \Z$ and $\chi_{\pm r}^{\alpha\pm}$ for $r \geq 0$, with $\alpha \in \Z_\ell$, subject to the following relations for the generating series
