@@ -1332,11 +1332,11 @@ where $\Phi(z, 1) = E_1(z)$ as in appendix~\ref{app:ellipticFuncs}. The $R$-matr
 \end{proof}
 
 \begin{remark}
-    Up to a constant factor, the $L$-operators \eqref{eq:LmOp} and the $R$-matrices of the hyperbolic case are obtained by setting $p = 0$ and taking the limits $w \to 0$ and $z \to 0$, in this order. This proves the relations \eqref{eq:oneSiteLAlg}. The Poisson brackets \eqref{eq:Lops} follow in the classical limit, and in the rational case by a further degeneration.
+    Up to a constant factor, the $L$-operators \eqref{eq:LmOp} and the $R$-matrices of the hyperbolic case are obtained by setting $p = 0$ and taking first $w \to 0$ then $z \to 0$. This proves the relations \eqref{eq:oneSiteLAlg}. The Poisson brackets \eqref{eq:Lops} follow in the classical limit, and in the rational case by a further degeneration.
 \end{remark}
 
 \begin{remark}
-    The commutation relations of the $L$-operators $L^{\alpha+1\leftarrow\alpha}(z)$ follow from the reflection automorphism $\varsigma$ of remark~\ref{rem:reflection}. Indeed, $\varsigma$ maps $L^{-\alpha-1\to-\alpha}(z)$ to $L^{\alpha+1\leftarrow\alpha}(z^{-1})$ and $\Delta^{-\alpha-1\to-\alpha}$ to $\Delta^{\alpha\to\alpha+1}$, and the $R$-matrices are invariant under the simultaneous inversion of $z$, $w$, $Q_i^\alpha$ and $q$. The relations of the $L$-operators $L^{\alpha\leftarrow\alpha-1}(z)$ are therefore obtained from \eqref{eq:ellLOpAlg} by replacing the arrows $\alpha\to\alpha+1$ by $\alpha\leftarrow\alpha-1$, the nodes $\alpha+1$ by $\alpha-1$, and $q$ by $q^{-1}$.
+    The commutation relations of the $L$-operators $L^{\alpha+1\leftarrow\alpha}(z)$ follow from the reflection automorphism $\varsigma$ of remark~\ref{rem:reflection}. Indeed, $\varsigma$ maps $L^{-\alpha-1\to-\alpha}(z)$ to $L^{\alpha+1\leftarrow\alpha}(z^{-1})$ and $\Delta^{-\alpha-1\to-\alpha}$ to $\Delta^{\alpha\to\alpha+1}$, and the $R$-matrices are invariant under the simultaneous inversion of $z$, $w$, $Q_i^\alpha$ and $q$.
 \end{remark}
 
 \subsection{Commuting Hamiltonians}\label{sec:ellHamiltonians}
@@ -1700,11 +1700,11 @@ where $\lambda = (\lambda_\alpha)_{\alpha \in \Z_\ell}$ are the dynamical parame
 \begin{equation}\label{eq:KLDynPar}
     \lambda_\alpha \coloneq q^{|\{ j < i \mid \alpha_j = \alpha \}|} \Delta^{\alpha-1\to\alpha}
 \end{equation}
-It satisfies the unitarity relation $\check{\mathsf{R}}_{i,i+1}(x) \check{\mathsf{R}}_{i,i+1}(x^{-1}) = 1$. The Hamiltonian of \cite[eq. (31)]{klabbers_deformed_2024} is given by
+It satisfies the unitarity relation $\check{\mathsf{R}}_{i,i+1}(x) \check{\mathsf{R}}_{i,i+1}(x^{-1}) = 1$. The Hamiltonian of \cite[eq.~(31)]{klabbers_deformed_2024} is given by
 \begin{equation}
     D_1 \coloneq \sum_{i=1}^N \prod_{j(\neq i)} \frac{\theta(q X_i/X_j)}{\theta(X_i/X_j)} \, \check{\mathsf{R}}_{i-1,i}(X_i/X_{i-1}) \cdots \check{\mathsf{R}}_{12}(X_i/X_1) \, P_i^{-1} \, \check{\mathsf{R}}_{12}(X_1/X_i) \cdots \check{\mathsf{R}}_{i-1,i}(X_{i-1}/X_i),
 \end{equation}
-where $P_i$ is the $q$-shift operator in $X_i$. In \cite{klabbers_deformed_2024}, the shift of $P_i$ and the parameter $q$ of the $R$-matrix are independent, and we consider the case where they are related as above. The physical state space of the model of \cite{klabbers_deformed_2024} consists of the vectors which are invariant under the particle exchange operators $s_{i,i+1} \check{\mathsf{R}}_{i,i+1}(X_i/X_{i+1})$.
+where $P_i$ is the $q$-shift operator in $X_i$. In \cite{klabbers_deformed_2024}, the shift of $P_i$ and the parameter $q$ of the $R$-matrix are independent, and we consider the case where they coincide. The physical state space of the model of \cite{klabbers_deformed_2024} consists of the vectors which are invariant under the particle exchange operators $s_{i,i+1} \check{\mathsf{R}}_{i,i+1}(X_i/X_{i+1})$.
 
 For $N=2$, we find that the two models are related by a \emph{Drinfeld twist}. To define the Drinfeld twist, we represent the elements of $\Z_\ell$ by $1,\dots,\ell$ and let
 \begin{equation}\label{eq:ellTwist}
@@ -1722,7 +1722,7 @@ For $N=2$, we find that the two models are related by a \emph{Drinfeld twist}. T
 \end{lemma}
 
 \begin{proof}
-    The twist is triangular with invertible diagonal entries. Let $E_\leq \coloneq \sum_{\alpha \leq \beta} e^{\alpha\alpha} \otimes e^{\beta\beta}$, and similarly for the other relations $<$, $\geq$, and $>$. Since $P_{12} \check{\mathsf{R}}_{12}(x)$ acts as the identity on $e_\alpha \otimes e_\alpha$, we have
+    The twist is triangular with invertible diagonal entries, hence invertible. Let $E_\leq \coloneq \sum_{\alpha \leq \beta} e^{\alpha\alpha} \otimes e^{\beta\beta}$, and similarly for the other relations $<$, $\geq$, and $>$. Since $P_{12} \check{\mathsf{R}}_{12}(x)$ acts as the identity on $e_\alpha \otimes e_\alpha$, we have
     \begin{equation}
         F(x) = E_\leq + E_> P_{12} \check{\mathsf{R}}_{12}(x) = E_< + E_\geq P_{12} \check{\mathsf{R}}_{12}(x).
     \end{equation}
@@ -1740,16 +1740,16 @@ For $N=2$, we find that the two models are related by a \emph{Drinfeld twist}. T
 \end{theorem}
 
 \begin{proof}
-    We abbreviate $x \coloneq X_1/X_2$. The two summands of $D_1$ are exchanged under conjugation by $s_{12} \check{\mathsf{R}}_{12}(x)$. By lemma~\ref{lemma:ellTwist} and remark~\ref{rmk:particleExchange}, both sides of the claim therefore commute with $s_{12} P_{12}$, which exchanges the components $(\alpha,\beta)$ and $(\beta,\alpha)$. It thus suffices to compare the components $(\alpha,\beta)$ with $\alpha \leq \beta$ of $F(x) D_1 f$ and $S_\textup{red}^+[1] g$, where $f = \sum_{\alpha,\beta \in \Z_\ell} f_{(\alpha,\beta)} |(\alpha,\beta)\rangle$ and $g \coloneq F(x) f$. By \eqref{eq:ellTwist}, we have
+    We abbreviate $x \coloneq X_1/X_2$. The two summands of $D_1$ are exchanged under conjugation by $s_{12} \check{\mathsf{R}}_{12}(x)$. Both sides of the claimed equation commute with $s_{12} P_{12}$, which exchanges the components $(\alpha,\beta)$ and $(\beta,\alpha)$. Therefore, it suffices to compare the components $(\alpha,\beta)$ with $\alpha \leq \beta$ of $F(x) D_1 f$ and $S_\textup{red}^+[1] g$, where $f = \sum_{\alpha,\beta \in \Z_\ell} f_{(\alpha,\beta)} |(\alpha,\beta)\rangle$ and $g \coloneq F(x) f$. By \eqref{eq:ellTwist}, we have
     \begin{equation}
         (F(x) D_1 f)_{(\alpha,\beta)} = (D_1 f)_{(\alpha,\beta)}, \qquad g_{(\alpha,\beta)} = f_{(\alpha,\beta)}, \qquad g_{(\beta,\alpha)} = (\check{\mathsf{R}}_{12}(x) f)_{(\alpha,\beta)}.
     \end{equation}
 
-    Let $\alpha < \beta$ and $\lambda \coloneq \lambda_\beta/\lambda_\alpha$. By \eqref{eq:KLRmat}, any vector $h$ satisfies
+    \noindent \emph{Action of $D_1$.} Let $\alpha < \beta$ and $\lambda \coloneq \lambda_\beta/\lambda_\alpha$. By \eqref{eq:KLRmat}, any vector $h$ satisfies
     \begin{equation}
         \Phi(y,q) (\check{\mathsf{R}}_{12}(y) h)_{(\alpha,\beta)} = \Phi(y,\lambda) h_{(\alpha,\beta)} + \Phi(q,\lambda) h_{(\beta,\alpha)}.
     \end{equation}
-    We take the difference of this equation for $y = x^{-1}$ and $y = (qx)^{-1}$ with $h \coloneq P_2^{-1} \check{\mathsf{R}}_{12}(x) f$. Since $\check{\mathsf{R}}_{12}((qx)^{-1}) h = P_2^{-1} f$ by unitarity and $\theta(q) \Phi(y,q) = \theta(qy)/\theta(y)$ by definition, we obtain
+    We take the difference of this equation for $y = x^{-1}$ and $y = (qx)^{-1}$ with $h \coloneq P_2^{-1} \check{\mathsf{R}}_{12}(x) f$. Since $\check{\mathsf{R}}_{12}((qx)^{-1}) h = P_2^{-1} f$ and $\theta(q) \Phi(y,q) = \theta(qy)/\theta(y)$, we obtain
     \begin{equation}\label{eq:D1psi}
         \begin{aligned}
             (D_1 f)_{(\alpha,\beta)} ={}& \frac{\theta(qx)}{\theta(x)} g_{(\alpha,\beta)}(q^{-1} X_1,X_2) + \frac{\theta(x)}{\theta(qx)} g_{(\alpha,\beta)}(X_1,q^{-1} X_2) \\
@@ -1757,7 +1757,7 @@ For $N=2$, we find that the two models are related by a \emph{Drinfeld twist}. T
         \end{aligned}
     \end{equation}
 
-    For the reduced model, we evaluate \eqref{eq:ellMacdonald} for $n=1$ modulo $\mathcal{J}_{(\alpha,\beta)}$. A summand with $I_{\rho-1} \neq \{ i \} = I_\rho$ contains the factor $\theta(\mu^{\rho-1\to\rho} Q_i^\rho/Q_i^{\rho-1})$, which vanishes unless $\rho$ is the spin state of the particle $i$. The remaining summands are $I_\rho = \{ 1 \}$ for all $\rho$, $I_\rho = \{ 2 \}$ for all $\rho$, and $I_\rho = \{ 1 \}$ if and only if $\alpha \leq \rho < \beta$. With $\Delta^\rho = \Delta^{\rho\to\rho+1}$ as in section~\ref{sec:ellEoms}, they show that $(S_\textup{red}^+[1] g)_{(\alpha,\beta)}$ is the constant term in $z$ of
+    \noindent \emph{Action of $S_\textup{red}^+[1]$.} For the reduced model, we evaluate $S^+[1]$ modulo $\mathcal{J}_{(\alpha,\beta)}$. A summand with $I_{\rho-1} \neq \{ i \} = I_\rho$ contains the factor $\theta(\mu^{\rho-1\to\rho} Q_i^\rho/Q_i^{\rho-1})$, which vanishes unless $\rho$ is the spin state of the particle $i$. The remaining summands are $I_\rho = \{ 1 \}$ for all $\rho$, $I_\rho = \{ 2 \}$ for all $\rho$, and $I_\rho = \{ 1 \}$ if and only if $\alpha \leq \rho < \beta$. With $\Delta^\rho = \Delta^{\rho\to\rho+1}$, it follows that $(S_\textup{red}^+[1] g)_{(\alpha,\beta)}$ is the constant term in $z$ of
     \begin{equation}\label{eq:SredN2}
         \begin{aligned}
             &{-\theta(q)} \Phi(\tfrac{z}{\Delta^{\alpha-1}}, q^{-1}) \frac{\theta(qx)}{\theta(x)} g_{(\alpha,\beta)}(q^{-1} X_1,X_2) \\
@@ -1775,7 +1775,7 @@ For $N=2$, we find that the two models are related by a \emph{Drinfeld twist}. T
     \begin{equation}
         (D_1 f)_{(\alpha,\alpha)} = \frac{\theta(qx)}{\theta(x)} g_{(\alpha,\alpha)}(q^{-1} X_1,X_2) + \frac{\theta(q x^{-1})}{\theta(x^{-1})} g_{(\alpha,\alpha)}(X_1,q^{-1} X_2).
     \end{equation}
-    In the reduced model, both particles now have the spin state $\alpha$, so a summand of \eqref{eq:ellMacdonald} vanishes unless $I_{\rho-1} = I_\rho$ for all $\rho \neq \alpha$. Going once around the necklace from $\alpha$ to $\alpha-1$, we see that $I_\rho$ is the same for all $\rho$. The two remaining summands $I_\rho = \{ 1 \}$ and $I_\rho = \{ 2 \}$ yield the two terms of $(D_1 f)_{(\alpha,\alpha)}$, both multiplied by $-\theta(q) \Phi(z/\Delta^{\alpha-1}, q^{-1})$. Taking the constant term as before proves the claim.
+    In the reduced model, both particles now have the spin state $\alpha$, so a summand of \eqref{eq:ellMacdonald} vanishes unless $I_\rho$ is the same for all $\rho$. Therefore there are only two summands $I_\rho = \{ 1 \}$ and $I_\rho = \{ 2 \}$, which yield the two terms of $(D_1 f)_{(\alpha,\alpha)}$, both multiplied by $-\theta(q) \Phi(z/\Delta^{\alpha-1}, q^{-1})$. Taking the constant term as before proves the claim.
 \end{proof}
 
 \begin{conjecture}
