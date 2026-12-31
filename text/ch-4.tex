@@ -1607,7 +1607,7 @@ where $\boldsymbol{\alpha}'$ is obtained from $\boldsymbol{\alpha}$ by exchangin
 \end{equation}
 with the values of remark~\ref{rmk:redInhom}. The Hamiltonian of \cite[eq. (31)]{klabbers_deformed_2024} is
 \begin{equation}
-    \widetilde D_1 \coloneq \sum_{i=1}^N \prod_{j(\neq i)} \frac{\theta(q X_i/X_j)}{\theta(X_i/X_j)} \, \check R_{i-1,i}(X_i/X_{i-1}) \cdots \check R_{12}(X_i/X_1) \, \Gamma_i \, \check R_{12}(X_1/X_i) \cdots \check R_{i-1,i}(X_{i-1}/X_i),
+    D_1 \coloneq \sum_{i=1}^N \prod_{j(\neq i)} \frac{\theta(q X_i/X_j)}{\theta(X_i/X_j)} \, \check R_{i-1,i}(X_i/X_{i-1}) \cdots \check R_{12}(X_i/X_1) \, \Gamma_i \, \check R_{12}(X_1/X_i) \cdots \check R_{i-1,i}(X_{i-1}/X_i),
 \end{equation}
 where $\Gamma_i$ replaces $X_i$ by $q^{-1} X_i$. In \cite{klabbers_deformed_2024}, the shift of $\Gamma_i$ and the parameter $q$ of the $R$-matrix are independent, and we consider the case where they are related as above. The physical state space of this model consists of the vectors $\Psi$ which satisfy
 \begin{equation}\label{eq:KLPhys}
@@ -1615,7 +1615,7 @@ where $\Gamma_i$ replaces $X_i$ by $q^{-1} X_i$. In \cite{klabbers_deformed_2024
 \end{equation}
 
 \begin{theorem}\label{thm:redKL}
-    Let $N=2$ and let the masses be generic. There is an isomorphism between the physical state space \eqref{eq:KLPhys} and the physical state space of the reduced elliptic spin Ruijsenaars--Schneider model which intertwines $-\theta(q) \widetilde D_1$ and $H_\textup{red}$.
+    Let $N=2$ and let the masses be generic. There is an isomorphism between the physical state space \eqref{eq:KLPhys} and the physical state space of the reduced elliptic spin Ruijsenaars--Schneider model which intertwines $-\theta(q) D_1$ and $H_\textup{red}$.
 \end{theorem}
 
 \begin{proof}
@@ -1623,16 +1623,16 @@ where $\Gamma_i$ replaces $X_i$ by $q^{-1} X_i$. In \cite{klabbers_deformed_2024
     \begin{equation}\label{eq:KLElim}
         \Psi_{(b,a)}(X_1,X_2) = \frac{\Phi(x,q)}{\Phi(q,\lambda)} \psi(X_2,X_1) - \frac{\Phi(x,\lambda)}{\Phi(q,\lambda)} \psi(X_1,X_2),
     \end{equation}
-    and the component at $(b,a)$ is then satisfied due to the unitarity relation $\check R_{12}(x) \check R_{12}(x^{-1}) = 1$. We therefore obtain an isomorphism by setting $f_{(a,b)} = \Psi_{(a,b)}$ for $a \leq b$. By unitarity, conjugation by $s_{12} \check R_{12}(x)$ exchanges the two summands of $\widetilde D_1$, so that $\widetilde D_1$ preserves \eqref{eq:KLPhys}. It remains to compare the action of both operators on $\psi$.
+    and the component at $(b,a)$ is then satisfied due to the unitarity relation $\check R_{12}(x) \check R_{12}(x^{-1}) = 1$. We therefore obtain an isomorphism by setting $f_{(a,b)} = \Psi_{(a,b)}$ for $a \leq b$. By unitarity, conjugation by $s_{12} \check R_{12}(x)$ exchanges the two summands of $D_1$, so that $D_1$ preserves \eqref{eq:KLPhys}. It remains to compare the action of both operators on $\psi$.
 
-    For $\widetilde D_1$, we use $\check R_{12}(x) \Psi(X_1,X_2) = \Psi(X_2,X_1)$ to obtain
+    For $D_1$, we use $\check R_{12}(x) \Psi(X_1,X_2) = \Psi(X_2,X_1)$ to obtain
     \begin{equation}
-        (\widetilde D_1 \Psi)(X_1,X_2) = \frac{\theta(qx)}{\theta(x)} \Psi(q^{-1} X_1,X_2) + \frac{\theta(q x^{-1})}{\theta(x^{-1})} \check R_{12}(x^{-1}) \Psi(q^{-1} X_2,X_1).
+        (D_1 \Psi)(X_1,X_2) = \frac{\theta(qx)}{\theta(x)} \Psi(q^{-1} X_1,X_2) + \frac{\theta(q x^{-1})}{\theta(x^{-1})} \check R_{12}(x^{-1}) \Psi(q^{-1} X_2,X_1).
     \end{equation}
     For $a<b$, we insert \eqref{eq:KLElim} at the point $(q^{-1} X_2,X_1)$, and use $\frac{\theta(q x^{-1})}{\theta(x^{-1})} = \theta(q) \Phi(x^{-1},q)$ to find
     \begin{equation}\label{eq:D1psi}
         \begin{aligned}
-            (\widetilde D_1 \Psi)_{(a,b)} ={}& \frac{\theta(qx)}{\theta(x)} \psi(q^{-1} X_1,X_2) + \frac{\theta(x)}{\theta(qx)} \psi(X_1,q^{-1} X_2) \\
+            (D_1 \Psi)_{(a,b)} ={}& \frac{\theta(qx)}{\theta(x)} \psi(q^{-1} X_1,X_2) + \frac{\theta(x)}{\theta(qx)} \psi(X_1,q^{-1} X_2) \\
             &+ \theta(q) \big( \Phi(x^{-1},\lambda) - \Phi((qx)^{-1},\lambda) \big) \psi(q^{-1} X_2,X_1).
         \end{aligned}
     \end{equation}
@@ -1649,11 +1649,11 @@ where $\Gamma_i$ replaces $X_i$ by $q^{-1} X_i$. In \cite{klabbers_deformed_2024
     \begin{equation}
         -\frac{\theta(q)^2}{\theta(x) \theta(qx)} \frac{\theta(x) \theta(\lambda/(qx)) - \theta(qx) \theta(\lambda/x)}{\theta(\lambda)} = -\theta(q)^2 \big( \Phi(x^{-1},\lambda) - \Phi((qx)^{-1},\lambda) \big).
     \end{equation}
-    Comparing with \eqref{eq:D1psi}, we see that $(H_\textup{red} f)_{(a,b)} = -\theta(q) (\widetilde D_1 \Psi)_{(a,b)}$. For $a = b$, only the summands with constant $I_\alpha$ contribute, and we obtain
+    Comparing with \eqref{eq:D1psi}, we see that $(H_\textup{red} f)_{(a,b)} = -\theta(q) (D_1 \Psi)_{(a,b)}$. For $a = b$, only the summands with constant $I_\alpha$ contribute, and we obtain
     \begin{equation}
-        (S_\textup{red}^+[1](z) f)_{(a,a)} = \frac{\theta(qz/(\mu^a)^2)}{\theta(q^2z/(\mu^a)^2)} (\widetilde D_1 \Psi)_{(a,a)},
+        (S_\textup{red}^+[1](z) f)_{(a,a)} = \frac{\theta(qz/(\mu^a)^2)}{\theta(q^2z/(\mu^a)^2)} (D_1 \Psi)_{(a,a)},
     \end{equation}
-    whose only pole is at $z = \Delta^{a-1\to a} = q^{-2} (\mu^a)^2$ with residue $-\theta(q) (\widetilde D_1 \Psi)_{(a,a)}$.
+    whose only pole is at $z = \Delta^{a-1\to a} = q^{-2} (\mu^a)^2$ with residue $-\theta(q) (D_1 \Psi)_{(a,a)}$.
 \end{proof}
 
 \begin{conjecture}
