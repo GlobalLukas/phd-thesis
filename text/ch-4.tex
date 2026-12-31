@@ -1291,42 +1291,37 @@ where $\Phi(z, 1) = E_1(z)$ as in appendix~\ref{app:ellipticFuncs}. The $R$-matr
 \end{prop}
 
 \begin{proof}
-    We only use the relations between the $Q_i^\alpha$ and $u_i^{\alpha,-}$ in $\CB{ell}{q}{ab}$ and assume $\ell \geq 2$. Abbreviate $Q_i \coloneq Q_i^\alpha$, $X_j \coloneq \mu^{\alpha\to\alpha+1} Q_j^{\alpha+1}$ and $\Delta \coloneq \Delta^{\alpha\to\alpha+1}$, and write $L_{ij}^{\alpha\to\alpha+1}(z) = \Phi_{ij}^\alpha(z) \, u_j^{\alpha+1,-}$ with $\Phi_{ij}^\alpha(z) \coloneq \Phi(z/\Delta, Q_i/X_j)$. We compare the coefficients of $e_{ij} \otimes e_{kl}$ on both sides of \eqref{eq:ellLOpAlg}.
+    We only use the relations between the $Q_i^\alpha$ and $u_i^{\alpha,-}$ in $\CB{ell}{q}{ab}$ and assume ${\ell \geq 2}$. Abbreviate $Q_i \coloneq Q_i^\alpha$, $X_j \coloneq \mu^{\alpha\to\alpha+1} Q_j^{\alpha+1}$ and $\Delta \coloneq \Delta^{\alpha\to\alpha+1}$, so that $L_{ij}^{\alpha\to\alpha+1}(z) = \Phi(z/\Delta, Q_i/X_j) \, u_j^{\alpha+1,-}$. Besides these relations, the only input is the Fay identity of appendix~\ref{app:ellipticFuncs}, for example in the form
+    \begin{equation}\label{eq:FayL}
+        \Phi(q, x/y) \Phi(q^{-1} z, x) - \Phi(z, x/y) \Phi(q^{-1} z, y) = -\Phi(q^{-1}, y) \Phi(z, x).
+    \end{equation}
+    We compare the coefficients of $e_{ij} \otimes e_{kl}$ on both sides of \eqref{eq:ellLOpAlg}.
 
-    \emph{The case $\alpha \neq \beta$.} Here, $R_{12}^{\alpha\beta}$ and $\underline R_{12}^{\alpha+1,\beta+1}$ are equal to $1$. Suppose first that $\beta+1 = \alpha$, and let $\bar R_l$ be the $N \times N$-matrix defined by $\bar R^{\alpha\alpha}(z/\Delta;q) = \sum_l \bar R_l \otimes e_{ll}$. The Fay identity of appendix~\ref{app:ellipticFuncs} yields
+    \emph{The case $\alpha \neq \beta$.} Here, $R_{12}^{\alpha\beta} = \underline R_{12}^{\alpha+1,\beta+1} = 1$. If $\beta \neq \alpha \pm 1$, all factors commute. By symmetry, it remains to consider $\beta = \alpha-1$. Let $\bar R_l$ be the $N \times N$-matrix defined by $\bar R^{\alpha\alpha}(z/\Delta;q) = \sum_l \bar R_l \otimes e_{ll}$. By \eqref{eq:FayL} with $x = Q_i/X_j$ and $y = q Q_l/X_j$, we have
     \begin{equation}
         \sum_{m=1}^N (\bar R_l)_{im} \, \Phi(q^{-1} z/\Delta, q^{\delta_{lm}} Q_m/X_j) = \frac{\theta(Q_l/X_j)}{\theta(q Q_l/X_j)} \Phi(z/\Delta, Q_i/X_j).
     \end{equation}
     Moving $u_l^{\alpha,-}$ to the right replaces $Q_l$ by $q^{-1} Q_l$ and therefore $\Delta$ by $q^{-1} \Delta$. Hence
     \begin{equation}
-        u_l^{\alpha,-} \sum_{m=1}^N (\bar R_l^{-1})_{im} L_{mj}^{\alpha\to\alpha+1}(z) = c_{jl}^{\alpha\beta} \, \Phi_{ij}^\alpha(z) \, u_l^{\alpha,-} u_j^{\alpha+1,-}, \qquad c_{jl}^{\alpha\beta} \coloneq \frac{\theta(Q_l/X_j)}{\theta(q^{-1} Q_l/X_j)}.
+        u_l^{\alpha,-} \sum_{m=1}^N (\bar R_l^{-1})_{im} L_{mj}^{\alpha\to\alpha+1}(z) = \frac{\theta(Q_l/X_j)}{\theta(q^{-1} Q_l/X_j)} \Phi(z/\Delta, Q_i/X_j) \, u_l^{\alpha,-} u_j^{\alpha+1,-} = L_{ij}^{\alpha\to\alpha+1}(z) \, u_l^{\alpha,-},
     \end{equation}
-    If $\beta+1 \neq \alpha$, then $\bar R_{12}^{\beta+1,\alpha} = 1$ and $u_l^{\beta+1,-}$ commutes with $\Phi_{ij}^\alpha(z)$, so we set $c_{jl}^{\alpha\beta} \coloneq 1$. In both cases, the left hand side of \eqref{eq:ellLOpAlg} has the coefficient $\Phi_{ij}^\alpha(z) \Phi_{kl}^\beta(w) \, c_{jl}^{\alpha\beta} u_l^{\beta+1,-} u_j^{\alpha+1,-}$. By symmetry, the right hand side has the coefficient $\Phi_{ij}^\alpha(z) \Phi_{kl}^\beta(w) \, c_{lj}^{\beta\alpha} u_j^{\alpha+1,-} u_l^{\beta+1,-}$. They agree, since
-    \begin{equation}
-        c_{jl}^{\alpha\beta} \, u_l^{\beta+1,-} u_j^{\alpha+1,-} = c_{lj}^{\beta\alpha} \, u_j^{\alpha+1,-} u_l^{\beta+1,-}
-    \end{equation}
-    is the elliptic analog of the relation \eqref{eq:QuantCBuuRel} between $u_l^{\beta+1,-}$ and $u_j^{\alpha+1,-}$.
+    where the last step is the elliptic analog of \eqref{eq:QuantCBuuRel} for $\ell > 2$. This is \eqref{eq:ellLOpAlg} up to the coefficient of $u_l^{\alpha,-}$ in $L_{kl}^{\alpha-1\to\alpha}(w)$, which commutes with $L_{ij}^{\alpha\to\alpha+1}(z)$. For $\ell = 2$, the relation between $u_l^{\alpha,-}$ and $u_j^{\alpha+1,-}$ contains one such quotient of theta functions for each of the two arrows, and they are produced by the matrices $\bar R^{-1}$ on the two sides of \eqref{eq:ellLOpAlg}.
 
     \emph{The case $\alpha = \beta$.} Write $u_j \coloneq u_j^{\alpha+1,-}$. Moving $u_j$ to the right replaces $X_j$ by $q^{-1} X_j$ and $\Delta$ by $q \Delta$, and for $j \neq l$, the elliptic analog of \eqref{eq:QuantCBuuRel} reads
     \begin{equation}
         \Phi(q, X_l/X_j) \, u_j u_l = \Phi(q, X_j/X_l) \, u_l u_j.
     \end{equation}
-    Since $\bar R^{\alpha+1,\alpha} = 1$, the two sides of \eqref{eq:ellLOpAlg}, multiplied by $\Phi(z/w,q)$, therefore have the coefficients $A(z) \, u_l u_j$ and $B(z) \, u_l u_j$ for $j \neq l$, where
+    Since $\bar R^{\alpha+1,\alpha} = 1$, the two sides of \eqref{eq:ellLOpAlg}, multiplied by $\Phi(z/w,q)$, therefore have the coefficients $A \, u_l u_j$ and $B \, u_l u_j$ for $j \neq l$, where
     \begin{align}
-        A(z) \coloneq{}& \Phi(q, \tfrac{Q_i}{Q_k}) v_{ik} + \Phi(\tfrac{z}{w}, \tfrac{Q_i}{Q_k}) v_{ki} - \Phi(\tfrac{z}{\Delta}, \tfrac{Q_i}{Q_k}) v_{kk} + \Phi(\tfrac{w}{q\Delta}, \tfrac{Q_k}{Q_i}) v_{ii}, \nonumber \\
-        B(z) \coloneq{}& \Phi(q, \tfrac{X_j}{X_l}) \Phi(\tfrac{z}{\Delta}, \tfrac{Q_i}{X_j}) \Phi(\tfrac{w}{q\Delta}, \tfrac{Q_k}{X_l}) + \Phi(\tfrac{z}{w}, \tfrac{X_l}{X_j}) \Phi(\tfrac{z}{\Delta}, \tfrac{Q_i}{X_l}) \Phi(\tfrac{w}{q\Delta}, \tfrac{Q_k}{X_j}),
+        A \coloneq{}& \big( \Phi(q, \tfrac{Q_i}{Q_k}) \Phi(\tfrac{z}{q\Delta}, \tfrac{Q_i}{X_j}) - \Phi(\tfrac{z}{\Delta}, \tfrac{Q_i}{Q_k}) \Phi(\tfrac{z}{q\Delta}, \tfrac{Q_k}{X_j}) \big) \Phi(\tfrac{w}{\Delta}, \tfrac{Q_k}{X_l}) \nonumber \\
+        &+ \big( \Phi(\tfrac{z}{w}, \tfrac{Q_i}{Q_k}) \Phi(\tfrac{z}{q\Delta}, \tfrac{Q_k}{X_j}) + \Phi(\tfrac{w}{q\Delta}, \tfrac{Q_k}{Q_i}) \Phi(\tfrac{z}{q\Delta}, \tfrac{Q_i}{X_j}) \big) \Phi(\tfrac{w}{\Delta}, \tfrac{Q_i}{X_l}), \\
+        B \coloneq{}& \Phi(q, \tfrac{X_j}{X_l}) \Phi(\tfrac{z}{\Delta}, \tfrac{Q_i}{X_j}) \Phi(\tfrac{w}{q\Delta}, \tfrac{Q_k}{X_l}) + \Phi(\tfrac{z}{w}, \tfrac{X_l}{X_j}) \Phi(\tfrac{z}{\Delta}, \tfrac{Q_i}{X_l}) \Phi(\tfrac{w}{q\Delta}, \tfrac{Q_k}{X_j}).
     \end{align}
-    and $v_{ab} \coloneq \Phi(\tfrac{z}{q\Delta}, \tfrac{Q_a}{X_j}) \Phi(\tfrac{w}{\Delta}, \tfrac{Q_b}{X_l})$.
-    We show that $A(z) = B(z)$, where we may take all variables to be generic complex numbers with $0 < |p| < 1$. Let $i \neq k$, as the case $i = k$ follows in the limit $Q_k \to Q_i$. Both sides are multiplied by $X_j/Q_i$ under $z \mapsto pz$, and up to powers of $p$, they have at most simple poles at $z = w, \Delta, q\Delta$. We compare the residues with respect to $\frac{dz}{z}$:
-    \begin{itemize}
-        \item At $z = w$, both residues are equal to $\Phi(\tfrac{w}{q\Delta}, \tfrac{Q_k}{X_j}) \Phi(\tfrac{w}{\Delta}, \tfrac{Q_i}{X_l})$.
-        \item At $z = q\Delta$, $B(z)$ is regular, and the four terms in the residue of $A(z)$ cancel pairwise due to $\Phi(x^{-1},y^{-1}) = -\Phi(x,y)$.
-        \item At $z = \Delta$, the residues agree by the Fay identity
-        \begin{equation}
-            -\Phi(q^{-1}, \tfrac{Q_k}{X_j}) \Phi(\tfrac{w}{\Delta}, \tfrac{Q_k}{X_l}) = \Phi(q, \tfrac{X_j}{X_l}) \Phi(\tfrac{w}{q\Delta}, \tfrac{Q_k}{X_l}) + \Phi(\tfrac{\Delta}{w}, \tfrac{X_l}{X_j}) \Phi(\tfrac{w}{q\Delta}, \tfrac{Q_k}{X_j}).
-        \end{equation}
-    \end{itemize}
-    Thus $A(z)-B(z)$ is holomorphic on $\C^\times$ and multiplied by $X_j/Q_i \notin p^\Z$ under $z \mapsto pz$, so all coefficients of its Laurent expansion vanish. Finally, for $j = l$, the coefficients are $A(z) \, u_j^2$ and $B(z) \, u_j^2$ with $X_l$ replaced by $X_j$ and $X_j$ replaced by $q^{-1} X_j$, where the first term of $B(z)$ vanishes due to $\Phi(q,q^{-1}) = 0$.
+    Let $i \neq k$. Applying the Fay identity to both brackets yields
+    \begin{equation}
+        A = -\Phi(q^{-1}, \tfrac{Q_k}{X_j}) \Phi(\tfrac{w}{\Delta}, \tfrac{Q_k}{X_l}) \Phi(\tfrac{z}{\Delta}, \tfrac{Q_i}{X_j}) + \Phi(\tfrac{z}{w}, \tfrac{Q_i}{X_j}) \Phi(\tfrac{w}{\Delta}, \tfrac{Q_i}{X_l}) \Phi(\tfrac{w}{q\Delta}, \tfrac{Q_k}{X_j}).
+    \end{equation}
+    Applying it again to the first two factors of each term yields the two terms of $B$ and additionally $\mp \Phi(\tfrac{w}{\Delta}, \tfrac{X_j}{X_l}) \Phi(\tfrac{z}{\Delta}, \tfrac{Q_i}{X_j}) \Phi(\tfrac{w}{q\Delta}, \tfrac{Q_k}{X_j})$, which cancel. Thus $A = B$, and the case $i = k$ follows in the limit $Q_k \to Q_i$. For $j = l$, the claim is the special case of $A = B$ where $X_l$ is replaced by $X_j$ and $X_j$ by $q^{-1} X_j$, so that the first term of $B$ vanishes due to $\Phi(q,q^{-1}) = 0$.
 \end{proof}
 
 \begin{remark}
