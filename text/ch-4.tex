@@ -111,7 +111,7 @@ and we check that they satisfy the relations of the classical limit of the loop 
 Our goal is to exhibit $\CB{rat}{}{ab}$ as the Poisson algebra of the rational spin Ruijsenaars--Schneider model. To make such a connection, it is useful to have an $L$-operator algebra at our disposal.
 
 \begin{definition}
-    Introduce the one-site $L$-operators $L^{\alpha\to\alpha+1}$ and $L^{\alpha+1\leftarrow\alpha}$, which are $N \times N$-matrices with coefficients
+    Introduce the $L$-operators $L^{\alpha\to\alpha+1}$ and $L^{\alpha+1\leftarrow\alpha}$, which are $N \times N$-matrices with coefficients
     \begin{equation}
         L_{ij}^{\alpha\to\alpha+1} \coloneq \frac{u_j^{\alpha+1,-}}{\varphi_i^\alpha-\varphi_j^{\alpha+1}-m^{\alpha\to\alpha+1}}, \qquad
         L_{ij}^{\alpha+1\leftarrow\alpha} \coloneq \frac{u_j^{\alpha+}}{\varphi_j^{\alpha}-\varphi_i^{\alpha+1}+m^{\alpha+1\leftarrow\alpha}}.
@@ -131,7 +131,7 @@ Our goal is to exhibit $\CB{rat}{}{ab}$ as the Poisson algebra of the rational s
 \end{remark}
 
 \begin{remark}\label{rem:ratLInv}
-    Let $P^\alpha \coloneq \operatorname{diag}(P_1^\alpha,\dots,P_N^\alpha)$ be the diagonal matrix of the shift variables $P_i^\alpha$ of the classical limit of the rational degeneration of the GKLO representation \eqref{eq:ell_GKLO_rep}. In this representation, the one-site $L$-operator $L^{\alpha\to\alpha+1}$ is invertible with inverse
+    Let $P^\alpha \coloneq \operatorname{diag}(P_1^\alpha,\dots,P_N^\alpha)$ be the diagonal matrix of the shift variables $P_i^\alpha$ of the classical limit of the rational degeneration of the GKLO representation \eqref{eq:ell_GKLO_rep}. In this representation, the $L$-operator $L^{\alpha\to\alpha+1}$ is invertible with inverse
     \begin{equation}
         (L^{\alpha\to\alpha+1})^{-1} = P^{\alpha+1} L^{\alpha+1\leftarrow\alpha} (P^\alpha)^{-1}.
     \end{equation}
@@ -139,7 +139,7 @@ Our goal is to exhibit $\CB{rat}{}{ab}$ as the Poisson algebra of the rational s
 \end{remark}
 
 \begin{prop}
-    The one-site $L$-operators satisfy the Poisson brackets
+    The $L$-operators satisfy the Poisson brackets
     \begin{align}\label{eq:Lops}
         \{ L_1^{\alpha\rightleftarrows\alpha\pm1}, L_2^{\beta\rightleftarrows\beta\pm1} \} = \pm ( &\delta^{\alpha\beta} r^\alpha L_1^{\alpha\rightleftarrows\alpha\pm1} L_2^{\beta\rightleftarrows\beta\pm1} - \delta^{\alpha\beta} L_1^{\alpha\rightleftarrows\alpha\pm1} L_2^{\beta\rightleftarrows\beta\pm1} \underline r^{\alpha\pm1} \nonumber \\
         &+ \delta^{\alpha\pm1,\beta} L_1^{\alpha\rightleftarrows\alpha\pm1} \bar r_{21}^\beta L_2^{\beta\rightleftarrows\beta\pm1} - \delta^{\alpha,\beta\pm1} L_2^{\beta\rightleftarrows\beta\pm1} \bar r^\alpha L_1^{\alpha\rightleftarrows\alpha\pm1} ),
@@ -162,7 +162,7 @@ Our goal is to exhibit $\CB{rat}{}{ab}$ as the Poisson algebra of the rational s
 \end{corollary}
 
 \begin{proof}
-    This follows from the Poisson algebra of the one-site $L$-operators and the identity
+    This follows from the Poisson algebra of the $L$-operators and the identity
     \begin{equation}\label{eq:rIdentity}
         r^\alpha + \bar r_{21}^\alpha - \bar r^\alpha - \underline r^\alpha = 0. \qedhere
     \end{equation}
@@ -461,7 +461,7 @@ where $\psi^{\alpha+}(z)$ and $\psi^{\alpha-}(z)$ are the expansions of $\psi^\a
 As in the rational case, we can write down an algebra of $L$-operators:
 
 \begin{definition}
-    Introduce the one-site $L$-operators $L^{\alpha\to\alpha+1}$ and $L^{\alpha+1\leftarrow\alpha}$, which are $N \times N$-matrices with coefficients
+    Introduce the $L$-operators $L^{\alpha\to\alpha+1}$ and $L^{\alpha+1\leftarrow\alpha}$, which are $N \times N$-matrices with coefficients
     \begin{equation}
         L_{ij}^{\alpha\to\alpha+1} \coloneq \frac{u_j^{\alpha+1,-}}{(\mu^{\alpha\to\alpha+1})^{-1} Q_i^\alpha/Q_j^{\alpha+1}-1}, \qquad
         L_{ij}^{\alpha+1\leftarrow\alpha} \coloneq \frac{u_j^{\alpha+}}{1-(\mu^{\alpha+1\leftarrow\alpha})^{-1} Q_i^{\alpha+1}/Q_j^{\alpha}},
@@ -473,7 +473,7 @@ As in the rational case, we can write down an algebra of $L$-operators:
 \end{definition}
 
 \begin{prop}
-The one-site $L$-operators satisfy the Poisson brackets~\eqref{eq:Lops} with the following $r$-matrices, which differ from those of \cite{arutyunov_quantum_2019} by constant terms:
+The $L$-operators satisfy the Poisson brackets~\eqref{eq:Lops} with the following $r$-matrices, which differ from those of \cite{arutyunov_quantum_2019} by constant terms:
 \begin{align}\label{eq:hypMat}
     r^\alpha &\coloneq \sum_{i \neq j} \frac{1}{Q_i^\alpha-Q_j^\alpha} (e_{ii}-e_{ij}) \otimes (Q_j^\alpha e_{jj} - Q_i^\alpha e_{ji}),
     \\
@@ -922,7 +922,7 @@ which exactly reproduces the $L$-operator algebra of the spinless model found in
                 \node at (0,-1.85) {$L_2^{\beta\rightleftarrows\beta\pm1} \bar R_{12}^{\beta\pm1,\alpha}(q^{\pm1})^{-1} L_1^{\alpha\rightleftarrows\alpha\pm1}$};
             \end{scope}
         \end{tikzpicture}
-        \caption{The one-site $L$-operators}
+        \caption{The $L$-operators}
     \end{subfigure}\hfill
     \begin{subfigure}{0.45\textwidth}
         \centering
@@ -1212,7 +1212,7 @@ Throughout this section, we use the multiplicative notation of appendix~\ref{app
 \end{equation}
 
 \begin{definition}
-    The one-site $L$-operators $L^{\alpha\to\alpha+1}(z)$ and $L^{\alpha+1\leftarrow\alpha}(z)$ are the $N \times N$-matrices with coefficients
+    The $L$-operators $L^{\alpha\to\alpha+1}(z)$ and $L^{\alpha+1\leftarrow\alpha}(z)$ are the $N \times N$-matrices with coefficients
     \begin{align}
         L_{ij}^{\alpha\to\alpha+1}(z) &\coloneq \Phi(z/\Delta^{\alpha\to\alpha+1}, (\mu^{\alpha\to\alpha+1})^{-1} Q_i^\alpha/Q_j^{\alpha+1}) \, u_j^{\alpha+1,-}, \label{eq:ellLmOp} \\
         L_{ij}^{\alpha+1\leftarrow\alpha}(z) &\coloneq \Phi(\Delta^{\alpha+1\leftarrow\alpha}/z, \mu^{\alpha+1\leftarrow\alpha} Q_j^{\alpha}/Q_i^{\alpha+1}) \, u_j^{\alpha+}. \label{eq:ellLpOp}
@@ -1232,7 +1232,7 @@ where $\Phi(z, 1) = E_1(z)$ as in appendix~\ref{app:ellipticFuncs}. The $R$-matr
 \end{equation}
 
 \begin{prop}\label{prop:ellLOpAlg}
-    The one-site $L$-operators satisfy the commutation relations
+    The $L$-operators satisfy the commutation relations
     \begin{equation}\label{eq:ellLOpAlg}
         \begin{aligned}
             &R_{12}^{\alpha\beta}(z/\Delta^{\alpha\rightleftarrows\alpha\pm1}, w/\Delta^{\beta\rightleftarrows\beta\pm1};q^{\pm 1}) L_2^{\beta\rightleftarrows\beta\pm1}(w) \bar R_{12}^{\beta\pm1,\alpha}(z/\Delta^{\alpha\rightleftarrows\alpha\pm1};q^{\pm 1})^{-1} L_1^{\alpha\rightleftarrows\alpha\pm1}(z) \\
@@ -1252,7 +1252,7 @@ If we define the Lax matrices to be
 \begin{equation}
     L^{\textup{Lax}}(z) \coloneq L^{\textup{Lax}+}(z) \coloneq L^{0\to\ell}(z), \qquad L^{\textup{Lax}-}(z) \coloneq L^{\ell\leftarrow0}(z),
 \end{equation}
-which are products of the one-site $L$-operators $L^{\alpha\rightleftarrows\alpha\pm1}(z)$, repeated use of the relations \eqref{eq:ellLOpAlg} yields
+which are products of the $L$-operators $L^{\alpha\rightleftarrows\alpha\pm1}(z)$, repeated use of the relations \eqref{eq:ellLOpAlg} yields
 \begin{equation}\label{eq:ellTotalAlg}
     \begin{aligned}
         &R_{12}^{00}(z/\Delta^{0\rightleftarrows\pm1}, w/\Delta^{0\rightleftarrows\pm1};q^{\pm 1}) L_2^{\textup{Lax}\pm}(w) \bar R_{12}^{00}(z/\Delta^{0\rightleftarrows\pm1};q^{\pm 1})^{-1} L_1^{\textup{Lax}\pm}(z) \\
