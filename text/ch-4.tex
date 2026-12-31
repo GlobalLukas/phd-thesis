@@ -1381,7 +1381,7 @@ where $::$ means that the $P_i^\alpha$ are understood to stand to the right of t
     In the spinless case $\ell=1$, the Hamiltonians $S^\pm[n](z)$ indeed reduce to the known Hamiltonians of the elliptic spinless Ruijsenaars--Schneider model.
 \end{remark}
 
-\subsection{Equations of motion}\label{sec:ellEoms}
+\subsection{Poisson bracket of the spin variables}\label{sec:ellSpinPoisson}
 
 We henceforth pass to the classical limit $q \to 1$ and consider the resulting Poisson algebra. We furthermore abbreviate $\Delta^\alpha \coloneq \Delta^{\alpha\to\alpha+1}$ and use $t$ as in section~\ref{sec:hypCB}. Introduce
 \begin{equation}\label{eq:spinVars}
@@ -1396,45 +1396,6 @@ for $\alpha = 0,\dots,\ell-1$. Note again that $a^0 = e$. We further write $f_{i
     \end{equation}
 \end{lemma}
 
-\begin{theorem}
-    The time evolution under the Hamiltonian
-    \begin{equation}\label{eq:ellHam}
-        H \coloneq \oint \frac{dz}{2\pi\I z} \Tr( t^{-1} L^{\textup{Lax}}(pz) - L^{\textup{Lax}}(z)) = \sum_{i=1}^N \sum_{\alpha \in \Z_\ell} f_{ii}^\alpha
-    \end{equation}
-    gives the equations of motion
-    \begin{equation}\label{eq:ellEoms}
-        \begin{aligned}
-            \dot Q_i
-            ={}& -Q_i \sum_{\rho \in \Z_\ell} f_{ii}^\rho, \\
-            \dot a_i^\alpha
-            ={}& \sum_{j=1}^N \sum_{\rho\in \Z_\ell} (V(\Delta^0/\Delta^\rho, Q_i/Q_j) f_{ij}^\rho a_i^\alpha - V(\Delta^\alpha/\Delta^\rho, Q_i/Q_j) f_{ij}^\rho a_j^\alpha), \\
-            \dot c_i^\alpha
-            ={}& \sum_{j=1}^N \sum_{\rho\in \Z_\ell} (V(\Delta^\alpha/\Delta^\rho, Q_j/Q_i) f_{ji}^\rho c_j^\alpha - V(\Delta^0/\Delta^\rho, Q_i/Q_j) f_{ij}^\rho c_i^\alpha),
-        \end{aligned}
-    \end{equation}
-    with the potential $V(z, w) \coloneq \Phi(z, w) - \Phi(z, t^{-1} w)$.
-\end{theorem}
-
-\begin{remark}
-    The equations of motion \eqref{eq:eoms} are recovered in the homogeneous limit $\Delta^\alpha \to 1$, with the identifications $Q_i = e^{x_i}$ and $t = e^\eta$.
-\end{remark}
-
-\begin{prop}
-    The Hamiltonian $H$ generates the Lax equation
-    \begin{equation}\label{eq:ellLax}
-        \{ H,L^{\textup{Lax}}(z) \} = [M(z),L^{\textup{Lax}}(z)],
-    \end{equation}
-    where
-    \begin{equation}
-        \begin{aligned}
-            M(z) ={}& {-\sum_{i=1}^N} \sum_{\alpha \in \Z_\ell} E_1(z/\Delta^\alpha) f_{ii}^\alpha e_{ii} + \sum_{i,j=1}^N \sum_{\alpha \in \Z_\ell} V(\Delta^0/\Delta^\alpha, Q_i/Q_j) f_{ij}^\alpha e_{ii} \\
-            &- \sum_{i \neq j} \sum_{\alpha \in \Z_\ell} \Phi(z/\Delta^\alpha, Q_i/Q_j) f_{ij}^\alpha e_{ij}.
-        \end{aligned}
-    \end{equation}
-\end{prop}
-
-\subsection{Poisson bracket of the spin variables}\label{sec:ellSpinPoisson}
-
 \begin{theorem}\label{thm:ellSpinPoisson}
     There is a map of Poisson algebras
     \begin{equation}
@@ -1445,6 +1406,42 @@ for $\alpha = 0,\dots,\ell-1$. Note again that $a^0 = e$. We further write $f_{i
 
 \begin{proof}
     Apply the Leibniz rule to the combinations \eqref{eq:spinVars}.
+\end{proof}
+
+The equations of motion and the Lax equation are now a consequence of the Poisson brackets of definition~\ref{def:ellSpinRSAlgebra}:
+
+\begin{corollary}\label{cor:ellEoms}
+    The Hamiltonian
+    \begin{equation}\label{eq:ellHam}
+        H \coloneq \oint \frac{dz}{2\pi\I z} \Tr( t^{-1} L^{\textup{Lax}}(pz) - L^{\textup{Lax}}(z)) = \sum_{i=1}^N \sum_{\alpha \in \Z_\ell} f_{ii}^\alpha
+    \end{equation}
+    generates the equations of motion
+    \begin{equation}\label{eq:ellEoms}
+        \begin{aligned}
+            \dot Q_i
+            ={}& -Q_i \sum_{\rho \in \Z_\ell} f_{ii}^\rho, \\
+            \dot a_i^\alpha
+            ={}& \sum_{j=1}^N \sum_{\rho\in \Z_\ell} (V(\Delta^0/\Delta^\rho, Q_i/Q_j) f_{ij}^\rho a_i^\alpha - V(\Delta^\alpha/\Delta^\rho, Q_i/Q_j) f_{ij}^\rho a_j^\alpha), \\
+            \dot c_i^\alpha
+            ={}& \sum_{j=1}^N \sum_{\rho\in \Z_\ell} (V(\Delta^\alpha/\Delta^\rho, Q_j/Q_i) f_{ji}^\rho c_j^\alpha - V(\Delta^0/\Delta^\rho, Q_i/Q_j) f_{ij}^\rho c_i^\alpha),
+        \end{aligned}
+    \end{equation}
+    with the potential $V(z, w) \coloneq \Phi(z, w) - \Phi(z, t^{-1} w)$, and the Lax equation
+    \begin{equation}\label{eq:ellLax}
+        \{ H,L^{\textup{Lax}}(z) \} = [M(z),L^{\textup{Lax}}(z)],
+    \end{equation}
+    where
+    \begin{equation}
+        \begin{aligned}
+            M(z) ={}& {-\sum_{i=1}^N} \sum_{\alpha \in \Z_\ell} E_1(z/\Delta^\alpha) f_{ii}^\alpha e_{ii} + \sum_{i,j=1}^N \sum_{\alpha \in \Z_\ell} V(\Delta^0/\Delta^\alpha, Q_i/Q_j) f_{ij}^\alpha e_{ii} \\
+            &- \sum_{i \neq j} \sum_{\alpha \in \Z_\ell} \Phi(z/\Delta^\alpha, Q_i/Q_j) f_{ij}^\alpha e_{ij}.
+        \end{aligned}
+    \end{equation}
+    In the homogeneous limit $\Delta^\alpha \to 1$, the equations of motion \eqref{eq:eoms} are recovered with the identifications $Q_i = e^{x_i}$ and $t = e^\eta$.
+\end{corollary}
+
+\begin{proof}
+    The second expression for $H$ follows from lemma~\ref{lemma:ellLOp} and the quasi-periodicity \eqref{eq:kroneckerDelta}. The equations of motion follow from the Leibniz rule, and the Lax equation additionally from the Fay identities of appendix~\ref{app:ellipticFuncs}.
 \end{proof}
 
 \begin{remark}
