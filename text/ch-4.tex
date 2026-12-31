@@ -1398,17 +1398,31 @@ for $\alpha = 0,\dots,\ell-1$. Note again that $a^0 = e$. We further write $f_{i
 
 \subsection{The reduced elliptic spin Ruijsenaars--Schneider model}\label{sec:redEll}
 
-We return to the quantum model of section~\ref{sec:ellHamiltonians}, where $q$ and the masses $\mu^{\alpha\to\alpha+1}$ are now generic complex numbers. The quantum elliptic spin Ruijsenaars--Schneider model with the Hamiltonians $S^\pm[n](z)$ describes particles carrying spin degrees of freedom which are \emph{non-compact}\footnote{The term \emph{non-compact} is physics terminology which is used to describe the standard polynomial representation $\C[x]$ of $\mathfrak{sl}_2$ as opposed to the vector representation $\C^2$ of $\mathfrak{sl}_2$, which is called \emph{compact}.}. Specifically, let
+We return to the quantum model of section~\ref{sec:ellHamiltonians} and work over the field
 \begin{equation}
-    \begin{aligned}
-        \C(z)[Q^{\pm 1}]_\textup{loc} \coloneq{}& \C(z)[(Q_i^\alpha)^{\pm 1} \mid i \in \{ 1,\dots,N \}, \alpha \in \Z_\ell] \\
-        &[(Q_i^\alpha-q^n Q_k^\alpha)^{-1}, (z-\Delta^{\alpha\rightleftarrows\alpha\pm1})^{-1} \mid i \neq k, n \in \Z, \alpha \in \Z_\ell].
-    \end{aligned}
+    \mathbb{k} \coloneq \C(q^{1/2},(\mu^{\alpha\to\alpha+1})^{1/2} \mid \alpha \in \Z_\ell)
 \end{equation}
-The Hamiltonians $S^\pm[n](z)$ naturally act on $\C(z)[Q^{\pm 1}]_\textup{loc}\llbracket p \rrbracket$, where we use that their shift operators commute with the inhomogeneities. Importantly, the Hamiltonians have the following property:
+of rational functions in the formal parameters. For this section, we also remove the spectral parameter $z$ and consider the Hamiltonians
+\begin{equation}\label{eq:constTerm}
+    S^\pm[n] \coloneq \oint \frac{dz}{2\pi\I z} S^\pm[n](z),
+\end{equation}
+where the contour integral extracts the constant term of the expansion in $z$. Explicitly, these are given by \eqref{eq:ellMacdonald} with the factor containing $z$ replaced by its constant term. The Hamiltonians $S^+[n]$ commute among each other, and so do the Hamiltonians $S^-[n]$.
+
+\begin{remark}
+    \begin{enumerate}[label=(\roman*)]
+        \item Modulo $p$, the Hamiltonians $S^\pm[n](z)$ are regular at $z=0$, and $S^\pm[n]$ is their value at $z=0$. This value is precisely the hyperbolic Hamiltonian $S^\pm[n]$ of equation~\eqref{eq:macdonald}, which justifies the notation. For $p \neq 0$, the limit $z \to 0$ does not exist.
+        \item By \eqref{eq:ellHam}, $(t^{-1}-1) S^+[1]$ is the quantization of the Hamiltonian $H$ which generates the equations of motion \eqref{eq:ellEoms}.
+    \end{enumerate}
+\end{remark}
+
+The quantum elliptic spin Ruijsenaars--Schneider model with the Hamiltonians $S^\pm[n]$ describes particles carrying spin degrees of freedom which are \emph{non-compact}\footnote{The term \emph{non-compact} is physics terminology which is used to describe the standard polynomial representation $\C[x]$ of $\mathfrak{sl}_2$ as opposed to the vector representation $\C^2$ of $\mathfrak{sl}_2$, which is called \emph{compact}.}. Specifically, let
+\begin{equation}
+    \mathbb{k}[Q^{\pm 1}]_\textup{loc} \coloneq \mathbb{k}[(Q_i^\alpha)^{\pm 1} \mid i \in \{ 1,\dots,N \}, \alpha \in \Z_\ell][(Q_i^\alpha-q^n Q_k^\alpha)^{-1} \mid i \neq k, n \in \Z].
+\end{equation}
+The Hamiltonians $S^\pm[n]$ naturally act on $\mathbb{k}[Q^{\pm 1}]_\textup{loc}\llbracket p \rrbracket$. Importantly, the Hamiltonians have the following property:
 
 \begin{lemma}
-    The Hamiltonians $S^\pm[n](z)$ commute with the action of $W \coloneq S_N^{\Z_\ell}$, where the $\alpha$th symmetric group factor $S_N$ permutes the variables $Q_i^\alpha$ for $i \in \{ 1,\dots, N \}$.
+    The Hamiltonians $S^\pm[n]$ commute with the action of $W \coloneq S_N^{\Z_\ell}$, where the $\alpha$th symmetric group factor $S_N$ permutes the variables $Q_i^\alpha$ for $i \in \{ 1,\dots, N \}$.
 \end{lemma}
 
 \begin{proof}
@@ -1416,17 +1430,17 @@ The Hamiltonians $S^\pm[n](z)$ naturally act on $\C(z)[Q^{\pm 1}]_\textup{loc}\l
 \end{proof}
 
 % \begin{corollary}
-%     The Hamiltonians $S^\pm[n](z)$ preserve the space $\C[Q^{\pm 1}]^W\llbracket p \rrbracket$ of power series in $p$ whose coefficients are $W$-invariant Laurent polynomials.
+%     The Hamiltonians $S^\pm[n]$ preserve the space $\C[Q^{\pm 1}]^W\llbracket p \rrbracket$ of power series in $p$ whose coefficients are $W$-invariant Laurent polynomials.
 % \end{corollary}
 
 % \begin{proof}
-%     Consider a power series $f \in \C[Q^{\pm 1}]^W\llbracket p \rrbracket$. Due to the structure of the denominators of the coefficients in $S^\pm[n](z)$, \emph{cf.}~\eqref{eq:ellMacdonald}, we can write
+%     Consider a power series $f \in \C[Q^{\pm 1}]^W\llbracket p \rrbracket$. Due to the structure of the denominators of the coefficients in $S^\pm[n]$, \emph{cf.}~\eqref{eq:ellMacdonald}, we can write
 %     \begin{equation}
-%         S^\pm[n](z) f = \frac{g}{\Delta}, \qquad \Delta \coloneq \prod_{\alpha \in \Z_\ell} \prod_{i < j} (Q_i^\alpha-Q_j^\alpha),
+%         S^\pm[n] f = \frac{g}{\Delta}, \qquad \Delta \coloneq \prod_{\alpha \in \Z_\ell} \prod_{i < j} (Q_i^\alpha-Q_j^\alpha),
 %     \end{equation}
 %     where the coefficients of the power series $g$ are Laurent polynomials. We then find
 %     \begin{equation}
-%         w \cdot \frac{g}{\Delta} = w \cdot S^\pm[n](z) f = S^\pm[n](z)(w \cdot f) = S^\pm[n](z) f = \frac{g}{\Delta}
+%         w \cdot \frac{g}{\Delta} = w \cdot S^\pm[n] f = S^\pm[n](w \cdot f) = S^\pm[n] f = \frac{g}{\Delta}
 %     \end{equation}
 %     for all $w \in W$. Since $\Delta$ is antisymmetric, \emph{i.e.}~$w \cdot \Delta = \operatorname{sgn}(w) \Delta$, it follows that $g$ is also antisymmetric. But antisymmetric Laurent polynomials are divisible by $\Delta$, and so the coefficients of $\frac{g}{\Delta}$ are Laurent polynomials.
 % \end{proof}
@@ -1436,7 +1450,7 @@ In contrast, the paper \cite{klabbers_deformed_2024} defines an a priori distinc
 \begin{definition}
     \begin{enumerate}[label=(\roman*)]
         \item A \emph{collective spin state} is a tuple $\boldsymbol{\alpha} = (\alpha_1,\dots,\alpha_N) \in \Z_\ell^N$.
-        \item Any collective spin state $\boldsymbol{\alpha}$ defines an ideal $\mathcal{J}_{\boldsymbol{\alpha}}$ in the ring $\C(z)[Q^{\pm 1}]_\textup{loc}\llbracket p \rrbracket$ generated by the $N\ell$ generators
+        \item Any collective spin state $\boldsymbol{\alpha}$ defines an ideal $\mathcal{J}_{\boldsymbol{\alpha}}$ in the ring $\mathbb{k}[Q^{\pm 1}]_\textup{loc}\llbracket p \rrbracket$ generated by the $N\ell$ generators
         \begin{equation}\label{eq:ideal_rel}
             \mu^{\alpha-1 \to \alpha} Q_i^\alpha-q^{\delta(\alpha_i = \alpha)} Q_i^{\alpha-1}, \qquad i \in \{ 1,\dots,N \}, \ \alpha \in \Z_\ell,
         \end{equation}
@@ -1445,17 +1459,17 @@ In contrast, the paper \cite{klabbers_deformed_2024} defines an a priori distinc
 \end{definition}
 
 \begin{remark}
-    Repeated use of the relations \eqref{eq:ideal_rel} shows that $(t-q) Q_i^0 \in \mathcal J_{\boldsymbol\alpha}$. Since $Q_i^0$ is invertible, the ideal $\mathcal J_{\boldsymbol\alpha}$ is proper only if $t = q$, which we henceforth assume for this subsection.
+    Repeated use of the relations \eqref{eq:ideal_rel} shows that $(t-q) Q_i^0 \in \mathcal J_{\boldsymbol\alpha}$. Since $Q_i^0$ is invertible, the ideal $\mathcal J_{\boldsymbol\alpha}$ is proper only if $t = q$. For the remainder of this subsection, we therefore impose this relation on the formal parameters, that is, we replace $\mathbb{k}$ by the field $\C((\mu^{\alpha\to\alpha+1})^{1/2} \mid \alpha \in \Z_\ell)$ and set $q^{1/2} \coloneq \prod_{\alpha \in \Z_\ell} (\mu^{\alpha\to\alpha+1})^{1/2}$.
 \end{remark}
 
 \begin{prop}\label{prop:idealInvariant}
-    The Hamiltonians $S^\pm[n](z)$ leave the ideal $\mathcal{J} \coloneq \bigcap_{\boldsymbol{\alpha} \in \Z_\ell^N} \mathcal{J}_{\boldsymbol{\alpha}}$ invariant.
+    The Hamiltonians $S^\pm[n]$ leave the ideal $\mathcal{J} \coloneq \bigcap_{\boldsymbol{\alpha} \in \Z_\ell^N} \mathcal{J}_{\boldsymbol{\alpha}}$ invariant.
 \end{prop}
 
 \begin{proof}
 Write
 \begin{equation}\label{eq:cP}
-    S^\mp[n](z) = \sum_{\substack{I_0,\dots,I_{\ell-1} \subseteq \{ 1,\dots,N \} \\ |I_\alpha|=n}} c_{I_0,\dots,I_{\ell-1}}^\mp[n](z) \prod_{\alpha \in \Z_\ell} (P_{I_\alpha}^\alpha)^{\pm 1}.
+    S^\mp[n] = \sum_{\substack{I_0,\dots,I_{\ell-1} \subseteq \{ 1,\dots,N \} \\ |I_\alpha|=n}} c_{I_0,\dots,I_{\ell-1}}^\mp[n] \prod_{\alpha \in \Z_\ell} (P_{I_\alpha}^\alpha)^{\pm 1}.
 \end{equation}
 We show that each summand in \eqref{eq:cP} maps $\mathcal{J}$ into $\mathcal J_{\boldsymbol\beta}$ for any given $\boldsymbol{\beta}$. Fix $\boldsymbol\beta\in\mathbb Z_\ell^N$ and a sequence $I_0,\dots,I_{\ell-1}$ corresponding to one of the summands. Under the inverse of the shift operator, a generator of $\mathcal J_{\boldsymbol\beta}$ is mapped according to
 \begin{equation}
@@ -1475,19 +1489,19 @@ Notice that summing $\epsilon_i^\alpha$ over $\alpha$ is a telescoping sum, givi
 \end{equation}
 Since $\mathcal J \subseteq \mathcal J_{\boldsymbol\alpha}$, it follows that the summand maps $\mathcal{J}$ to $\mathcal J_{\boldsymbol\beta}$.
 
-\item Suppose some \(\epsilon_i^\alpha\) is not $0$ or $1$, \emph{i.e.}~it is $-1$ or $2$. If it is $2$, then the value $-1$ must also occur, due to $\sum_{\alpha \in \Z_\ell} \epsilon_i^\alpha = 1$. We may therefore choose $i$ and $\alpha$ such that $\epsilon_i^\alpha = -1$. For $S^-[n](z)$, this means $\beta_i \neq \alpha$, $i \in I_{\alpha-1}$, and $i \notin I_\alpha$. In this case, the numerator of $c_{I_0,\dots,I_{\ell-1}}^-[n](z)$ contains the factor
+\item Suppose some \(\epsilon_i^\alpha\) is not $0$ or $1$, \emph{i.e.}~it is $-1$ or $2$. If it is $2$, then the value $-1$ must also occur, due to $\sum_{\alpha \in \Z_\ell} \epsilon_i^\alpha = 1$. We may therefore choose $i$ and $\alpha$ such that $\epsilon_i^\alpha = -1$. For $S^-[n]$, this means $\beta_i \neq \alpha$, $i \in I_{\alpha-1}$, and $i \notin I_\alpha$. In this case, $c_{I_0,\dots,I_{\ell-1}}^-[n]$ contains the factor
 \begin{equation}
     \theta(\mu^{\alpha\leftarrow\alpha-1} Q_i^{\alpha-1}/Q_i^\alpha),
 \end{equation}
-which is divisible by $Q_i^{\alpha-1} - \mu^{\alpha-1 \to \alpha} Q_i^\alpha$. Since $\beta_i \neq \alpha$, this is a generator of $\mathcal J_{\boldsymbol\beta}$ up to a sign, and therefore $c_{I_0,\dots,I_{\ell-1}}^-[n](z) \in \mathcal J_{\boldsymbol\beta}$. The analogous statement holds for $S^+[n](z)$.
+which is divisible by $Q_i^{\alpha-1} - \mu^{\alpha-1 \to \alpha} Q_i^\alpha$. Since $\beta_i \neq \alpha$, this is a generator of $\mathcal J_{\boldsymbol\beta}$ up to a sign, and therefore $c_{I_0,\dots,I_{\ell-1}}^-[n] \in \mathcal J_{\boldsymbol\beta}$. The analogous statement holds for $S^+[n]$.
 \end{enumerate}
-Thus every summand of $S^\pm[n](z)$ maps $\mathcal J$ into $\mathcal J_{\boldsymbol\beta}$ for all $\boldsymbol\beta \in \Z_\ell^N$, and $S^\pm[n](z)$ preserves $\mathcal{J}$.
+Thus every summand of $S^\pm[n]$ maps $\mathcal J$ into $\mathcal J_{\boldsymbol\beta}$ for all $\boldsymbol\beta \in \Z_\ell^N$, and $S^\pm[n]$ preserves $\mathcal{J}$.
 \end{proof}
 
 \begin{corollary}
-    The Hamiltonians $S^\pm[n](z)$ have a well-defined action on the reduced state space
+    The Hamiltonians $S^\pm[n]$ have a well-defined action on the reduced state space
     \begin{equation}
-        \C(z)[Q^{\pm 1}]_\textup{loc}\llbracket p \rrbracket/\mathcal{J} \cong \bigoplus_{\boldsymbol{\alpha} \in \Z_\ell^N} \C(z)[Q^{\pm 1}]_\textup{loc}\llbracket p \rrbracket/\mathcal{J}_{\boldsymbol{\alpha}}.
+        \mathbb{k}[Q^{\pm 1}]_\textup{loc}\llbracket p \rrbracket/\mathcal{J} \cong \bigoplus_{\boldsymbol{\alpha} \in \Z_\ell^N} \mathbb{k}[Q^{\pm 1}]_\textup{loc}\llbracket p \rrbracket/\mathcal{J}_{\boldsymbol{\alpha}}.
     \end{equation}
 \end{corollary}
 
@@ -1497,13 +1511,13 @@ Thus every summand of $S^\pm[n](z)$ maps $\mathcal J$ into $\mathcal J_{\boldsym
 
 We now describe the reduced state space in more physical terms. To this end, let
 \begin{equation}
-    \C(z)[X^{\pm 1}]_\textup{loc} \coloneq \C(z)[X_i^{\pm 1} \mid i \in \{ 1,\dots,N \}][(X_i-q^n X_k)^{-1} \mid i \neq k, n\in \Z]
+    \mathbb{k}[X^{\pm 1}]_\textup{loc} \coloneq \mathbb{k}[X_i^{\pm 1} \mid i \in \{ 1,\dots,N \}][(X_i-q^n X_k)^{-1} \mid i \neq k, n\in \Z]
 \end{equation}
 and observe that the ideal $\mathcal{J}_{\boldsymbol{\alpha}}$ is the kernel of the surjection
 \begin{equation}
-    \sigma_{\boldsymbol{\alpha}} \colon \C(z)[Q^{\pm 1}]_\textup{loc}\llbracket p \rrbracket \to \C(z)[X^{\pm 1}]_\textup{loc}\llbracket p \rrbracket, \qquad Q_i^\alpha \mapsto q^{\delta(0 < \alpha_i \leq \alpha)} (\mu^{0 \to \alpha})^{-1} X_i,
+    \sigma_{\boldsymbol{\alpha}} \colon \mathbb{k}[Q^{\pm 1}]_\textup{loc}\llbracket p \rrbracket \to \mathbb{k}[X^{\pm 1}]_\textup{loc}\llbracket p \rrbracket, \qquad Q_i^\alpha \mapsto q^{\delta(0 < \alpha_i \leq \alpha)} (\mu^{0 \to \alpha})^{-1} X_i,
 \end{equation}
-where $\alpha$ and $\alpha_i$ are represented by elements of $\{ 0,\dots,\ell-1 \}$ and $\mu^{0 \to \alpha}$ is as in section~\ref{sec:hypCB}. In particular $Q_i^0 \mapsto X_i$. This is illustrated in figure~\ref{fig:spinStates}. The inhomogeneities are mapped to complex numbers, so that $z-\Delta^{\alpha\rightleftarrows\alpha\pm1}$ is indeed mapped to an invertible element of $\C(z)$. Furthermore, letting
+where $\alpha$ and $\alpha_i$ are represented by elements of $\{ 0,\dots,\ell-1 \}$ and $\mu^{0 \to \alpha}$ is as in section~\ref{sec:hypCB}. In particular $Q_i^0 \mapsto X_i$. This is illustrated in figure~\ref{fig:spinStates}. Furthermore, letting
 \begin{equation}
     \varphi_{\boldsymbol{\alpha}}(Q) \coloneq \prod_{i=1}^N \frac{\mu^{\alpha_i-1 \to \alpha_i} Q_i^{\alpha_i}-Q_i^{\alpha_i-1}}{(q-1) Q_i^{\alpha_i-1}},
 \end{equation}
@@ -1513,14 +1527,14 @@ we find $\sigma_{\boldsymbol{\beta}}(\varphi_{\boldsymbol{\alpha}}(Q)) = \delta_
     The maps
     \begin{equation}
         \begin{aligned}
-            \sigma\colon \C(z)[Q^{\pm 1}]_\textup{loc}\llbracket p \rrbracket/\mathcal{J} &\to \C(z)[X^{\pm 1}]_\textup{loc}\llbracket p \rrbracket \otimes (\C^\ell)^{\otimes N}, \\
+            \sigma\colon \mathbb{k}[Q^{\pm 1}]_\textup{loc}\llbracket p \rrbracket/\mathcal{J} &\to \mathbb{k}[X^{\pm 1}]_\textup{loc}\llbracket p \rrbracket \otimes (\C^\ell)^{\otimes N}, \\
             f(Q) + \mathcal{J} &\mapsto \sum_{\boldsymbol{\alpha} \in \Z_\ell^N} \sigma_{\boldsymbol{\alpha}}(f(Q)) |\boldsymbol{\alpha}\rangle,
         \end{aligned}
     \end{equation}
     with $|\boldsymbol{\alpha}\rangle \coloneq e_{\alpha_1} \otimes \cdots \otimes e_{\alpha_N}$, where $e_\alpha$ for $\alpha \in \Z_\ell$ is the $\alpha$th standard basis vector of $\C^\ell$, and
     \begin{equation}
         \begin{aligned}
-            \sigma^{-1}\colon \C(z)[X^{\pm 1}]_\textup{loc}\llbracket p \rrbracket \otimes (\C^\ell)^{\otimes N} &\to \C(z)[Q^{\pm 1}]_\textup{loc}\llbracket p \rrbracket/\mathcal{J}, \\
+            \sigma^{-1}\colon \mathbb{k}[X^{\pm 1}]_\textup{loc}\llbracket p \rrbracket \otimes (\C^\ell)^{\otimes N} &\to \mathbb{k}[Q^{\pm 1}]_\textup{loc}\llbracket p \rrbracket/\mathcal{J}, \\
             f(X) |\boldsymbol{\alpha}\rangle &\mapsto f(Q^0) \varphi_{\boldsymbol{\alpha}}(Q) + \mathcal{J}.
         \end{aligned}
     \end{equation}
@@ -1565,9 +1579,9 @@ we find $\sigma_{\boldsymbol{\beta}}(\varphi_{\boldsymbol{\alpha}}(Q)) = \delta_
 \begin{definition}
     The \emph{reduced quantum elliptic spin Ruijsenaars--Schneider model} is defined on the reduced state space
     \begin{equation}
-        \mathcal{H}_\textup{red} \coloneq \C(z)[X^{\pm 1}]_\textup{loc}\llbracket p \rrbracket \otimes (\C^\ell)^{\otimes N}
+        \mathcal{H}_\textup{red} \coloneq \mathbb{k}[X^{\pm 1}]_\textup{loc}\llbracket p \rrbracket \otimes (\C^\ell)^{\otimes N}
     \end{equation}
-    with the Hamiltonians $S_\textup{red}^\pm[n](z) \coloneq \sigma S^\pm[n](z) \sigma^{-1}$.
+    with the Hamiltonians $S_\textup{red}^\pm[n] \coloneq \sigma S^\pm[n] \sigma^{-1}$.
 \end{definition}
 
 \begin{remark}\label{rmk:redInhom}
@@ -1575,19 +1589,15 @@ we find $\sigma_{\boldsymbol{\beta}}(\varphi_{\boldsymbol{\alpha}}(Q)) = \delta_
     \begin{equation}
         (\mu^{\alpha-1\to\alpha})^N q^{-N_\alpha}, \qquad N_\alpha \coloneq |\{ i \mid \alpha_i = \alpha \}|.
     \end{equation}
-    Since the inhomogeneities commute with the Hamiltonians, the latter preserve the numbers $N_\alpha$. For generic masses, the inhomogeneities are pairwise distinct, and we define
-    \begin{equation}\label{eq:redHam}
-        H_\textup{red} \coloneq \sum_{\alpha \in \Z_\ell} \operatorname*{Res}_{z=\Delta^{\alpha-1\to\alpha}} S_\textup{red}^+[1](z) \frac{dz}{z},
-    \end{equation}
-    which is the reduction of the quantization of the Hamiltonian~\eqref{eq:ellHam}.
+    Since the inhomogeneities commute with the Hamiltonians, the latter preserve the numbers $N_\alpha$.
 \end{remark}
 
 \begin{remark}\label{rmk:particleExchange}
-    Of the action of $W = S_N^{\Z_\ell}$ on $\C(z)[Q^{\pm 1}]_\textup{loc}\llbracket p \rrbracket$, only the diagonal subgroup $S_N$ preserves the ideal $\mathcal{J}$ and therefore descends to the reduced state space. We call this diagonal subgroup the \emph{particle exchange symmetry}. Concretely, let $S_{ij}$ denote the element of the diagonal subgroup of $W$ which exchanges the lower indices $i$ and $j$. Physically, this operator exchanges the $i$th and $j$th particle. Under the isomorphism $\sigma$, we have
+    Of the action of $W = S_N^{\Z_\ell}$ on $\mathbb{k}[Q^{\pm 1}]_\textup{loc}\llbracket p \rrbracket$, only the diagonal subgroup $S_N$ preserves the ideal $\mathcal{J}$ and therefore descends to the reduced state space. We call this diagonal subgroup the \emph{particle exchange symmetry}. Concretely, let $S_{ij}$ denote the element of the diagonal subgroup of $W$ which exchanges the lower indices $i$ and $j$. Physically, this operator exchanges the $i$th and $j$th particle. Under the isomorphism $\sigma$, we have
     \begin{equation}
         \sigma S_{ij} \sigma^{-1} = s_{ij} P_{ij},
     \end{equation}
-    where $s_{ij}$ exchanges the particle positions $X_i$ and $X_j$, while $P_{ij}$ exchanges the $i$th and $j$th tensor factors of $(\C^\ell)^{\otimes N}$. Since $S^\pm[n](z)$ commutes with the action of $W$, it follows in particular that the reduced Hamiltonians $S_\textup{red}^\pm[n](z)$ commute with $s_{ij} P_{ij}$. We may therefore restrict to the subspace which is invariant under the particle exchange operators $s_{ij} P_{ij}$. We call this subspace the \emph{physical state space} of the model.
+    where $s_{ij}$ exchanges the particle positions $X_i$ and $X_j$, while $P_{ij}$ exchanges the $i$th and $j$th tensor factors of $(\C^\ell)^{\otimes N}$. Since $S^\pm[n]$ commutes with the action of $W$, it follows in particular that the reduced Hamiltonians $S_\textup{red}^\pm[n]$ commute with $s_{ij} P_{ij}$. We may therefore restrict to the subspace which is invariant under the particle exchange operators $s_{ij} P_{ij}$. We call this subspace the \emph{physical state space} of the model.
 \end{remark}
 
 We now compare the reduced model to the model of \cite{klabbers_deformed_2024}, which we state for arbitrary $\ell$. \emph{Felder's dynamical $R$-matrix} in spin space is
@@ -1615,7 +1625,7 @@ For $N=2$, the two models are related by a \emph{Drinfeld twist}. To define it, 
 \end{equation}
 
 \begin{lemma}\label{lemma:ellTwist}
-    For generic masses, the twist $F(x)$ is invertible and satisfies
+    The twist $F(x)$ is invertible and satisfies
     \begin{equation}\label{eq:ellTwistRel}
         \check{\mathsf{R}}_{12}(x) = F(x^{-1})^{-1} P_{12} F(x).
     \end{equation}
@@ -1634,9 +1644,9 @@ For $N=2$, the two models are related by a \emph{Drinfeld twist}. To define it, 
 \end{proof}
 
 \begin{theorem}\label{thm:redKL}
-    Let $N=2$ and let the masses be generic. Then
+    For $N=2$, we have
     \begin{equation}
-        H_\textup{red} = -\theta(q) F(X_1/X_2) D_1 F(X_1/X_2)^{-1}.
+        S_\textup{red}^+[1] = \frac{\theta(q)}{1-q^{-1}} F(X_1/X_2) D_1 F(X_1/X_2)^{-1}.
     \end{equation}
 \end{theorem}
 
@@ -1645,7 +1655,7 @@ For $N=2$, the two models are related by a \emph{Drinfeld twist}. To define it, 
     \begin{equation}
         F(x) D_1 F(x)^{-1} = \frac{\theta(qx)}{\theta(x)} F(x) P_1^{-1} F(x)^{-1} + \frac{\theta(q x^{-1})}{\theta(x^{-1})} P_{12} F(x^{-1}) P_2^{-1} F(x^{-1})^{-1} P_{12}.
     \end{equation}
-    Conjugation by $s_{12} P_{12}$ exchanges both summands, so this operator commutes with $s_{12} P_{12}$, and so does $H_\textup{red}$ by remark~\ref{rmk:particleExchange}. It therefore suffices to compare the components $(\alpha,\beta)$ with $\alpha \leq \beta$ of both operators applied to some $f = \sum_{\alpha,\beta \in \Z_\ell} f_{(\alpha,\beta)} |(\alpha,\beta)\rangle$.
+    Conjugation by $s_{12} P_{12}$ exchanges both summands, so this operator commutes with $s_{12} P_{12}$, and so does $S_\textup{red}^+[1]$ by remark~\ref{rmk:particleExchange}. It therefore suffices to compare the components $(\alpha,\beta)$ with $\alpha \leq \beta$ of both operators applied to some $f = \sum_{\alpha,\beta \in \Z_\ell} f_{(\alpha,\beta)} |(\alpha,\beta)\rangle$.
 
     Let $\alpha < \beta$ and $\lambda \coloneq \lambda_\beta/\lambda_\alpha = (\mu^\beta/\mu^\alpha)^2$. By \eqref{eq:ellTwist}, the operator $F(x)F(y)^{-1}$ preserves the component $f_{(\alpha,\beta)}$ and maps
     \begin{equation}
@@ -1659,35 +1669,38 @@ For $N=2$, the two models are related by a \emph{Drinfeld twist}. To define it, 
         \end{aligned}
     \end{equation}
 
-    For the reduced model, we evaluate \eqref{eq:ellMacdonald} for $n=1$ modulo $\mathcal{J}_{(\alpha,\beta)}$. The factor of a summand corresponding to $\rho$ contains $\theta(\mu^\rho Q_i^\rho/Q_i^{\rho-1})$ whenever $I_{\rho-1} \neq \{ i \} = I_\rho$, which vanishes unless $\rho$ is the spin state of the particle $i$. The remaining summands are $I_\rho = \{ 1 \}$ for all $\rho$, $I_\rho = \{ 2 \}$ for all $\rho$, and $I_\rho = \{ 1 \}$ if and only if $\alpha \leq \rho < \beta$. They give
+    For the reduced model, we evaluate \eqref{eq:ellMacdonald} for $n=1$ modulo $\mathcal{J}_{(\alpha,\beta)}$. The factor of a summand corresponding to $\rho$ contains $\theta(\mu^\rho Q_i^\rho/Q_i^{\rho-1})$ whenever $I_{\rho-1} \neq \{ i \} = I_\rho$, which vanishes unless $\rho$ is the spin state of the particle $i$. The remaining summands are $I_\rho = \{ 1 \}$ for all $\rho$, $I_\rho = \{ 2 \}$ for all $\rho$, and $I_\rho = \{ 1 \}$ if and only if $\alpha \leq \rho < \beta$. They show that $(S_\textup{red}^+[1] f)_{(\alpha,\beta)}$ is the constant term in $z$ of
     \begin{equation}\label{eq:SredN2}
         \begin{aligned}
-            (S_\textup{red}^+[1](z) f)_{(\alpha,\beta)}
-            ={}& \frac{\theta(z/(\mu^\alpha)^2)}{\theta(qz/(\mu^\alpha)^2)} \frac{\theta(qx)}{\theta(x)} f_{(\alpha,\beta)}(q^{-1} X_1,X_2) \\
+            & \frac{\theta(z/(\mu^\alpha)^2)}{\theta(qz/(\mu^\alpha)^2)} \frac{\theta(qx)}{\theta(x)} f_{(\alpha,\beta)}(q^{-1} X_1,X_2) \\
             &+ \frac{\theta(z/(\mu^\beta)^2)}{\theta(qz/(\mu^\beta)^2)} \frac{\theta(x)}{\theta(qx)} f_{(\alpha,\beta)}(X_1,q^{-1} X_2) \\
             &- \frac{\theta(q)^2}{\theta(x) \theta(qx)} \frac{\theta(z/((\mu^\alpha)^2 x)) \, \theta(qxz/(\mu^\beta)^2)}{\theta(qz/(\mu^\alpha)^2) \, \theta(qz/(\mu^\beta)^2)} f_{(\beta,\alpha)}(X_1,q^{-1} X_2).
         \end{aligned}
     \end{equation}
-    The poles are at $z = \Delta^{\alpha-1\to\alpha} = q^{-1} (\mu^\alpha)^2$ and $z = \Delta^{\beta-1\to\beta} = q^{-1} (\mu^\beta)^2$. The residues of the first two coefficients are $-\theta(q) \frac{\theta(qx)}{\theta(x)}$ and $-\theta(q) \frac{\theta(x)}{\theta(qx)}$. The sum of the two residues of the third coefficient is
+    Each of the three coefficients $c(z)$ satisfies $c(pz) = q c(z)$ and has simple poles at $z = q^{-1} (\mu^\alpha)^2$ or $z = q^{-1} (\mu^\beta)^2$ and their multiples by powers of $p$. Moving the contour in \eqref{eq:constTerm} outwards across these two poles gives the constant term of $c(p^{-1}z) = q^{-1} c(z)$, and therefore
+    \begin{equation}\label{eq:constTermRes}
+        (q^{-1}-1) \oint \frac{dz}{2\pi\I z} c(z) = \bigg( \operatorname*{Res}_{z=q^{-1}(\mu^\alpha)^2} + \operatorname*{Res}_{z=q^{-1}(\mu^\beta)^2} \bigg) c(z) \frac{dz}{z}.
+    \end{equation}
+    The residues of the first two coefficients are $-\theta(q) \frac{\theta(qx)}{\theta(x)}$ and $-\theta(q) \frac{\theta(x)}{\theta(qx)}$. The sum of the two residues of the third coefficient is
     \begin{equation}
         -\frac{\theta(q)^2}{\theta(x) \theta(qx)} \frac{\theta(x) \theta(\lambda/(qx)) - \theta(qx) \theta(\lambda/x)}{\theta(\lambda)} = -\theta(q)^2 \big( \Phi(x^{-1},\lambda) - \Phi((qx)^{-1},\lambda) \big).
     \end{equation}
-    Comparing these residues with \eqref{eq:D1psi} proves the claim for $\alpha < \beta$. For $\alpha = \beta$, the twist acts as the identity, and only the summands with constant $I_\rho$ contribute. We obtain
+    Dividing by $q^{-1}-1$ and comparing with \eqref{eq:D1psi} proves the claim for $\alpha < \beta$. For $\alpha = \beta$, the twist acts as the identity, and only the summands with constant $I_\rho$ contribute. Thus $(S_\textup{red}^+[1] f)_{(\alpha,\alpha)}$ is the constant term of
     \begin{equation}
-        (S_\textup{red}^+[1](z) f)_{(\alpha,\alpha)} = \frac{\theta(qz/(\mu^\alpha)^2)}{\theta(q^2z/(\mu^\alpha)^2)} (D_1 f)_{(\alpha,\alpha)},
+        \frac{\theta(qz/(\mu^\alpha)^2)}{\theta(q^2z/(\mu^\alpha)^2)} (D_1 f)_{(\alpha,\alpha)},
     \end{equation}
-    whose only pole is at $z = \Delta^{\alpha-1\to\alpha} = q^{-2} (\mu^\alpha)^2$ with residue $-\theta(q) (D_1 f)_{(\alpha,\alpha)}$.
+    and the claim follows in the same way from the residue $-\theta(q)$ of the coefficient at $z = q^{-2} (\mu^\alpha)^2$.
 \end{proof}
 
 \begin{conjecture}
     For any $N$, there is an invertible matrix $F$ depending on $X_1,\dots,X_N$ with
     \begin{equation}
-        F \, s_{i,i+1} \check{\mathsf{R}}_{i,i+1}(X_i/X_{i+1}) F^{-1} = s_{i,i+1} P_{i,i+1}, \qquad H_\textup{red} = -\theta(q) F D_1 F^{-1}.
+        F \, s_{i,i+1} \check{\mathsf{R}}_{i,i+1}(X_i/X_{i+1}) F^{-1} = s_{i,i+1} P_{i,i+1}, \qquad S_\textup{red}^+[1] = \frac{\theta(q)}{1-q^{-1}} F D_1 F^{-1}.
     \end{equation}
 \end{conjecture}
 
 \begin{remark}\label{rmk:redHyp}
-    Modulo $p$, the Hamiltonians $S^\pm[n](z)$ become proportional to the hyperbolic Hamiltonians $S^\pm[n]$ of equation~\eqref{eq:macdonald} in the limit $z \to \infty$. The constructions of this section therefore also give a reduction of the hyperbolic model, with the reduced state space $\C[X^{\pm 1}]_\textup{loc} \otimes (\C^\ell)^{\otimes N}$, where $\C[X^{\pm 1}]_\textup{loc}$ is defined like $\C(z)[X^{\pm 1}]_\textup{loc}$ but without $z$. It should be compared to the model of \cite{lamers_spinruijsenaars_2022}, whose Hamiltonians are the spin Macdonald operators of Cherednik \cite{cherednik_induced_1994, uglov_trigonometric_1995}, acting on the physical state space
+    Modulo $p$, the constructions of this section give a reduction of the hyperbolic spin Ruijsenaars--Schneider model, with the reduced state space $\mathbb{k}[X^{\pm 1}]_\textup{loc} \otimes (\C^\ell)^{\otimes N}$. It should be compared to the model of \cite{lamers_spinruijsenaars_2022}, whose Hamiltonians are the spin Macdonald operators of Cherednik \cite{cherednik_induced_1994, uglov_trigonometric_1995}, acting on the physical state space
     \begin{equation}\label{eq:phys_state_space}
         \C[X_1^{\pm 1},\dots,X_N^{\pm 1}] \otimes_{H_N} (\C^\ell)^{\otimes N}.
     \end{equation}
