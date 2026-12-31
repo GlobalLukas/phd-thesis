@@ -1760,20 +1760,25 @@ For $N=2$, the two models are related by a \emph{Drinfeld twist}. To define it, 
         \end{aligned}
     \end{equation}
 
-    For the reduced model, we evaluate \eqref{eq:ellMacdonald} for $n=1$ modulo $\mathcal{J}_{(\alpha,\beta)}$. A summand with $I_{\rho-1} \neq \{ i \} = I_\rho$ contains the factor $\theta(\mu^{\rho-1\to\rho} Q_i^\rho/Q_i^{\rho-1})$, which vanishes unless $\rho$ is the spin state of the particle $i$. The remaining summands are $I_\rho = \{ 1 \}$ for all $\rho$, $I_\rho = \{ 2 \}$ for all $\rho$, and $I_\rho = \{ 1 \}$ if and only if $\alpha \leq \rho < \beta$. With $\Delta_\rho \coloneq \Delta^{\rho-1\to\rho}$, they show that $(S_\textup{red}^+[1] g)_{(\alpha,\beta)}$ is the constant term in $z$ of
+    For the reduced model, we evaluate \eqref{eq:ellMacdonald} for $n=1$ modulo $\mathcal{J}_{(\alpha,\beta)}$. A summand with $I_{\rho-1} \neq \{ i \} = I_\rho$ contains the factor $\theta(\mu^{\rho-1\to\rho} Q_i^\rho/Q_i^{\rho-1})$, which vanishes unless $\rho$ is the spin state of the particle $i$. The remaining summands are $I_\rho = \{ 1 \}$ for all $\rho$, $I_\rho = \{ 2 \}$ for all $\rho$, and $I_\rho = \{ 1 \}$ if and only if $\alpha \leq \rho < \beta$. With $\Delta^\rho = \Delta^{\rho\to\rho+1}$ as in section~\ref{sec:ellEoms}, they show that $(S_\textup{red}^+[1] g)_{(\alpha,\beta)}$ is the constant term in $z$ of
     \begin{equation}\label{eq:SredN2}
         \begin{aligned}
-            &{-\theta(q)} \Phi(\tfrac{z}{\Delta_\alpha}, q^{-1}) \frac{\theta(qx)}{\theta(x)} g_{(\alpha,\beta)}(q^{-1} X_1,X_2) - \theta(q) \Phi(\tfrac{z}{\Delta_\beta}, q^{-1}) \frac{\theta(x)}{\theta(qx)} g_{(\alpha,\beta)}(X_1,q^{-1} X_2) \\
-            &+ \theta(q)^2 \Phi(\tfrac{z}{\Delta_\alpha}, (qx)^{-1}) \Phi(\tfrac{z}{\Delta_\beta}, x) g_{(\beta,\alpha)}(X_1,q^{-1} X_2).
+            &{-\theta(q)} \Phi(\tfrac{z}{\Delta^{\alpha-1}}, q^{-1}) \frac{\theta(qx)}{\theta(x)} g_{(\alpha,\beta)}(q^{-1} X_1,X_2) \\
+            &- \theta(q) \Phi(\tfrac{z}{\Delta^{\beta-1}}, q^{-1}) \frac{\theta(x)}{\theta(qx)} g_{(\alpha,\beta)}(X_1,q^{-1} X_2) \\
+            &+ \theta(q)^2 \Phi(\tfrac{z}{\Delta^{\alpha-1}}, (qx)^{-1}) \Phi(\tfrac{z}{\Delta^{\beta-1}}, x) g_{(\beta,\alpha)}(X_1,q^{-1} X_2).
         \end{aligned}
     \end{equation}
-    Since $\lambda = \Delta_\beta/\Delta_\alpha$, the Fay identity of appendix~\ref{app:ellipticFuncs} yields
+    Since $\lambda = \Delta^{\beta-1}/\Delta^{\alpha-1}$, the Fay identity of appendix~\ref{app:ellipticFuncs} yields
     \begin{equation}
-        \Phi(\tfrac{z}{\Delta_\alpha}, (qx)^{-1}) \Phi(\tfrac{z}{\Delta_\beta}, x) = -\Phi(\tfrac{z}{\Delta_\alpha}, q^{-1}) \Phi(x^{-1},\lambda) + \Phi(\tfrac{z}{\Delta_\beta}, q^{-1}) \Phi((qx)^{-1},\lambda).
+        \Phi(\tfrac{z}{\Delta^{\alpha-1}}, (qx)^{-1}) \Phi(\tfrac{z}{\Delta^{\beta-1}}, x) = -\Phi(\tfrac{z}{\Delta^{\alpha-1}}, q^{-1}) \Phi(x^{-1},\lambda) + \Phi(\tfrac{z}{\Delta^{\beta-1}}, q^{-1}) \Phi((qx)^{-1},\lambda).
     \end{equation}
-    By \eqref{eq:kroneckerSeries}, the constant term of $-\theta(q) \Phi(z/\Delta_\rho, q^{-1})$ is $\frac{\theta(q)}{1-q^{-1}}$ for any $\rho$. Comparing with \eqref{eq:D1psi} proves the claim for $\alpha < \beta$.
+    By \eqref{eq:kroneckerSeries}, the constant term of $-\theta(q) \Phi(z/\Delta^\rho, q^{-1})$ is $\frac{\theta(q)}{1-q^{-1}}$ for any $\rho$. Comparing with \eqref{eq:D1psi} proves the claim for $\alpha < \beta$.
 
-    For $\alpha = \beta$, the $R$-matrices act trivially, and only the summands with constant $I_\rho$ contribute. Thus $(S_\textup{red}^+[1] g)_{(\alpha,\alpha)}$ is the constant term of $-\theta(q) \Phi(z/\Delta_\alpha, q^{-1}) (D_1 f)_{(\alpha,\alpha)}$, and the claim follows in the same way.
+    Let $\alpha = \beta$. Since $\check{\mathsf{R}}_{12}$ acts as the identity on $e_\alpha \otimes e_\alpha$, we have $g_{(\alpha,\alpha)} = f_{(\alpha,\alpha)}$ and
+    \begin{equation}
+        (D_1 f)_{(\alpha,\alpha)} = \frac{\theta(qx)}{\theta(x)} g_{(\alpha,\alpha)}(q^{-1} X_1,X_2) + \frac{\theta(q x^{-1})}{\theta(x^{-1})} g_{(\alpha,\alpha)}(X_1,q^{-1} X_2).
+    \end{equation}
+    In the reduced model, both particles now have the spin state $\alpha$, so a summand of \eqref{eq:ellMacdonald} vanishes unless $I_{\rho-1} = I_\rho$ for all $\rho \neq \alpha$. Going once around the necklace from $\alpha$ to $\alpha-1$, we see that $I_\rho$ is the same for all $\rho$. The two remaining summands $I_\rho = \{ 1 \}$ and $I_\rho = \{ 2 \}$ yield the two terms of $(D_1 f)_{(\alpha,\alpha)}$, both multiplied by $-\theta(q) \Phi(z/\Delta^{\alpha-1}, q^{-1})$. Taking the constant term as before proves the claim.
 \end{proof}
 
 \begin{conjecture}
