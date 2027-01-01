@@ -1555,7 +1555,7 @@ In order to compute the $S^+[n](z)$, we treat $Q_i^0$ and $Q_i^\ell$ as independ
 \end{lemma}
 
 \begin{proof}
-    Take away those factors from $\mathcal{L}_{ij}^{\alpha\to\alpha+1}(z)$ which depend only on the row or columns index $i$ or $j$. Then the identity follows directly from the Cauchy determinant formula \cite[eq.~(35)]{hasegawa_ruijsenaars_1997}
+    Take away those factors from $\mathcal{L}_{ij}^{\alpha\to\alpha+1}(z)$ which depend only on the row or column index $i$ or $j$. Then the identity follows directly from the Cauchy determinant formula \cite[eq.~(35)]{hasegawa_ruijsenaars_1997}.
 \end{proof}
 
 \begin{prop}\label{prop:SHamsElliptic}
@@ -1585,7 +1585,11 @@ In order to compute the $S^+[n](z)$, we treat $Q_i^0$ and $Q_i^\ell$ as independ
 \end{prop}
 
 \begin{proof}
-    By the reflection automorphism, it suffices to consider $S^+[n](z)$. One checks that the matrix $\mathcal{L}^{0\to\ell}(z)$ from \eqref{eq:gaugedL} is the monodromy matrix of \cite[eq. (2.42)]{maruyoshi_wilsont_2021}, up to a scalar factor which commutes with $\mathcal{L}^{0\to\ell}(z)$. Therefore, it satisfies the dynamical RLL relation, see \cite[eq. (2.12)]{maruyoshi_wilsont_2021}. It then follows from \cite[theorem 1]{rubtsov_manin_2009}, applied to the transpose of $\mathcal{L}^{0\to\ell}(z)$, that its fused traces commute upon setting $Q_i^\ell = Q_i^0$. By \cite[proposition 2]{rubtsov_manin_2009}, the fused traces are the sums over $I_0 = I_\ell$ of the normal-ordered minors of $\mathcal{L}^{0\to\ell}(z)$. These minors are antisymmetric in the row indices by \cite[lemma 3]{rubtsov_manin_2009}, so that the Cauchy--Binet formula applies. By lemma~\ref{lemma:ellMinors}, the fused traces are therefore the $S^+[n](z)$, up to a factor which commutes with all Hamiltonians.
+    By the reflection automorphism, it suffices to consider $S^+[n](z)$. One checks that the matrix $\mathcal{L}^{0\to\ell}(z)$ from \eqref{eq:gaugedL} is the monodromy matrix of \cite[eq. (2.42)]{maruyoshi_wilsont_2021}, up to a scalar factor which commutes with $\mathcal{L}^{0\to\ell}(z)$. Therefore, it satisfies the dynamical RLL relation, see \cite[eq. (2.12)]{maruyoshi_wilsont_2021}. It then follows from \cite[theorem 1]{rubtsov_manin_2009}, applied to the transpose of $\mathcal{L}^{0\to\ell}(z)$, that its fused traces commute upon setting $Q_i^\ell = Q_i^0$. By \cite[proposition 2]{rubtsov_manin_2009}, the fused traces are the sums over $I_0 = I_\ell$ of the fused minors
+    \begin{equation}
+        \sum_{\sigma \in S_n} \operatorname{sgn}(\sigma) \, \mathcal{L}_{i_1 i_{\sigma(1)}}^{0\to\ell}(z) \mathcal{L}_{i_2 i_{\sigma(2)}}^{0\to\ell}(qz) \cdots \mathcal{L}_{i_n i_{\sigma(n)}}^{0\to\ell}(q^{n-1}z),
+    \end{equation}
+    where $i_1 < \dots < i_n$ are the elements of $I_0$. Fused minors are antisymmetric in the row indices by \cite[lemma 3]{rubtsov_manin_2009}, so that the Cauchy--Binet formula applies. For a single arrow, they agree with the normal-ordered minors of lemma~\ref{lemma:ellMinors} by \cite[lemma 1]{hasegawa_ruijsenaars_1997}. Therefore, the fused traces are the $S^+[n](z)$, up to a factor which commutes with all Hamiltonians.
 \end{proof}
 
 \begin{remark}
