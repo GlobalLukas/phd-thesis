@@ -841,7 +841,7 @@ The main tool for obtaining the classical hyperbolic spin Ruijsenaars--Schneider
     In \cite{arutyunov_spin_2026} it was shown that the Poisson brackets of the classical counterparts of these $L$-operators are quadratic in the $L$-operators and can be written in terms of classical $r$-matrices. The relations \eqref{eq:oneSiteLAlg} provide a quantization of these Poisson brackets. Indeed, we have $\bar R^{\alpha\alpha}(q) = 1 + (q-1) \bar r^\alpha + O((q-1)^2)$, so that the classical limit of the $L$-operators \eqref{eq:LmOp} and their commutation relations \eqref{eq:oneSiteLAlg} are the $L$-operators and Poisson brackets \eqref{eq:Lops} of the classical case.
 \end{remark}
 
-\begin{prop}
+\begin{prop}\label{prop:hypYBE}
     The $R$-matrix $R^{\alpha\beta}(q)$ satisfies the Yang--Baxter equation
     \begin{equation}
         R_{12}^{\alpha\beta}(q) R_{13}^{\alpha\gamma}(q) R_{23}^{\beta\gamma}(q) = R_{23}^{\beta\gamma}(q) R_{13}^{\alpha\gamma}(q) R_{12}^{\alpha\beta}(q),
@@ -857,7 +857,7 @@ The main tool for obtaining the classical hyperbolic spin Ruijsenaars--Schneider
 \end{prop}
 
 \begin{proof}
-    If $\alpha$, $\beta$ and $\gamma$ are not all equal, the relations are trivial. Otherwise, using lemma~\ref{lemma:smallRank}, the proof reduces to a computer algebra check of the case $N=3$, since the column indices of the coefficients of the $R$-matrices occur among their row indices.
+    We defer the proof to the elliptic case, see proposition~\ref{prop:ellYBE} and remark~\ref{rem:ellHypLimit}.
 \end{proof}
 
 \begin{remark}
@@ -1233,7 +1233,7 @@ To finish the discussion of the Hamiltonians, let us note that we can build gene
 \end{prop}
 
 \begin{proof}
-    Every summand of $S^\pm[n]$ shifts $\sum_i \log Q_i^0$ by $\mp n \log(q)$, and by \eqref{eq:determinant}, the same holds for $H^\pm[n]$. The relation $[\mathbf{H},\mathbf{P}] = 0$ follows from proposition~\ref{prop:hypHamCommute}.
+    Every summand of $S^\pm[n]$ shifts $\sum_i \log Q_i^0$ by $\mp n \log(q)$. By \eqref{eq:traceFormula}, the same holds for $H^\pm[n]$, since the coefficients of $L^{\textup{Lax}\pm}$ shift it by $\mp \log(q)$ and the $R$-matrices only depend on the $Q_i^0$. The relation $[\mathbf{H},\mathbf{P}] = 0$ follows from proposition~\ref{prop:hypHamCommute}.
 \end{proof}
 
 \begin{remark}
@@ -1453,11 +1453,7 @@ The $L$-operator $L^{\alpha\to\alpha+1}(z)$ transports an excitation from the no
     \bar R^{\alpha\alpha}(z;q) \coloneq{}& \sum_{i \neq j} \theta(q) \Phi(q, q^{-1} Q_i^\alpha/Q_j^\alpha) e_{ii} \otimes e_{jj} - \sum_{i,j=1}^N \theta(q) \Phi(z, q^{-1} Q_i^\alpha/Q_j^\alpha) e_{ij} \otimes e_{jj}, \\
     \underline R^{\alpha\alpha}(z;q) \coloneq{}& \sum_{i=1}^N e_{ii} \otimes e_{ii} + \sum_{i \neq j} \bigg( \frac{\Phi(q, Q_j^\alpha/Q_i^\alpha)}{\Phi(z, q)} e_{ii} \otimes e_{jj} + \frac{\Phi(z, Q_i^\alpha/Q_j^\alpha)}{\Phi(z, q)} e_{ij} \otimes e_{ji} \bigg),
 \end{align}
-where $\Phi(z, 1) = E_1(z)$ as in appendix~\ref{app:ellipticFuncs}. The $R$-matrix $\underline R^{\alpha\beta}(z;q)$ is Felder's elliptic dynamical $R$-matrix \cite{felder_conformal_1994}, and $\bar R^{\alpha\beta}(z;q)$ is a face-vertex type transformation relating it to $R^{\alpha\beta}(z, w;q)$ via
-\begin{equation}
-    R^{\alpha\beta}(z, w;q) = \bar R^{\alpha\beta}(z;q) \underline R^{\alpha\beta}(z/w;q) \bar R_{21}^{\beta\alpha}(w;q)^{-1}.
-\end{equation}
-Using lemma~\ref{lemma:smallRank}, the proof of this relation reduces to a computer algebra check of the case $N=2$.
+where $\Phi(z, 1) = E_1(z)$ as in appendix~\ref{app:ellipticFuncs}. The $R$-matrix $\underline R^{\alpha\beta}(z;q)$ is Felder's elliptic dynamical $R$-matrix \cite{felder_conformal_1994}, and $\bar R^{\alpha\beta}(z;q)$ is a face-vertex type transformation relating it to $R^{\alpha\beta}(z, w;q)$, see proposition~\ref{prop:ellYBE}.
 
 \begin{prop}\label{prop:ellLOpAlg}
     The $L$-operators satisfy the commutation relations
@@ -1474,8 +1470,33 @@ Using lemma~\ref{lemma:smallRank}, the proof of this relation reduces to a compu
     As in the hyperbolic case, using lemma~\ref{lemma:smallRank}, the proof reduces to a computer algebra check of the cases $N=2$, $\ell=2,3$ and $N=4$, $\ell=1$, where the independent variables $\Delta^{\alpha\to\alpha+1}$ of example~\ref{ex:smallRankCB} may be absorbed into $z$ and $w$.
 \end{proof}
 
-\begin{remark}
-    Up to a constant factor, the $L$-operators \eqref{eq:LmOp} and the $R$-matrices of the hyperbolic case are obtained by setting $p = 0$ and taking first $w \to 0$ then $z \to 0$. The relations \eqref{eq:ellLOpAlg} then reduce to \eqref{eq:oneSiteLAlg}. The Poisson brackets \eqref{eq:Lops} follow in the classical limit, and in the rational case by a further degeneration.
+\begin{prop}\label{prop:ellYBE}
+    The $R$-matrix $R^{\alpha\beta}(z,w;q)$ satisfies the shifted Yang--Baxter equation
+    \begin{equation}\label{eq:shiftedYBE}
+        \begin{aligned}
+            &R_{12}^{\alpha\beta}(z,w;q) R_{13}^{\alpha\gamma}(q^{-\delta^{\alpha\beta}} z,q^{-\delta^{\beta\gamma}} v;q) R_{23}^{\beta\gamma}(w,v;q) \\
+            &\qquad = R_{23}^{\beta\gamma}(q^{-\delta^{\alpha\beta}} w,q^{-\delta^{\alpha\gamma}} v;q) R_{13}^{\alpha\gamma}(z,v;q) R_{12}^{\alpha\beta}(q^{-\delta^{\alpha\gamma}} z,q^{-\delta^{\beta\gamma}} w;q),
+        \end{aligned}
+    \end{equation}
+    where $v$ is a further spectral parameter, and $\underline R^{\alpha\beta}(z;q)$ satisfies the dynamical Yang--Baxter equation
+    \begin{equation}
+        \begin{aligned}
+            &\underline R_{12}^{\alpha\beta}(z/w;q) (P^\beta)_2^{-1} \underline R_{13}^{\alpha\gamma}(z/v;q) (P^\beta)_2 \underline R_{23}^{\beta\gamma}(w/v;q) \\
+            &\qquad = (P^\alpha)_1^{-1} \underline R_{23}^{\beta\gamma}(w/v;q) (P^\alpha)_1 \underline R_{13}^{\alpha\gamma}(z/v;q) (P^\gamma)_3^{-1} \underline R_{12}^{\alpha\beta}(z/w;q) (P^\gamma)_3
+        \end{aligned}
+    \end{equation}
+    with $(P^\alpha)_k$ as in proposition~\ref{prop:hypYBE}. Finally, $\bar R^{\alpha\beta}(z;q)$ is the corresponding dynamical twist, \emph{i.e.}\
+    \begin{equation}\label{eq:ellDynamicalTwistRel}
+        R^{\alpha\beta}(z, w;q) = \bar R^{\alpha\beta}(z;q) \underline R^{\alpha\beta}(z/w;q) \bar R_{21}^{\beta\alpha}(w;q)^{-1}.
+    \end{equation}
+\end{prop}
+
+\begin{proof}
+    The relations are trivial unless all node labels occurring in them are equal. In this case, using lemma~\ref{lemma:smallRank}, the proof reduces to a computer algebra check of the case $N=3$, since the column indices of the coefficients of the $R$-matrices occur among their row indices.
+\end{proof}
+
+\begin{remark}\label{rem:ellHypLimit}
+    Up to a constant factor, the $L$-operators \eqref{eq:LmOp} and the $R$-matrices of the hyperbolic case are obtained by setting $p = 0$ and taking first $w \to 0$ then $z \to 0$. The relations \eqref{eq:ellLOpAlg} then reduce to \eqref{eq:oneSiteLAlg}. Similarly, the relations of proposition~\ref{prop:ellYBE} reduce to those of proposition~\ref{prop:hypYBE} by taking first $v \to 0$, then $w \to 0$ and then $z \to 0$. The Poisson brackets \eqref{eq:Lops} follow in the classical limit, and in the rational case by a further degeneration.
 \end{remark}
 
 \begin{remark}
