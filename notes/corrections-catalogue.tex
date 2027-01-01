@@ -1,0 +1,178 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,enumitem,xcolor,booktabs,tabularx}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\C}{\mathbb{C}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\I}{\mathrm{i}}
+\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\bR}{\mathbf{R}}\newcommand{\sR}{\mathsf{R}}
+\newcommand{\gldot}{\dot{\mathfrak{gl}}_\ell}\newcommand{\sldot}{\dot{\mathfrak{sl}}_\ell}
+\newcounter{ent}
+\newcommand{\series}[1]{\setcounter{ent}{0}\renewcommand{\theent}{#1\arabic{ent}}}
+\newcommand{\entry}[2]{\par\medskip\noindent\refstepcounter{ent}\textbf{\theent.\enspace #1}\hfill{\small\textcolor{black!60}{#2}}\par\nobreak\smallskip\noindent\ignorespaces}
+\newcommand{\corr}{\par\smallskip\noindent\emph{Correction.} }
+\newcommand{\chk}{\par\smallskip\noindent\emph{Check.} }
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\begin{document}
+\begin{center}{\Large Catalogue of corrections to the thesis}\\[2mm] Status of 1 January 2027\end{center}
+
+This file lists the corrections which are still to be made. Page, equation and line numbers refer to commit \texttt{50ea99d}. The grey entries on the right give the source file and line.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Series & Content \\ \midrule
+A & One problem which needs a mathematical decision \\
+B & Section 3.1, formulas and statements \\
+C & Section 3.1, minor points \\
+D & Other open points outside of section 3.1 \\
+E & What has not been checked \\ \bottomrule
+\end{tabular}
+\end{center}
+
+\section*{Notation}
+All notation is that of the thesis. For series A--C we recall the following.
+\begin{itemize}[nosep,leftmargin=5mm]
+\item $N$ is the number of particles with positions $x_1,\dots,x_N$, $x_{ij}=x_i-x_j$, $Q=\operatorname{diag}(x_1,\dots,x_N)$; $\ell$ is the number of spin states, labelled by $\alpha,\beta,\mu,\nu,\rho\in\Z_\ell$; $\hbar$ is the quantization parameter and $\eta$ the coupling constant. $e\in\C^N$ is the vector with all entries equal to $1$, and $e_{ij}$ are the matrix units.
+\item $\chi(z)=\prod_i(z-x_i)$; $\C[z]_N$ denotes the polynomials in $z$ of degree less than $N$; $\ell_i(z)$ and $\ell_i^*(z)$ are the Lagrange basis and its dual basis, $\ell(z)$ and $\ell^*(z)=\chi(z)(z-Q)^{-1}$ the corresponding diagonal matrices, and $\delta(z_1,z_2)=\sum_i\ell_i(z_1)\ell_i^*(z_2)$.
+\item $\partial_{12}f(z_1,z_2)=\frac{f(z_1,z_2)-f(z_2,z_1)}{z_1-z_2}$, $\partial_{21}=-\partial_{12}$, and $\partial_{12}^*$ is the adjoint (3.22). Further, $\bR_{12}^*=1+\hbar\partial_{12}$, $\bR_{21}^*=1+\hbar\partial_{21}$, $\bR_{12}=1+\hbar\partial_{12}^*$, and $\bR_{21}$ is obtained from $\bR_{12}$ by exchanging $z_1$ and $z_2$.
+\item $R_{12}$ and $\bar R_{12}$ are the $x$-dependent matrices of definition 3.1. $\mathsf{P}$ is the permutation of $\C^\ell\otimes\C^\ell$ and $\sR(z;\hbar)=z+\hbar\mathsf{P}$.
+\item $T,U,P$ are the generators of the quantum cotangent bundle, $a,c$ the oscillators, $A=T^{-1}a$, $B=cU$, $C=cUP$, $W=T^{-1}U$, $L=T^{-1}UP$, $\bar A=CL^{-1}$. Products of operators in which $x_i$-dependent functions occur are always to be read in the stated order.
+\item $S(z)=C(z-Q)^{-1}A$ is the quantum current, $S_i=C_iA_i$ its residues, and $J[1]=\oint\frac{dz}{2\pi\I}S(z)$. $T(z)$ with two spin indices (not to be confused with the matrix $T$) is the generating matrix of the Yangian.
+\end{itemize}
+
+%==================================================================
+\section*{A. Problem which needs a mathematical decision}
+\series{A}
+
+\entry{$U_q(\gldot)$: Drinfeld--Jimbo versus RTT presentation, p.~48--51, 105}{ch-2, 1350--1407, 1468--1475; ch-4, 1290--1315}
+The generators $E^\alpha,F^\alpha,t^\alpha$ of definition 2.77 generate the quantum loop algebra of $\mathfrak{sl}_\ell$ together with the Cartan generators of $\mathfrak{gl}_\ell$. The central modes, \emph{i.e.}\ the coefficients of the quantum determinants $\operatorname{qdet}^\pm(z)$ beyond the constant term, are missing. Hence definition 2.77 does not define the algebra of definition 2.78, and the isomorphism for $U_q(\mathfrak{gl}_\ell)$ does not ``extend naturally'' (remark 2.79). In the classical limit: the Chevalley--Serre generators do not produce $z^n\cdot1$ for $n\neq0$.
+
+\emph{Affected.}
+\begin{itemize}[nosep,leftmargin=5mm]
+\item The statements on horizontal subalgebras in remarks 2.76 and 2.81: the image only contains the loop algebra of $\mathfrak{sl}_\ell$ and the Cartan subalgebra of $\mathfrak{gl}_\ell$.
+\item The proof of proposition 4.63: the isomorphism does not determine the diagonal first modes $T^\pm[1]^{\alpha\alpha}$. The formulas of the proposition themselves satisfy all RTT relations among the modes $0$ and $1$ (checked numerically).
+\item The statements on the center and the Bethe subalgebra in section 4.3, as far as they refer to the full $U_q(\gldot)$.
+\end{itemize}
+\emph{What can be cited.} Let $\mathcal C$ denote the quantized abelianized $K$-theoretic Coulomb branch algebra of section 4.3.
+\begin{itemize}[nosep,leftmargin=5mm]
+\item For $\ell\ge3$, the homomorphism from the quantum toroidal algebra of $\mathfrak{sl}_\ell$ to $q$-difference operators is proposition 4.3 of Tsymbaliuk (arXiv:2207.02804); equal ranks $N$ at all nodes correspond to the unshifted algebra (remark 4.4 there). Its restriction to the zero modes is the map from the Drinfeld--Jimbo generators to $\mathcal C$. The thesis now cites this.
+\item The toroidal algebra also contains a horizontal Heisenberg algebra, the image of the vertical one under the inverse of Miki's automorphism. Together with the zero modes it generates the horizontal quantum affine algebra of $\mathfrak{gl}_\ell$ (Feigin, Jimbo, Miwa and Mukhin, arXiv:1309.2147, section 2). The composition gives a map from the full $U_q(\gldot)$ to $\mathcal C$, but without explicit images of the central modes.
+\item For $\ell=2$, we found no statement with the Serre relations used in the thesis, so that the computer algebra check should stay.
+\end{itemize}
+\emph{Suggested correction.} Call the algebra of definition 2.77 the quantum loop algebra of $\mathfrak{sl}_\ell$ with the Cartan generators of $\mathfrak{gl}_\ell$, and use definition 2.78 for $U_q(\gldot)$. For generic $q$, the latter is generated by the former and the central coefficients of $\operatorname{qdet}^\pm(z)$. Hence the map to $\mathcal C$ extends to $U_q(\gldot)$ once mutually commuting images of these coefficients are chosen which commute with the image of the Drinfeld--Jimbo generators. Proposition 4.63 corresponds to a choice with first coefficients $q^{\mp1/2}(1-t^{\pm1})t^{\mp N/2}H^\mp[1]$. The commutativity of $H^\pm[1]$ with the Drinfeld--Jimbo generators then has to be proven and not only conjectured.
+
+%==================================================================
+\section*{B. Section 3.1: formulas and statements}
+\series{B}
+
+\entry{Degrees of $\partial_{12}^*$, below (3.22), p.~57}{ch-3, 142, 146}
+For $N\ge3$, $\partial_{12}^*$ does not preserve $\C[z_1]_N\otimes\C[z_2]_N$. For example, with $N=3$,
+\[
+\partial_{12}^*(z_1^2z_2^2)=\frac{2z_1^2z_2^2-z_1^4-z_2^4}{z_1-z_2}=-(z_1-z_2)(z_1+z_2)^2,
+\]
+which has degree $3$ in $z_1$.
+\corr State that $\partial_{12}^*$ acts on $\C[z_1]_N\otimes\C[z_2]_N$ after reduction modulo $\chi(z_1)$ and $\chi(z_2)$. The identities containing $\bR_{12}$ or $\bR_{21}$ then hold modulo $\chi(z_1),\chi(z_2)$. These are the relations for $\mathbf T^{-1}\mathbf T^{-1}$ and $\mathbf U^{-1}\mathbf U^{-1}$ in (3.28) and the relation for $A(z_1)A(z_2)$ in (3.39). Identities with $\bR_{12}^*$ are not affected.
+
+\entry{Relations of $\mathbf P^{-1}$ with $\mathbf T^{-1},\mathbf U^{-1}$, last line of (3.28), p.~58}{ch-3, 194, 201}
+Wrong sign of the difference operator in both columns.
+\corr
+\[
+\mathbf P_1^{-1}(z_1)\mathbf T_2^{-1}(z_2)=\bR_{12}^*[\mathbf T_2^{-1}(z_2)]\,\mathbf P_1^{-1}(z_1),\qquad
+\mathbf P_1^{-1}(z_1)\mathbf U_2^{-1}(z_2)=\bR_{12}^*[\mathbf U_2^{-1}(z_2)]\,\mathbf P_1^{-1}(z_1).
+\]
+\chk The identity used in the proof (line 214) is right and gives this sign.
+
+\entry{Matrix relations of $L$ with $A$ and $C$, (3.38), p.~61}{ch-3, 353, 359}
+Factors of $\bar R_{12}^{-1}$ and $\bar R_{21}^{-1}$ are missing.
+\corr
+\[
+L_1\bar R_{21}^{-1}A_2^\alpha=R_{12}A_2^\alpha L_1,\qquad
+C_1^\alpha\bar R_{21}^{-1}L_2\bar R_{12}^{-1}=L_2C_1^\alpha\bar R_{21}^{-1}R_{21}.
+\]
+
+\entry{Cross relation of $A(z)$ and $C(z)$, (3.40) and its proof, p.~61--62}{ch-3, 365, 383}
+Wrong sign of the difference operators.
+\corr
+\[
+A^\alpha(z_1)C^\beta(z_2)+\hbar\delta^{\alpha\beta}L(z_1,z_2)=\chi(z_2)\bR_{21}^*[\chi(z_2)^{-1}C^\beta(z_2)]A^\alpha(z_1)+\hbar\chi(z_2)\partial_{21}S^{\alpha\beta}(z_1).
+\]
+In the proof, replace $\bR_{21}^*[\dots]$ by $\bR_{12}^*[\dots]$ and keep $\partial_{12}$. It should also be said that the functions $\chi(z_2)^{\pm1}$ stand between $C$ and $A$, \emph{i.e.}\ $\chi(z_2)^{-1}C^\beta(z_2)$ means $C^\beta(z_2-Q)^{-1}e$, since $C$ does not commute with $x_i$.
+\chk Symbolically for $N=2,3$: the corrected sign holds, the printed one fails.
+
+\entry{Relation of $C(z)$ with itself, (3.41) and (3.42), p.~61--62}{ch-3, 366, 391, 404}
+\corr $C^\alpha(z_1)C^\beta(z_2)=\bR_{21}^*\,C^\beta(z_2)C^\alpha(z_1)$, in the proposition, in the last line of its proof, and in proposition 3.13. The exchange relation (3.43) is then right as it stands.
+\chk Symbolically for $N=2,3$; only this sign is compatible with (3.43).
+
+\entry{Frobenius matrix $\bar W$, (3.52), p.~64}{ch-3, 456}
+Missing parentheses in the denominator.
+\corr $\displaystyle\bar W_{ij}=\frac{\prod_{a(\neq i)}(x_a-x_j-\eta)}{\prod_{a(\neq j)}(x_a-x_j)}$.
+
+\entry{Relation of $W$ with itself, (3.55), p.~64}{ch-3, 475}
+\corr $R_{21}W_1W_2=W_2W_1R_{21}$. The following identity for $e^t\chi'(Q)^{-1}\otimes e^t\chi'(Q)^{-1}$ is invariant under exchanging the tensor factors and remains valid with $R_{21}$.
+
+\entry{Momentum map equation in polynomial form, (3.57), p.~64}{ch-3, 485}
+\corr $e^t\ell(z)\,(QW-WQ-\eta W)\,\ell^*(z')e$ instead of $e^t\ell(z)\,(QW-WQ-\eta)\,\ell^*(z')e$.
+
+\entry{Relation of $A(z)$ and $B(z)$, (3.60) and (3.61), p.~65}{ch-3, 500, 504}
+The last term lacks a factor.
+\corr
+\[
+A^\alpha(z_1)B^\beta(z_2)+\hbar\delta^{\alpha\beta}\sum_{\rho}\frac{A^\rho(z_1)B^\rho(z_2)}{z_1-z_2-\eta}=B^\beta(z_2)A^\alpha(z_1)-\hbar\delta^{\alpha\beta}\frac{z_1-z_2}{z_1-z_2-\eta}\,\delta(z_1,z_2).
+\]
+In (3.61), the last term correspondingly becomes $-\hbar\frac{z_1-z_2}{z_1-z_2-\eta}\delta(z_1,z_2)$ times the invariant tensor $\sum_\rho e_\rho^t\otimes e_\rho$ of remark 3.14.
+\chk Insert $W(z_1,z_2)=\big(\sum_\rho A^\rho(z_1)B^\rho(z_2)+(z_1-z_2)\delta(z_1,z_2)\big)/(z_1-z_2-\eta)$ from (3.58) into $A_1^\alpha B_2^\beta+\hbar\delta^{\alpha\beta}Z_{12}e_1W_2=B_2^\beta A_1^\alpha$.
+
+\entry{Divided difference $\partial_{w,z}$, below (3.63), p.~65}{ch-3, 521; used in 519, 537, 712--714, 725--726}
+Wrong sign in the definition.
+\corr $\displaystyle\partial_{w,z}f(z)\coloneqq\frac{f(z)-f(w)}{w-z}$.
+This single change repairs the recurrence relation (3.63), its proof, and the cross relation (3.82) with its proof. The corollary (3.83) is right as it stands.
+
+\entry{Relations of the quantum current, (3.65)--(3.69) and remark 3.17, p.~66--67}{ch-3, 556--569, 591}
+The relations hold with $\eta$ replaced by $\eta-\hbar$, in accordance with the formula $L_{ij}=A_i(x_i-x_j+\hbar-\eta)^{-1}C_j$ in the proof of proposition 3.15.
+\corr For $i\neq j$ and $\epsilon\in\C^\times$,
+\begin{align*}
+\tfrac{\sR^{21}(x_{ji};\hbar)}{x_{ji}}S_i^1\tfrac{\sR^{12}(x_{ij}-\eta+\hbar;\hbar)}{x_{ij}-\eta+\hbar}S_j^2&=S_j^2\tfrac{\sR^{21}(x_{ji}-\eta+\hbar;\hbar)}{x_{ji}-\eta+\hbar}S_i^1\tfrac{\sR^{12}(x_{ij};\hbar)}{x_{ij}},\\
+\sR^{21}(\epsilon;\hbar)S_i^1\sR^{12}(-\eta+\hbar;\hbar)S_i^2&=S_i^2\sR^{21}(-\eta+\hbar;\hbar)S_i^1\sR^{12}(\epsilon;\hbar).
+\end{align*}
+Likewise, every denominator $x_i-x_j-\eta$ and $x_j-x_i-\eta$ in (3.67)--(3.69) and in the additional relation of remark 3.17 becomes $x_i-x_j-\eta+\hbar$ and $x_j-x_i-\eta+\hbar$. The classical limit does not change.
+\chk Numerically in the algebra for $N=2,3$ and $\ell=2$: deviation about $10^{-16}$ with the shift and $0.04$ to $0.6$ without it. For $N=1$, $\ell=2$, exactly on $\operatorname{Sym}^2\C^2$ with $\eta=4\hbar$.
+
+\entry{Zeros of $T(z)$, (3.78) and remark 3.28, p.~69--70}{ch-3, 692, 764}
+Only the rank of the matrix $T(z)$ drops at $z=x_i-\hbar+\eta$; the matrix does not vanish for $\ell>1$.
+\corr $T(x_i-\hbar+\eta)\,S_i=0$. The conclusion of remark 3.28 stays true, since both terms of (3.84) contain this product.
+
+%==================================================================
+\section*{C. Section 3.1: minor points}
+\series{C}
+
+\entry{Homomorphism $\mu$ in proposition 3.7, p.~59}{ch-3, 233}
+With the relations of the thesis, the bracket of $\mathfrak{gl}_N$ in $U(\mathfrak{gl}_N)$ has to be multiplied by $\hbar$.
+\corr Say so, or define $\mu(E)$ with a factor $\hbar^{-1}$.
+
+\entry{Factorization of $\mathrm{GL}_N$, p.~61}{ch-3, 338}
+$\mathrm{GL}_N=\mathrm T_N\mathrm M_N$ only holds on the open dense subset of those $g$ for which all entries of $ge$ are non-zero.
+\corr Add this. It is the same genericity assumption as the invertibility of $t$ and $u$.
+
+\entry{Momentum map equation $[Q,L]=AC+\eta L$, above (3.62), p.~65}{ch-3, 510}
+This form holds inside the strings which are considered there (ending in $A$). As an equation of operators for $L=WP$ with $QW-WQ=\eta W+AB$, one finds $[Q,L]=AC+(\eta+\hbar)L$ because of $QP=P(Q+\hbar)$.
+\corr Specify the position in which the constraint is imposed. The two readings differ exactly by the shift $\eta\mapsto\eta-\hbar$ of B11. The relations (3.63) and (3.83) and the check $\eta=(\ell+1)\hbar$ for $N=1$ use the first reading, so that only the relations in B11 have to be changed.
+
+%==================================================================
+\section*{D. Other open points outside of section 3.1}
+\series{D}
+
+\entry{AI acknowledgments}{acknowledgements}
+The text names proposition 4.106, theorem 4.102, and lemma C.1. The proofs of propositions 4.54, 4.71 and 4.82 were also worked out with the help of Claude. The text was left unchanged, since it is a personal statement of the author.
+
+\entry{Missing texts}{main, 156, 161; ch-1, 23; ch-3, 10; ch-4, 10; ch-5, 9}
+Placeholders remain for the English and the German abstract, the update of the abstract of chapter 1, the abstracts of chapters 3 and 4, and the conclusion.
+
+%==================================================================
+\section*{E. What has not been checked}
+\begin{itemize}[nosep,leftmargin=5mm]
+\item Some theorem and equation numbers in cited works, among them those of Hasegawa, of Finkelberg and Tsymbaliuk (equations (8.1), (8.2)), of Costello, and of Anderson and Fulton.
+\item The physical statements of chapters 1 and 2 were only checked by reading.
+\item Identities for general $N$ and $\ell$ were checked for small values, mostly $N\le3$ and $\ell\le4$. This does not replace the proofs.
+\end{itemize}
+\end{document}

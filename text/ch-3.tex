@@ -770,94 +770,13 @@ At this point we can use \eqref{eq:currentYangianRel} to check whether the actio
 \end{equation}
 Due to our specification $N=1$, we have $J[1] = S_1$ and $S(z) = \frac{1}{z-x_1+\hbar} S_1$, and indeed we find that \eqref{eq:currentYangianRel} is satisfied for $\eta = (\ell+1)\hbar$. More generally, we conjecture that $\pre{rat}{\mathcal{A}}_\hbar$ can be represented on the Schur--Weyl bimodule $(\C^\ell)^{\otimes N} \otimes \C[x_1,\dots,x_N]$, which also appears in the quantum spin Ruijsenaars--Schneider models of \cite{klabbers_deformed_2024}.
 
-\subsection{Calculation of the spectrum} \label{subsection:spectrum}
-
-We now come to a proposal to calculate eigenvalues and eigenvectors of the lowest Hamiltonian $H \coloneq \Tr J[1] = \sum_{i=1}^N \Tr S_i$. While it is a very ambitious goal to find eigenfunctions for the rational potential even in the spinless case $\ell=1$, requiring heavy methods of functional analysis \cite{hallnas_joint_2012,hallnas_joint_2017,hallnas_joint_2019}, we can hope to at least discover the spectrum and Fock space structure of an interesting subsector of the model with the help of the Yangian. Indeed, from \eqref{eq:currentYangianRel}, we derive
+\begin{remark}
+Let $H \coloneq \Tr J[1] = \sum_{i=1}^N \Tr S_i$ be the lowest Hamiltonian. From \eqref{eq:currentYangianRel}, we derive
 \begin{equation}\label{eq:HamiltonianYangianRel}
-\begin{aligned}
-[H,T(z)]
-={}& \hbar (\ell\hbar-\eta) T(z) \Delta S(z),
-\end{aligned}
+[H,T(z)] = \hbar (\ell\hbar-\eta) T(z) \Delta S(z),
 \end{equation}
-which closely resembles the way creation operators should commute with the Hamiltonian. We remark that the Yangian becomes a symmetry of the Hamiltonian at $\eta = \ell\hbar$, which is the critical level in the language of \cite{reshetikhin_central_1990}. The appearance of a critical level should be compared with the Gaudin model, where the commutator between the Segal--Sugawara element and the current of the affine Kac--Moody algebra is proportional to $\kappa-\kappa_c$ (where $\kappa$ is the level and $\kappa_c$ is the critical level) \cite{frenkel_langlands_2010}. On the other hand, we conclude that in the case of non-critical level $\eta \neq \ell\hbar$, we can use the generators of the Yangian as creation operators to move between energy levels and build up the spectrum of the Hamiltonian.
-
-To this end, consider $T[0] = \oint \frac{dz}{2\pi\I} T(z)$, which generates the $\mathfrak{gl}_\ell$-symmetry and commutes with $S(z)$ according to
-\begin{equation}
-[S^{\alpha\beta}(z),T[0]^{\mu\nu}] = -\hbar (\delta^{\mu\beta} S^{\alpha\nu}(z) - \delta^{\alpha\nu} S^{\mu\beta}(z)).
-\end{equation}
-While it is at the moment unclear to us how to formulate a highest weight condition for both the Yangian and the Hamiltonian $H$, we may consider a vacuum vector $|0\rangle$ satisfying
-\begin{equation}
-\begin{gathered}
-S^{\alpha\beta}(z) |0\rangle = \delta^{\alpha\beta} \sum_{i=1}^N \frac{1}{z-x_i+\hbar} \prod_{j(\neq i)} \frac{x_i-x_j-\hbar}{x_i-x_j} |0\rangle, \\
-T[0]^{\alpha\alpha} |0\rangle = \delta^{\alpha0} N |0\rangle, \quad T[0]^{\alpha\beta}|0\rangle = 0, \quad \alpha < \beta.
-\end{gathered}
-\end{equation}
-It is easily checked that these conditions are compatible with the commutation relations of $S(z)$ and $T[0]$ when $\eta = -\hbar$, so we will set $\eta = -\hbar$ in the following. It follows that the vacuum energy is given by
-\begin{equation}
-H |0\rangle = \ell \sum_{i=1}^N \prod_{j(\neq i)} \frac{x_i-x_j-\hbar}{x_i-x_j} |0\rangle = N \ell |0\rangle.
-\end{equation}
-We now consider the creation operator $\bar{\mathbf{A}}^\mu(w) \coloneq T^{\mu0}(w)$ for $\mu = 0,\dots,\ell-1$, which is equal to $\bar A^\mu (w-Q)^{-1} e$ under the gauge condition $A_i^0=1$, and build up states of the form
-\begin{equation}
-\bar{\mathbf{A}}^{\mu_1}(w_1) \cdots \bar{\mathbf{A}}^{\mu_k}(w_k) |0\rangle,
-\end{equation}
-which are subject to the exchange relation
-\begin{equation}
-\begin{aligned}
-\bar{\mathbf{A}}^1(w_1) &\cdots \bar{\mathbf{A}}^a(w_a) \bar{\mathbf{A}}^{a+1}(w_{a+1}) \cdots \bar{\mathbf{A}}^k(w_k) |0\rangle \\
-={}& \hat{\mathsf{R}}^{a,a+1}(w_a-w_{a+1}) \bar{\mathbf{A}}^1(w_1) \cdots \bar{\mathbf{A}}^{a+1}(w_{a+1}) \bar{\mathbf{A}}^a(w_a) \cdots \bar{\mathbf{A}}^k(w_k) |0\rangle,
-\end{aligned}
-\end{equation}
-where we have used auxiliary space notation in spin space. Acting with $S^{\alpha\alpha}(z)$ for $\alpha = 1,\dots,\ell-1$, we obtain
-\begin{equation}
-\begin{aligned}
-S^{\alpha\alpha}(z) & \bar{\mathbf{A}}^{\mu_1}(w_1) \cdots \bar{\mathbf{A}}^{\mu_k}(w_k) |0\rangle \\
-={}& \frac{1}{2} \sum_{i=1}^N \frac{1}{z-x_i+\hbar} \bigg( 1 + \prod_{a=1}^k (1-2\hbar V(w_a-x_i+\hbar)) \bigg) \prod_{j(\neq i)} \frac{x_i-x_j-\hbar}{x_i-x_j} \\ &\times \bar{\mathbf{A}}^{\mu_1}(w_1) \cdots \bar{\mathbf{A}}^{\mu_k}(w_k) |0\rangle
-\end{aligned}
-\end{equation}
-as well as
-\begin{equation}
-\begin{aligned}
-S^{00}(z) & \bar{\mathbf{A}}^{\mu_1}(w_1) \cdots \bar{\mathbf{A}}^{\mu_k}(w_k) |0\rangle \\
-={}& \sum_{i=1}^N \frac{1}{z-x_i+\hbar} \prod_{a=1}^k (1-2\hbar V(w_a-x_i+\hbar)) \prod_{j(\neq i)} \frac{x_i-x_j-\hbar}{x_i-x_j} \\ &\times \bar{\mathbf{A}}^{\mu_1}(w_1) \cdots \bar{\mathbf{A}}^{\mu_k}(w_k) |0\rangle,
-\end{aligned}
-\end{equation}
-where we have introduced the potential $V(z) \coloneq \frac{1}{z}-\frac{1}{z+\hbar}$. This implies
-\begin{equation}
-\begin{aligned}
-H \bar{\mathbf{A}}^{\mu_1}&(w_1) \cdots \bar{\mathbf{A}}^{\mu_k}(w_k) |0\rangle \\
-={}& \bigg( \frac{N(\ell-1)}{2} + \frac{\ell+1}{2} \sum_{i=1}^N \prod_{a=1}^k (1-2\hbar V(w_a-x_i+\hbar)) \prod_{j(\neq i)} \frac{x_i-x_j-\hbar}{x_i-x_j} \bigg) \\ &\times \bar{\mathbf{A}}^{\mu_1}(w_1) \cdots \bar{\mathbf{A}}^{\mu_k}(w_k) |0\rangle.
-\end{aligned}
-\end{equation}
-Importantly, this is not an eigenvalue equation since the term in front depends on $x_1,\dots,x_N$, which do not act as a scalar on the vacuum. However, we can define the rescaled and shifted Hamiltonian $\tilde H \coloneq \frac{2}{\ell+1} H - \frac{\ell-1}{\ell+1} N$ and multiply the state with an arbitrary function $\psi(x_1,\dots,x_N)$ giving
-\begin{equation}
-\begin{aligned}
-\tilde H \psi&(x_1,\dots,x_N) \bar{\mathbf{A}}^{\mu_1}(w_1) \cdots \bar{\mathbf{A}}^{\mu_k}(w_k) |0\rangle \\
-={}& \sum_{i=1}^N \psi(x_1,\dots,x_i-\hbar,\dots,x_N) \prod_{a=1}^k (1-2\hbar V(w_a-x_i+\hbar)) \prod_{j(\neq i)} \frac{x_i-x_j-\hbar}{x_i-x_j} \\ &\times \bar{\mathbf{A}}^{\mu_1}(w_1) \cdots \bar{\mathbf{A}}^{\mu_k}(w_k) |0\rangle.
-\end{aligned}
-\end{equation}
-This becomes an eigenvalue equation when $\psi$ fulfills the difference equation
-\begin{equation} \label{eq:diffeq}
-\sum_{i=1}^N \prod_{a=1}^k (1-2\hbar V(w_a-x_i+\hbar)) \prod_{j(\neq i)} \frac{x_i-x_j-\hbar}{x_i-x_j} e^{-\hbar\partial_i} \psi = \lambda \psi.
-\end{equation}
-It should be remarked that the energy eigenvalues of the eigenstates determined by solutions of \eqref{eq:diffeq} do not depend on the spin configuration given by $\mu_1,\dots,\mu_k$. This is a phenomenon observed more generally in spin-type integrable many-body systems. For example, the spectrum of the rational spin Calogero model considered in \cite{bourgine_calogero_2024} does not depend on the underlying spin configurations either. Instead, the introduction of spins enters into the degeneracies of the energy spectrum and modifies the exchange statistics.
-
-We note that for $k=0$ the difference operator in \eqref{eq:diffeq} reproduces exactly the spinless quantum Ruijsenaars--Schneider Hamiltonian with shift parameter $\eta = -\hbar$. Its simplest entire solution is given by plane waves multiplied with an attractive and symmetric Vandermonde-type factor:
-\begin{equation}
-\psi(x_1,\dots,x_N) \coloneq \exp \bigg( \sum_{i=1}^N \frac{p_i x_i}{\hbar} \bigg) \Delta(x_1,\dots,x_N), \quad \Delta(x_1,\dots,x_N) \coloneq \prod_{i < j} \operatorname{sinc} \bigg( 2\pi \frac{x_i-x_j}{\hbar} \bigg)
-\end{equation}
-with the unnormalized $\operatorname{sinc}(x) \coloneq \sin(x)/x$.
-The corresponding eigenvalue is $\lambda = \sum_{i=1}^N e^{-p_i}$ and its $\mathfrak{gl}_\ell$-degeneracy is $\operatorname{Sym}^N \C^\ell$ coming from the action of $T[0]$ on the vacuum. We also know that $J[1]^{\alpha\alpha}$ for $\alpha = 0,\dots,\ell-1$ acts as a symmetry of the Hamiltonian, but we find
-\begin{equation}
-J[1]^{\alpha\alpha} \psi |0\rangle = \sum_{i=1}^N \prod_{j(\neq i)} \frac{x_i-x_j-\hbar}{x_i-x_j} e^{-\hbar\partial_i} \psi |0\rangle = \lambda \psi |0\rangle,
-\end{equation}
-so this does not produce more states. We conclude that the $\dot{\mathfrak{gl}}_\ell$-degeneracy of these eigenstates is just the evaluation module $\operatorname{Sym}^N \C^\ell$. This should be compared with subsection 3.1.4 of \cite{lamers_spinruijsenaars_2022}, where it is found that the ground state of their model has degeneracy $\operatorname{Sym}^N \C^\ell$.
-
-In the case $k=1$, we find that the mirabolic subalgebra $\mathfrak{m}_\ell = \langle e^{\alpha\beta} \mid \alpha > 0 \rangle \subseteq \mathfrak{gl}_\ell$ acts as
-\begin{equation}
-T[0]^{\alpha\beta} \psi \bar{\mathbf{A}}^\mu(w) |0\rangle
-= -\hbar \delta^{\mu\beta} \psi \bar{\mathbf{A}}^{\alpha}(w) |0\rangle + \psi \bar{\mathbf{A}}^\mu(w) T[0]^{\alpha\beta} |0\rangle.
-\end{equation}
-However, the action of the full $\mathfrak{gl}_\ell$ contains extra terms involving Yangian generators that cannot be simplified without imposing further relations on this representation, which is beyond the scope of this thesis. This and a detailed description of the spectrum for higher $k$ will be the subject of future work.
+so that the Yangian becomes a symmetry of the Hamiltonian at $\eta = \ell\hbar$, which is the critical level in the language of \cite{reshetikhin_central_1990}. The appearance of a critical level should be compared with the Gaudin model, where the commutator between the Segal--Sugawara element and the current of the affine Kac--Moody algebra is proportional to $\kappa-\kappa_c$ (where $\kappa$ is the level and $\kappa_c$ is the critical level) \cite{frenkel_langlands_2010}.
+\end{remark}
 
 \section{Elliptic spin Ruijsenaars--Schneider models from Poisson reduction}\label{sec:Elliptic_Poisson_Red}
 
@@ -1320,7 +1239,7 @@ Here and in the following, $A(z)$ is not to be confused with the generator of $\
     \end{equation}
     After adjoining $(t^{-1} Q_i/Q_j - 1)^{-1}$ to the coefficient ring $\C(\!(p)\!)$, the unique solution of the momentum map equation is
     \begin{equation}\label{eq:Loperator_general_sol}
-        L_{ij}(z) = \oint \frac{dw}{2\pi\I w} \Phi(z/w, t^{-1} Q_i/Q_j) A_i(z) C_j(z),
+        L_{ij}(z) = \oint \frac{dw}{2\pi\I w} \Phi(z/w, t^{-1} Q_i/Q_j) A_i(w) C_j(w),
     \end{equation}
     where $\Phi$ is the Kronecker series~\eqref{eq:kroneckerSeries} and the integral extracts the constant term in $w$.
 \end{prop}
