@@ -1229,7 +1229,7 @@ The proof used that $S^\pm[n]$ are the elementary symmetric counterparts of the 
 \end{prop}
 
 \begin{proof}
-    For $S^+[n]$, this follows from the same statement for $H^+[n]$ following \cite{arutyunov_quantum_2019}, since the commutation relations \eqref{eq:totalAlg} of the Lax matrix coincide with those obtained there for the Lax matrix of the spinless model. For $S^-[n]$, we simply use the identity $S^-[n] = S^+[N-n] S^+[N]^{-1}$, which follows from sending the sets $I_\alpha$ to their complement in \eqref{eq:macdonald}.
+    For $S^+[n]$, we defer the proof to the quantum elliptic case, see proposition~\ref{prop:ellHamCommute} and remark~\ref{rem:ellHypLimit}. For $S^-[n]$, we simply use the identity $S^-[n] = S^+[N-n] S^+[N]^{-1}$, which follows from sending the sets $I_\alpha$ to their complement in \eqref{eq:macdonald}.
 \end{proof}
 
 To finish the discussion of the Hamiltonians, let us note that we can build generators of the 1+1d Poincaré Lie algebra from the lowest Hamiltonians $H^\pm[1]$.
@@ -1419,7 +1419,11 @@ The commutation relations \eqref{eq:spinRel1}--\eqref{eq:spinRel2} show how the 
 \end{prop}
 
 \begin{proof}
-    \todo{TODO}
+    For $i \neq j$, the last two relations of the preceding proposition read in components
+    \begin{equation}
+        \hat{\mathsf{R}}^{21}(Q_i^0/Q_j^0) c_i^1 c_j^2 = c_j^2 c_i^1,
+    \end{equation}
+    and the claim follows from the unitarity $\hat{\mathsf{R}}^{12}(z) \hat{\mathsf{R}}^{21}(z^{-1}) = 1$. For $i=j$, they reduce to $c_i^\alpha c_i^\beta = q^{-1/2} c_i^\beta c_i^\alpha$ for $\alpha < \beta$, which is equivalent to the first relation.
 \end{proof}
 
 \begin{remark}
