@@ -1127,7 +1127,7 @@ This suggests that $S^\pm[n]$ are the elementary symmetric counterparts of the p
 \end{proof}
 
 \begin{remark}
-    Introducing a spectral parameter dependence in $L^{\textup{Lax}\pm}$ would turn equation \eqref{eq:spectralCurve} into the quantum spectral curve of the hyperbolic spin Ruijsenaars--Schneider model. Figure~\ref{fig:paths} illustrates the sum-over-paths interpretation of the Hamiltonians $S^\pm[n]$.
+    Introducing a spectral parameter dependence in $L^{\textup{Lax}\pm}$ would turn equation \eqref{eq:spectralCurve} into the quantum spectral curve of the hyperbolic spin Ruijsenaars--Schneider model. This is achieved in full in proposition~\ref{prop:SHamsElliptic}. Figure~\ref{fig:paths} illustrates the sum-over-paths interpretation of the Hamiltonians $S^\pm[n]$.
 \end{remark}
 
 \begin{figure}[ht]
@@ -1237,7 +1237,7 @@ To finish the discussion of the Hamiltonians, let us note that we can build gene
 \end{proof}
 
 \begin{remark}
-    This repeats the known pattern of the spinless hyperbolic Ruijsenaars--Schneider model.
+    The existence of the 1+1d Poincaré symmetry repeats the known pattern of the spinless hyperbolic Ruijsenaars--Schneider model.
 \end{remark}
 
 \subsection{Quantum loop algebra}\label{sec:quantumLoopAlg}
@@ -1382,7 +1382,18 @@ We now comment on the commutation relations of the \emph{physical} spin variable
 \end{prop}
 
 \begin{proof}
-    \todo{TODO}
+    We apply the commutation relations. For example, for $0 < \alpha < \beta$, we have
+    \begin{equation}
+        \begin{aligned}
+            a_1^\alpha a_2^\beta
+            ={}& L_1^{0\to\alpha} L_2^{0\to\alpha} e_1 L_2^{\alpha\to\beta} e_2 \\
+            ={}& R_{12}^{00}(q) L_2^{0\to\alpha} L_1^{0\to\alpha} \underline R_{12}^{\alpha\alpha}(q)^{-1} e_1 L_2^{\alpha\to\beta} e_2 \\
+            ={}& q^{1/2} R_{12}^{00}(q) L_2^{0\to\alpha} L_1^{0\to\alpha} \bar R_{21}^{\alpha\alpha}(q)^{-1} L_2^{\alpha\to\beta} e_1 e_2 \\
+            ={}& q^{1/2} R_{12}^{00}(q) L_2^{0\to\beta} L_1^{0\to\alpha} e_1 e_2
+            = q^{1/2} R_{12}^{00}(q) a_2^\beta a_1^\alpha,
+        \end{aligned}
+    \end{equation}
+    where we have used $\underline R_{12}^{\alpha\alpha}(q)^{-1} e_1 = q^{1/2} \bar R_{21}^{\alpha\alpha}(q)^{-1} e_1$.
 \end{proof}
 
 The commutation relations \eqref{eq:spinRel1}--\eqref{eq:spinRel2} show how the spin variables commute given definite spin states $\alpha,\beta$. Physically, however, it makes more intuitive sense to ask how the spin variables of two given particles $i,j$ interchange. This question indeed has a nice answer in the case of the physical spin vectors $c_i$.
@@ -1540,14 +1551,11 @@ In order to compute the $S^+[n](z)$, we treat $Q_i^0$ and $Q_i^\ell$ as independ
             &\qquad\quad \times \prod_{a<b} \frac{\theta(Q_{j_a}^{\alpha+1}/Q_{j_b}^{\alpha+1})}{\theta(Q_{i_a}^\alpha/Q_{i_b}^\alpha)} \prod_{i \in I_\alpha} (P_i^\alpha)^{-1} \prod_{j \in I_{\alpha+1}} (P_j^{\alpha+1})^{-1},
         \end{aligned}
     \end{equation}
-    where
-    \begin{equation}
-        \Sigma_I^{\alpha\to\alpha+1} \coloneq (\mu^{\alpha\to\alpha+1})^n \frac{\prod_{i \notin I_\alpha} Q_i^\alpha}{\prod_{i \notin I_{\alpha+1}} Q_i^{\alpha+1}}.
-    \end{equation}
+    where $\Sigma_I^{\alpha\to\alpha+1} \coloneq (\mu^{\alpha\to\alpha+1})^n \prod_{i \notin I_\alpha} Q_i^\alpha / \prod_{i \notin I_{\alpha+1}} Q_i^{\alpha+1}$.
 \end{lemma}
 
 \begin{proof}
-    After moving the shift operators to the right, the first expression is the determinant computed in \cite[lemma 1]{hasegawa_ruijsenaars_1997}, up to common factors. All powers of $q$ cancel in the result, so that it agrees with the normal-ordered determinant.
+    Take away those factors from $\mathcal{L}_{ij}^{\alpha\to\alpha+1}(z)$ which depend only on the row or columns index $i$ or $j$. Then the identity follows directly from the Cauchy determinant formula \cite[eq.~(35)]{hasegawa_ruijsenaars_1997}
 \end{proof}
 
 \begin{prop}\label{prop:SHamsElliptic}
@@ -1558,15 +1566,15 @@ In order to compute the $S^+[n](z)$, we treat $Q_i^0$ and $Q_i^\ell$ as independ
             \times &\prod_{\alpha \in \Z_\ell} \frac{\prod_{i \in I_{\alpha+1},k \notin I_\alpha} \theta(\mu^{\alpha\to\alpha+1} Q_i^{\alpha+1}/Q_k^\alpha)}{\prod_{i \in I_\alpha,k \notin I_\alpha} \theta(Q_i^\alpha/Q_k^\alpha)} \prod_{\alpha \in \Z_\ell} \prod_{i \in I_\alpha} (P_i^\alpha)^{-1},
         \end{aligned}
     \end{equation}
-    with $\Sigma_I^{\alpha\to\alpha+1}$ as in lemma~\ref{lemma:ellMinors}. The Hamiltonians $S^-[n](z) = \varsigma(S^+[n](z^{-1}))$ are obtained from \eqref{eq:ellMacdonald} by replacing the arrows $\alpha\to\alpha+1$ by $\alpha\leftarrow\alpha-1$, the nodes $\alpha+1$ by $\alpha-1$, and $(P_i^\alpha)^{-1}$ by $P_i^\alpha$.
+    with $\Sigma_I^{\alpha\to\alpha+1}$ as in lemma~\ref{lemma:ellMinors}. The Hamiltonians $S^-[n](z) = \varsigma(S^+[n](z^{-1}))$ are obtained by replacing $\alpha\to\alpha+1$ by $\alpha\leftarrow\alpha-1$, the nodes $\alpha+1$ by $\alpha-1$, and $(P_i^\alpha)^{-1}$ by $P_i^\alpha$.
 \end{prop}
 
 \begin{proof}
-    Apply the Cauchy--Binet formula to the normal-ordered minors of lemma~\ref{lemma:ellMinors}. The gauge transformation and the product over $a<b$ cancel between neighboring arrows.
+    Apply the Cauchy--Binet formula to the normal-ordered minors of lemma~\ref{lemma:ellMinors} (taking out the factor $\prod_{i \in I_\alpha} (P_i^\alpha)^{-1}$) and notice that the gauge transformation and the product over $a<b$ cancel between neighboring arrows.
 \end{proof}
 
 \begin{remark}
-    In the spinless case $\ell=1$, the Hamiltonians $S^\pm[n](z)$ indeed reduce to the known Hamiltonians of the elliptic spinless Ruijsenaars--Schneider model and proposition~\ref{prop:SHamsElliptic} is exactly \cite[theorem 3]{hasegawa_ruijsenaars_1997}.
+    In the spinless case $\ell=1$, the Hamiltonians $S^\pm[n](z)$ reduce to the known Hamiltonians of the elliptic spinless Ruijsenaars--Schneider model and proposition~\ref{prop:SHamsElliptic} is exactly \cite[theorem 3]{hasegawa_ruijsenaars_1997}.
 \end{remark}
 
 \begin{prop}\label{prop:ellHamCommute}
@@ -1577,7 +1585,7 @@ In order to compute the $S^+[n](z)$, we treat $Q_i^0$ and $Q_i^\ell$ as independ
 \end{prop}
 
 \begin{proof}
-    By the reflection automorphism, it suffices to consider $S^+[n](z)$. One checks that the matrix $\mathcal{L}^{0\to\ell}(z)$ from \eqref{eq:gaugedL} is the monodromy matrix of \cite[eq. (2.42)]{maruyoshi_wilsont_2021}, up to a scalar factor which commutes with $\mathcal{L}^{0\to\ell}(z)$. Therefore, it satisfies the dynamical RLL relation, see \cite[eq. (2.12)]{maruyoshi_wilsont_2021}. It then follows from \cite[theorem 1]{rubtsov_manin_2009}, applied to the transpose of $\mathcal{L}^{0\to\ell}(z)$, that its fused traces commute upon setting $Q_i^\ell = Q_i^0$. By \cite[proposition 2]{rubtsov_manin_2009}, the fused traces are the sums over $I_0 = I_\ell$ of the minors of $\mathcal{L}^{0\to\ell}(z)$, defined as in the first expression of \eqref{eq:ellMinors}. These minors are antisymmetric in the row indices by \cite[lemma 3]{rubtsov_manin_2009}, so that the Cauchy--Binet formula applies. By lemma~\ref{lemma:ellMinors}, the fused traces are therefore the $S^+[n](z)$, up to a factor which commutes with all Hamiltonians.
+    By the reflection automorphism, it suffices to consider $S^+[n](z)$. One checks that the matrix $\mathcal{L}^{0\to\ell}(z)$ from \eqref{eq:gaugedL} is the monodromy matrix of \cite[eq. (2.42)]{maruyoshi_wilsont_2021}, up to a scalar factor which commutes with $\mathcal{L}^{0\to\ell}(z)$. Therefore, it satisfies the dynamical RLL relation, see \cite[eq. (2.12)]{maruyoshi_wilsont_2021}. It then follows from \cite[theorem 1]{rubtsov_manin_2009}, applied to the transpose of $\mathcal{L}^{0\to\ell}(z)$, that its fused traces commute upon setting $Q_i^\ell = Q_i^0$. By \cite[proposition 2]{rubtsov_manin_2009}, the fused traces are the sums over $I_0 = I_\ell$ of the normal-ordered minors of $\mathcal{L}^{0\to\ell}(z)$. These minors are antisymmetric in the row indices by \cite[lemma 3]{rubtsov_manin_2009}, so that the Cauchy--Binet formula applies. By lemma~\ref{lemma:ellMinors}, the fused traces are therefore the $S^+[n](z)$, up to a factor which commutes with all Hamiltonians.
 \end{proof}
 
 \begin{remark}
@@ -1598,6 +1606,10 @@ for $\alpha = 0,\dots,\ell-1$. Note again that $a^0 = e$. We further write $f_{i
         L_{ij}^{\textup{Lax}}(z) = \sum_{\alpha \in \Z_\ell} \Phi(z/\Delta^\alpha, t^{-1} Q_i/Q_j) f_{ij}^\alpha.
     \end{equation}
 \end{lemma}
+
+\begin{proof}
+    One checks that $t^{-1} Q_i/Q_j L_{ij}^{\textup{Lax}}(pz) = L_{ij}^{\textup{Lax}}(z)$. Furthermore, $L^\textup{Lax}(z)$ only has simple poles at $\Delta^0,\dots,\Delta^{\ell-1}$. The result follows by comparing residues.
+\end{proof}
 
 \begin{theorem}\label{thm:ellSpinPoisson}
     There is a map of Poisson algebras
