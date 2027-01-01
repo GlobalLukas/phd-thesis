@@ -1088,8 +1088,8 @@ Importantly, the Hamiltonians \eqref{eq:traceFormula} can be rewritten in terms 
     The \emph{generalized Macdonald operators} are
     \begin{equation}\label{eq:macdonald}
         \begin{aligned}
-        S^+[n] &\coloneq t^{n(N-n+1)/2} \!\!\!\!\!\! \sum_{\substack{I_0,\dots,I_{\ell-1} \subseteq \{ 1,\dots,N \} \\ |I_\alpha|=n}} \Bigg( \prod_{\alpha=0}^{\ell-1} \frac{\prod_{i \in I_{\alpha+1},k \notin I_\alpha} (Q_i^{\alpha+1}-\mu^{\alpha+1\leftarrow\alpha} Q_k^\alpha)}{\prod_{i \in I_{\alpha},k \notin I_\alpha} (Q_i^\alpha-Q_k^\alpha)} \Bigg) \prod_{\alpha=0}^{\ell-1} \prod_{i \in I_\alpha} (P_i^\alpha)^{-1}, \\
-        S^-[n] &\coloneq t^{-n(N-n+1)/2} \!\!\!\!\!\!\!\!\!\! \sum_{\substack{I_0,\dots,I_{\ell-1} \subseteq \{ 1,\dots,N \} \\ |I_\alpha|=n}} \Bigg( \prod_{\alpha=0}^{\ell-1} \frac{\prod_{i \in I_{\alpha-1},k \notin I_\alpha} (Q_i^{\alpha-1}-\mu^{\alpha-1\to\alpha} Q_k^\alpha)}{\prod_{i \in I_{\alpha},k \notin I_\alpha} (Q_i^\alpha-Q_k^\alpha)} \Bigg) \prod_{\alpha=0}^{\ell-1} \prod_{i \in I_\alpha} P_i^\alpha.
+        S^+[n] &\coloneq t^{n(N-n+1)/2} \!\!\!\!\!\! \sum_{\substack{I_0,\dots,I_{\ell-1} \subseteq \{ 1,\dots,N \} \\ |I_\alpha|=n}} \prod_{\alpha \in \Z_\ell} \frac{\prod_{i \in I_{\alpha+1},k \notin I_\alpha} (Q_i^{\alpha+1}-\mu^{\alpha+1\leftarrow\alpha} Q_k^\alpha)}{\prod_{i \in I_{\alpha},k \notin I_\alpha} (Q_i^\alpha-Q_k^\alpha)} \prod_{\alpha \in \Z_\ell} \prod_{i \in I_\alpha} (P_i^\alpha)^{-1}, \\
+        S^-[n] &\coloneq t^{-n(N-n+1)/2} \!\!\!\!\!\!\!\!\!\! \sum_{\substack{I_0,\dots,I_{\ell-1} \subseteq \{ 1,\dots,N \} \\ |I_\alpha|=n}} \prod_{\alpha \in \Z_\ell} \frac{\prod_{i \in I_{\alpha-1},k \notin I_\alpha} (Q_i^{\alpha-1}-\mu^{\alpha-1\to\alpha} Q_k^\alpha)}{\prod_{i \in I_{\alpha},k \notin I_\alpha} (Q_i^\alpha-Q_k^\alpha)} \prod_{\alpha \in \Z_\ell} \prod_{i \in I_\alpha} P_i^\alpha.
         \end{aligned}
     \end{equation}
 \end{definition}
@@ -1123,7 +1123,7 @@ This suggests that $S^\pm[n]$ are the elementary symmetric counterparts of the p
 \end{prop}
 
 \begin{proof}
-    We defer the proof to the quantum elliptic case, see proposition~\ref{prop:SHamsElliptic} and remark~\ref{rem:ellHypLimit}.
+    We defer the proof to the elliptic case, see proposition~\ref{prop:SHamsElliptic} and remark~\ref{rem:ellHypLimit}.
 \end{proof}
 
 \begin{remark}
@@ -1535,9 +1535,7 @@ More generally, the transfer matrices belong to families of Hamiltonians $S^\pm[
 \begin{equation}\label{eq:ellQsc}
     : {\det(L^{\textup{Lax}\pm}(z)+\zeta)} : \, = \sum_{n=0}^N \zeta^{N-n} S^\pm[n](z),
 \end{equation}
-where the normal ordering $::$ means that the $P_i^\alpha$ are understood to stand to the right of the $Q_i^\alpha$.
-
-In order to compute the $S^+[n](z)$, we treat $Q_i^0$ and $Q_i^\ell$ as independent variables, and consider the following gauge transformation of the GKLO representation of the $L$-operators $L^{\alpha\to\beta}(z)$ for $\alpha < \beta$:
+where the normal ordering $::$ means that the $P_i^\alpha$ are understood to stand to the right of the $Q_i^\alpha$. The quantum spectral curve may be interpreted as the quantization of the Seiberg--Witten curve of the 5d $\mathcal{N}=1$ necklace quiver gauge theory. In order to compute the $S^+[n](z)$, we treat $Q_i^0$ and $Q_i^\ell$ as independent variables, and consider the following gauge transformation of the GKLO representation of the $L$-operators $L^{\alpha\to\beta}(z)$ for $\alpha < \beta$:
 \begin{equation}\label{eq:gaugedL}
     \mathcal{L}_{ij}^{\alpha\to\beta}(z) \coloneq \frac{\prod_{k \neq j} \theta(Q_j^\beta/Q_k^\beta)}{\prod_{k \neq i} \theta(Q_i^\alpha/Q_k^\alpha)} L_{ij}^{\alpha\to\beta}(z) (P_i^\alpha)^{-1}.
 \end{equation}
