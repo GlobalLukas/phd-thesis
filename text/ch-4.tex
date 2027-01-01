@@ -1094,7 +1094,7 @@ Importantly, the Hamiltonians \eqref{eq:traceFormula} can be rewritten in terms 
     \end{equation}
 \end{definition}
 
-\begin{conjecture}
+\begin{prop}
     We have the identification
     \begin{equation}\label{eq:determinant}
         H^\pm[n] = q^{\mp 1/2}
@@ -1106,7 +1106,23 @@ Importantly, the Hamiltonians \eqref{eq:traceFormula} can be rewritten in terms 
         \end{vmatrix},
     \end{equation}
     where we make use of the $q$-numbers $[n]_q = \sum_{k=0}^{n-1} q^k$.
-\end{conjecture}
+\end{prop}
+
+\begin{proof}
+    Exchanging $q$ with $q^{-1}$, $P_i^\alpha$ with $(P_i^{-\alpha})^{-1}$ and reversing the arrows maps $L^{\textup{Lax}+}$ to $L^{\textup{Lax}-}$, so that it suffices to consider $H^+[n]$. As in the proof of proposition~\ref{prop:ellHamCommute}, we open up the necklace, \emph{i.e.}\ we treat $Q_i^0$ and $Q_i^\ell$ as independent variables. We abbreviate $L \coloneq L^{0\to\ell}$ and $P \coloneq P^0$, so that $L^{\textup{Lax}+}$ becomes $L P^{-1}$ upon setting $Q_i^\ell = Q_i^0$. Then one checks that
+    \begin{equation}
+        L_1 P_2 = \bar R_{12}^{00}(q) P_2 L_1, \qquad \check R_{12} L_1 L_2 = L_1 L_2 \underline{\check R}_{12},
+    \end{equation}
+    where $\check R_{12} \coloneq R_{12}^{00}(q) s_{12}$ depends on the $Q_i^0$ and $\underline{\check R}_{12} \coloneq \underline R_{12}^{\ell\ell}(q) s_{12}$ depends on the $Q_i^\ell$. In the trace formula \eqref{eq:traceFormula}, the first identity absorbs the factors $\bar R_{21}^{00}(q)$ and the second one turns $R_{12}^{00}(q)$ into $\underline{\check R}_{12}$. Upon setting $Q_i^\ell = Q_i^0$, this yields
+    \begin{equation}
+        q^{1/2} H^+[n] = \Tr_{1 \dots n} \underline{\check R}_{12} \underline{\check R}_{23} \cdots \underline{\check R}_{n-1,n} (P^{-1} L)_1 \cdots (P^{-1} L)_n,
+    \end{equation}
+    where $\underline{\check R}_{k,k+1}$ is understood to be conjugated by $(P_1 \cdots P_{k-1})^{-1}$. Since $\underline{\check R}$ satisfies the Hecke relation $(\underline{\check R}-1)(\underline{\check R}+q^{-1}) = 0$, these are the power sums of \todo{[Isaev, Ogievetsky, Pyatov 1998, eq. (3.1)]} for the matrix $P^{-1} L$. The corresponding elementary symmetric functions are its fused traces. By the proof of proposition~\ref{prop:ellHamCommute} and remark~\ref{rem:ellHypLimit}, these are the $S^+[n]$. The Newton relations \todo{[Isaev, Ogievetsky, Pyatov 1998, eq. (3.14)]}, whose proof carries over to the dynamical case, now read
+    \begin{equation}
+        [n]_{q^{-1}} S^+[n] = \sum_{k=1}^n (-1)^{k-1} S^+[n-k] \, q^{1/2} H^+[k].
+    \end{equation}
+    Solving for $H^+[n]$ by Cramer's rule proves the claim.
+\end{proof}
 
 \begin{remark}
     This identity has been checked for $N,\ell,n \leq 3$.
