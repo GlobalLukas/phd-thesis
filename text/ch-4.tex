@@ -1545,8 +1545,23 @@ where $::$ means that the $P_i^\alpha$ are understood to stand to the right of t
     Use the Cauchy--Binet formula and the Cauchy determinant formula.
 \end{proof}
 
+\begin{prop}\label{prop:ellHamCommute}
+    The Hamiltonians $S^+[n](z)$ commute among themselves for all values of the spectral parameters, and so do the Hamiltonians $S^-[n](z)$, \emph{i.e.}\
+    \begin{equation}
+        [S^\pm[n](z), S^\pm[n'](w)] = 0, \qquad n,n' = 1,\dots,N.
+    \end{equation}
+\end{prop}
+
+\begin{proof}
+    By the reflection automorphism, it suffices to consider $S^+[n](z)$. We open up the necklace, \emph{i.e.}\ we treat $Q_i^0$ and $Q_i^\ell$ as independent variables, and consider the gauge-transformed Lax matrix
+    \begin{equation}
+        \mathcal{L}_{ij}(z) \coloneq \frac{\prod_{k \neq j} \theta(Q_j^\ell/Q_k^\ell)}{\prod_{k \neq i} \theta(Q_i^0/Q_k^0)} L_{ij}^{0\to\ell}(z) (P_i^0)^{-1}.
+    \end{equation}
+    For $\ell=1$, this is the elliptic $L$-operator of \cite[eq. (2.21)]{maruyoshi_wilsont_2021} with dynamical parameters $Q_i^0$ and $Q_i^1$, up to a scalar factor which commutes with $\mathcal{L}(z)$. For general $\ell$, $\mathcal{L}(z)$ is the monodromy matrix of $\ell$ such $L$-operators. Therefore, it satisfies the dynamical $RLL$ relation with Felder's $R$-matrix, see \cite[eqs. (2.3), (2.12)]{maruyoshi_wilsont_2021}. It now follows from \todo{[Rubtsov, Silantyev, Talalaev 2009, Theorem 1]} that the fused traces of $\mathcal{L}(z)$ commute upon closing the necklace again, \emph{i.e.}\ upon setting $Q_i^\ell = Q_i^0$. Up to a factor depending only on $z$ and the $\Delta^{\alpha\to\alpha+1}$, which commute with all Hamiltonians, these are the $S^+[n](z)$. \todo{TODO: identify the fused traces with $S^+[n](z)$}
+\end{proof}
+
 \begin{remark}
-    In the spinless case $\ell=1$, the Hamiltonians $S^\pm[n](z)$ indeed reduce to the known Hamiltonians of the elliptic spinless Ruijsenaars--Schneider model.
+    In the spinless case $\ell=1$, the Hamiltonians $S^\pm[n](z)$ indeed reduce to the known Hamiltonians of the elliptic spinless Ruijsenaars--Schneider model. For $\ell > 1$, the Hamiltonians $S^+[n](z)$ and $S^-[n'](w)$ do not commute with each other in general.
 \end{remark}
 
 \subsection{Poisson bracket of the spin variables}\label{sec:ellSpinPoisson}
