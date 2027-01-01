@@ -1485,18 +1485,18 @@ where $\Phi(z, 1) = E_1(z)$ as in appendix~\ref{app:ellipticFuncs}. The $R$-matr
     The $R$-matrix $R^{\alpha\beta}(z,w;q)$ satisfies the shifted Yang--Baxter equation
     \begin{equation}\label{eq:shiftedYBE}
         \begin{aligned}
-            &R_{12}^{\alpha\beta}(z,w;q) R_{13}^{\alpha\gamma}(q^{-\delta^{\alpha\beta}} z,q^{-\delta^{\beta\gamma}} v;q) R_{23}^{\beta\gamma}(w,v;q) \\
-            &\qquad = R_{23}^{\beta\gamma}(q^{-\delta^{\alpha\beta}} w,q^{-\delta^{\alpha\gamma}} v;q) R_{13}^{\alpha\gamma}(z,v;q) R_{12}^{\alpha\beta}(q^{-\delta^{\alpha\gamma}} z,q^{-\delta^{\beta\gamma}} w;q),
+            &R_{12}^{\alpha\beta}(z,w;q) R_{13}^{\alpha\gamma}(q^{-\delta^{\alpha\beta}} z,q^{-\delta^{\beta\gamma}} u;q) R_{23}^{\beta\gamma}(w,u;q) \\
+            &\qquad = R_{23}^{\beta\gamma}(q^{-\delta^{\alpha\beta}} w,q^{-\delta^{\alpha\gamma}} u;q) R_{13}^{\alpha\gamma}(z,u;q) R_{12}^{\alpha\beta}(q^{-\delta^{\alpha\gamma}} z,q^{-\delta^{\beta\gamma}} w;q),
         \end{aligned}
     \end{equation}
-    where $v$ is a further spectral parameter, and $\underline R^{\alpha\beta}(z;q)$ satisfies the dynamical Yang--Baxter equation
+    and $\underline R^{\alpha\beta}(z;q)$ satisfies the dynamical Yang--Baxter equation
     \begin{equation}
         \begin{aligned}
-            &\underline R_{12}^{\alpha\beta}(z/w;q) (P^\beta)_2^{-1} \underline R_{13}^{\alpha\gamma}(z/v;q) (P^\beta)_2 \underline R_{23}^{\beta\gamma}(w/v;q) \\
-            &\qquad = (P^\alpha)_1^{-1} \underline R_{23}^{\beta\gamma}(w/v;q) (P^\alpha)_1 \underline R_{13}^{\alpha\gamma}(z/v;q) (P^\gamma)_3^{-1} \underline R_{12}^{\alpha\beta}(z/w;q) (P^\gamma)_3
+            &\underline R_{12}^{\alpha\beta}(z/w;q) (P^\beta)_2^{-1} \underline R_{13}^{\alpha\gamma}(z/u;q) (P^\beta)_2 \underline R_{23}^{\beta\gamma}(w/u;q) \\
+            &\qquad = (P^\alpha)_1^{-1} \underline R_{23}^{\beta\gamma}(w/u;q) (P^\alpha)_1 \underline R_{13}^{\alpha\gamma}(z/u;q) (P^\gamma)_3^{-1} \underline R_{12}^{\alpha\beta}(z/w;q) (P^\gamma)_3
         \end{aligned}
     \end{equation}
-    with $(P^\alpha)_k$ as in proposition~\ref{prop:hypYBE}. Finally, $\bar R^{\alpha\beta}(z;q)$ is the corresponding dynamical twist, \emph{i.e.}\
+    with $(P^\alpha)_k$ as in proposition~\ref{prop:hypYBE}, and $\bar R^{\alpha\beta}(z;q)$ is the corresponding dynamical twist, \emph{i.e.}\
     \begin{equation}\label{eq:ellDynamicalTwistRel}
         R^{\alpha\beta}(z, w;q) = \bar R^{\alpha\beta}(z;q) \underline R^{\alpha\beta}(z/w;q) \bar R_{21}^{\beta\alpha}(w;q)^{-1}.
     \end{equation}
@@ -1589,7 +1589,7 @@ In order to compute the $S^+[n](z)$, we treat $Q_i^0$ and $Q_i^\ell$ as independ
     \begin{equation}
         \sum_{\sigma \in S_n} \operatorname{sgn}(\sigma) \, \mathcal{L}_{i_1 i_{\sigma(1)}}^{0\to\ell}(z) \mathcal{L}_{i_2 i_{\sigma(2)}}^{0\to\ell}(qz) \cdots \mathcal{L}_{i_n i_{\sigma(n)}}^{0\to\ell}(q^{n-1}z),
     \end{equation}
-    where $i_1 < \dots < i_n$ are the elements of $I_0$. Fused minors are antisymmetric in the row indices by \cite[lemma 3]{rubtsov_manin_2009}, so that the Cauchy--Binet formula applies. For a single arrow, they agree with the normal-ordered minors of lemma~\ref{lemma:ellMinors} by \cite[lemma 1]{hasegawa_ruijsenaars_1997}. Therefore, the fused traces are the $S^+[n](z)$, up to a factor which commutes with all Hamiltonians.
+    where $i_1 < \dots < i_n$ are the elements of $I_0$. Fused minors are antisymmetric in the row indices by \cite[lemma 3]{rubtsov_manin_2009}, so that the Cauchy--Binet formula applies. For a single arrow, they agree with the normal-ordered minors of lemma~\ref{lemma:ellMinors} by \cite[lemma 1]{hasegawa_ruijsenaars_1997} and for multiple arrows they are the $S^+[n](z)$ up to a factor which commutes with the Hamiltonians.
 \end{proof}
 
 \begin{remark}
