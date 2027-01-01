@@ -523,11 +523,11 @@ The $L$-operators satisfy the Poisson brackets~\eqref{eq:Lops} with the followin
 \end{remark}
 
 \begin{corollary}
-    With the $r$-matrices~\eqref{eq:hypMat}, the Lax matrix satisfies the Poisson brackets~\eqref{eq:LaxBracket}. This reproduces the Poisson bracket of the Lax matrix from \cite{arutyunov_quantum_2019}.
+    The Lax matrix satisfies the Poisson brackets~\eqref{eq:LaxBracket} with the hyperbolic $r$-matrices, reproducing the Poisson bracket of the Lax matrix from \cite{arutyunov_quantum_2019}.
 \end{corollary}
 
 \begin{proof}
-    The identity~\eqref{eq:rIdentity} also holds for the $r$-matrices~\eqref{eq:hypMat}.
+    The identity $r^\alpha + \bar r_{21}^\alpha - \bar r^\alpha - \underline r^\alpha = 0$ also holds for the $r$-matrices~\eqref{eq:hypMat}.
 \end{proof}
 
 \begin{corollary}
@@ -546,9 +546,9 @@ The $L$-operators satisfy the Poisson brackets~\eqref{eq:Lops} with the followin
     \begin{equation*}
         \begin{aligned}
             \{ L_1^{\alpha\to\alpha+1},u_2^{\beta+1,-} \}
-            ={}& {-\delta^{\alpha\beta}} \big( L_1^{\alpha\to\alpha+1} u_2^{\beta+1,-} (\underline r^{\alpha+1}-s) - Z L_1^{\alpha\to\alpha+1} L_2^{\beta\to\beta+1} \big) \\
-            &- \delta^{\alpha,\beta+1} \big( u_2^{\beta+1,-} (\bar r^\alpha+\tfrac{1}{2}) L_1^{\alpha\to\alpha+1} - \tfrac{1}{2} L_1^{\alpha\to\alpha+1} u_2^{\beta+1,-} \big) \\
-            &- \delta^{\alpha+1,\beta} \big( L_1^{\alpha\to\alpha+1} Z \tilde L_2^{\beta\to\beta+1} - \tfrac{1}{2} L_1^{\alpha\to\alpha+1} u_2^{\beta+1,-} \big),
+            ={}& {-\delta^{\alpha\beta}} ( L_1^{\alpha\to\alpha+1} u_2^{\beta+1,-} (\underline r^{\alpha+1}-s) - Z L_1^{\alpha\to\alpha+1} L_2^{\beta\to\beta+1} ) \\
+            &- \delta^{\alpha,\beta+1} ( u_2^{\beta+1,-} (\bar r^\alpha+\tfrac{1}{2}) L_1^{\alpha\to\alpha+1} - \tfrac{1}{2} L_1^{\alpha\to\alpha+1} u_2^{\beta+1,-} ) \\
+            &- \delta^{\alpha+1,\beta} ( L_1^{\alpha\to\alpha+1} Z \tilde L_2^{\beta\to\beta+1} - \tfrac{1}{2} L_1^{\alpha\to\alpha+1} u_2^{\beta+1,-} ),
         \end{aligned}
     \end{equation*}
     where $Q^\alpha \coloneq \operatorname{diag}(Q_1^\alpha,\dots,Q_N^\alpha)$ and the modified $L$-operators are given by $\tilde L^{\alpha\to\alpha+1} \coloneq (\mu^{\alpha\to\alpha+1})^{-1} Q^\alpha L^{\alpha\to\alpha+1} (Q^{\alpha+1})^{-1}$, see also section \ref{sec:hypEoms}. They satisfy $\tilde L^{\alpha\to\alpha+1} - L^{\alpha\to\alpha+1} = e u^{\alpha+1,-}$. Then, with all node labels read modulo $\ell$,
@@ -623,10 +623,10 @@ The time evolution under the Hamiltonian $H \coloneq (t^{-1}-1) H^+[1]$ reproduc
     \begin{align}
         \{ Q_i^0, a_j^\alpha \} ={}& 0, \qquad \{ Q_i^0, c_j^\alpha \} = \delta_{ij} Q_i^0 c_j^\alpha, \\[4pt]
         \{ a_i^\alpha,a_j^\beta \} ={}& {-\tfrac{1}{2}} (1-\delta_{ij}) \frac{Q_i^0+Q_j^0}{Q_i^0-Q_j^0} (a_i^\alpha-a_j^\alpha)(a_i^\beta-a_j^\beta) + \tfrac{1}{2} (a_j^\alpha a_j^\beta - a_i^\alpha a_i^\beta) - \tfrac{1}{2} \operatorname{sgn}(\alpha-\beta) a_j^\alpha a_i^\beta,
-        \\[4pt]
-        \{ a_i^\alpha,c_j^\beta \} ={}& {-\tfrac{1}{2}} (1-\delta_{ij}) \frac{Q_i^0+Q_j^0}{Q_i^0-Q_j^0} (a_i^\alpha-a_j^\alpha) c_j^\beta - \tfrac{1}{2} a_j^\alpha c_j^\beta + \delta^{\alpha\beta} \Big( \tfrac{1}{2} a_i^\alpha c_j^\beta - \tilde L_{ij}^{\textup{Lax}} + \sum_{\rho=0}^{\alpha-1} a_i^\rho c_j^\rho \Big) \\
-        &- \delta^{0\beta} \big( \tfrac{1}{2} a_i^\alpha c_j^\beta - \tilde L_{ij}^{\textup{Lax}} a_i^\alpha \big), \nonumber
-        \\[4pt]
+        \\
+        \{ a_i^\alpha,c_j^\beta \} ={}& {-\tfrac{1}{2}} (1-\delta_{ij}) \frac{Q_i^0+Q_j^0}{Q_i^0-Q_j^0} (a_i^\alpha-a_j^\alpha) c_j^\beta - \tfrac{1}{2} a_j^\alpha c_j^\beta + \delta^{\alpha\beta} \bigg( \tfrac{1}{2} a_i^\alpha c_j^\beta - \tilde L_{ij}^{\textup{Lax}} + \sum_{\rho=0}^{\alpha-1} a_i^\rho c_j^\rho \bigg) \\
+        &- \delta^{0\beta} ( \tfrac{1}{2} a_i^\alpha c_j^\beta - \tilde L_{ij}^{\textup{Lax}} a_i^\alpha ), \nonumber
+        \\
         \{ c_i^\alpha,c_j^\beta \} ={}& \tfrac{1}{2} (1-\delta_{ij}) \frac{Q_i^0+Q_j^0}{Q_i^0-Q_j^0} (c_i^\alpha c_j^\beta + c_j^\alpha c_i^\beta) + \tfrac{1}{2} \operatorname{sgn}(\alpha-\beta) c_j^\alpha c_i^\beta + \tfrac{1}{2} (\delta^{0\beta}-\delta^{0\alpha}) c_i^\alpha c_j^\beta \\
         &- \delta^{0\beta} c_i^\alpha \tilde L_{ij}^{\textup{Lax}} + \delta^{0\alpha} c_j^\beta \tilde L_{ji}^{\textup{Lax}}, \nonumber
     \end{align}
@@ -655,7 +655,7 @@ The time evolution under the Hamiltonian $H \coloneq (t^{-1}-1) H^+[1]$ reproduc
         \\[6pt]
         \{ a_1^\alpha,c_2^\beta \} ={}& {-c_2^\beta} \bar r^0 a_1^\alpha + \delta^{\alpha\beta} \Big( \tfrac{1}{2} a_1^\alpha c_2^\beta - Z e_1 \tilde L_2^{\textup{Lax}} + \sum_{\rho=0}^{\alpha-1} a_1^\rho c_2^\rho \Big) - \delta^{0\beta} \big( \tfrac{1}{2} a_1^\alpha c_2^\beta - Z a_1^\alpha \tilde L_2^{\textup{Lax}} \big),
         \\[6pt]
-        \{ c_1^\alpha,c_2^\beta \} ={}& {-c_1^\alpha} c_2^\beta \big( \underline r^0 + \tfrac{1}{2}(1-\delta^{\alpha\beta}) + \tfrac{1}{2}(\delta^{0\alpha}-\delta^{0\beta}) - \delta_{\alpha>\beta} s \big) \\
+        \{ c_1^\alpha,c_2^\beta \} ={}& {-c_1^\alpha} c_2^\beta \bigg( \underline r^0 + \tfrac{1}{2}(1-\delta^{\alpha\beta}) + \tfrac{1}{2}(\delta^{0\alpha}-\delta^{0\beta}) - \delta_{\alpha>\beta} s \bigg) \\
         &- \delta^{0\beta} c_1^\alpha Z \tilde L_2^{\textup{Lax}} + \delta^{0\alpha} c_2^\beta Z_{21} \tilde L_1^{\textup{Lax}}. \nonumber
     \end{align}
     Writing this in components, we arrive at the claimed brackets.
@@ -1070,19 +1070,11 @@ The main tool for obtaining the classical hyperbolic spin Ruijsenaars--Schneider
     where the superscript $t_2$ denotes transposition in the auxiliary space $2$.
 \end{definition}
 
-\begin{prop}\label{prop:hypHamCommute}
-    The Hamiltonians $H^\pm[n]$ are mutually commuting.
-\end{prop}
-
-\begin{proof}
-    For equal signs, this follows as in \cite{arutyunov_quantum_2019}, since the commutation relations \eqref{eq:totalAlg} of the Lax matrix coincide with those obtained there for the Lax matrix of the spinless model. \todo{TODO: opposite signs}
-\end{proof}
-
 \begin{remark}
-    We have $H^+[1] = \Tr L^{\textup{Lax}}$, which coincides with the defining Hamiltonian of the hyperbolic spin Ruijsenaars--Schneider model introduced in \cite{arutyunov_spin_2026} and generates at the classical level the equations of motion found by Krichever and Zabrodin \cite{krichever_spin_1995}. We remark that in terms of the 4d $\mathcal{N}=2$ necklace quiver gauge theory, the Hamiltonian $H^+[1]$ corresponds to the 't Hooft line which has charge $\varpi_1^\vee$ under all gauge nodes \cite{maruyoshi_wilsont_2021}, see figure~\ref{fig:spacetime}.
+    We have $H^+[1] = \Tr L^{\textup{Lax}}$, whose classical limit coincides with the defining Hamiltonian of the hyperbolic spin Ruijsenaars--Schneider model introduced in the preceding section, generating the equations of motion found by Krichever and Zabrodin \cite{krichever_spin_1995}. We remark that in terms of the 4d $\mathcal{N}=2$ necklace quiver gauge theory, the Hamiltonian $H^+[1]$ corresponds to the 't Hooft line which has charge $\varpi_1^\vee$ under all gauge nodes \cite{maruyoshi_wilsont_2021}, see figure~\ref{fig:spacetime}.
 \end{remark}
 
-Importantly, the Hamiltonians \eqref{eq:traceFormula} can be rewritten in terms of the generalized Macdonald operators.
+Importantly, the Hamiltonians $H^\pm[n]$ can be rewritten in terms of the generalized Macdonald operators.
 
 \begin{definition}
     The \emph{generalized Macdonald operators} are
@@ -1094,56 +1086,9 @@ Importantly, the Hamiltonians \eqref{eq:traceFormula} can be rewritten in terms 
     \end{equation}
 \end{definition}
 
-\begin{prop}
-    We have the identification
-    \begin{equation}\label{eq:determinant}
-        H^\pm[n] = q^{\mp 1/2}
-        \begin{vmatrix}
-            S^\pm[1] & 1 & 0 & \cdots & 0 \\
-            [2]_{q^{\mp 1}} S^\pm[2] & S^\pm[1] & 1 & \cdots & 0 \\
-            \vdots & \vdots & \vdots & \ddots & \vdots \\
-            [n]_{q^{\mp 1}} S^\pm[n] ~&~ S^\pm[n-1] ~&~ S^\pm[n-2] & \cdots & S^\pm[1]
-        \end{vmatrix},
-    \end{equation}
-    where we make use of the $q$-numbers $[n]_q = \sum_{k=0}^{n-1} q^k$.
-\end{prop}
-
-\begin{proof}
-    Exchanging $q$ with $q^{-1}$, $P_i^\alpha$ with $(P_i^{-\alpha})^{-1}$ and reversing the arrows maps $L^{\textup{Lax}+}$ to $L^{\textup{Lax}-}$, so that it suffices to consider $H^+[n]$. As in the proof of proposition~\ref{prop:ellHamCommute}, we open up the necklace, \emph{i.e.}\ we treat $Q_i^0$ and $Q_i^\ell$ as independent variables. We abbreviate $L \coloneq L^{0\to\ell}$ and $P \coloneq P^0$, so that $L^{\textup{Lax}+}$ becomes $L P^{-1}$ upon setting $Q_i^\ell = Q_i^0$. Then one checks that
-    \begin{equation}
-        L_1 P_2 = \bar R_{12}^{00}(q) P_2 L_1, \qquad \check R_{12} L_1 L_2 = L_1 L_2 \underline{\check R}_{12},
-    \end{equation}
-    where $\check R_{12} \coloneq R_{12}^{00}(q) s_{12}$ depends on the $Q_i^0$ and $\underline{\check R}_{12} \coloneq \underline R_{12}^{\ell\ell}(q) s_{12}$ depends on the $Q_i^\ell$. In the trace formula \eqref{eq:traceFormula}, the first identity absorbs the factors $\bar R_{21}^{00}(q)$ and the second one turns $R_{12}^{00}(q)$ into $\underline{\check R}_{12}$. Upon setting $Q_i^\ell = Q_i^0$, this yields
-    \begin{equation}
-        q^{1/2} H^+[n] = \Tr_{1 \dots n} \underline{\check R}_{12} \underline{\check R}_{23} \cdots \underline{\check R}_{n-1,n} (P^{-1} L)_1 \cdots (P^{-1} L)_n,
-    \end{equation}
-    where $\underline{\check R}_{k,k+1}$ is understood to be conjugated by $(P_1 \cdots P_{k-1})^{-1}$. Since $\underline{\check R}$ satisfies the Hecke relation $(\underline{\check R}-1)(\underline{\check R}+q^{-1}) = 0$, these are the power sums of \todo{[Isaev, Ogievetsky, Pyatov 1998, eq. (3.1)]} for the matrix $P^{-1} L$. The corresponding elementary symmetric functions are its fused traces. By the proof of proposition~\ref{prop:ellHamCommute} and remark~\ref{rem:ellHypLimit}, these are the $S^+[n]$. The Newton relations \todo{[Isaev, Ogievetsky, Pyatov 1998, eq. (3.14)]}, whose proof carries over to the dynamical case, now read
-    \begin{equation}
-        [n]_{q^{-1}} S^+[n] = \sum_{k=1}^n (-1)^{k-1} S^+[n-k] \, q^{1/2} H^+[k].
-    \end{equation}
-    Solving for $H^+[n]$ by Cramer's rule proves the claim.
-\end{proof}
 
 \begin{remark}
-    This identity has been checked for $N,\ell,n \leq 3$.
-\end{remark}
-
-This suggests that $S^\pm[n]$ are the elementary symmetric counterparts of the power sums $H^\pm[n]$. Indeed, we find the following.
-
-\begin{prop}
-    The generating function of the Hamiltonians $S^\pm[n]$ is
-    \begin{equation}\label{eq:spectralCurve}
-        : {\det(q^{\pm\ell/2} L^{\textup{Lax}\pm}+z)} : \, = \sum_{n=0}^N z^{N-n} S^\pm[n],
-    \end{equation}
-    where $::$ means that the $P_i^\alpha$ are understood to stand to the right of the $Q_i^\alpha$.
-\end{prop}
-
-\begin{proof}
-    We defer the proof to the elliptic case, see proposition~\ref{prop:SHamsElliptic} and remark~\ref{rem:ellHypLimit}.
-\end{proof}
-
-\begin{remark}
-    Introducing a spectral parameter dependence in $L^{\textup{Lax}\pm}$ would turn equation \eqref{eq:spectralCurve} into the quantum spectral curve of the hyperbolic spin Ruijsenaars--Schneider model. This is achieved in full in proposition~\ref{prop:SHamsElliptic}. Figure~\ref{fig:paths} illustrates the sum-over-paths interpretation of the Hamiltonians $S^\pm[n]$.
+    Figure~\ref{fig:paths} illustrates the sum-over-paths interpretation of the Hamiltonians $S^\pm[n]$.
 \end{remark}
 
 \begin{figure}[ht]
@@ -1231,6 +1176,62 @@ This suggests that $S^\pm[n]$ are the elementary symmetric counterparts of the p
     \label{fig:paths}
 \end{figure}
 
+\begin{prop}
+    We have the identification
+    \begin{equation}\label{eq:determinant}
+        H^\pm[n] = q^{\mp 1/2}
+        \begin{vmatrix}
+            S^\pm[1] & 1 & 0 & \cdots & 0 \\
+            [2]_{q^{\mp 1}} S^\pm[2] & S^\pm[1] & 1 & \cdots & 0 \\
+            \vdots & \vdots & \vdots & \ddots & \vdots \\
+            [n]_{q^{\mp 1}} S^\pm[n] ~&~ S^\pm[n-1] ~&~ S^\pm[n-2] & \cdots & S^\pm[1]
+        \end{vmatrix},
+    \end{equation}
+    where we make use of the $q$-numbers $[n]_q = \sum_{k=0}^{n-1} q^k$.
+\end{prop}
+
+\begin{proof}
+    Exchanging $q$ with $q^{-1}$, $P_i^\alpha$ with $(P_i^{-\alpha})^{-1}$ and reversing the arrows maps $L^{\textup{Lax}+}$ to $L^{\textup{Lax}-}$, so that it suffices to consider $H^+[n]$. We first treat $Q_i^0$ and $Q_i^\ell$ as independent variables and abbreviate $L \coloneq L^{0\to\ell}$, $P \coloneq P^0$, so that $L^{\textup{Lax}+}$ becomes $L P^{-1}$ upon setting $Q_i^\ell = Q_i^0$. Then one checks that
+    \begin{equation}
+        L_1 P_2 = \bar R_{12}^{00}(q) P_2 L_1, \qquad \check R_{12} L_1 L_2 = L_1 L_2 \underline{\check R}_{12},
+    \end{equation}
+    where $\check R_{12} \coloneq R_{12}^{00}(q) s_{12}$ depends on $Q^0$ and $\underline{\check R}_{12} \coloneq \underline R_{12}^{\ell\ell}(q) s_{12}$ depends on $Q^\ell$. In the trace formula \eqref{eq:traceFormula} for $H^\pm[n]$, the first identity absorbs the factors $\bar R_{21}^{00}(q)$ and the second one turns $R_{12}^{00}(q)$ into $\underline{\check R}_{12}$. Upon setting $Q_i^\ell = Q_i^0$, this yields
+    \begin{equation}
+        q^{1/2} H^+[n] = \Tr_{1 \dots n} \underline{\check R}_{12} \underline{\check R}_{23} \cdots \underline{\check R}_{n-1,n} (P^{-1} L)_1 \cdots (P^{-1} L)_n,
+    \end{equation}
+    where $\underline{\check R}_{k,k+1}$ is understood to be conjugated by $(P_1 \cdots P_{k-1})^{-1}$. These are nothing but the power sums of \cite[eq. (3.1)]{isaev_generalized_1998} for the matrix $P^{-1} L$. The corresponding elementary symmetric functions are its fused traces. By the proof of proposition~\ref{prop:ellHamCommute} and remark~\ref{rem:ellHypLimit}, the fused traces are the $S^+[n]$. The Newton relations \cite[eq. (3.14)]{isaev_generalized_1998} now read
+    \begin{equation}
+        [n]_{q^{-1}} S^+[n] = \sum_{k=1}^n (-1)^{k-1} S^+[n-k] \, q^{1/2} H^+[k].
+    \end{equation}
+    The claim then follows by Cramer's rule.
+\end{proof}
+
+The proof used that $S^\pm[n]$ are the elementary symmetric counterparts of the power sums $H^\pm[n]$. Indeed, we find the following.
+
+\begin{prop}
+    The generating function of the Hamiltonians $S^\pm[n]$ is
+    \begin{equation}\label{eq:spectralCurve}
+        : {\det(q^{\pm\ell/2} L^{\textup{Lax}\pm}+z)} : \, = \sum_{n=0}^N z^{N-n} S^\pm[n],
+    \end{equation}
+    where $::$ means that the $P_i^\alpha$ are understood to stand to the right of the $Q_i^\alpha$.
+\end{prop}
+
+\begin{proof}
+    We defer the proof to the elliptic case, see proposition~\ref{prop:SHamsElliptic} and remark~\ref{rem:ellHypLimit}.
+\end{proof}
+
+\begin{remark}
+    Introducing a spectral parameter dependence in $L^{\textup{Lax}\pm}$ would turn equation \eqref{eq:spectralCurve} into the quantum spectral curve of the hyperbolic spin Ruijsenaars--Schneider model. This is achieved in full in proposition~\ref{prop:SHamsElliptic}.
+\end{remark}
+
+\begin{prop}\label{prop:hypHamCommute}
+    The Hamiltonians $S^\pm[n]$ are mutually commuting.
+\end{prop}
+
+\begin{proof}
+    For $S^+[n]$, this follows from the same statement for $H^+[n]$ following \cite{arutyunov_quantum_2019}, since the commutation relations \eqref{eq:totalAlg} of the Lax matrix coincide with those obtained there for the Lax matrix of the spinless model. For $S^-[n]$, we simply use the identity $S^-[n] = S^+[N-n] S^+[N]^{-1}$, which follows from sending the sets $I_\alpha$ to their complement in \eqref{eq:macdonald}.
+\end{proof}
+
 To finish the discussion of the Hamiltonians, let us note that we can build generators of the 1+1d Poincaré Lie algebra from the lowest Hamiltonians $H^\pm[1]$.
 
 \begin{prop}
@@ -1263,13 +1264,12 @@ In this section, we exhibit a quantum loop algebra structure inside the $K$-theo
 We use both the Drinfeld--Jimbo presentation of definition~\ref{def:quantumLoopDJ} and the RTT presentation \cite{molev_yangians_2007} of definition~\ref{def:quantumLoopRTT} of the quantum loop algebra $U_q(\dot{\mathfrak{gl}}_\ell)$. First, we build the standard representation of the Drinfeld--Jimbo presentation from the abelianized monopole operators $u_i^\alpha$.
 
 \begin{prop}
-    The generators
+    There is an algebra map $U_q(\dot{\mathfrak{gl}}_\ell) \to \CB{hyp}{q}{ab}$ given by
     \begin{align}
-        t^\alpha &\coloneq \prod_{k=1}^N (\mu^{\alpha-1\to\alpha} Q_k^\alpha/Q_k^{\alpha-1})^{1/2}, \label{eq:DJgen1} \\
-        E^{\alpha} &\coloneq \frac{1}{q^{1/2}-q^{-1/2}} \sum_{i=1}^N u_i^{\alpha+}, \\
-        F^{\alpha} &\coloneq \frac{1}{q^{1/2}-q^{-1/2}} \sum_{i=1}^N u_i^{\alpha-}, \label{eq:DJgen2}
+        t^\alpha &\mapsto \prod_{k=1}^N (\mu^{\alpha-1\to\alpha} Q_k^\alpha/Q_k^{\alpha-1})^{1/2}, \label{eq:DJgen1} \\
+        E^{\alpha} &\mapsto \frac{1}{q^{1/2}-q^{-1/2}} \sum_{i=1}^N u_i^{\alpha+}, \\
+        F^{\alpha} &\mapsto \frac{1}{q^{1/2}-q^{-1/2}} \sum_{i=1}^N u_i^{\alpha-}, \label{eq:DJgen2}
     \end{align}
-    satisfy the relations of definition~\ref{def:quantumLoopDJ}.
 \end{prop}
 
 \begin{proof}
@@ -1288,35 +1288,31 @@ We use both the Drinfeld--Jimbo presentation of definition~\ref{def:quantumLoopD
 \end{remark}
 
 \begin{prop}\label{prop:RTTmodes}
-    Under the isomorphism between the Drinfeld--Jimbo and the RTT presentation \cite{finkelberg_shifted_2019}, the zeroth and first modes of the generator matrices $T^\pm(z)$ for $\alpha,\beta = 0,\dots,\ell-1$ are of the form
-    \begin{gather}
-        T^+[0]^{\alpha\beta} =
+    Under the map $U_q(\dot{\mathfrak{gl}}_\ell) \to \CB{hyp}{q}{ab}$, the zeroth and first modes of the RTT generator matrices $T^\pm(z)$ with index ranges $\alpha,\beta = 0,\dots,\ell-1$ are mapped according to
+    \begin{align}
+        T^+[0]^{\alpha\beta} &\mapsto
         \begin{cases}
             (q^{1/2}-q^{-1/2}) (t^\beta)^{-1} E^{\beta,\alpha-1}, & \alpha > \beta,  \\
             (t^\alpha)^{-1}, & \alpha = \beta, \\
             0, & \alpha < \beta,
         \end{cases} \\ 
-        T^-[0]^{\alpha\beta} =
+        T^-[0]^{\alpha\beta} &\mapsto
         \begin{cases}
             (q^{-1/2}-q^{1/2}) F^{\alpha,\beta-1} t^\alpha, & \alpha < \beta, \\
             t^\alpha, & \alpha = \beta, \\
             0, & \alpha > \beta,
         \end{cases}
-    \end{gather}
+    \end{align}
     and
     \begin{align}
-        T^+[1]^{\alpha\beta} &= q^{-(1-\delta^{\alpha\beta})/2} (q^{1/2}-q^{-1/2}) (t^\beta)^{-1} E^{\beta,\alpha+\ell-1}, \\
-        T^-[1]^{\alpha\beta} &= q^{(1-\delta^{\alpha\beta})/2} (q^{-1/2}-q^{1/2}) F^{\alpha,\beta+\ell-1} t^\alpha.
+        T^+[1]^{\alpha\beta} &\mapsto q^{-(1-\delta^{\alpha\beta})/2} (q^{1/2}-q^{-1/2}) (t^\beta)^{-1} E^{\beta,\alpha+\ell-1}, \\
+        T^-[1]^{\alpha\beta} &\mapsto q^{(1-\delta^{\alpha\beta})/2} (q^{-1/2}-q^{1/2}) F^{\alpha,\beta+\ell-1} t^\alpha.
     \end{align}
 \end{prop}
 
 \begin{proof}
-    \todo{TODO}
+    We apply the isomorphism between the Drinfeld--Jimbo and the RTT presentation exhibited in \cite{ding_isomorphism_1993,finkelberg_shifted_2019}.
 \end{proof}
-
-\begin{remark}
-    One may check that the RTT relations \eqref{eq:RTT} of the quantum loop algebra are indeed satisfied to first order in $z$ and $w$.
-\end{remark}
 
 \begin{prop}
     The quantum determinant
@@ -1430,7 +1426,7 @@ The commutation relations \eqref{eq:spinRel1}--\eqref{eq:spinRel2} show how the 
     A similar formula for the physical spin covectors $a_i$ is not available, repeating the pattern remarked upon in remark \ref{rem:FZAlg} in the rational degeneration.
 \end{remark}
 
-We now finish the discussion of the quantization of the physical spin variables by giving their quantum equations of motion (the Heisenberg equations).
+We now finish the discussion of the quantization of the physical spin variables by giving their quantum equations of motion (the Heisenberg equations), which give the natural operator ordering for the operator form of the classical equations of motion by Krichever and Zabrodin \cite{krichever_spin_1995}.
 
 \begin{prop}
     The Heisenberg equations of the Hamiltonian $H^+[1]$ are
@@ -1448,8 +1444,6 @@ We now finish the discussion of the quantization of the physical spin variables 
     \end{align}
     where on the way we have used the identity $\underline R_{21}^{\beta\alpha}(q)^{-1} e_2 = q^{\delta^{\alpha\beta}/2} \bar R_{12}^{\alpha\beta}(q)^{-1} e_2$. Writing these identities in components yields the result.
 \end{proof}
-
-These equations give the natural operator ordering for the operator form of the classical equations of motion by Krichever and Zabrodin \cite{krichever_spin_1995}.
 
 %\subsection{Schur quantization of the hyperbolic spin Ruijsenaars--Schneider model}
 
