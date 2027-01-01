@@ -8,69 +8,34 @@
 
 Many identities in chapter~\ref{chap:spinRSCB} are equalities of matrices of arbitrary size $N$, but each of their coefficients only involves a bounded number of indices. In this appendix, we show that it suffices to prove such identities for small $N$.
 
-We consider indices of finitely many \emph{types}. In our main application, the types are the nodes $\alpha \in \Z_\ell$ of the necklace quiver, and the indices of type $\alpha$ are the color indices of this node. A \emph{rank vector} $\mathbf{N} = (N_\alpha)_\alpha$ assigns to every type $\alpha$ a rank $N_\alpha \geq 0$, meaning that the indices of type $\alpha$ take the values $1,\dots,N_\alpha$. An \emph{injection} $\phi\colon \mathbf{M} \to \mathbf{N}$ consists of an injection $\{ 1,\dots,M_\alpha \} \to \{ 1,\dots,N_\alpha \}$ for every type $\alpha$. We apply it to tuples of indices componentwise.
-
-\begin{definition}
-    \begin{enumerate}[label=(\roman*)]
-        \item A \emph{local family of algebras} consists of an algebra $\mathcal{A}_{\mathbf{N}}$ for every rank vector $\mathbf{N}$ and an injective algebra homomorphism $\phi_* \colon \mathcal{A}_{\mathbf{M}} \to \mathcal{A}_{\mathbf{N}}$ for every injection $\phi\colon \mathbf{M} \to \mathbf{N}$ such that $(\phi \psi)_* = \phi_* \psi_*$.
-        \item A \emph{local tensor} $X$ consists of elements $X_I^{\mathbf{N}} \in \mathcal{A}_{\mathbf{N}}$ for every rank vector $\mathbf{N}$ and every tuple $I = (i_1,\dots,i_r)$ of indices of given types such that $\phi_*(X_I^{\mathbf{M}}) = X_{\phi(I)}^{\mathbf{N}}$ for all injections $\phi\colon \mathbf{M} \to \mathbf{N}$.
-    \end{enumerate}
-\end{definition}
-
-Sums and products of local tensors are again local tensors, as long as no indices are summed over. Therefore, an identity between products of matrices whose coefficients are local tensors is of the form $S_I^{\mathbf{N}} = 0$ with
+Let $\mathcal{A}$ be an algebra on which the permutations $\sigma$ of the indices $1,2,3,\dots$ act by automorphisms. We consider identities of the form $S_I^N = 0$ with
 \begin{equation}
-    S_I^{\mathbf{N}} \coloneq \sum_K X_{I,K}^{\mathbf{N}},
+    S_I^N \coloneq \sum_K X_{I,K},
 \end{equation}
-where $X_{I,K}$ is a local tensor, $I$ is the tuple of row and column indices, and we sum over all tuples $K$ of summation indices of given types.
+where $I$ is a tuple of free indices, for example the row and column indices of a product of matrices, and we sum over all tuples $K$ of summation indices. All indices take the values $1,\dots,N$, and the $X_{I,K} \in \mathcal{A}$ satisfy $\sigma(X_{I,K}) = X_{\sigma(I),\sigma(K)}$ for all permutations $\sigma$.
+
+There may also be several types of indices, for example the color indices of different nodes. In this case, we permute the indices of each type separately, and the numbers $N$, $n$ and $|B|$ below are replaced by one number for each type, where $N \leq n$ means that the inequality holds for every type.
 
 \begin{lemma}\label{lemma:smallRank}
-    Let $\mathbf{n} = (n_\alpha)_\alpha$ be a rank vector such that $X_{I,K}^{\mathbf{N}} = 0$ whenever more than $n_\alpha$ different indices of some type $\alpha$ occur in $(I,K)$.
+    Suppose that at most $n$ different indices occur in $(I,K)$ whenever $X_{I,K} \neq 0$.
     \begin{enumerate}[label=(\roman*)]
-        \item If $S^{\mathbf{N}} = 0$ for all $\mathbf{N}$ with $N_\alpha \leq n_\alpha$ for all $\alpha$, then $S^{\mathbf{N}} = 0$ for all $\mathbf{N}$.
-        \item Suppose that $X_{I,K}^{\mathbf{N}} = 0$ unless all indices in $K$ also occur in $I$. If $S^{\mathbf{n}} = 0$, then $S^{\mathbf{N}} = 0$ for all $\mathbf{N}$.
+        \item If $S_I^N = 0$ holds for all $I$ and all $N \leq n$, then it holds for all $I$ and $N$.
+        \item If all indices in $K$ also occur in $I$ whenever $X_{I,K} \neq 0$, it suffices that $S_I^n = 0$ holds for all $I$.
     \end{enumerate}
 \end{lemma}
 
 \begin{proof}
-    (i) Fix $\mathbf{N}$ and $I$. Let $A = (A_\alpha)_\alpha$ be a collection of subsets $A_\alpha \subseteq \{ 1,\dots,N_\alpha \}$ containing the indices in $I$. Let $S_A$ be the sum of $X_{I,K}^{\mathbf{N}}$ over all $K$ with indices in $A$, and let $T_A$ be the sum over those $K$ for which $A$ is exactly the collection of all indices occurring in $(I,K)$. Then $S_A = \sum_{B \subseteq A} T_B$, so that by M\"obius inversion
+    (i) Fix $I$. For a finite set $B$ of indices, let $T_B$ be the sum of $X_{I,K}$ over all $K$ for which $B$ is exactly the set of indices occurring in $(I,K)$. Then $S_I^N = \sum_{B \subseteq \{ 1,\dots,N \}} T_B$, and we show $T_B = 0$ by induction on the size of $B$. We may assume that $B$ contains the indices in $I$, since otherwise $T_B = 0$ by definition. If $|B| \leq n$ does not hold, then $T_B = 0$ by assumption. Otherwise, choose a permutation $\sigma$ which maps $B$ to $\{ 1,\dots,|B| \}$. Then
     \begin{equation}
-        T_B = \sum_{A \subseteq B} (-1)^{\sum_\alpha |B_\alpha \setminus A_\alpha|} S_A.
+        \sigma\bigg( \sum_{A \subseteq B} T_A \bigg) = S_{\sigma(I)}^{|B|} = 0.
     \end{equation}
-    If $|B_\alpha| > n_\alpha$ for some $\alpha$, then $T_B = 0$ by assumption. Otherwise, every $A \subseteq B$ is the image of an injection $\phi\colon \mathbf{M} \to \mathbf{N}$ with $M_\alpha = |A_\alpha| \leq n_\alpha$, and thus $S_A = \phi_*(S_{\phi^{-1}(I)}^{\mathbf{M}}) = 0$. Hence $T_B = 0$ for all $B$ and $S_I^{\mathbf{N}} = \sum_B T_B = 0$.
+    Since $T_A = 0$ for all $A \subsetneq B$ by induction, it follows that $T_B = 0$.
 
-    (ii) The assumption implies that $S$ is a local tensor. If $N_\alpha \leq n_\alpha$ for all $\alpha$, there is an injection $\phi\colon \mathbf{N} \to \mathbf{n}$, and $\phi_*(S_I^{\mathbf{N}}) = S_{\phi(I)}^{\mathbf{n}} = 0$ implies $S_I^{\mathbf{N}} = 0$. The claim now follows from (i).
+    (ii) Since we only need to sum over the $K$ with indices in $I$, $S_I^N$ does not depend on $N$. If more than $n$ different indices occur in $I$, it vanishes by assumption. Otherwise, choose a permutation $\sigma$ which maps them into $\{ 1,\dots,n \}$. Then $\sigma(S_I^N) = S_{\sigma(I)}^n = 0$.
 \end{proof}
 
 \begin{example}\label{ex:smallRankCB}
-    Let the types be the nodes $\alpha \in \Z_\ell$, and let $\mathcal{A}_{\mathbf{N}}$ be the algebra generated by the $u_i^{\alpha,-}$ and by rational functions of the $Q_i^\alpha$ with $i = 1,\dots,N_\alpha$, subject to the relations of $\CB{hyp}{q}{ab}$ between them. Each of these relations involves at most two of the $u_i^{\alpha,-}$ and the corresponding $Q_i^\alpha$. Therefore, $\phi_*(Q_i^\alpha) \coloneq Q_{\phi(i)}^\alpha$ and $\phi_*(u_i^{\alpha,-}) \coloneq u_{\phi(i)}^{\alpha,-}$ define homomorphisms, which are injective since the ordered monomials in the $u_i^{\alpha,-}$ are linearly independent over the rational functions. We could also use the $u_i^{\alpha+}$ instead of the $u_i^{\alpha,-}$, but not both, since the relations \eqref{eq:QuantCBRelPM} contain products over all color indices. The same construction works in the rational case, in the elliptic case with power series in $p$, and in the classical limit, where the $\phi_*$ are maps of Poisson algebras.
+    Let $\mathcal{A}$ be the algebra generated by the $u_i^{\alpha,-}$ and by rational functions of the $Q_i^\alpha$ with $\alpha \in \Z_\ell$ and $i = 1,2,3,\dots$, subject to the relations of $\CB{hyp}{q}{ab}$ between them. Each of these relations involves at most two of the $u_i^{\alpha,-}$ and the corresponding $Q_i^\alpha$, so that we may permute the color indices of every node. Since the ordered monomials in the $u_i^{\alpha,-}$ are linearly independent over the rational functions, the corresponding algebra with $i = 1,\dots,N$ is a subalgebra of $\mathcal{A}$. We could also use the $u_i^{\alpha+}$ instead of the $u_i^{\alpha,-}$, but not both, since the relations \eqref{eq:QuantCBRelPM} contain products over all color indices. The same construction works in the rational case, in the elliptic case with power series in $p$, and in the classical limit, where the permutations act by automorphisms of Poisson algebras.
 
-    In the elliptic case, the dynamical inhomogeneities $\Delta^{\alpha\to\alpha+1}$ depend on all color indices. We therefore adjoin them to $\mathcal{A}_{\mathbf{N}}$ as additional independent and invertible variables, with the same commutation relations with the $Q_i^\beta$ and $u_i^{\beta,-}$ as before, and set $\phi_*(\Delta^{\alpha\to\alpha+1}) \coloneq \Delta^{\alpha\to\alpha+1}$. Identities in this larger algebra imply those in $\CB{ell}{q}{ab}$.
+    In the elliptic case, the dynamical inhomogeneities $\Delta^{\alpha\to\alpha+1}$ depend on all color indices. We therefore adjoin them to $\mathcal{A}$ as additional independent and invertible variables, which are invariant under permutations and have the same commutation relations with the $Q_i^\beta$ and $u_i^{\beta,-}$ as before. Identities in this larger algebra imply those in $\CB{ell}{q}{ab}$.
 \end{example}
-
-\begin{corollary}\label{cor:smallRankL}
-    The commutation relations \eqref{eq:ellLOpAlg} of the elliptic $L$-operators hold for all $N$ and $\ell$ if they hold for $N=2$, $\ell=2,3$ and for $N=4$, $\ell=1$. The same is true for the commutation relations \eqref{eq:oneSiteLAlg} of the hyperbolic $L$-operators and for the Poisson brackets \eqref{eq:Lops} of the rational and hyperbolic $L$-operators.
-\end{corollary}
-
-\begin{proof}
-    The coefficients of the $L$-operators and of the $R$-matrices are local tensors in the algebras of example~\ref{ex:smallRankCB}. The coefficients of $R^{\alpha\beta}$, $\bar R^{\alpha\beta}$ and $(\bar R^{\alpha\beta})^{-1}$ vanish unless the column indices occur among the row indices, and those of $\underline R^{\alpha\beta}$ vanish unless the row and column indices agree up to order. It follows that in the coefficient of $e_{ij} \otimes e_{kl}$ on either side, all summation indices occur among $i,j,k,l$. The indices $i,j,k,l$ have the types $\alpha$, $\alpha+1$, $\beta$, $\beta+1$. If $\ell \geq 2$, at most two of them are of the same type, and by lemma~\ref{lemma:smallRank}~(ii), it suffices to consider $N=2$. If $\ell=1$, all four are of the same type, and it suffices to consider $N=4$. In the elliptic case, the independent variables $\Delta^{\alpha\to\alpha+1}$ may be absorbed into $z$ and $w$, so that they may be specialized to their actual values.
-
-    If $\beta \neq \alpha,\alpha\pm1$, both sides agree since all factors commute. Otherwise, at most three consecutive nodes are involved, so that the relations for $\ell > 3$ coincide with those for $\ell=3$. The same argument applies to the other cases.
-\end{proof}
-
-\begin{corollary}\label{cor:smallRankSerre}
-    The Serre relations between the $e^\alpha(z)$ in the loop Yangian and quantum toroidal algebras of sections~\ref{sec:ratCB} and~\ref{sec:hypCB} and between the $E^\alpha$ in the quantum loop algebra of section~\ref{sec:quantumLoopAlg} hold for all $N$ and $\ell$ if they hold for $N_\alpha \leq 2$, $N_{\alpha\pm1} = 1$, $\ell=3$ and for $N_\alpha \leq 3$, $N_{\alpha+1} = 1$, $\ell=2$. The same is true for the $f^\alpha(z)$ and $F^\alpha$.
-\end{corollary}
-
-\begin{proof}
-    We use the algebras of example~\ref{ex:smallRankCB} with the $u_i^{\alpha+}$ for $e^\alpha(z)$ and $E^\alpha$ and with the $u_i^{\alpha,-}$ for $f^\alpha(z)$ and $F^\alpha$. In the Serre relations for $\ell > 2$, we sum over two indices of type $\alpha$ and one index of type $\alpha\pm1$, and for $\ell = 2$ over three indices of type $\alpha$ and one index of type $\alpha+1$. If one of the ranks is zero, the relations are trivial. The claim thus follows from lemma~\ref{lemma:smallRank}~(i), where the relations for $\ell > 3$ coincide with those for $\ell = 3$, since they only involve two adjacent nodes.
-\end{proof}
-
-\begin{corollary}\label{cor:smallRankA}
-    The Poisson bracket of $\pre{ell}{\mathcal{A}}$ of definition~\ref{def:ellSpinRSAlgebra} satisfies the Jacobi identity for all $N$ and $\ell$ if it does so for $N \leq 3$ and $\ell \leq 4$. The Lax equation \eqref{eq:ellLax} holds for all $N$ and $\ell$ if it holds for $N,\ell \leq 3$.
-\end{corollary}
-
-\begin{proof}
-    We use two types of indices, namely the particle indices $i=1,\dots,N$ and the spin states $\alpha \neq 0$. Let $\mathcal{A}_{\mathbf{N}}$ be the commutative algebra generated by $a_i^\alpha$, $c_i^\alpha$ and $c_i^0$ over the ring of power series in $p$ whose coefficients are rational functions of $Q_i$, $\Delta^\alpha$ and $\Delta^0$, where we treat $\Delta^0$ as an independent variable. This is no restriction, since the brackets only depend on the ratios of the $\Delta^\alpha$. After inserting the brackets of definition~\ref{def:ellSpinRSAlgebra} and $L_{ij}^{\textup{Lax}}$, both claims become identities in $\mathcal{A}_{\mathbf{N}}$ as in lemma~\ref{lemma:smallRank}, where the only summations in the Jacobi identity are over spin states.
-
-    The Jacobi identity for three generators involves at most three particle indices. Every summation over spin states comes from a term $\delta^{\alpha\beta} L_{ij}^{\textup{Lax}}(\Delta^\alpha)$, $\delta^{\alpha0} L_{ij}^{\textup{Lax}}(\Delta^0)$ or $\delta^{0\beta} L_{ij}^{\textup{Lax}}(\Delta^0)$, whose prefactor reduces the number of the other spin states different from $0$ by one. Thus at most three different spin states $\alpha \neq 0$ occur in every term. In the coefficient $(i,j)$ of the Lax equation, there is one summation over a particle index, and by the same argument, at most two different spin states $\alpha \neq 0$ occur in every term. The claim follows from lemma~\ref{lemma:smallRank}~(i).
-\end{proof}

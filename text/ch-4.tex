@@ -67,7 +67,7 @@ and we check that they satisfy the relations of the classical limit of the loop 
 \end{prop}
 
 \begin{proof}
-    The relations except for the Serre relations follow directly from the Poisson brackets of proposition~\ref{prop:necklace_rat_coords}, using the partial fraction decomposition of $h^\alpha(z)$. Using lemma~\ref{lemma:smallRank}, the proof of the Serre relations reduces to a computer algebra check of the cases $N \leq 2$, $\ell=3$ and $N \leq 3$, $\ell=2$, see corollary~\ref{cor:smallRankSerre}.
+    The relations except for the Serre relations follow directly from the Poisson brackets of proposition~\ref{prop:necklace_rat_coords}, using the partial fraction decomposition of $h^\alpha(z)$. The Serre relations only involve two adjacent nodes. They are linear in the $u_j^{\alpha\pm1,+}$ or $u_j^{\alpha\pm1,-}$, so that we may consider every color index $j$ of the node $\alpha\pm1$ separately. It remains to sum over two color indices of the node $\alpha$ if $\ell > 2$ and three if $\ell = 2$. Using lemma~\ref{lemma:smallRank}, the proof of the Serre relations reduces to a computer algebra check of the cases $N \leq 2$, $\ell=3$ and $N \leq 3$, $\ell=2$.
 \end{proof}
 
 \begin{remark}
@@ -158,7 +158,7 @@ Our goal is to exhibit $\CB{rat}{}{ab}$ as the Poisson algebra of the rational s
 \end{prop}
 
 \begin{proof}
-    Using lemma~\ref{lemma:smallRank}, the proof reduces to a computer algebra check of the cases $N=2$, $\ell=2,3$ and $N=4$, $\ell=1$, see corollary~\ref{cor:smallRankL}.
+    Both sides vanish for $\beta \neq \alpha,\alpha\pm1$, and otherwise at most three nodes are involved. In the coefficient of $e_{ij} \otimes e_{kl}$, all summation indices occur among $i,j,k,l$, at most two of which belong to the same node if $\ell \geq 2$. Using lemma~\ref{lemma:smallRank}, the proof reduces to a computer algebra check of the cases $N=2$, $\ell=2,3$ and $N=4$, $\ell=1$.
 \end{proof}
 
 \begin{remark}\label{rmk:ratReflection}
@@ -439,7 +439,7 @@ where $\psi^{\alpha+}(z)$ and $\psi^{\alpha-}(z)$ are the expansions of $\psi^\a
 \end{prop}
 
 \begin{proof}
-    The relations except for the Serre relations follow directly from the Poisson brackets of $\CB{hyp}{}{ab}$, using the partial fraction decomposition of $\psi^\alpha(z)$. Using lemma~\ref{lemma:smallRank}, the proof of the Serre relations reduces to a computer algebra check of the cases $N \leq 2$, $\ell=3$ and $N \leq 3$, $\ell=2$, see corollary~\ref{cor:smallRankSerre}.
+    The relations except for the Serre relations follow directly from the Poisson brackets of $\CB{hyp}{}{ab}$, using the partial fraction decomposition of $\psi^\alpha(z)$. As in the rational case, using lemma~\ref{lemma:smallRank}, the proof of the Serre relations reduces to a computer algebra check of the cases $N \leq 2$, $\ell=3$ and $N \leq 3$, $\ell=2$.
 \end{proof}
 
 \begin{remark}
@@ -504,7 +504,7 @@ The $L$-operators satisfy the Poisson brackets~\eqref{eq:Lops} with the followin
 \end{prop}
 
 \begin{proof}
-    Using lemma~\ref{lemma:smallRank}, the proof reduces to a computer algebra check of the cases $N=2$, $\ell=2,3$ and $N=4$, $\ell=1$, see corollary~\ref{cor:smallRankL}.
+    As in the rational case, using lemma~\ref{lemma:smallRank}, the proof reduces to a computer algebra check of the cases $N=2$, $\ell=2,3$ and $N=4$, $\ell=1$.
 \end{proof}
 
 \begin{remark}\label{rmk:hypReflectionCl}
@@ -834,7 +834,7 @@ The main tool for obtaining the classical hyperbolic spin Ruijsenaars--Schneider
 \end{prop}
 
 \begin{proof}
-    Using lemma~\ref{lemma:smallRank}, the proof reduces to a computer algebra check of the cases $N=2$, $\ell=2,3$ and $N=4$, $\ell=1$, see corollary~\ref{cor:smallRankL}.
+    The column indices of the coefficients of $R^{\alpha\beta}(q)$ and $\bar R^{\alpha\beta}(q)^{-1}$ occur among their row indices, and the row and column indices of those of $\underline R^{\alpha\beta}(q)$ agree up to order. In the coefficient of $e_{ij} \otimes e_{kl}$, all summation indices therefore occur among $i,j,k,l$. As in the classical case, using lemma~\ref{lemma:smallRank}, the proof reduces to a computer algebra check of the cases $N=2$, $\ell=2,3$ and $N=4$, $\ell=1$.
 \end{proof}
 
 \begin{remark}
@@ -1257,7 +1257,7 @@ We now build a representation of the quantum loop algebra $U_q(\dot{\mathfrak{gl
 \end{prop}
 
 \begin{proof}
-    The relations involving $t^\alpha$ and the commutators $[E^\alpha,F^\beta]$ and, for $\alpha-\beta \neq 0,\pm1$, $[E^\alpha,E^\beta]$ and $[F^\alpha,F^\beta]$ follow directly from the relations of $\CB{hyp}{q}{ab}$, using a partial fraction decomposition for $[E^\alpha,F^\alpha]$. Using lemma~\ref{lemma:smallRank}, the proof of the Serre relations reduces to a computer algebra check of the cases $N \leq 2$, $\ell=3$ and $N \leq 3$, $\ell=2$, see corollary~\ref{cor:smallRankSerre}.
+    The relations involving $t^\alpha$ and the commutators $[E^\alpha,F^\beta]$ and, for $\alpha-\beta \neq 0,\pm1$, $[E^\alpha,E^\beta]$ and $[F^\alpha,F^\beta]$ follow directly from the relations of $\CB{hyp}{q}{ab}$, using a partial fraction decomposition for $[E^\alpha,F^\alpha]$. As in the classical case, using lemma~\ref{lemma:smallRank}, the proof of the Serre relations reduces to a computer algebra check of the cases $N \leq 2$, $\ell=3$ and $N \leq 3$, $\ell=2$.
 \end{proof}
 
 \begin{definition}
@@ -1471,7 +1471,7 @@ Using lemma~\ref{lemma:smallRank}, the proof of this relation reduces to a compu
 \end{prop}
 
 \begin{proof}
-    Using lemma~\ref{lemma:smallRank}, the proof reduces to a computer algebra check of the cases $N=2$, $\ell=2,3$ and $N=4$, $\ell=1$, see corollary~\ref{cor:smallRankL}.
+    As in the hyperbolic case, using lemma~\ref{lemma:smallRank}, the proof reduces to a computer algebra check of the cases $N=2$, $\ell=2,3$ and $N=4$, $\ell=1$, where the independent variables $\Delta^{\alpha\to\alpha+1}$ of example~\ref{ex:smallRankCB} may be absorbed into $z$ and $w$.
 \end{proof}
 
 \begin{remark}
@@ -1584,11 +1584,11 @@ The equations of motion and the Lax equation are now a consequence of the Poisso
 \end{corollary}
 
 \begin{proof}
-    The second expression for $H$ follows from lemma~\ref{lemma:ellLOp} and the quasi-periodicity \eqref{eq:kroneckerDelta}. The equations of motion follow from the Leibniz rule. Using lemma~\ref{lemma:smallRank}, the proof of the Lax equation reduces to a computer algebra check of the cases $N,\ell \leq 3$, see corollary~\ref{cor:smallRankA}.
+    The second expression for $H$ follows from lemma~\ref{lemma:ellLOp} and the quasi-periodicity \eqref{eq:kroneckerDelta}. The equations of motion follow from the Leibniz rule. For the Lax equation, we apply lemma~\ref{lemma:smallRank} to the particle indices $i$ and the spin states $\alpha \neq 0$, where we may treat $\Delta^0$ as an independent variable since the Poisson brackets only depend on the ratios of the $\Delta^\alpha$. Every sum over spin states in the Poisson brackets comes with a factor $\delta^{\alpha\beta}$, $\delta^{\alpha0}$ or $\delta^{0\beta}$, so that at most three different particle indices and two different spin states $\alpha \neq 0$ occur in every term. The proof thus reduces to a computer algebra check of the cases $N,\ell \leq 3$.
 \end{proof}
 
 \begin{remark}
-    The Poisson bracket of $\pre{ell}{\mathcal{A}}$ is antisymmetric and satisfies the Jacobi identity independently of the representation in terms of the Coulomb branch variables upon imposing the constraints $a_i^0 = 1$ and $\Delta^0 = \prod_{\alpha \in \Z_\ell \setminus \{ 0 \}} (\Delta^\alpha)^{-1}$, leaving $2 N \ell + (\ell-1)$ independent generators. Using lemma~\ref{lemma:smallRank}, the proof of the Jacobi identity reduces to a computer algebra check of the cases $N \leq 3$, $\ell \leq 4$, see corollary~\ref{cor:smallRankA}. For $N,\ell \leq 3$, the Poisson bivector has rank $2N \ell$, and thus the Poisson bracket possesses $\ell - 1$ Casimirs.
+    The Poisson bracket of $\pre{ell}{\mathcal{A}}$ is antisymmetric and satisfies the Jacobi identity independently of the representation in terms of the Coulomb branch variables upon imposing the constraints $a_i^0 = 1$ and $\Delta^0 = \prod_{\alpha \in \Z_\ell \setminus \{ 0 \}} (\Delta^\alpha)^{-1}$, leaving $2 N \ell + (\ell-1)$ independent generators. As in the proof of corollary~\ref{cor:ellEoms}, at most three different particle indices and three different spin states $\alpha \neq 0$ occur in every term of the Jacobi identity, so that using lemma~\ref{lemma:smallRank}, its proof reduces to a computer algebra check of the cases $N \leq 3$, $\ell \leq 4$. For $N,\ell \leq 3$, the Poisson bivector has rank $2N \ell$, and thus the Poisson bracket possesses $\ell - 1$ Casimirs.
 \end{remark}
 
 \begin{remark}
