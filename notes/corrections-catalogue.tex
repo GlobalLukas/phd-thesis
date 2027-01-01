@@ -7,7 +7,6 @@
 \newcommand{\C}{\mathbb{C}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\I}{\mathrm{i}}
 \newcommand{\Tr}{\operatorname{Tr}}\newcommand{\bR}{\mathbf{R}}\newcommand{\sR}{\mathsf{R}}
 \newcommand{\gldot}{\dot{\mathfrak{gl}}_\ell}\newcommand{\sldot}{\dot{\mathfrak{sl}}_\ell}
-\newcommand{\vac}{|0\rangle}
 \newcounter{ent}
 \newcommand{\series}[1]{\setcounter{ent}{0}\renewcommand{\theent}{#1\arabic{ent}}}
 \newcommand{\entry}[2]{\par\medskip\noindent\refstepcounter{ent}\textbf{\theent.\enspace #1}\hfill{\small\textcolor{black!60}{#2}}\par\nobreak\smallskip\noindent\ignorespaces}
@@ -17,13 +16,13 @@
 \begin{document}
 \begin{center}{\Large Catalogue of corrections to the thesis}\\[2mm] Status of 1 January 2027\end{center}
 
-This file lists the corrections which are still to be made. Page, equation and line numbers refer to commit \texttt{6f1c81c}. The grey entries on the right give the source file and line.
+This file lists the corrections which are still to be made. Page, equation and line numbers refer to commit \texttt{50ea99d}. The grey entries on the right give the source file and line.
 
 \begin{center}
 \begin{tabular}{@{}ll@{}}
 \toprule
 Series & Content \\ \midrule
-A & Two problems which need a mathematical decision \\
+A & One problem which needs a mathematical decision \\
 B & Section 3.1, formulas and statements \\
 C & Section 3.1, minor points \\
 D & Other open points outside of section 3.1 \\
@@ -39,29 +38,14 @@ All notation is that of the thesis. For series A--C we recall the following.
 \item $\partial_{12}f(z_1,z_2)=\frac{f(z_1,z_2)-f(z_2,z_1)}{z_1-z_2}$, $\partial_{21}=-\partial_{12}$, and $\partial_{12}^*$ is the adjoint (3.22). Further, $\bR_{12}^*=1+\hbar\partial_{12}$, $\bR_{21}^*=1+\hbar\partial_{21}$, $\bR_{12}=1+\hbar\partial_{12}^*$, and $\bR_{21}$ is obtained from $\bR_{12}$ by exchanging $z_1$ and $z_2$.
 \item $R_{12}$ and $\bar R_{12}$ are the $x$-dependent matrices of definition 3.1. $\mathsf{P}$ is the permutation of $\C^\ell\otimes\C^\ell$ and $\sR(z;\hbar)=z+\hbar\mathsf{P}$.
 \item $T,U,P$ are the generators of the quantum cotangent bundle, $a,c$ the oscillators, $A=T^{-1}a$, $B=cU$, $C=cUP$, $W=T^{-1}U$, $L=T^{-1}UP$, $\bar A=CL^{-1}$. Products of operators in which $x_i$-dependent functions occur are always to be read in the stated order.
-\item $S(z)=C(z-Q)^{-1}A$ is the quantum current, $S_i=C_iA_i$ its residues, $J[1]=\oint\frac{dz}{2\pi\I}S(z)$, and $H=\Tr J[1]$. $T(z)$ with two spin indices (not to be confused with the matrix $T$) is the generating matrix of the Yangian, and $T[0]=\oint\frac{dz}{2\pi\I}T(z)$.
+\item $S(z)=C(z-Q)^{-1}A$ is the quantum current, $S_i=C_iA_i$ its residues, and $J[1]=\oint\frac{dz}{2\pi\I}S(z)$. $T(z)$ with two spin indices (not to be confused with the matrix $T$) is the generating matrix of the Yangian.
 \end{itemize}
 
 %==================================================================
-\section*{A. Problems which need a mathematical decision}
+\section*{A. Problem which needs a mathematical decision}
 \series{A}
 
-\entry{Vacuum vector, (3.88) to the end of section 3.1.5, p.~71--73}{ch-3, 785--860}
-The conditions imposed on $\vac$ contradict the relations of the algebra at $\eta=-\hbar$.
-\begin{itemize}[nosep,leftmargin=5mm]
-\item For $N=1$, $J[1]^{\alpha\beta}$ is $T[0]^{\alpha\beta}$ up to multiplication by the invertible shift operator. For $\alpha\neq0$, (3.88) demands $T[0]^{\alpha\alpha}\vac=0$, hence $J[1]^{\alpha\alpha}\vac=0$, but it also demands $J[1]^{\alpha\alpha}\vac=\vac$.
-\item In general, $\Tr T[0]=\hbar N(N-1)+\hbar N\ell-\eta N$ is a number. At $\eta=-\hbar$ it equals $\hbar N(N+\ell)$, whereas (3.88) gives $N$. The constant $\hbar N(N-1)$ was computed for $N\le3$.
-\item Independently of this, the eigenvalue of $T[0]$ lacks a factor of $\hbar$.
-\end{itemize}
-The sentence ``It is easily checked that these conditions are compatible'' only holds for the two quadratic relations it mentions.
-
-\emph{Affected.} The vacuum energy, the action of $S(z)$ on the states $\bar{\mathbf A}(w_1)\cdots\bar{\mathbf A}(w_k)\vac$, the shifted Hamiltonian $\tilde H$, and the degeneracy $\operatorname{Sym}^N\C^\ell$.
-
-\emph{Not affected.} The difference equation with $k=0$ and its solution by plane waves times $\operatorname{sinc}$ factors with eigenvalue $\sum_ie^{-p_i}$, where $p_1,\dots,p_N$ are the momenta of the plane waves, since this is a statement about the spinless operator.
-
-\emph{Possible directions.} (i) Replace (3.88) by conditions compatible with the trace. For $N=1$, the representations on $\operatorname{Sym}^d\C^\ell$ with $d\ge0$ exist for $\eta=(d+\ell)\hbar$; the case $d=1$ is the check $\eta=(\ell+1)\hbar$ already contained in section 3.1.4. The value $\eta=-\hbar$ does not belong to this family. (ii) Shorten section 3.1.5 to the commutator of $H$ with $T(z)$, the critical level $\eta=\ell\hbar$, and the spinless eigenfunctions.
-
-\entry{$U_q(\gldot)$: Drinfeld--Jimbo versus RTT presentation, p.~48--51, 108}{ch-2, 1350--1407, 1468--1475; ch-4, 1290--1315}
+\entry{$U_q(\gldot)$: Drinfeld--Jimbo versus RTT presentation, p.~48--51, 105}{ch-2, 1350--1407, 1468--1475; ch-4, 1290--1315}
 The generators $E^\alpha,F^\alpha,t^\alpha$ of definition 2.77 generate the quantum loop algebra of $\mathfrak{sl}_\ell$ together with the Cartan generators of $\mathfrak{gl}_\ell$. The central modes, \emph{i.e.}\ the coefficients of the quantum determinants $\operatorname{qdet}^\pm(z)$ beyond the constant term, are missing. Hence definition 2.77 does not define the algebra of definition 2.78, and the isomorphism for $U_q(\mathfrak{gl}_\ell)$ does not ``extend naturally'' (remark 2.79). In the classical limit: the Chevalley--Serre generators do not produce $z^n\cdot1$ for $n\neq0$.
 
 \emph{Affected.}
@@ -72,7 +56,7 @@ The generators $E^\alpha,F^\alpha,t^\alpha$ of definition 2.77 generate the quan
 \end{itemize}
 \emph{What can be cited.} Let $\mathcal C$ denote the quantized abelianized $K$-theoretic Coulomb branch algebra of section 4.3.
 \begin{itemize}[nosep,leftmargin=5mm]
-\item For $\ell\ge3$, the homomorphism from the quantum toroidal algebra of $\mathfrak{sl}_\ell$ to $q$-difference operators is proposition 4.3 of Tsymbaliuk (arXiv:2207.02804); equal ranks $N$ at all nodes correspond to the unshifted algebra (remark 4.4 there). Its restriction to the zero modes is the map from the Drinfeld--Jimbo generators to $\mathcal C$.
+\item For $\ell\ge3$, the homomorphism from the quantum toroidal algebra of $\mathfrak{sl}_\ell$ to $q$-difference operators is proposition 4.3 of Tsymbaliuk (arXiv:2207.02804); equal ranks $N$ at all nodes correspond to the unshifted algebra (remark 4.4 there). Its restriction to the zero modes is the map from the Drinfeld--Jimbo generators to $\mathcal C$. The thesis now cites this.
 \item The toroidal algebra also contains a horizontal Heisenberg algebra, the image of the vertical one under the inverse of Miki's automorphism. Together with the zero modes it generates the horizontal quantum affine algebra of $\mathfrak{gl}_\ell$ (Feigin, Jimbo, Miwa and Mukhin, arXiv:1309.2147, section 2). The composition gives a map from the full $U_q(\gldot)$ to $\mathcal C$, but without explicit images of the central modes.
 \item For $\ell=2$, we found no statement with the Serre relations used in the thesis, so that the computer algebra check should stay.
 \end{itemize}
@@ -173,10 +157,6 @@ $\mathrm{GL}_N=\mathrm T_N\mathrm M_N$ only holds on the open dense subset of th
 \entry{Momentum map equation $[Q,L]=AC+\eta L$, above (3.62), p.~65}{ch-3, 510}
 This form holds inside the strings which are considered there (ending in $A$). As an equation of operators for $L=WP$ with $QW-WQ=\eta W+AB$, one finds $[Q,L]=AC+(\eta+\hbar)L$ because of $QP=P(Q+\hbar)$.
 \corr Specify the position in which the constraint is imposed. The two readings differ exactly by the shift $\eta\mapsto\eta-\hbar$ of B11. The relations (3.63) and (3.83) and the check $\eta=(\ell+1)\hbar$ for $N=1$ use the first reading, so that only the relations in B11 have to be changed.
-
-\entry{Reference for the ground state degeneracy, p.~73}{ch-3, 851}
-Section 3.1.4 of the cited paper by Lamers, Pasquier and Serban has the title ``Explicit eigenvectors'' and does not state the degeneracy $\operatorname{Sym}^N\C^\ell$ in these words.
-\corr Give a precise reference or phrase the comparison more loosely. This depends on A1.
 
 %==================================================================
 \section*{D. Other open points outside of section 3.1}
