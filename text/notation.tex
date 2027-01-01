@@ -8,7 +8,7 @@ This index lists the symbols that are used across several sections, together wit
 \newcommand{\notationgroup}[1]{\addlinespace[8pt]\multicolumn{3}{@{}l}{\textbf{#1}}\\*[2pt]}
 \setlength{\LTpre}{6pt}
 \renewcommand{\arraystretch}{1.18}
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.55cm}>{\raggedright\arraybackslash}p{7.45cm}>{\raggedright\arraybackslash}p{2.9cm}@{}}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.45cm}>{\raggedright\arraybackslash}p{7.55cm}>{\raggedright\arraybackslash}p{2.9cm}@{}}
 \toprule
 Symbol & Meaning & Reference \\*
 \midrule
@@ -21,17 +21,17 @@ Symbol & Meaning & Reference \\*
 \endfoot
 
 \notationgroup{Indices, matrices, and conventions}
-$N$, $\ell$ & numbers of particles and of spin states, equal to the rank and to the number of nodes of the necklace quiver & sec.~\ref{sec:progression} \\
+$N$, $\ell$ & numbers of particles and of spin states; rank and number of nodes of the necklace quiver & sec.~\ref{sec:progression} \\
 $i,j,k$ & particle indices in $\{ 1,\dots,N \}$ & sec.~\ref{sec:progression} \\
 $\alpha,\beta$ & spin indices and quiver nodes in $\Z_\ell = \{ 0,\dots,\ell-1 \}$ & sec.~\ref{sec:progression} \\
 $e_{ij}$, $e^{\alpha\beta}$ & matrix units of size $N \times N$ and $\ell \times \ell$ & sec.~\ref{sec:ratCB}, \ref{sec:progression} \\
 $e_i$, $e = \sum_i e_i$ & standard unit vectors of $\C^N$ and their sum & sec.~\ref{sec:ratCB} \\
-$X_1$, $X_2$, $X_{12}$ & subscripts $1,2$ on matrices label the auxiliary spaces & sec.~\ref{subsection:reviewClassicalRat} \\
+$X_1$, $X_2$, $X_{12}$ & subscripts $1,2$ label the auxiliary spaces & sec.~\ref{subsection:reviewClassicalRat} \\
 $s$, $\mathsf{P}$ & permutation operators on $\C^N \otimes \C^N$ and $\C^\ell \otimes \C^\ell$ & sec.~\ref{sec:ratCB}, \ref{sec:progression} \\
 $Z$ & $\sum_i e_{ii} \otimes e_i^t$ & sec.~\ref{sec:ratCB} \\
 $\kappa^{\alpha\beta}$ & Cartan matrix of $\widehat{\mathfrak{sl}}_\ell$ & sec.~\ref{sec:ratCB} \\
-$\mathrm{M}_N$, $\mathfrak{m}_N$ & mirabolic subgroup of $\mathrm{GL}_N$ and its Lie algebra & sec.~\ref{subsection:reviewClassicalRat} \\
-$: \, :$ & normal ordering, placing $P_i^\alpha$ to the right of $Q_i^\alpha$ & \eqref{eq:ellQsc} \\
+$\mathrm{M}_N$, $\mathfrak{m}_N$ & mirabolic subgroup and its Lie algebra & sec.~\ref{subsection:reviewClassicalRat} \\
+$: \, :$ & normal ordering, $P_i^\alpha$ to the right of $Q_i^\alpha$ & \eqref{eq:ellQsc} \\
 
 \notationgroup{Parameters and dynamical variables}
 $\hbar$, $q$ & quantization parameters, in the rational case and in the hyperbolic and elliptic cases & sec.~\ref{sec:CB}, \ref{sec:KellCB} \\
@@ -41,7 +41,7 @@ $m^{\alpha\to\beta}$, $\mu^{\alpha\to\beta}$ & bifundamental masses and $\mu^{\a
 $m^{0\to\alpha}$, $\mu^{0\to\alpha}$ & sum resp.\ product of the masses from node $0$ to node $\alpha$ & sec.~\ref{sec:ratCB}, \ref{sec:hypCB} \\
 $\eta$, $t$ & coupling constant $\eta = \sum_\alpha m^{\alpha\to\alpha+1}$ and $t = e^\eta = \prod_\alpha \mu^{\alpha\to\alpha+1}$ & sec.~\ref{sec:ratCB}, \ref{sec:hypCB} \\
 $x_i$, $Q_i$ & particle positions and $Q_i = e^{x_i}$, equal to $\varphi_i^0$ and $Q_i^0$ & sec.~\ref{sec:progression} \\
-$a_i^\alpha$, $c_i^\alpha$ & components of the spin covectors and spin vectors & \eqref{eq:eoms}, \eqref{eq:spinVars} \\
+$a_i^\alpha$, $c_i^\alpha$ & components of the spin (co)vectors & \eqref{eq:eoms}, \eqref{eq:spinVars} \\
 $f_{ij}$ & inner product $\sum_\alpha a_i^\alpha c_j^\alpha$ of the spins & sec.~\ref{sec:progression} \\
 $V(x)$ & potential $E_1(e^x) - E_1(e^{x-\eta})$ & sec.~\ref{sec:progression} \\
 $\Delta^\alpha$, $\Delta^{\alpha\to\alpha+1}$ & dynamical inhomogeneities, given by $\prod_i Q_i^\alpha/Q_i^{\alpha+1}$ in the Coulomb branch & def.~\ref{def:ellSpinRSAlgebra}, sec.~\ref{sec:ellLOpAlg} \\
@@ -71,7 +71,7 @@ $Q^\alpha$, $u^{\alpha\pm}$ & diagonal matrix of the $Q_i^\alpha$ and row vector
 $\sG{rat}{\alpha\beta}(z)$, \dots & classical structure functions & prop.~\ref{prop:necklace_rat_coords} \\
 $\sg{rat}{\alpha\beta\pm}(z)$, \dots & quantum structure functions & \eqref{eq:ratQSF}, \eqref{eq:hypQSF}, \eqref{eq:ellQSF} \\
 $\varsigma$ & reflection automorphism & rem.~\ref{rem:reflection} \\
-$P_i^\alpha$, $P^\alpha$ & shift operator $Q_i^\alpha \mapsto q Q_i^\alpha$ and the diagonal matrix of these & prop.~\ref{prop:ellGKLO} \\
+$P_i^\alpha$, $P^\alpha$ & shift $Q_i^\alpha \mapsto q Q_i^\alpha$ and diagonal matrix thereof & prop.~\ref{prop:ellGKLO} \\
 $\DO{ell}{q}$, $\pre{ell}{\rho}_q$, \dots & algebra of $q$-difference operators and GKLO representation & \eqref{eq:ell_GKLO_rep} \\
 
 \notationgroup{Quantum algebras}
@@ -80,7 +80,7 @@ $Y_\hbar(\mathfrak{gl}_\ell)$, $Y_\hbar^N(\mathfrak{gl}_\ell)$ & Yangian and its
 $Y_{\hbar,\eta}(\dot{\mathfrak{gl}}_\ell)$ & loop Yangian & def.~\ref{def:affineYangian} \\
 $U_q(\dot{\mathfrak{gl}}_\ell)$ & quantum loop algebra & def.~\ref{def:quantumLoopDJ}, \ref{def:quantumLoopRTT} \\
 $U_{q,t}(\ddot{\mathfrak{gl}}_\ell)$ & quantum toroidal algebra & def.~\ref{def:quantumToroidal} \\
-$T(z)$, $T^\pm(z)$ & generating matrices in the RTT presentations & def.~\ref{def:YangianRTT}, \ref{def:quantumLoopRTT} \\
+$T(z)$, $T^\pm(z)$ & generating matrices of the RTT presentations & def.~\ref{def:YangianRTT}, \ref{def:quantumLoopRTT} \\
 $\mathsf{R}(z;\hbar)$, $\mathsf{R}(z;q)$, $\hat{\mathsf{R}}(z)$ & Yang's $R$-matrix, the trigonometric $R$-matrix, and the unitary normalization of the latter & def.~\ref{def:YangianRTT}, \eqref{eq:trigRMat}, \eqref{eq:spinExchange} \\
 $e^\alpha(z)$, $f^\alpha(z)$, $\chi^\alpha(z)$ & currents and gauge polynomials & sec.~\ref{sec:specialAlgebras} \\
 $h^\alpha(z)$, $\psi^\alpha(z)$ & Cartan currents & \eqref{eq:affineYangianCartan}, \eqref{eq:toroidalCartan} \\
@@ -108,7 +108,7 @@ $\boldsymbol{\alpha}$, $|\boldsymbol{\alpha}\rangle$ & collective spin state $(\
 $\mathcal{J}_{\boldsymbol{\alpha}}$, $\mathcal{J}$ & ideal of a collective spin state and the intersection of these & \eqref{eq:ideal_rel}, prop.~\ref{prop:idealInvariant} \\
 $X_i$ & particle positions in the reduced model & sec.~\ref{sec:redEll} \\
 $\sigma$ & isomorphism onto the reduced state space & sec.~\ref{sec:redEll} \\
-$\mathcal{H}_\textup{red}$, $S_\textup{red}^\pm[n]$ & reduced state space and reduced Hamiltonians & sec.~\ref{sec:redEll} \\
+$\mathcal{H}_\textup{red}$, $S_\textup{red}^\pm[n]$ & reduced state space and Hamiltonians & sec.~\ref{sec:redEll} \\
 $\check{\mathsf{R}}(x;\lambda)$, $F(x)$ & Felder's dynamical $R$-matrix and the Drinfeld twist & \eqref{eq:KLRmat}, \eqref{eq:ellTwist} \\
 
 \notationgroup{Quantum Hamiltonian reduction in the rational case (section~\ref{sec:ratRed})}
