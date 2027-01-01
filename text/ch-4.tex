@@ -439,11 +439,11 @@ where $\psi^{\alpha+}(z)$ and $\psi^{\alpha-}(z)$ are the expansions of $\psi^\a
 \end{prop}
 
 \begin{proof}
-    The relations except for the Serre relations follow directly from the Poisson brackets of $\CB{hyp}{}{ab}$, using the partial fraction decomposition of $\psi^\alpha(z)$. As in the rational case, using lemma~\ref{lemma:smallRank}, the proof of the Serre relations reduces to a computer algebra check of the cases $N \leq 2$, $\ell=3$ and $N \leq 3$, $\ell=2$.
+    The relations except for the Serre relations follow directly from the Poisson brackets of $\CB{hyp}{}{ab}$, using the partial fraction decomposition of $\psi^\alpha(z)$. For $\ell > 2$, the Serre relations are the classical limit of the quantum Serre relations satisfied by the GKLO representation \cite[proposition 4.3]{tsymbaliuk_difference_2023}. For $\ell = 2$, as in the rational case, using lemma~\ref{lemma:smallRank}, their proof reduces to a computer algebra check of the cases $N \leq 3$.
 \end{proof}
 
 \begin{remark}
-    This is the classical limit of the GKLO representation of the quantum toroidal algebra of $\mathfrak{gl}_\ell$ discussed in \cite{tsymbaliuk_difference_2023}.
+    This is the classical limit of the GKLO representation of the quantum toroidal algebra of $\mathfrak{gl}_\ell$ given in \cite[proposition 4.3]{tsymbaliuk_difference_2023} for $\ell > 2$.
 \end{remark}
 
 \begin{corollary}
@@ -1259,7 +1259,7 @@ To finish the discussion of the Hamiltonians, let us note that we can build gene
 
 \subsection{Quantum loop algebra}\label{sec:quantumLoopAlg}
 
-In this section, we exhibit a quantum loop algebra structure inside the $K$-theoretic Coulomb branch algebra. The general theory of \cite[appendix B]{braverman_coulomb_2018} and the technology developed in \cite{tsymbaliuk_difference_2023} suggest that the $K$-theoretic Coulomb branch of the necklace quiver should be identified with the $N$-truncated quantum toroidal algebra $U_{q,t}^N(\ddot{\mathfrak{gl}}_\ell)$. By section~\ref{sec:quantumToroidal}, the quantum toroidal algebra has two quantum loop subalgebras, called \emph{horizontal} and \emph{vertical}. Here, we exhibit the horizontal quantum loop subalgebra.
+In this section, we exhibit a quantum loop algebra structure inside the $K$-theoretic Coulomb branch algebra. For $\ell > 2$, the GKLO representation of the quantum toroidal algebra \cite[proposition 4.3]{tsymbaliuk_difference_2023} provides an algebra map from the quantum toroidal algebra to $\CB{hyp}{q}{ab}$. Together with the general theory of \cite[appendix B]{braverman_coulomb_2018}, this suggests that the $K$-theoretic Coulomb branch of the necklace quiver should be identified with the $N$-truncated quantum toroidal algebra $U_{q,t}^N(\ddot{\mathfrak{gl}}_\ell)$. By section~\ref{sec:quantumToroidal}, the quantum toroidal algebra has two quantum loop subalgebras, called \emph{horizontal} and \emph{vertical}. Here, we exhibit the horizontal quantum loop subalgebra.
 
 We use both the Drinfeld--Jimbo presentation of definition~\ref{def:quantumLoopDJ} and the RTT presentation \cite{molev_yangians_2007} of definition~\ref{def:quantumLoopRTT} of the quantum loop algebra $U_q(\dot{\mathfrak{gl}}_\ell)$. First, we build the standard representation of the Drinfeld--Jimbo presentation from the abelianized monopole operators $u_i^\alpha$.
 
@@ -1273,7 +1273,7 @@ We use both the Drinfeld--Jimbo presentation of definition~\ref{def:quantumLoopD
 \end{prop}
 
 \begin{proof}
-    The relations involving $t^\alpha$ and the commutators $[E^\alpha,F^\beta]$ and, for $\alpha-\beta \neq 0,\pm1$, $[E^\alpha,E^\beta]$ and $[F^\alpha,F^\beta]$ follow directly from the relations of $\CB{hyp}{q}{ab}$, using a partial fraction decomposition for $[E^\alpha,F^\alpha]$. As in the classical case, using lemma~\ref{lemma:smallRank}, the proof of the Serre relations reduces to a computer algebra check of the cases $N \leq 2$, $\ell=3$ and $N \leq 3$, $\ell=2$.
+    The relations involving $t^\alpha$ and the commutators $[E^\alpha,F^\beta]$ and, for $\alpha-\beta \neq 0,\pm1$, $[E^\alpha,E^\beta]$ and $[F^\alpha,F^\beta]$ follow directly from the relations of $\CB{hyp}{q}{ab}$, using a partial fraction decomposition for $[E^\alpha,F^\alpha]$. For $\ell > 2$, the Serre relations follow by restricting the algebra map of \cite[proposition 4.3]{tsymbaliuk_difference_2023} to the zero modes of the currents $e^\alpha(z)$ and $f^\alpha(z)$. For $\ell = 2$, as in the classical case, using lemma~\ref{lemma:smallRank}, their proof reduces to a computer algebra check of the cases $N \leq 3$.
 \end{proof}
 
 \begin{definition}
