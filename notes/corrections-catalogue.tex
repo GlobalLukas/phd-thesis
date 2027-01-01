@@ -36,7 +36,7 @@ All notation is that of the thesis. For series A--C we recall the following.
 \item $N$ is the number of particles with positions $x_1,\dots,x_N$, $x_{ij}=x_i-x_j$, $Q=\operatorname{diag}(x_1,\dots,x_N)$; $\ell$ is the number of spin states, labelled by $\alpha,\beta,\mu,\nu,\rho\in\Z_\ell$; $\hbar$ is the quantization parameter and $\eta$ the coupling constant. $e\in\C^N$ is the vector with all entries equal to $1$, and $e_{ij}$ are the matrix units.
 \item $\chi(z)=\prod_i(z-x_i)$; $\C[z]_N$ denotes the polynomials in $z$ of degree less than $N$; $\ell_i(z)$ and $\ell_i^*(z)$ are the Lagrange basis and its dual basis, $\ell(z)$ and $\ell^*(z)=\chi(z)(z-Q)^{-1}$ the corresponding diagonal matrices, and $\delta(z_1,z_2)=\sum_i\ell_i(z_1)\ell_i^*(z_2)$.
 \item $\partial_{12}f(z_1,z_2)=\frac{f(z_1,z_2)-f(z_2,z_1)}{z_1-z_2}$, $\partial_{21}=-\partial_{12}$, and $\partial_{12}^*$ is the adjoint (3.22). Further, $\bR_{12}^*=1+\hbar\partial_{12}$, $\bR_{21}^*=1+\hbar\partial_{21}$, $\bR_{12}=1+\hbar\partial_{12}^*$, and $\bR_{21}$ is obtained from $\bR_{12}$ by exchanging $z_1$ and $z_2$.
-\item $R_{12}$ and $\bar R_{12}$ are the $x$-dependent matrices of definition 3.1. $\mathsf{P}$ is the permutation of $\C^\ell\otimes\C^\ell$ and $\sR(z;\hbar)=z+\hbar\mathsf{P}$.
+\item $R_{12}$ and $\bar R_{12}$ are the $x$-dependent matrices of definition 3.1. $\mathsf{P}$ is the permutation of $\C^\ell\otimes\C^\ell$ and $\tilde\sR(z;\hbar)=1+\frac{\hbar}{z}\mathsf{P}$.
 \item $T,U,P$ are the generators of the quantum cotangent bundle, $a,c$ the oscillators, $A=T^{-1}a$, $B=cU$, $C=cUP$, $W=T^{-1}U$, $L=T^{-1}UP$, $\bar A=CL^{-1}$. Products of operators in which $x_i$-dependent functions occur are always to be read in the stated order.
 \item $S(z)=C(z-Q)^{-1}A$ is the quantum current, $S_i=C_iA_i$ its residues, and $J[1]=\oint\frac{dz}{2\pi\I}S(z)$. $T(z)$ with two spin indices (not to be confused with the matrix $T$) is the generating matrix of the Yangian.
 \end{itemize}
@@ -132,8 +132,8 @@ This single change repairs the recurrence relation (3.63), its proof, and the cr
 The relations hold with $\eta$ replaced by $\eta-\hbar$, in accordance with the formula $L_{ij}=A_i(x_i-x_j+\hbar-\eta)^{-1}C_j$ in the proof of proposition 3.15.
 \corr For $i\neq j$ and $\epsilon\in\C^\times$,
 \begin{align*}
-\tfrac{\sR^{21}(x_{ji};\hbar)}{x_{ji}}S_i^1\tfrac{\sR^{12}(x_{ij}-\eta+\hbar;\hbar)}{x_{ij}-\eta+\hbar}S_j^2&=S_j^2\tfrac{\sR^{21}(x_{ji}-\eta+\hbar;\hbar)}{x_{ji}-\eta+\hbar}S_i^1\tfrac{\sR^{12}(x_{ij};\hbar)}{x_{ij}},\\
-\sR^{21}(\epsilon;\hbar)S_i^1\sR^{12}(-\eta+\hbar;\hbar)S_i^2&=S_i^2\sR^{21}(-\eta+\hbar;\hbar)S_i^1\sR^{12}(\epsilon;\hbar).
+\tilde\sR^{21}(x_{ji};\hbar)S_i^1\tilde\sR^{12}(x_{ij}-\eta+\hbar;\hbar)S_j^2&=S_j^2\tilde\sR^{21}(x_{ji}-\eta+\hbar;\hbar)S_i^1\tilde\sR^{12}(x_{ij};\hbar),\\
+\tilde\sR^{21}(\epsilon;\hbar)S_i^1\tilde\sR^{12}(-\eta+\hbar;\hbar)S_i^2&=S_i^2\tilde\sR^{21}(-\eta+\hbar;\hbar)S_i^1\tilde\sR^{12}(\epsilon;\hbar).
 \end{align*}
 Likewise, every denominator $x_i-x_j-\eta$ and $x_j-x_i-\eta$ in (3.67)--(3.69) and in the additional relation of remark 3.17 becomes $x_i-x_j-\eta+\hbar$ and $x_j-x_i-\eta+\hbar$. The classical limit does not change.
 \chk Numerically in the algebra for $N=2,3$ and $\ell=2$: deviation about $10^{-16}$ with the shift and $0.04$ to $0.6$ without it. For $N=1$, $\ell=2$, exactly on $\operatorname{Sym}^2\C^2$ with $\eta=4\hbar$.
@@ -156,7 +156,7 @@ $\mathrm{GL}_N=\mathrm T_N\mathrm M_N$ only holds on the open dense subset of th
 
 \entry{Momentum map equation $[Q,L]=AC+\eta L$, above (3.62), p.~65}{ch-3, 510}
 This form holds inside the strings which are considered there (ending in $A$). As an equation of operators for $L=WP$ with $QW-WQ=\eta W+AB$, one finds $[Q,L]=AC+(\eta+\hbar)L$ because of $QP=P(Q+\hbar)$.
-\corr Specify the position in which the constraint is imposed. The two readings differ exactly by the shift $\eta\mapsto\eta-\hbar$ of B11. The relations (3.63) and (3.83) and the check $\eta=(\ell+1)\hbar$ for $N=1$ use the first reading, so that only the relations in B11 have to be changed.
+\corr Specify the position in which the constraint is imposed. The two readings differ exactly by the shift $\eta\mapsto\eta-\hbar$ of B11. The relations (3.63) and (3.83) use the first reading, so that only the relations in B11 have to be changed.
 
 %==================================================================
 \section*{D. Other open points outside of section 3.1}
