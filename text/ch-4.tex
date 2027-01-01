@@ -158,7 +158,7 @@ Our goal is to exhibit $\CB{rat}{}{ab}$ as the Poisson algebra of the rational s
 \end{prop}
 
 \begin{proof}
-    Both sides vanish for $\beta \neq \alpha,\alpha\pm1$, and otherwise at most three nodes are involved. In the coefficient of $e_{ij} \otimes e_{kl}$, all summation indices occur among $i,j,k,l$, at most two of which belong to the same node if $\ell \geq 2$. Using lemma~\ref{lemma:smallRank}, the proof reduces to a computer algebra check of the cases $N=2$, $\ell=2,3$ and $N=4$, $\ell=1$.
+    We defer the proof to the quantum elliptic case, see proposition~\ref{prop:ellLOpAlg} and remark~\ref{rem:ellHypLimit}.
 \end{proof}
 
 \begin{remark}\label{rmk:ratReflection}
@@ -504,7 +504,7 @@ The $L$-operators satisfy the Poisson brackets~\eqref{eq:Lops} with the followin
 \end{prop}
 
 \begin{proof}
-    As in the rational case, using lemma~\ref{lemma:smallRank}, the proof reduces to a computer algebra check of the cases $N=2$, $\ell=2,3$ and $N=4$, $\ell=1$.
+    We defer the proof to the quantum elliptic case, see proposition~\ref{prop:ellLOpAlg} and remark~\ref{rem:ellHypLimit}.
 \end{proof}
 
 \begin{remark}\label{rmk:hypReflectionCl}
@@ -834,7 +834,7 @@ The main tool for obtaining the classical hyperbolic spin Ruijsenaars--Schneider
 \end{prop}
 
 \begin{proof}
-    The column indices of the coefficients of $R^{\alpha\beta}(q)$ and $\bar R^{\alpha\beta}(q)^{-1}$ occur among their row indices, and the row and column indices of those of $\underline R^{\alpha\beta}(q)$ agree up to order. In the coefficient of $e_{ij} \otimes e_{kl}$, all summation indices therefore occur among $i,j,k,l$. As in the classical case, using lemma~\ref{lemma:smallRank}, the proof reduces to a computer algebra check of the cases $N=2$, $\ell=2,3$ and $N=4$, $\ell=1$.
+    We defer the proof to the quantum elliptic case, see proposition~\ref{prop:ellLOpAlg} and remark~\ref{rem:ellHypLimit}.
 \end{proof}
 
 \begin{remark}
@@ -857,7 +857,7 @@ The main tool for obtaining the classical hyperbolic spin Ruijsenaars--Schneider
 \end{prop}
 
 \begin{proof}
-    We defer the proof to the elliptic case, see proposition~\ref{prop:ellYBE} and remark~\ref{rem:ellHypLimit}.
+    We defer the proof to the quantum elliptic case, see proposition~\ref{prop:ellYBE} and remark~\ref{rem:ellHypLimit}.
 \end{proof}
 
 \begin{remark}
@@ -1123,7 +1123,7 @@ This suggests that $S^\pm[n]$ are the elementary symmetric counterparts of the p
 \end{prop}
 
 \begin{proof}
-    \todo{TODO}
+    We defer the proof to the quantum elliptic case, see proposition~\ref{prop:SHamsElliptic} and remark~\ref{rem:ellHypLimit}.
 \end{proof}
 
 \begin{remark}
@@ -1467,7 +1467,7 @@ where $\Phi(z, 1) = E_1(z)$ as in appendix~\ref{app:ellipticFuncs}. The $R$-matr
 \end{prop}
 
 \begin{proof}
-    As in the hyperbolic case, using lemma~\ref{lemma:smallRank}, the proof reduces to a computer algebra check of the cases $N=2$, $\ell=2,3$ and $N=4$, $\ell=1$, where the independent variables $\Delta^{\alpha\to\alpha+1}$ of example~\ref{ex:smallRankCB} may be absorbed into $z$ and $w$.
+    If $\beta \neq \alpha,\alpha\pm1$, all $R$-matrices are trivial and the $L$-operators commute. Otherwise, at most three nodes are involved. The column indices of the coefficients of $R^{\alpha\beta}(z,w;q)$ and $\bar R^{\alpha\beta}(z;q)^{-1}$ occur among their row indices, and the row and column indices of those of $\underline R^{\alpha\beta}(z;q)$ agree up to order. In the coefficient of $e_{ij} \otimes e_{kl}$, all summation indices therefore occur among $i,j,k,l$, at most two of which belong to the same node if $\ell \geq 2$. Using lemma~\ref{lemma:smallRank}, the proof reduces to a computer algebra check of the cases $N=2$, $\ell=2,3$ and $N=4$, $\ell=1$, where the independent variables $\Delta^{\alpha\to\alpha+1}$ of example~\ref{ex:smallRankCB} may be absorbed into $z$ and $w$.
 \end{proof}
 
 \begin{prop}\label{prop:ellYBE}
@@ -1496,7 +1496,7 @@ where $\Phi(z, 1) = E_1(z)$ as in appendix~\ref{app:ellipticFuncs}. The $R$-matr
 \end{proof}
 
 \begin{remark}\label{rem:ellHypLimit}
-    Up to a constant factor, the $L$-operators \eqref{eq:LmOp} and the $R$-matrices of the hyperbolic case are obtained by setting $p = 0$ and taking first $w \to 0$ then $z \to 0$. The relations \eqref{eq:ellLOpAlg} then reduce to \eqref{eq:oneSiteLAlg}. Similarly, the relations of proposition~\ref{prop:ellYBE} reduce to those of proposition~\ref{prop:hypYBE} by taking first $v \to 0$, then $w \to 0$ and then $z \to 0$. The Poisson brackets \eqref{eq:Lops} follow in the classical limit, and in the rational case by a further degeneration.
+    Up to a constant factor, the $L$-operators \eqref{eq:LmOp} and the $R$-matrices of the hyperbolic case are obtained by setting $p = 0$ and taking first $w \to 0$ then $z \to 0$. The relations \eqref{eq:ellLOpAlg} then reduce to \eqref{eq:oneSiteLAlg}. Similarly, the relations of proposition~\ref{prop:ellYBE} reduce to those of proposition~\ref{prop:hypYBE} by taking first $v \to 0$, then $w \to 0$ and then $z \to 0$. Proposition~\ref{prop:SHamsElliptic} reduces to \eqref{eq:spectralCurve} by setting $p = 0$ and taking $z \to 0$. The Poisson brackets \eqref{eq:Lops} of the hyperbolic case follow in the classical limit $q \to 1$, and those of the rational case by setting $Q_i^\alpha = e^{\epsilon \varphi_i^\alpha}$ and $\mu^{\alpha\to\alpha+1} = e^{\epsilon m^{\alpha\to\alpha+1}}$ and taking the leading order as $\epsilon \to 0$.
 \end{remark}
 
 \begin{remark}
