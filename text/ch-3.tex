@@ -581,8 +581,8 @@ which holds for any $\epsilon \in \C^\times$. The relation can then be rewritten
 Let us examine skew-symmetry in the formula for the commutator $[S_i^{\alpha\beta},S_j^{\mu\nu}]$. The line \eqref{eq:SS1} gives something manifestly skew-symmetric, but the lines \eqref{eq:SS2} and \eqref{eq:SS3} do not. However, we have the identity
 \begin{equation}
 \begin{aligned}
-&\left( (e_{jj})_2 \bar R_{21}^{-1} (e_{ii})_1 + (e_{ii})_2 \bar R_{21}^{-1} (e_{jj})_1 \right) s_{12} R_{12} \\
-&= \bar R_{21}^{-1} R_{21} \bar R_{12} s_{12} \left( (e_{ii})_2 \bar R_{21}^{-1} (e_{jj})_1 + (e_{jj})_2 \bar R_{21}^{-1} (e_{ii})_1 \right),
+&( (e_{jj})_2 \bar R_{21}^{-1} (e_{ii})_1 + (e_{ii})_2 \bar R_{21}^{-1} (e_{jj})_1 ) s_{12} R_{12} \\
+&= \bar R_{21}^{-1} R_{21} \bar R_{12} s_{12} ( (e_{ii})_2 \bar R_{21}^{-1} (e_{jj})_1 + (e_{jj})_2 \bar R_{21}^{-1} (e_{ii})_1 ),
 \end{aligned}
 \end{equation}
 giving the additional relation
@@ -763,12 +763,6 @@ Let us examine the pole structure of \eqref{eq:currentYangianRel}, where we agai
 \end{equation}
 but this is trivially satisfied, since we already saw that $T(x_i-\hbar+\eta) = 0$. Besides the poles at $x_i-\hbar+\eta$, we find poles at $z=x_i$ as well as $z=x_i-\hbar$, but these are matched with poles on the left-hand side.
 \end{remark}
-
-At this point we can use \eqref{eq:currentYangianRel} to check whether the action of $\pre{rat}{\mathcal{A}}_\hbar$ for $N=1$ coincides with the action of the loop Yangian in the simplest non-trivial representation---the vector representation $\C^\ell[x]$. Concretely, the action of the Yangian and loop algebra on $\C^\ell[x]$ are
-\begin{equation}
-    T^{\alpha\beta}(z) \mapsto \delta^{\alpha\beta} - \frac{\hbar}{z-x} e^{\alpha\beta}, \qquad J[1]^{\alpha\beta} \mapsto e^{\alpha\beta} e^{-\hbar\partial}.
-\end{equation}
-Due to our specification $N=1$, we have $J[1] = S_1$ and $S(z) = \frac{1}{z-x_1+\hbar} S_1$, and indeed we find that \eqref{eq:currentYangianRel} is satisfied for $\eta = (\ell+1)\hbar$. More generally, we conjecture that $\pre{rat}{\mathcal{A}}_\hbar$ can be represented on the Schur--Weyl bimodule $(\C^\ell)^{\otimes N} \otimes \C[x_1,\dots,x_N]$, which also appears in the quantum spin Ruijsenaars--Schneider models of \cite{klabbers_deformed_2024}.
 
 \begin{remark}
 Let $H \coloneq \Tr J[1] = \sum_{i=1}^N \Tr S_i$ be the lowest Hamiltonian. From \eqref{eq:currentYangianRel}, we derive
