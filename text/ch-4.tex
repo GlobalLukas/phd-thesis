@@ -1526,6 +1526,31 @@ More generally, the transfer matrices belong to families of Hamiltonians $S^\pm[
 \end{equation}
 where $::$ means that the $P_i^\alpha$ are understood to stand to the right of the $Q_i^\alpha$.
 
+In order to compute the $S^+[n](z)$, we treat $Q_i^0$ and $Q_i^\ell$ as independent variables, and consider the following gauge transformation of the GKLO representation of the $L$-operators $L^{\alpha\to\beta}(z)$ for $\alpha < \beta$:
+\begin{equation}\label{eq:gaugedL}
+    \mathcal{L}_{ij}^{\alpha\to\beta}(z) \coloneq \frac{\prod_{k \neq j} \theta(Q_j^\beta/Q_k^\beta)}{\prod_{k \neq i} \theta(Q_i^\alpha/Q_k^\alpha)} L_{ij}^{\alpha\to\beta}(z) (P_i^\alpha)^{-1}.
+\end{equation}
+
+\begin{lemma}\label{lemma:ellMinors}
+    Let $I_\alpha, I_{\alpha+1} \subseteq \{ 1,\dots,N \}$ be subsets with elements $i_1 < \dots < i_n$ and $j_1 < \dots < j_n$, respectively. Then
+    \begin{equation}\label{eq:ellMinors}
+        \begin{aligned}
+            &\sum_{\sigma \in S_n} \operatorname{sgn}(\sigma) \, \mathcal{L}_{i_1 j_{\sigma(1)}}^{\alpha\to\alpha+1}(z) \mathcal{L}_{i_2 j_{\sigma(2)}}^{\alpha\to\alpha+1}(qz) \cdots \mathcal{L}_{i_n j_{\sigma(n)}}^{\alpha\to\alpha+1}(q^{n-1}z) \\
+            &\qquad = {} : {\det(\mathcal{L}_{ij}^{\alpha\to\alpha+1}(z))_{i \in I_\alpha, j \in I_{\alpha+1}}} : \\
+            &\qquad = \frac{\theta(z/\Sigma_I^{\alpha\to\alpha+1})}{\theta(z/\Delta^{\alpha\to\alpha+1})} \frac{\prod_{j \in I_{\alpha+1},k \notin I_\alpha} \theta(\mu^{\alpha\to\alpha+1} Q_j^{\alpha+1}/Q_k^\alpha)}{\prod_{i \in I_\alpha,k \notin I_\alpha} \theta(Q_i^\alpha/Q_k^\alpha)} \\
+            &\qquad\quad \times \prod_{a<b} \frac{\theta(Q_{j_a}^{\alpha+1}/Q_{j_b}^{\alpha+1})}{\theta(Q_{i_a}^\alpha/Q_{i_b}^\alpha)} \prod_{i \in I_\alpha} (P_i^\alpha)^{-1} \prod_{j \in I_{\alpha+1}} (P_j^{\alpha+1})^{-1},
+        \end{aligned}
+    \end{equation}
+    where
+    \begin{equation}
+        \Sigma_I^{\alpha\to\alpha+1} \coloneq (\mu^{\alpha\to\alpha+1})^n \frac{\prod_{i \notin I_\alpha} Q_i^\alpha}{\prod_{i \notin I_{\alpha+1}} Q_i^{\alpha+1}}.
+    \end{equation}
+\end{lemma}
+
+\begin{proof}
+    After moving the shift operators to the right, the first expression is the determinant computed in \cite[lemma 1]{hasegawa_ruijsenaars_1997}, up to common factors. All powers of $q$ cancel in the result, so that it agrees with the normal-ordered determinant.
+\end{proof}
+
 \begin{prop}\label{prop:SHamsElliptic}
     The Hamiltonians $S^+[n](z)$ are given by
     \begin{equation}\label{eq:ellMacdonald}
@@ -1534,19 +1559,15 @@ where $::$ means that the $P_i^\alpha$ are understood to stand to the right of t
             \times &\prod_{\alpha \in \Z_\ell} \frac{\prod_{i \in I_{\alpha+1},k \notin I_\alpha} \theta(\mu^{\alpha\to\alpha+1} Q_i^{\alpha+1}/Q_k^\alpha)}{\prod_{i \in I_\alpha,k \notin I_\alpha} \theta(Q_i^\alpha/Q_k^\alpha)} \prod_{\alpha \in \Z_\ell} \prod_{i \in I_\alpha} (P_i^\alpha)^{-1},
         \end{aligned}
     \end{equation}
-    where
-    \begin{equation}
-        \Sigma_I^{\alpha\to\alpha+1} \coloneq (\mu^{\alpha\to\alpha+1})^n \frac{\prod_{i \notin I_\alpha} Q_i^\alpha}{\prod_{i \notin I_{\alpha+1}} Q_i^{\alpha+1}}.
-    \end{equation}
-    The Hamiltonians $S^-[n](z) = \varsigma(S^+[n](z^{-1}))$ are obtained from \eqref{eq:ellMacdonald} by replacing the arrows $\alpha\to\alpha+1$ by $\alpha\leftarrow\alpha-1$, the nodes $\alpha+1$ by $\alpha-1$, and $(P_i^\alpha)^{-1}$ by $P_i^\alpha$.
+    with $\Sigma_I^{\alpha\to\alpha+1}$ as in lemma~\ref{lemma:ellMinors}. The Hamiltonians $S^-[n](z) = \varsigma(S^+[n](z^{-1}))$ are obtained from \eqref{eq:ellMacdonald} by replacing the arrows $\alpha\to\alpha+1$ by $\alpha\leftarrow\alpha-1$, the nodes $\alpha+1$ by $\alpha-1$, and $(P_i^\alpha)^{-1}$ by $P_i^\alpha$.
 \end{prop}
 
 \begin{proof}
-    Use the Cauchy--Binet formula and the Cauchy determinant formula.
+    Apply the Cauchy--Binet formula to the normal-ordered minors of lemma~\ref{lemma:ellMinors}. The gauge transformation and the product over $a<b$ cancel between neighboring arrows.
 \end{proof}
 
 \begin{remark}
-    In the spinless case $\ell=1$, the Hamiltonians $S^\pm[n](z)$ indeed reduce to the known Hamiltonians of the elliptic spinless Ruijsenaars--Schneider model and proposition~\ref{prop:SHamsElliptic} is exactly \cite[theorem 3]{hasegawa_ruijsenaars_1997}
+    In the spinless case $\ell=1$, the Hamiltonians $S^\pm[n](z)$ indeed reduce to the known Hamiltonians of the elliptic spinless Ruijsenaars--Schneider model and proposition~\ref{prop:SHamsElliptic} is exactly \cite[theorem 3]{hasegawa_ruijsenaars_1997}.
 \end{remark}
 
 \begin{prop}\label{prop:ellHamCommute}
@@ -1557,11 +1578,7 @@ where $::$ means that the $P_i^\alpha$ are understood to stand to the right of t
 \end{prop}
 
 \begin{proof}
-    By the reflection automorphism, it suffices to consider $S^+[n](z)$. We first treat $Q_i^0$ and $Q_i^\ell$ as independent variables, and consider the following gauge-transformation of the GKLO representation of the Lax matrix:
-    \begin{equation}
-        \mathcal{L}_{ij}(z) \coloneq \frac{\prod_{k \neq j} \theta(Q_j^\ell/Q_k^\ell)}{\prod_{k \neq i} \theta(Q_i^0/Q_k^0)} L_{ij}^{0\to\ell}(z) (P_i^0)^{-1}.
-    \end{equation}
-    One checks that this is the monodromy matrix of \cite[eq. (2.42)]{maruyoshi_wilsont_2021}, up to a scalar factor which commutes with $\mathcal{L}(z)$. Therefore, it satisfies the dynamical RLL relation, see \cite[eq. (2.12)]{maruyoshi_wilsont_2021}. It then follows from \cite[theorem 1]{rubtsov_manin_2009} that the fused traces of $\mathcal{L}(z)$ commute upon setting $Q_i^\ell = Q_i^0$. Up to a factor which commutes with all Hamiltonians, these are the $S^+[n](z)$. \todo{TODO: identify the fused traces with $S^+[n](z)$}
+    By the reflection automorphism, it suffices to consider $S^+[n](z)$. One checks that the matrix $\mathcal{L}^{0\to\ell}(z)$ from \eqref{eq:gaugedL} is the monodromy matrix of \cite[eq. (2.42)]{maruyoshi_wilsont_2021}, up to a scalar factor which commutes with $\mathcal{L}^{0\to\ell}(z)$. Therefore, it satisfies the dynamical RLL relation, see \cite[eq. (2.12)]{maruyoshi_wilsont_2021}. It then follows from \cite[theorem 1]{rubtsov_manin_2009}, applied to the transpose of $\mathcal{L}^{0\to\ell}(z)$, that its fused traces commute upon setting $Q_i^\ell = Q_i^0$. By \cite[proposition 2]{rubtsov_manin_2009}, the fused traces are the sums over $I_0 = I_\ell$ of the minors of $\mathcal{L}^{0\to\ell}(z)$, defined as in the first expression of \eqref{eq:ellMinors}. These minors are antisymmetric in the row indices by \cite[lemma 3]{rubtsov_manin_2009}, so that the Cauchy--Binet formula applies. By lemma~\ref{lemma:ellMinors}, the fused traces are therefore the $S^+[n](z)$, up to a factor which commutes with all Hamiltonians.
 \end{proof}
 
 \begin{remark}
