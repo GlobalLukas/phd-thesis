@@ -1094,7 +1094,7 @@ The Hamiltonians \eqref{eq:traceFormula} can be rewritten in terms of the genera
     \end{equation}
 \end{definition}
 
-\begin{prop}
+\begin{conjecture}
     We have the identification
     \begin{equation}\label{eq:determinant}
         H^\pm[n] = q^{\mp 1/2}
@@ -1106,11 +1106,11 @@ The Hamiltonians \eqref{eq:traceFormula} can be rewritten in terms of the genera
         \end{vmatrix},
     \end{equation}
     where we make use of the $q$-numbers $[n]_q = \sum_{k=0}^{n-1} q^k$.
-\end{prop}
+\end{conjecture}
 
-\begin{proof}
-    This has been checked numerically for $N,\ell,n \leq 3$ and in some further cases. \todo{TODO}
-\end{proof}
+\begin{remark}
+    This identity has been checked for $N,\ell,n \leq 3$.
+\end{remark}
 
 This suggests that $S^\pm[n]$ are the elementary symmetric counterparts of the power sums $H^\pm[n]$. Indeed, we find the following.
 
@@ -1236,15 +1236,15 @@ To finish the discussion of the Hamiltonians, let us note that we can build gene
     Every summand of $S^\pm[n]$ shifts $\sum_i \log Q_i^0$ by $\mp n \log(q)$, and by \eqref{eq:determinant}, the same holds for $H^\pm[n]$. The relation $[\mathbf{H},\mathbf{P}] = 0$ follows from proposition~\ref{prop:hypHamCommute}.
 \end{proof}
 
-This repeats the known pattern of the spinless hyperbolic Ruijsenaars--Schneider model.
+\begin{remark}
+    This repeats the known pattern of the spinless hyperbolic Ruijsenaars--Schneider model.
+\end{remark}
 
 \subsection{Quantum loop algebra}\label{sec:quantumLoopAlg}
 
 In this section, we exhibit a quantum loop algebra structure inside the $K$-theoretic Coulomb branch algebra. The general theory of \cite[appendix B]{braverman_coulomb_2018} and the technology developed in \cite{tsymbaliuk_difference_2023} suggest that the $K$-theoretic Coulomb branch of the necklace quiver should be identified with the $N$-truncated quantum toroidal algebra $U_{q,t}^N(\ddot{\mathfrak{gl}}_\ell)$. By section~\ref{sec:quantumToroidal}, the quantum toroidal algebra has two quantum loop subalgebras, called \emph{horizontal} and \emph{vertical}. Here, we exhibit the horizontal quantum loop subalgebra.
 
-We use both the Drinfeld--Jimbo presentation of definition~\ref{def:quantumLoopDJ} and the RTT presentation \cite{molev_yangians_2007} of definition~\ref{def:quantumLoopRTT}.
-
-We now build a representation of the quantum loop algebra $U_q(\dot{\mathfrak{gl}}_\ell)$ from the abelianized monopole operators $u_i^\alpha$.
+We use both the Drinfeld--Jimbo presentation of definition~\ref{def:quantumLoopDJ} and the RTT presentation \cite{molev_yangians_2007} of definition~\ref{def:quantumLoopRTT} of the quantum loop algebra $U_q(\dot{\mathfrak{gl}}_\ell)$. First, we build the standard representation of the Drinfeld--Jimbo presentation from the abelianized monopole operators $u_i^\alpha$.
 
 \begin{prop}
     The generators
@@ -1314,7 +1314,7 @@ We now build a representation of the quantum loop algebra $U_q(\dot{\mathfrak{gl
 \end{prop}
 
 \begin{proof}
-    \todo{TODO: insert proposition~\ref{prop:RTTmodes} into the quantum Leibniz formula.}
+    Insert proposition~\ref{prop:RTTmodes} into the quantum Leibniz formula.
 \end{proof}
 
 \begin{remark}
@@ -1432,7 +1432,7 @@ These equations give the natural operator ordering for the operator form of the 
 
 Throughout this section, we use the multiplicative notation of appendix~\ref{app:ellipticFuncs} and remark~\ref{rmk:multiplicative} with the formal variables $Q_i^\alpha$, $\mu^{\alpha\to\alpha+1}$, $q$ and $p$. As in the hyperbolic case, the shift operators satisfy $P_i^\alpha Q_j^\beta = q^{\delta_{ij}\delta^{\alpha\beta}} Q_j^\beta P_i^\alpha$. In the elliptic case, the $L$-operators acquire a multiplicative spectral parameter $z$, which is a further formal variable. As in the rational and hyperbolic cases, the $L$-operators are labeled by the arrows of the necklace quiver. To every such arrow, we associate the \emph{dynamical inhomogeneity}
 \begin{equation}
-    \Delta^{\alpha\to\alpha+1} \coloneq \prod_{i=1}^N \frac{Q_i^\alpha}{Q_i^{\alpha+1}}, \qquad \Delta^{\alpha+1\leftarrow\alpha} \coloneq (\Delta^{\alpha\to\alpha+1})^{-1}.
+    \Delta^{\alpha\to\alpha+1} \coloneq \prod_{i=1}^N (Q_i^\alpha/Q_i^{\alpha+1}), \qquad \Delta^{\alpha+1\leftarrow\alpha} \coloneq (\Delta^{\alpha\to\alpha+1})^{-1}.
 \end{equation}
 
 \begin{definition}
@@ -1519,6 +1519,10 @@ where $::$ means that the $P_i^\alpha$ are understood to stand to the right of t
     \end{equation}
     The Hamiltonians $S^-[n](z) = \varsigma(S^+[n](z^{-1}))$ are obtained from \eqref{eq:ellMacdonald} by replacing the arrows $\alpha\to\alpha+1$ by $\alpha\leftarrow\alpha-1$, the nodes $\alpha+1$ by $\alpha-1$, and $(P_i^\alpha)^{-1}$ by $P_i^\alpha$.
 \end{prop}
+
+\begin{proof}
+    Use the Cauchy--Binet formula and the Cauchy determinant formula.
+\end{proof}
 
 \begin{remark}
     In the spinless case $\ell=1$, the Hamiltonians $S^\pm[n](z)$ indeed reduce to the known Hamiltonians of the elliptic spinless Ruijsenaars--Schneider model.
