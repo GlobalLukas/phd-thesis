@@ -1524,7 +1524,7 @@ More generally, the transfer matrices belong to families of Hamiltonians $S^\pm[
 \begin{equation}\label{eq:ellQsc}
     : {\det(L^{\textup{Lax}\pm}(z)+\zeta)} : \, = \sum_{n=0}^N \zeta^{N-n} S^\pm[n](z),
 \end{equation}
-where $::$ means that the $P_i^\alpha$ are understood to stand to the right of the $Q_i^\alpha$.
+where the normal ordering $::$ means that the $P_i^\alpha$ are understood to stand to the right of the $Q_i^\alpha$.
 
 In order to compute the $S^+[n](z)$, we treat $Q_i^0$ and $Q_i^\ell$ as independent variables, and consider the following gauge transformation of the GKLO representation of the $L$-operators $L^{\alpha\to\beta}(z)$ for $\alpha < \beta$:
 \begin{equation}\label{eq:gaugedL}
@@ -1532,12 +1532,11 @@ In order to compute the $S^+[n](z)$, we treat $Q_i^0$ and $Q_i^\ell$ as independ
 \end{equation}
 
 \begin{lemma}\label{lemma:ellMinors}
-    Let $I_\alpha, I_{\alpha+1} \subseteq \{ 1,\dots,N \}$ be subsets with elements $i_1 < \dots < i_n$ and $j_1 < \dots < j_n$, respectively. Then
+    Let $I_\alpha, I_{\alpha+1} \subseteq \{ 1,\dots,N \}$ be subsets with elements $i_1 < \dots < i_n$ and $j_1 < \dots < j_n$, respectively. Then the normal-ordered minors of $\mathcal{L}^{\alpha\to\alpha+1}(z)$ are explicitly given by
     \begin{equation}\label{eq:ellMinors}
         \begin{aligned}
-            &\sum_{\sigma \in S_n} \operatorname{sgn}(\sigma) \, \mathcal{L}_{i_1 j_{\sigma(1)}}^{\alpha\to\alpha+1}(z) \mathcal{L}_{i_2 j_{\sigma(2)}}^{\alpha\to\alpha+1}(qz) \cdots \mathcal{L}_{i_n j_{\sigma(n)}}^{\alpha\to\alpha+1}(q^{n-1}z) \\
-            &\qquad = {} : {\det(\mathcal{L}_{ij}^{\alpha\to\alpha+1}(z))_{i \in I_\alpha, j \in I_{\alpha+1}}} : \\
-            &\qquad = \frac{\theta(z/\Sigma_I^{\alpha\to\alpha+1})}{\theta(z/\Delta^{\alpha\to\alpha+1})} \frac{\prod_{j \in I_{\alpha+1},k \notin I_\alpha} \theta(\mu^{\alpha\to\alpha+1} Q_j^{\alpha+1}/Q_k^\alpha)}{\prod_{i \in I_\alpha,k \notin I_\alpha} \theta(Q_i^\alpha/Q_k^\alpha)} \\
+            : \det(\mathcal{L}_{I_\alpha,I_{\alpha+1}}^{\alpha\to\alpha+1}(z)) :
+            &= \frac{\theta(z/\Sigma_I^{\alpha\to\alpha+1})}{\theta(z/\Delta^{\alpha\to\alpha+1})} \frac{\prod_{j \in I_{\alpha+1},k \notin I_\alpha} \theta(\mu^{\alpha\to\alpha+1} Q_j^{\alpha+1}/Q_k^\alpha)}{\prod_{i \in I_\alpha,k \notin I_\alpha} \theta(Q_i^\alpha/Q_k^\alpha)} \\
             &\qquad\quad \times \prod_{a<b} \frac{\theta(Q_{j_a}^{\alpha+1}/Q_{j_b}^{\alpha+1})}{\theta(Q_{i_a}^\alpha/Q_{i_b}^\alpha)} \prod_{i \in I_\alpha} (P_i^\alpha)^{-1} \prod_{j \in I_{\alpha+1}} (P_j^{\alpha+1})^{-1},
         \end{aligned}
     \end{equation}
