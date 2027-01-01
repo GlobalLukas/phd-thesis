@@ -190,32 +190,25 @@
 % This aligns the bottom of the text of each page.  It generally makes things look better.
 \flushbottom
 
-% Uncomment to generate a list of figures:
+% Merged list of figures and tables:
 {%
-  \hypersetup{%
-	  linkcolor=black%
-  }%
-  \listoffigures
+  \hypersetup{linkcolor=black}%
+  \chapter*{List of Figures and Tables}%
+  \addcontentsline{toc}{chapter}{List of Figures and Tables}%
   \mtcaddchapter % \mtcaddchapter is needed when adding a non-chapter (but chapter-like) entity to avoid confusing minitoc
+  \makeatletter
+  \section*{Figures}%
+  \@starttoc{lof}%
+  \section*{Tables}%
+  \@starttoc{lot}%
+  \makeatother
 }%
-% This aligns the bottom of the text of each page.  It generally makes things look better.
 \flushbottom
 
-% Uncomment to generate a list of tables:
-{%
-  \hypersetup{%
-	  linkcolor=black%
-  }%
-  \listoftables%
-  \mtcaddchapter
-}%
-% This aligns the bottom of the text of each page.  It generally makes things look better.
+\input{text/notation}
+\mtcaddchapter
 \flushbottom
 
-% This aligns the bottom of the text of each page.  It generally makes things look better.
-%\flushbottom
-
-% end roman page numbering
 \end{romanpages}
 
 % This aligns the bottom of the text of each page.  It generally makes things look better.
