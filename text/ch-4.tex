@@ -1612,9 +1612,9 @@ The equations of motion and the Lax equation are now a consequence of the Poisso
 \begin{corollary}\label{cor:ellEoms}
     The Hamiltonian
     \begin{equation}\label{eq:ellHam}
-        H \coloneq \oint \frac{dz}{2\pi\I z} \Tr( t^{-1} L^{\textup{Lax}}(pz) - L^{\textup{Lax}}(z)) = \sum_{i=1}^N \sum_{\alpha \in \Z_\ell} f_{ii}^\alpha
+        H \coloneq (t^{-1}-1) \oint \frac{dz}{2\pi\I z} \Tr L^{\textup{Lax}}(z) = \sum_{i=1}^N \sum_{\alpha \in \Z_\ell} f_{ii}^\alpha,
     \end{equation}
-    generates the equations of motion
+    where the integral extracts the constant term of the expansion~\eqref{eq:kroneckerSeries}, generates the equations of motion
     \begin{equation}\label{eq:ellEoms}
         \begin{aligned}
             \dot Q_i
@@ -1640,7 +1640,7 @@ The equations of motion and the Lax equation are now a consequence of the Poisso
 \end{corollary}
 
 \begin{proof}
-    The second expression for $H$ follows from lemma~\ref{lemma:ellLOp} and the quasi-periodicity \eqref{eq:kroneckerDelta}. The equations of motion follow from the Leibniz rule. For the Lax equation, we apply lemma~\ref{lemma:smallRank} to the particle indices $i$ and the spin states $\alpha \neq 0$, where we may treat $\Delta^0$ as an independent variable since the Poisson brackets only depend on the ratios of the $\Delta^\alpha$. Every sum over spin states in the Poisson brackets comes with a factor $\delta^{\alpha\beta}$, $\delta^{\alpha0}$ or $\delta^{0\beta}$, so that at most three different particle indices and two different spin states $\alpha \neq 0$ occur in every term. The proof thus reduces to a computer algebra check of the cases $N,\ell \leq 3$.
+    The second expression for $H$ follows from lemma~\ref{lemma:ellLOp}, since the constant term of $\Phi(z/\Delta^\alpha,t^{-1})$ is $(t^{-1}-1)^{-1}$ by~\eqref{eq:kroneckerSeries}. The equations of motion follow from the Leibniz rule. For the Lax equation, we apply lemma~\ref{lemma:smallRank} to the particle indices $i$ and the spin states $\alpha \neq 0$, where we may treat $\Delta^0$ as an independent variable since the Poisson brackets only depend on the ratios of the $\Delta^\alpha$. Every sum over spin states in the Poisson brackets comes with a factor $\delta^{\alpha\beta}$, $\delta^{\alpha0}$ or $\delta^{0\beta}$, so that at most three different particle indices and two different spin states $\alpha \neq 0$ occur in every term. The proof thus reduces to a computer algebra check of the cases $N,\ell \leq 3$.
 \end{proof}
 
 \begin{remark}
@@ -1714,7 +1714,7 @@ For this section, we also get rid of the spectral parameter $z$ and consider the
 \begin{equation}\label{eq:constTerm}
     S^\pm[n] \coloneq \oint \frac{dz}{2\pi\I z} S^\pm[n](z),
 \end{equation}
-corresponding to the constant term of the expansion in $z$.
+corresponding to the constant term of the expansion in $z$ and $p/z$.
 
 \begin{remark}
     \begin{enumerate}[label=(\roman*)]
