@@ -22,11 +22,6 @@ as well as
 \end{equation}
 Let $m^{0\to\alpha} \coloneq \sum_{\beta=0}^{\alpha-1} m^{\beta\to\beta+1}$ for $\alpha = 0,\dots,\ell$, so that $m^{0\to0} = 0$ and $m^{0\to\ell} = \eta$.
 
-Throughout this chapter, let
-\begin{equation}
-    u^{\alpha\pm} \coloneq \sum_{i=1}^N u_i^{\alpha\pm} e_i^t, \qquad Z \coloneq \sum_{i=1}^N e_{ii} \otimes e_i^t.
-\end{equation}
-
 \subsection{Loop Yangian of \texorpdfstring{$\mathfrak{gl}_\ell$}{gl\_\unichar{"2113}}}
 
 We start by exhibiting the loop Yangian structure of the abelianized Coulomb branch algebra $\CB{rat}{}{ab}$. To this end, define the generating series
@@ -196,7 +191,7 @@ Our goal is to exhibit $\CB{rat}{}{ab}$ as the Poisson algebra of the rational s
 \end{prop}
 
 \begin{proof}
-    Let us consider the bracket $\{ H^+[n],F^\alpha \}$ as an example. From the $L$-operator algebra, we derive the bracket
+    Let us consider the bracket $\{ H^+[n],F^\alpha \}$ as an example. We write $u^{\alpha\pm} \coloneq (u_1^{\alpha\pm},\dots,u_N^{\alpha\pm})$ and $Z \coloneq \sum_{i=1}^N e_{ii} \otimes e_i^t$. From the $L$-operator algebra, we derive the bracket
     \begin{equation*}
         \begin{aligned}
             \{ L_1^{\alpha\to\alpha+1},u_2^{\beta+1,-} \}
