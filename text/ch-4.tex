@@ -22,9 +22,9 @@ as well as
 \end{equation}
 where $\kappa^{\alpha\beta}$ is the Cartan matrix of the affine Lie algebra $\widehat{\mathfrak{sl}}_\ell$. Let $m^{0\to\alpha} \coloneq \sum_{\beta=0}^{\alpha-1} m^{\beta\to\beta+1}$ for $\alpha = 0,\dots,\ell$, so that $m^{0\to0} = 0$ and $m^{0\to\ell} = \eta$.
 
-Throughout this chapter, let $e_{ij}$ and $e_i$ for $i,j=1,\dots,N$ be the standard matrix units and unit vectors, and let
+Throughout this chapter, let
 \begin{equation}
-    e \coloneq \sum_{i=1}^N e_i, \qquad u^{\alpha\pm} \coloneq \sum_{i=1}^N u_i^{\alpha\pm} e_i^t, \qquad s \coloneq \sum_{i,j=1}^N e_{ij} \otimes e_{ji}, \qquad Z \coloneq \sum_{i=1}^N e_{ii} \otimes e_i^t.
+    u^{\alpha\pm} \coloneq \sum_{i=1}^N u_i^{\alpha\pm} e_i^t, \qquad Z \coloneq \sum_{i=1}^N e_{ii} \otimes e_i^t.
 \end{equation}
 
 \subsection{Loop Yangian of \texorpdfstring{$\mathfrak{gl}_\ell$}{gl\_\unichar{"2113}}}
@@ -358,7 +358,7 @@ which yields the result.
     The other brackets follow similarly. In total, we arrive at
     \begin{align*}
         \{ a_1^\alpha,a_2^\beta \} ={}& r^0 a_1^\alpha a_2^\beta \\
-        \{ a_1^\alpha,c_2^\beta \} ={}& {-c_2^\beta} \bar r^0 a_1^\alpha + \delta^{0\beta} Z a_1^\alpha L_2^{\textup{Lax}} - \delta^{\alpha\beta} Z e_1 L_2^{\textup{Lax}} \\
+        \{ a_1^\alpha,c_2^\beta \} ={}& {-c_2^\beta} \bar r^0 a_1^\alpha + \delta^{0\beta} Z a_1^\alpha L_2^{\textup{Lax}} - \delta^{\alpha\beta} \Delta_{12} L_2^{\textup{Lax}} \\
         \{ c_1^\alpha,c_2^\beta \} ={}& {-c_1^\alpha} c_2^\beta \underline r^0 - \delta^{0\beta} c_1^\alpha Z L_2^{\textup{Lax}} + \delta^{0\alpha} c_2^\beta Z_{21} L_1^{\textup{Lax}}.
     \end{align*}
     In components, these are the claimed Poisson brackets.
@@ -653,7 +653,7 @@ The time evolution under the Hamiltonian $H \coloneq (t^{-1}-1) H^+[1]$ reproduc
     \begin{align}
         \{ a_1^\alpha,a_2^\beta \} ={}& (r^0 + \tfrac{1}{2} (1-\delta^{\alpha\beta}) - \delta_{\alpha>\beta} s) a_1^\alpha a_2^\beta,
         \\[6pt]
-        \{ a_1^\alpha,c_2^\beta \} ={}& {-c_2^\beta} \bar r^0 a_1^\alpha + \delta^{\alpha\beta} \Big( \tfrac{1}{2} a_1^\alpha c_2^\beta - Z e_1 \tilde L_2^{\textup{Lax}} + \sum_{\rho=0}^{\alpha-1} a_1^\rho c_2^\rho \Big) - \delta^{0\beta} \big( \tfrac{1}{2} a_1^\alpha c_2^\beta - Z a_1^\alpha \tilde L_2^{\textup{Lax}} \big),
+        \{ a_1^\alpha,c_2^\beta \} ={}& {-c_2^\beta} \bar r^0 a_1^\alpha + \delta^{\alpha\beta} \Big( \tfrac{1}{2} a_1^\alpha c_2^\beta - \Delta_{12} \tilde L_2^{\textup{Lax}} + \sum_{\rho=0}^{\alpha-1} a_1^\rho c_2^\rho \Big) - \delta^{0\beta} \big( \tfrac{1}{2} a_1^\alpha c_2^\beta - Z a_1^\alpha \tilde L_2^{\textup{Lax}} \big),
         \\[6pt]
         \{ c_1^\alpha,c_2^\beta \} ={}& {-c_1^\alpha} c_2^\beta \bigg( \underline r^0 + \tfrac{1}{2}(1-\delta^{\alpha\beta}) + \tfrac{1}{2}(\delta^{0\alpha}-\delta^{0\beta}) - \delta_{\alpha>\beta} s \bigg) \\
         &- \delta^{0\beta} c_1^\alpha Z \tilde L_2^{\textup{Lax}} + \delta^{0\alpha} c_2^\beta Z_{21} \tilde L_1^{\textup{Lax}}. \nonumber
@@ -1371,7 +1371,7 @@ We now comment on the commutation relations of the \emph{physical} spin variable
         Q_i^0 c_j^\alpha &= q^{\delta_{ij}} c_j^\alpha Q_i^0, \\[6pt]
         a_1^\alpha a_2^\alpha &= R_{12}^{00}(q) a_2^\alpha a_1^\alpha, \\[6pt]
         a_1^\alpha a_2^\beta &= q^{1/2} R_{12}^{00}(q) a_2^\beta a_1^\alpha, \qquad (\alpha < \beta) \\[-2pt]
-        c_1^\alpha \bar R_{21}^{00}(q)^{-1} a_2^\alpha &= q^{-1/2} a_2^\alpha c_1^\alpha + q^{-\alpha} (1-q^{-1}) \bigg[ Z_{21} e_2 \tilde L_1^{\textup{Lax}} - q^{1/2} \sum_{\rho=0}^{\alpha-1} q^\rho a_2^\rho c_1^\rho \bigg], \\[-3pt]
+        c_1^\alpha \bar R_{21}^{00}(q)^{-1} a_2^\alpha &= q^{-1/2} a_2^\alpha c_1^\alpha + q^{-\alpha} (1-q^{-1}) \bigg[ \Delta_{21} \tilde L_1^{\textup{Lax}} - q^{1/2} \sum_{\rho=0}^{\alpha-1} q^\rho a_2^\rho c_1^\rho \bigg], \\[-3pt]
         c_1^\alpha \bar R_{21}^{00}(q)^{-1} a_2^\beta &= a_2^\beta c_1^\alpha, \qquad (\alpha < \beta) \\[6pt]
         c_1^\alpha c_2^\alpha &= c_2^\alpha c_1^\alpha \underline R_{12}^{00}(q)^{-1}, \\[6pt]
         c_1^\alpha c_2^\beta &= q^{-1/2} c_2^\beta c_1^\alpha \underline R_{12}^{00}(q)^{-1}. \qquad (\alpha < \beta) \label{eq:spinRel2}
