@@ -394,15 +394,15 @@ where $\delta(z_1-z_2)$ is the Dirac delta function. A word of caution: While th
 
 \subsubsection{Fixing the residual torus gauge}
 
-In the preceding section, we have found the subalgebra of invariants under the action of the mirabolic subgroup. It remains to consider the residual gauge symmetry of the torus. There are several ways to go about finding invariant variables under the torus action. Let us try to proceed in analogy with the classical case and adjoin the inverses $t^{-1}$ to the algebra, with $t$ the unique diagonal matrix satisfying $te = \sum_{\rho \in \Z_\ell} A^\rho$. In this case, we would want to build the fully gauge invariant combinations
+In the preceding section, we have found the subalgebra of invariants under the action of the mirabolic subgroup. It remains to consider the residual gauge symmetry of the torus. There are several ways to go about finding invariant variables under the torus action. Let us try to proceed in analogy with the classical case and adjoin the inverses $t^{-1}$ to the algebra, where we now take $t$ to be the unique diagonal matrix satisfying $te = A^0$. In this case, we would want to build the fully gauge invariant combinations
 \begin{align}
-\hat a^\alpha \coloneq t^{-1} A^\alpha, \quad \hat c^\alpha \coloneq C^\alpha t, \quad \hat L \coloneq t^{-1} L t.
+a_i^\alpha \coloneq t_i^{-1} A_i^\alpha, \quad c_i^\alpha \coloneq C_i^\alpha t_i, \quad L_{ij}^{\textup{Lax}} \coloneq t_i^{-1} L_{ij} t_j,
 \end{align}
-However, when we try to compute the commutation relations for these variables, we see that the components $t_i$ of $t$ commute with their inverses according to
+which satisfy $a_i^0 = 1$ and should not be confused with the coefficients of the oscillators $a^\alpha$ and $c^\alpha$. However, when we try to compute the commutation relations for these variables, we see that the components $t_i$ of $t$ commute with their inverses according to
 \begin{equation}
 [t_i^{-1},t_j] = \frac{\hbar}{x_i-x_j} (1-t_j t_i^{-1}-t_i^{-1} t_j + t_i^{-1} t_j^2 t_i^{-1})
 \end{equation}
-and notice that this cannot be rearranged in a way that allows a reordering making $t_i$ and $t_i^{-1}$ into generators of a Poincaré--Birkhoff--Witt basis. The failure of the Poincaré--Birkhoff--Witt property is a strong indication that the variables $\hat a$ that contain $t^{-1}$ are problematic for quantization. In particular, there is no canonical ordering that makes cancellations manifest when computing commutators containing $\hat a$.
+and notice that this cannot be rearranged in a way that allows a reordering making $t_i$ and $t_i^{-1}$ into generators of a Poincaré--Birkhoff--Witt basis. The failure of the Poincaré--Birkhoff--Witt property is a strong indication that the variables $a_i^\alpha$ that contain $t_i^{-1}$ are problematic for quantization. In particular, there is no canonical ordering that makes cancellations manifest when computing commutators containing $a_i^\alpha$.
 
 \subsection{The reduced algebra} \label{subsection:reducedAlgebra}
 
@@ -481,7 +481,7 @@ which holds for any $\epsilon \in \C^\times$. The relation can then be rewritten
 \begin{remark}\label{rem:physSpinVars}
 We can now present the algebra of positive modes via $x_i$ and $S_i^{\alpha\beta}$ subject to the commutation relations $[x_i, S_j^{\alpha\beta}] = \hbar\delta_{ij} S_j^{\alpha\beta}$ as well as (\ref{eq:SSrelation}) and (\ref{eq:SSrelation2}). In analogy with the classical case, the variables
 \begin{align}
-\hat c_i^\alpha = C_i^\alpha t_i = \sum_{\rho \in \Z_\ell} S_i^{\alpha\rho}, \quad \hat a_i^\alpha = t_i^{-1} A_i^\alpha = (\hat c_i^\alpha)^{-1} S_i^{\alpha\alpha}
+c_i^\alpha = C_i^\alpha t_i = S_i^{\alpha 0}, \quad a_i^\alpha = t_i^{-1} A_i^\alpha = (c_i^0)^{-1} S_i^{0\alpha}
 \end{align}
 can be expressed in terms of $S_i^{\alpha\beta}$, but only after adjoining certain inverses to the algebra, which generally destroys the Poincar\'e--Birkhoff--Witt property.
 \end{remark}
