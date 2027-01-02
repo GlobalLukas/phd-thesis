@@ -14,23 +14,22 @@
 \newcommand{\chk}{\par\smallskip\noindent\emph{Check.} }
 \setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
 \begin{document}
-\begin{center}{\Large Catalogue of corrections to the thesis}\\[2mm] Status of 1 January 2027\end{center}
+\begin{center}{\Large Catalogue of corrections to the thesis}\\[2mm] Status of 2 January 2027\end{center}
 
-This file lists the corrections which are still to be made. Page, equation and line numbers refer to commit \texttt{3bbca02}. The grey entries on the right give the source file and line.
+This file lists the corrections which are still to be made. Page, equation and line numbers refer to commit \texttt{8d65661}. The grey entries on the right give the source file and line.
 
 \begin{center}
 \begin{tabular}{@{}ll@{}}
 \toprule
 Series & Content \\ \midrule
-A & One problem which needs a mathematical decision \\
-B & Section 3.1, formulas and statements \\
-C & Section 3.1, minor points \\
-D & What has not been checked \\ \bottomrule
+A & Section 3.1, formulas and statements \\
+B & Section 3.1, minor points \\
+C & What has not been checked \\ \bottomrule
 \end{tabular}
 \end{center}
 
 \section*{Notation}
-All notation is that of the thesis. For series A--C we recall the following.
+All notation is that of the thesis. For series A and B we recall the following.
 \begin{itemize}[nosep,leftmargin=5mm]
 \item $N$ is the number of particles with positions $x_1,\dots,x_N$, $x_{ij}=x_i-x_j$, $Q=\operatorname{diag}(x_1,\dots,x_N)$; $\ell$ is the number of spin states, labelled by $\alpha,\beta,\mu,\nu,\rho\in\Z_\ell$; $\hbar$ is the quantization parameter and $\eta$ the coupling constant. $e\in\C^N$ is the vector with all entries equal to $1$, and $e_{ij}$ are the matrix units.
 \item $\chi(z)=\prod_i(z-x_i)$; $\C[z]_N$ denotes the polynomials in $z$ of degree less than $N$; $\ell_i(z)$ and $\ell_i^*(z)$ are the Lagrange basis and its dual basis, and $\ell(z)$ and $\ell^*(z)=\chi(z)(z-Q)^{-1}$ the corresponding diagonal matrices.
@@ -41,29 +40,8 @@ All notation is that of the thesis. For series A--C we recall the following.
 \end{itemize}
 
 %==================================================================
-\section*{A. Problem which needs a mathematical decision}
+\section*{A. Section 3.1: formulas and statements}
 \series{A}
-
-\entry{$U_q(\gldot)$: Drinfeld--Jimbo versus RTT presentation, p.~48--51, 102}{ch-2, 1350--1407, 1468--1475; ch-4, 1290--1315}
-The generators $E^\alpha,F^\alpha,t^\alpha$ of definition 2.77 generate the quantum loop algebra of $\mathfrak{sl}_\ell$ together with the Cartan generators of $\mathfrak{gl}_\ell$. The central modes, \emph{i.e.}\ the coefficients of the quantum determinants $\operatorname{qdet}^\pm(z)$ beyond the constant term, are missing. Hence definition 2.77 does not define the algebra of definition 2.78, and the isomorphism for $U_q(\mathfrak{gl}_\ell)$ does not ``extend naturally'' (remark 2.79). In the classical limit: the Chevalley--Serre generators do not produce $z^n\cdot1$ for $n\neq0$.
-
-\emph{Affected.}
-\begin{itemize}[nosep,leftmargin=5mm]
-\item The statements on horizontal subalgebras in remarks 2.76 and 2.81: the image only contains the loop algebra of $\mathfrak{sl}_\ell$ and the Cartan subalgebra of $\mathfrak{gl}_\ell$.
-\item The proof of proposition 4.63: the isomorphism does not determine the diagonal first modes $T^\pm[1]^{\alpha\alpha}$. The formulas of the proposition themselves satisfy all RTT relations among the modes $0$ and $1$ (checked numerically).
-\item The statements on the center and the Bethe subalgebra in section 4.3, as far as they refer to the full $U_q(\gldot)$.
-\end{itemize}
-\emph{What can be cited.} Let $\mathcal C$ denote the quantized abelianized $K$-theoretic Coulomb branch algebra of section 4.3.
-\begin{itemize}[nosep,leftmargin=5mm]
-\item For $\ell\ge3$, the homomorphism from the quantum toroidal algebra of $\mathfrak{sl}_\ell$ to $q$-difference operators is proposition 4.3 of Tsymbaliuk (arXiv:2207.02804); equal ranks $N$ at all nodes correspond to the unshifted algebra (remark 4.4 there). Its restriction to the zero modes is the map from the Drinfeld--Jimbo generators to $\mathcal C$. The thesis now cites this.
-\item The toroidal algebra also contains a horizontal Heisenberg algebra, the image of the vertical one under the inverse of Miki's automorphism. Together with the zero modes it generates the horizontal quantum affine algebra of $\mathfrak{gl}_\ell$ (Feigin, Jimbo, Miwa and Mukhin, arXiv:1309.2147, section 2). The composition gives a map from the full $U_q(\gldot)$ to $\mathcal C$, but without explicit images of the central modes.
-\item For $\ell=2$, we found no statement with the Serre relations used in the thesis, so that the computer algebra check should stay.
-\end{itemize}
-\emph{Suggested correction.} Call the algebra of definition 2.77 the quantum loop algebra of $\mathfrak{sl}_\ell$ with the Cartan generators of $\mathfrak{gl}_\ell$, and use definition 2.78 for $U_q(\gldot)$. For generic $q$, the latter is generated by the former and the central coefficients of $\operatorname{qdet}^\pm(z)$. Hence the map to $\mathcal C$ extends to $U_q(\gldot)$ once mutually commuting images of these coefficients are chosen which commute with the image of the Drinfeld--Jimbo generators. Proposition 4.63 corresponds to a choice with first coefficients $q^{\mp1/2}(1-t^{\pm1})t^{\mp N/2}H^\mp[1]$. The commutativity of $H^\pm[1]$ with the Drinfeld--Jimbo generators then has to be proven and not only conjectured.
-
-%==================================================================
-\section*{B. Section 3.1: formulas and statements}
-\series{B}
 
 \entry{Degrees of $\partial_{12}^*$, below (3.22), p.~57}{ch-3, 142, 146}
 For $N\ge3$, $\partial_{12}^*$ does not preserve $\C[z_1]_N\otimes\C[z_2]_N$. For example, with $N=3$,
@@ -119,8 +97,8 @@ Likewise, every denominator $x_i-x_j-\eta$ and $x_j-x_i-\eta$ in (3.48) becomes 
 \chk Numerically in the algebra for $N=2,3$ and $\ell=2$: deviation about $10^{-16}$ with the shift and $0.04$ to $0.6$ without it. For $N=1$, $\ell=2$, exactly on $\operatorname{Sym}^2\C^2$ with $\eta=4\hbar$.
 
 %==================================================================
-\section*{C. Section 3.1: minor points}
-\series{C}
+\section*{B. Section 3.1: minor points}
+\series{B}
 
 \entry{Homomorphism $\mu$ in proposition 3.7, p.~59}{ch-3, 233}
 With the relations of the thesis, the bracket of $\mathfrak{gl}_N$ in $U(\mathfrak{gl}_N)$ has to be multiplied by $\hbar$.
@@ -132,13 +110,14 @@ $\mathrm{GL}_N=\mathrm T_N\mathrm M_N$ only holds on the open dense subset of th
 
 \entry{Momentum map equation $[Q,L]=AC+\eta L$, above (3.43), p.~63}{ch-3, 409}
 This form holds inside the strings which are considered there (ending in $A$). As an equation of operators, one finds $[Q,L]=AC+(\eta+\hbar)L$ because of $QP=P(Q+\hbar)$.
-\corr Specify the position in which the constraint is imposed. The two readings differ exactly by the shift $\eta\mapsto\eta-\hbar$ of B7. The relations (3.44) and (3.58) use the first reading, so that only the relations in B7 have to be changed.
+\corr Specify the position in which the constraint is imposed. The two readings differ exactly by the shift $\eta\mapsto\eta-\hbar$ of A7. The relations (3.44) and (3.58) use the first reading, so that only the relations in A7 have to be changed.
 
 %==================================================================
-\section*{D. What has not been checked}
+\section*{C. What has not been checked}
 \begin{itemize}[nosep,leftmargin=5mm]
 \item Some theorem and equation numbers in cited works, among them those of Hasegawa, of Finkelberg and Tsymbaliuk (equations (8.1), (8.2)), of Costello, and of Anderson and Fulton.
 \item The physical statements of chapters 1 and 2 were only checked by reading.
+\item The RTT relations of proposition 4.64 and the quantum determinant of proposition 4.66 are not proven for general $N$ and $\ell$. They were checked for $N,\ell\le3$ and for $(N,\ell)=(4,2),(1,4),(2,4)$.
 \item Identities for general $N$ and $\ell$ were checked for small values, mostly $N\le3$ and $\ell\le4$. This does not replace the proofs.
 \end{itemize}
 \end{document}
