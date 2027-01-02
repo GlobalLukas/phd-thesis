@@ -1287,10 +1287,8 @@ We follow \cite{arutyunov_quantum_2026} and use both the algebra $U_q'(\dot{\mat
     In terms of the 4d $\mathcal{N}=2$ necklace quiver gauge theory, $E^{\alpha,\beta}$ and $F^{\alpha,\beta}$ may be thought of as monopole operators with fundamental charge under the gauge nodes $\alpha$ to $\beta$, see \cite[\S 6.6.1]{bullimore_coulomb_2015}. From the integrable spin chain perspective, they may be thought of as the propagation of an excitation along the spin chain from site $\alpha$ to site $\beta$.
 \end{remark}
 
-We conjecture that the map of proposition~\ref{prop:DJmap} extends to the full quantum loop algebra:
-
 \begin{conjecture}\label{conj:RTTmodes}
-    The map $U_q'(\dot{\mathfrak{gl}}_\ell) \to \CB{hyp}{q}{ab}$ of proposition~\ref{prop:DJmap} extends to an algebra map $U_q(\dot{\mathfrak{gl}}_\ell) \to \CB{hyp}{q}{ab}$, under which the zeroth and first modes of the RTT generator matrices $T^\pm(z)$ with index ranges $\alpha,\beta = 0,\dots,\ell-1$ are mapped according to
+    The algebra map $U_q'(\dot{\mathfrak{gl}}_\ell) \to \CB{hyp}{q}{ab}$ extends to an algebra map $U_q(\dot{\mathfrak{gl}}_\ell) \to \CB{hyp}{q}{ab}$, under which the zeroth and first modes of the RTT generator matrices $T^\pm(z)$ with index ranges $\alpha,\beta = 0,\dots,\ell-1$ are mapped according to
     \begin{align}
         T^+[0]^{\alpha\beta} &\mapsto
         \begin{cases}
@@ -1314,19 +1312,17 @@ We conjecture that the map of proposition~\ref{prop:DJmap} extends to the full q
 
 \begin{remark}
     \begin{enumerate}[label=(\roman*)]
-        \item The formulas for the zeroth modes are the images of the RTT generators of $U_q(\mathfrak{gl}_\ell)$ under the isomorphism with the Drinfeld--Jimbo presentation \cite[theorem 3.21]{finkelberg_shifted_2019}. We have extrapolated them to the first modes in the loop case.
-        \item For $N,\ell \leq 3$, a computer algebra check shows that the given modes satisfy the RTT relations \eqref{eq:RTT} to first order, \emph{i.e.}\ all components of the relations which only involve the zeroth and first modes. For $\ell \leq 3$, the relations between the modes of $T^+(z)$ hold for all $N$: After moving the $t^\alpha$ to the left, they only involve the $u_i^{\alpha+}$, and at most three different color indices of every node occur in each term, so that lemma~\ref{lemma:smallRank} reduces them to the cases $N \leq 3$. The same holds for $T^-(z)$ and the $u_i^{\alpha,-}$. The lemma does not apply to the relations between the modes of $T^+(z)$ and $T^-(z)$, since the relations \eqref{eq:QuantCBRelPM} contain products over all color indices.
-        \item The lowest Hamiltonians arise from the quantum determinant: Inserting the given modes into the quantum Leibniz formula
+        \item The formulas for the zeroth modes are the images of the RTT generators of $U_q(\mathfrak{gl}_\ell)$ under the isomorphism with the Drinfeld--Jimbo presentation \cite[theorem 3.21]{finkelberg_shifted_2019}. We have extrapolated them to the first modes in the loop case and a computer algebra check shows that the given modes satisfy the RTT relations \eqref{eq:RTT} to first order for $N,\ell \leq 3$.
+        \item Inserting the given modes into the quantum Leibniz formula
         \begin{equation}
             \operatorname{qdet}^\pm(z) = \sum_{\sigma \in S_\ell} (-q^{1/2})^{\ell(\sigma)} T^\pm(z)^{\sigma(0),0} \cdots T^\pm(q^{\ell-1} z)^{\sigma(\ell-1),\ell-1},
         \end{equation}
-        with $S_\ell$ the symmetric group on $\{ 0,\dots,\ell-1 \}$, we obtain the first modes of $\operatorname{qdet}^\pm(z) = \sum_{n \geq 0} \operatorname{qdet}^\pm[n] z^{\mp n}$ as
+        we obtain the first modes of $\operatorname{qdet}^\pm(z) = \sum_{n \geq 0} \operatorname{qdet}^\pm[n] z^{\mp n}$ as
         \begin{align}\label{eq:qdet}
             \operatorname{qdet}^\pm[0] = t^{\mp N/2}, \qquad \operatorname{qdet}^\pm[1] = q^{\mp 1/2} (1-t^{\pm 1}) t^{\mp N/2} H^\mp[1].
         \end{align}
-        Since the coefficients of the quantum determinant are central in $U_q(\dot{\mathfrak{gl}}_\ell)$, the conjecture implies that $H^\pm[1]$ commute with the image of $U_q(\dot{\mathfrak{gl}}_\ell)$.
-        \item We further expect that all Hamiltonians $H^\pm[n]$ are central in the horizontal quantum loop algebra $U_q(\dot{\mathfrak{gl}}_\ell)$. For the first few generalized Macdonald operators \eqref{eq:macdonald}, one can verify that they commute with the Drinfeld--Jimbo generators \eqref{eq:DJgen1}--\eqref{eq:DJgen2}. The Hamiltonians $H^\pm[n]$ would then lie in the horizontal Heisenberg subalgebra defined in \cite{wen_wreath_2025}. The theory of \emph{loc.\ cit.}\ would suggest that eigenstates of the Hamiltonians can be given by wreath Macdonald polynomials.
-        \item It follows from the conjecture that the Bethe subalgebra of the horizontal quantum loop algebra $U_q(\dot{\mathfrak{gl}}_\ell)$ (which includes the quantum determinant) provides a large algebra of commuting Hamiltonians including the defining Hamiltonian $H^+[1]$. By a naive counting, the image of the Bethe subalgebra in $\CB{hyp}{q}{ab}$ has $N\ell$ algebraically independent generators, which would provide enough commuting Hamiltonians for Liouville integrability\footnote{We thank J. Lamers and M. Vasilev for this insight.}.
+        Since the coefficients of the quantum determinant are central in $U_q(\dot{\mathfrak{gl}}_\ell)$, the conjecture implies that $H^\pm[1]$ commute with the image of $U_q(\dot{\mathfrak{gl}}_\ell)$. We expect that all Hamiltonians $H^\pm[n]$ are central in the horizontal quantum loop algebra $U_q(\dot{\mathfrak{gl}}_\ell)$. For the first few generalized Macdonald operators \eqref{eq:macdonald}, one can verify that they commute with the Drinfeld--Jimbo generators \eqref{eq:DJgen1}--\eqref{eq:DJgen2}. The Hamiltonians $H^\pm[n]$ would then lie in the horizontal Heisenberg subalgebra defined in \cite{wen_wreath_2025}. The theory of \emph{loc.\ cit.}\ would suggest that eigenstates of the Hamiltonians can be given by wreath Macdonald polynomials.
+        \item In particular, it would follow that the Bethe subalgebra of the horizontal quantum loop algebra $U_q(\dot{\mathfrak{gl}}_\ell)$ (which includes the quantum determinant) provides a large algebra of commuting Hamiltonians including the defining Hamiltonian $H^+[1]$. By a naive counting, the image of the Bethe subalgebra in $\CB{hyp}{q}{ab}$ has $N\ell$ algebraically independent generators, which would provide enough commuting Hamiltonians for Liouville integrability\footnote{We thank J. Lamers and M. Vasilev for this insight.}.
     \end{enumerate}
 \end{remark}
 
