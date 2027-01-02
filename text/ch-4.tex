@@ -12,19 +12,9 @@
 
 \section{Rational spin Ruijsenaars--Schneider model from 3d \texorpdfstring{$\mathcal{N}=4$}{N=4} gauge theory}\label{sec:ratCB}
 
-In this section, we derive the Poisson algebra of observables of the rational spin Ruijsenaars--Schneider model from the abelianized Coulomb branch algebra of the necklace quiver with $\ell$ nodes of rank $N$, which we abbreviate by $\CB{rat}{}{ab}$. We fix the bifundamental masses $m^{\alpha\to\alpha+1} \in \C$ for $\alpha \in \Z_\ell$ and introduce the coupling constant
-\begin{equation}
-    \eta \coloneq \sum_{\alpha \in \Z_\ell} m^{\alpha\to\alpha+1}
-\end{equation}
-as well as
+In this section, we derive the Poisson algebra of observables of the rational spin Ruijsenaars--Schneider model from the abelianized Coulomb branch algebra of the necklace quiver with $\ell$ nodes of rank $N$, which we abbreviate by $\CB{rat}{}{ab}$. The ground ring is the field $\mathbb{k} = \C(m^{\alpha\to\alpha+1} \mid \alpha \in \Z_\ell)$ of rational functions in the bifundamental masses. We introduce the coupling constant $\eta \coloneq m^{0\to\ell}$ and the gauge polynomials
 \begin{equation}
     \chi^\alpha(z) \coloneq \prod_{k=1}^N (z-\varphi_k^\alpha).
-\end{equation}
-Let $m^{0\to\alpha} \coloneq \sum_{\beta=0}^{\alpha-1} m^{\beta\to\beta+1}$ for $\alpha = 0,\dots,\ell$, so that $m^{0\to0} = 0$ and $m^{0\to\ell} = \eta$.
-
-Throughout this chapter, let
-\begin{equation}
-    u^{\alpha\pm} \coloneq \sum_{i=1}^N u_i^{\alpha\pm} e_i^t, \qquad Z \coloneq \sum_{i=1}^N e_{ii} \otimes e_i^t.
 \end{equation}
 
 \subsection{Loop Yangian of \texorpdfstring{$\mathfrak{gl}_\ell$}{gl\_\unichar{"2113}}}
@@ -75,7 +65,7 @@ and we check that they satisfy the relations of the classical limit of the loop 
     \begin{equation}
         \operatorname{qdet}(z) = \prod_{\alpha=0}^{\ell-1} \frac{\chi^{\alpha+1}(z-m^{0\to\alpha+1})}{\chi^\alpha(z-m^{0\to\alpha})} = \frac{\chi^0(z-\eta)}{\chi^0(z)}.
     \end{equation}
-    When $\eta = 0$, it follows that $\operatorname{qdet}(z) = 1$, which reduces us to the Yangian of $\mathfrak{sl}_\ell$. In that sense, $\eta$ is the charge under the center of $\mathfrak{gl}_\ell$.
+    Upon specializing to $\eta = 0$ in the sense of remark~\ref{rmk:specialization}, it follows that $\operatorname{qdet}(z) = 1$, which reduces us to the Yangian of $\mathfrak{sl}_\ell$. In that sense, $\eta$ is the charge under the center of $\mathfrak{gl}_\ell$.
 \end{remark}
 
 \begin{corollary}
@@ -196,7 +186,7 @@ Our goal is to exhibit $\CB{rat}{}{ab}$ as the Poisson algebra of the rational s
 \end{prop}
 
 \begin{proof}
-    Let us consider the bracket $\{ H^+[n],F^\alpha \}$ as an example. From the $L$-operator algebra, we derive the bracket
+    Let us consider the bracket $\{ H^+[n],F^\alpha \}$ as an example. We write $Z \coloneq \sum_{i=1}^N e_{ii} \otimes e_i^t$ and $u^{\alpha\pm} \coloneq (u_1^{\alpha\pm},\dots,u_N^{\alpha\pm})$. From the $L$-operator algebra, we derive the bracket
     \begin{equation*}
         \begin{aligned}
             \{ L_1^{\alpha\to\alpha+1},u_2^{\beta+1,-} \}
@@ -263,7 +253,7 @@ for $n > 0$. The coefficients $J[n]^{\alpha\beta}$ assemble into an $\ell \times
 \end{proof}
 
 \begin{remark}
-    In particular, the generators $J[n]^{\alpha\beta}$ define a representation of $\dot{\mathfrak{sl}}_\ell$ when $\eta = 0$, which again exhibits $\eta$ as the charge under the center of $\mathfrak{gl}_\ell$.
+    In particular, the generators $J[n]^{\alpha\beta}$ define a representation of $\dot{\mathfrak{sl}}_\ell$ upon specializing to $\eta = 0$, which again exhibits $\eta$ as the charge under the center of $\mathfrak{gl}_\ell$.
 \end{remark}
 
 \begin{remark}
@@ -271,7 +261,7 @@ for $n > 0$. The coefficients $J[n]^{\alpha\beta}$ assemble into an $\ell \times
     \begin{equation}
         J[n]^{\alpha\alpha}, \qquad n=1,\dots,N, \quad \alpha=0,\dots,\ell-1.
     \end{equation}
-    Since $u_i^{\alpha+} u_i^{\alpha-}$ is a non-zero rational function of the $\varphi_i^\alpha$, the field of fractions of $\CB{rat}{}{ab}$ is the purely transcendental extension $\C(\varphi_i^\alpha, u_i^{\alpha+})$ of transcendence degree $2N\ell$, and the Poisson bracket is non-degenerate. Hence $\CB{rat}{}{ab}$ describes a phase space of dimension $2N\ell$, and the $N\ell$ Hamiltonians above make it integrable in the sense of the Liouville theorem. In fact, $\CB{rat}{}{ab}$ describes a \emph{superintegrable} model, since the central Hamiltonians $H^\mp[n]$ do not just commute among each other, but also commute with the loop algebra $\dot{\mathfrak{gl}}_\ell$.
+    Since $u_i^{\alpha+} u_i^{\alpha-}$ is a non-zero rational function of the $\varphi_i^\alpha$, the field of fractions of $\CB{rat}{}{ab}$ is the purely transcendental extension $\mathbb{k}(\varphi_i^\alpha, u_i^{\alpha+})$ of transcendence degree $2N\ell$, and the Poisson bracket is non-degenerate. Hence $\CB{rat}{}{ab}$ describes a phase space of dimension $2N\ell$, and the $N\ell$ Hamiltonians above make it integrable in the sense of the Liouville theorem. In fact, $\CB{rat}{}{ab}$ describes a \emph{superintegrable} model, since the central Hamiltonians $H^\mp[n]$ do not just commute among each other, but also commute with the loop algebra $\dot{\mathfrak{gl}}_\ell$.
 \end{remark}
 
 \subsection{Equations of motion}
@@ -384,9 +374,8 @@ The rescaling $\hat a_i^\alpha \coloneq a_i^\alpha/\sum_\rho a_i^\rho, \hat c_i^
 
 For the hyperbolic case, we proceed in essentially the same way, starting with the GKLO representation of the abelianized $K$-theoretic Coulomb branch algebra $\CB{hyp}{}{ab}$. We will use essentially the same notation as in the rational case for this section, as no confusion should arise. We further set
 \begin{equation}
-    t \coloneq \prod_{\alpha \in \Z_\ell} \mu^{\alpha\to\alpha+1}, \qquad \chi^\alpha(z) \coloneq \prod_{k=1}^N ( (z/Q_k^\alpha)^{1/2}-(Q_k^\alpha/z)^{1/2} ),
+    t \coloneq \mu^{0\to\ell}, \qquad \chi^\alpha(z) \coloneq \prod_{k=1}^N ( (z/Q_k^\alpha)^{1/2}-(Q_k^\alpha/z)^{1/2} ).
 \end{equation}
-as well as $\mu^{0\to\alpha} \coloneq \prod_{\beta=0}^{\alpha-1} \mu^{\beta\to\beta+1}$ for $\alpha = 0,\dots,\ell$, so that $\mu^{0\to0} = 1$ and $\mu^{0\to\ell} = t$.
 
 \subsection{Quantum toroidal algebra of \texorpdfstring{$\mathfrak{gl}_\ell$}{gl\_\unichar{"2113}}}
 
@@ -1717,11 +1706,11 @@ The equations of motion and the Lax equation are now a consequence of the Poisso
 
 \subsection{The reduced elliptic spin Ruijsenaars--Schneider model}\label{sec:redEll}
 
-We return to the quantum model of section~\ref{sec:ellHamiltonians} and work over the field
+We return to the quantum model of section~\ref{sec:ellHamiltonians} over the ground ring
 \begin{equation}
-    \mathbb{k} \coloneq \C(q^{1/2},(\mu^{\alpha\to\alpha+1})^{1/2} \mid \alpha \in \Z_\ell)
+    \mathbb{k} = \C(q^{1/2},(\mu^{\alpha\to\alpha+1})^{1/2} \mid \alpha \in \Z_\ell).
 \end{equation}
-of rational functions in the formal parameters. For this section, we also get rid of the spectral parameter $z$ and consider the Hamiltonians
+For this section, we also get rid of the spectral parameter $z$ and consider the Hamiltonians
 \begin{equation}\label{eq:constTerm}
     S^\pm[n] \coloneq \oint \frac{dz}{2\pi\I z} S^\pm[n](z),
 \end{equation}
@@ -1778,7 +1767,7 @@ In contrast, the paper \cite{klabbers_deformed_2024} defines an a priori distinc
 \end{definition}
 
 \begin{remark}
-    Repeated use of the relations \eqref{eq:ideal_rel} shows that $(t-q) Q_i^0 \in \mathcal J_{\boldsymbol\alpha}$. Since $Q_i^0$ is invertible, the ideal $\mathcal J_{\boldsymbol\alpha}$ is proper only if $t = q$. For the remainder of this subsection, we therefore impose this relation on the formal parameters, that is, we replace $\mathbb{k}$ by the field $\C((\mu^{\alpha\to\alpha+1})^{1/2} \mid \alpha \in \Z_\ell)$ and set $q^{1/2} \coloneq \prod_{\alpha \in \Z_\ell} (\mu^{\alpha\to\alpha+1})^{1/2}$.
+    Repeated use of the relations \eqref{eq:ideal_rel} shows that $(t-q) Q_i^0 \in \mathcal J_{\boldsymbol\alpha}$. Since $Q_i^0$ is invertible, the ideal $\mathcal J_{\boldsymbol\alpha}$ is proper only if $t = q$. For the remainder of this subsection, we therefore impose this relation on the formal parameters, that is, we replace $\mathbb{k}$ by the field $\C((\mu^{\alpha\to\alpha+1})^{1/2} \mid \alpha \in \Z_\ell)$ and set $q^{1/2} \coloneq (\mu^{0\to\ell})^{1/2}$. This specialization is possible in the sense of remark~\ref{rmk:specialization}, since at every order in $p$, the Hamiltonians $S^\pm[n]$ are Laurent polynomials in the $(\mu^{\alpha\to\alpha+1})^{1/2}$ by~\eqref{eq:ellMacdonald}.
 \end{remark}
 
 \begin{prop}\label{prop:idealInvariant}
@@ -1836,7 +1825,7 @@ and observe that the ideal $\mathcal{J}_{\boldsymbol{\alpha}}$ is the kernel of 
 \begin{equation}
     \sigma_{\boldsymbol{\alpha}} \colon \mathbb{k}[Q^{\pm 1}]_\textup{loc}\llbracket p \rrbracket \to \mathbb{k}[X^{\pm 1}]_\textup{loc}\llbracket p \rrbracket, \qquad Q_i^\alpha \mapsto q^{\delta(0 < \alpha_i \leq \alpha)} (\mu^{0 \to \alpha})^{-1} X_i,
 \end{equation}
-where $\alpha$ and $\alpha_i$ are represented by elements of $\{ 0,\dots,\ell-1 \}$ and $\mu^{0 \to \alpha}$ is as in section~\ref{sec:hypCB}. In particular $Q_i^0 \mapsto X_i$. This is illustrated in figure~\ref{fig:spinStates}. Furthermore, letting
+where $\alpha$ and $\alpha_i$ are represented by elements of $\{ 0,\dots,\ell-1 \}$. In particular $Q_i^0 \mapsto X_i$. This is illustrated in figure~\ref{fig:spinStates}. Furthermore, letting
 \begin{equation}
     \varphi_{\boldsymbol{\alpha}}(Q) \coloneq \prod_{i=1}^N \frac{\mu^{\alpha_i-1 \to \alpha_i} Q_i^{\alpha_i}-Q_i^{\alpha_i-1}}{(q-1) Q_i^{\alpha_i-1}},
 \end{equation}
@@ -2017,9 +2006,9 @@ For $N=2$, we find that the two models are related by a \emph{Drinfeld twist}. T
 \begin{remark}\label{rmk:redHyp}
     Modulo $p$, the constructions of this section give a reduction of the hyperbolic spin Ruijsenaars--Schneider model, with the reduced state space $\mathbb{k}[X^{\pm 1}]_\textup{loc} \otimes (\C^\ell)^{\otimes N}$. It should be compared to the model of \cite{lamers_spinruijsenaars_2022}, whose Hamiltonians are the spin Macdonald operators of Cherednik \cite{cherednik_induced_1994, uglov_trigonometric_1995}, acting on the physical state space
     \begin{equation}\label{eq:phys_state_space}
-        \C[X_1^{\pm 1},\dots,X_N^{\pm 1}] \otimes_{H_N} (\C^\ell)^{\otimes N}.
+        \mathbb{k}[X_1^{\pm 1},\dots,X_N^{\pm 1}] \otimes_{H_N} (\C^\ell)^{\otimes N}.
     \end{equation}
-    Here, the relative tensor product is taken with respect to certain left and right actions of the Hecke algebra $H_N$ of type $A_{N-1}$, see \cite[\S 3.1.1]{lamers_spinruijsenaars_2022} for details. It may equivalently be read as the subspace of $\C[X_1^{\pm 1},\dots,X_N^{\pm 1}] \otimes (\C^\ell)^{\otimes N}$ which is invariant under the particle exchange operators $s_{ij} \check{\mathsf{R}}_{ij}(X_j/X_i)$, where $\check{\mathsf{R}}(z)$ is the standard $R$-matrix of two vector representations of the quantum loop algebra. Following \cite{maillet_drinfeld_1996} in the case $\ell = 2$, there is a Drinfeld twist which satisfies the analog of \eqref{eq:ellTwistRel} for this $R$-matrix, and which therefore relates these particle exchange operators to $s_{ij} \mathsf{P}_{ij}$.
+    Here, the relative tensor product is taken with respect to certain left and right actions of the Hecke algebra $H_N$ of type $A_{N-1}$, see \cite[\S 3.1.1]{lamers_spinruijsenaars_2022} for details. It may equivalently be read as the subspace of $\mathbb{k}[X_1^{\pm 1},\dots,X_N^{\pm 1}] \otimes (\C^\ell)^{\otimes N}$ which is invariant under the particle exchange operators $s_{ij} \check{\mathsf{R}}_{ij}(X_j/X_i)$, where $\check{\mathsf{R}}(z)$ is the standard $R$-matrix of two vector representations of the quantum loop algebra. Following \cite{maillet_drinfeld_1996} in the case $\ell = 2$, there is a Drinfeld twist which satisfies the analog of \eqref{eq:ellTwistRel} for this $R$-matrix, and which therefore relates these particle exchange operators to $s_{ij} \mathsf{P}_{ij}$.
 \end{remark}
 
 \begin{remark}\label{rmk:redBranes}

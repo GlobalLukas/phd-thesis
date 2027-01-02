@@ -22,11 +22,12 @@ Symbol & Meaning & Reference \\*
 $N$, $\ell$ & numbers of particles and of spin states; rank and number of nodes of the necklace quiver & sec.~\ref{sec:progression} \\
 $i,j,k$ & particle indices in $\{ 1,\dots,N \}$ & sec.~\ref{sec:progression} \\
 $\alpha,\beta$ & spin indices and quiver nodes in $\Z_\ell = \{ 0,\dots,\ell-1 \}$ & sec.~\ref{sec:progression} \\
+$\mathbb{k}$ & ground ring containing the formal parameters, specified in each section & \\
 $e_{ij}$, $e^{\alpha\beta}$ & matrix units of size $N \times N$ and $\ell \times \ell$ & sec.~\ref{subsection:reviewClassicalRat}, \ref{sec:progression} \\
 $e_i$, $e = \sum_i e_i$ & standard unit vectors of $\C^N$ and their sum & sec.~\ref{subsection:reviewClassicalRat} \\
 $X_1$, $X_2$, $X_{12}$ & subscripts $1,2$ label the auxiliary spaces & sec.~\ref{subsection:reviewClassicalRat} \\
 $s$, $\mathsf{P}$ & permutation operators on $\C^N \otimes \C^N$ and $\C^\ell \otimes \C^\ell$ & sec.~\ref{subsection:reviewClassicalRat}, \ref{sec:progression} \\
-$Z$, $\Delta_{12}$ & $\sum_i e_{ii} \otimes e_i^t$ and $\sum_i e_i \otimes e_i^t$ & sec.~\ref{sec:ratCB}, \ref{subsection:reviewClassicalRat} \\
+$Z$, $\Delta_{12}$ & $\sum_i e_{ii} \otimes e_i^t$ and $\sum_i e_i \otimes e_i^t$ & sec.~\ref{sec:ratLOpAlg}, \ref{subsection:reviewClassicalRat} \\
 $\kappa^{\alpha\beta}$ & Cartan matrix of $\widehat{\mathfrak{sl}}_\ell$ & sec.~\ref{sec:affineYangian} \\
 $\mathrm{M}_N$, $\mathfrak{m}_N$ & mirabolic subgroup and its Lie algebra & sec.~\ref{subsection:reviewClassicalRat} \\
 $: \, :$ & normal ordering, $P_i^\alpha$ to the right of $Q_i^\alpha$ & \eqref{eq:ellQsc} \\
@@ -35,9 +36,8 @@ $: \, :$ & normal ordering, $P_i^\alpha$ to the right of $Q_i^\alpha$ & \eqref{e
 $\hbar$, $q$ & quantization parameters, in the rational case and in the hyperbolic and elliptic cases & sec.~\ref{sec:CB}, \ref{sec:KellCB} \\
 $p$, $E_p$ & elliptic nome and elliptic curve $\C^\times/p^\Z$ & sec.~\ref{sec:progression}, app.~\ref{app:ellipticFuncs} \\
 $z,w$ & spectral parameters & sec.~\ref{sec:ellLOpAlg} \\
-$m^{\alpha\to\beta}$, $\mu^{\alpha\to\beta}$ & bifundamental masses and $\mu^{\alpha\to\beta} = e^{m^{\alpha\to\beta}}$, with $m^{\beta\leftarrow\alpha} = -m^{\alpha\to\beta}$ and $\mu^{\beta\leftarrow\alpha} = (\mu^{\alpha\to\beta})^{-1}$ & def.~\ref{def:quiverMasses}, rem.~\ref{rmk:multiplicative} \\
-$m^{0\to\alpha}$, $\mu^{0\to\alpha}$ & sum resp.\ product of the masses from node $0$ to node $\alpha$ & sec.~\ref{sec:ratCB}, \ref{sec:hypCB} \\
-$\eta$, $t$ & coupling constant $\eta = \sum_\alpha m^{\alpha\to\alpha+1}$ and $t = e^\eta = \prod_\alpha \mu^{\alpha\to\alpha+1}$ & sec.~\ref{sec:ratCB}, \ref{sec:hypCB} \\
+$m^{\alpha\to\beta}$, $\mu^{\alpha\to\beta}$ & bifundamental masses, added along the path from $\alpha$ to $\beta$, and $\mu^{\alpha\to\beta} = e^{m^{\alpha\to\beta}}$, with $m^{\beta\leftarrow\alpha} = -m^{\alpha\to\beta}$ and $\mu^{\beta\leftarrow\alpha} = (\mu^{\alpha\to\beta})^{-1}$ & def.~\ref{def:necklaceQuiver}, rem.~\ref{rmk:multiplicative} \\
+$\eta$, $t$ & coupling constant $\eta = m^{0\to\ell}$ and $t = e^\eta = \mu^{0\to\ell}$ & sec.~\ref{sec:ratCB}, \ref{sec:hypCB} \\
 $x_i$, $Q_i$ & particle positions and $Q_i = e^{x_i}$, equal to $\varphi_i^0$ and $Q_i^0$ & sec.~\ref{sec:progression} \\
 $a_i^\alpha$, $c_i^\alpha$ & components of the spin (co)vectors & \eqref{eq:eoms}, \eqref{eq:spinVars} \\
 $f_{ij}$ & inner product $\sum_\alpha a_i^\alpha c_j^\alpha$ of the spins & \eqref{eq:spinInner} \\
@@ -66,7 +66,7 @@ $\CB{rat}{\hbar}{}$, $\CB{hyp}{q}{}$, $\CB{ell}{q}{}$ & quantized Coulomb branch
 $\CB{rat}{}{ab}$, $\CB{rat}{\hbar}{ab}$, \dots & abelianized versions thereof & sec.~\ref{sec:CB} \\
 $\RF{rat}{}$, $\RF{rat}{\hbar}$, \dots & coefficient rings of the abelianized algebras; in definition~\ref{def:ellSpinRSAlgebra}, $\RF{ell}{}$ is the coefficient ring of $\pre{ell}{\mathcal{A}}$ & sec.~\ref{sec:CB}, def.~\ref{def:ellSpinRSAlgebra} \\
 $\varphi_i^\alpha$, $Q_i^\alpha$, $u_i^{\alpha\pm}$ & étale rational coordinates, with $Q_i^\alpha = e^{\varphi_i^\alpha}$ & prop.~\ref{prop:necklace_rat_coords} \\
-$Q^\alpha$, $u^{\alpha\pm}$ & diagonal matrix of the $Q_i^\alpha$ and row vector of the $u_i^{\alpha\pm}$ & rem.~\ref{rmk:hypReflectionCl}, sec.~\ref{sec:ratCB} \\
+$Q^\alpha$, $u^{\alpha\pm}$ & diagonal matrix of the $Q_i^\alpha$ and row vector of the $u_i^{\alpha\pm}$ & rem.~\ref{rmk:hypReflectionCl}, sec.~\ref{sec:ratLOpAlg} \\
 $\sG{rat}{\alpha\beta}(z)$, \dots & classical structure functions & prop.~\ref{prop:necklace_rat_coords} \\
 $\sg{rat}{\alpha\beta\pm}(z)$, \dots & quantum structure functions & \eqref{eq:ratQSF}, \eqref{eq:hypQSF}, \eqref{eq:ellQSF} \\
 $\varsigma$ & reflection automorphism & rem.~\ref{rem:reflection} \\
@@ -102,7 +102,6 @@ $S^\pm[n]$ & generalized Macdonald operators & \eqref{eq:macdonald} \\
 $S^\pm[n](z)$ & coefficients of the elliptic quantum spectral curve & \eqref{eq:ellQsc}, \eqref{eq:ellMacdonald} \\
 
 \notationgroup{The reduced elliptic model (section~\ref{sec:redEll})}
-$\mathbb{k}$ & field of rational functions in $q^{1/2}$ and $(\mu^{\alpha\to\alpha+1})^{1/2}$ & sec.~\ref{sec:redEll} \\
 $S^\pm[n]$ & constant term of $S^\pm[n](z)$ & \eqref{eq:constTerm} \\
 $\boldsymbol{\alpha}$, $|\boldsymbol{\alpha}\rangle$ & collective spin state $(\alpha_1,\dots,\alpha_N) \in \Z_\ell^N$ and its basis vector & sec.~\ref{sec:redEll} \\
 $\mathcal{J}_{\boldsymbol{\alpha}}$, $\mathcal{J}$ & ideal of a collective spin state and the intersection of these & \eqref{eq:ideal_rel}, prop.~\ref{prop:idealInvariant} \\
