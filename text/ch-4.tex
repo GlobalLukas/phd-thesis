@@ -18,9 +18,9 @@ In this section, we derive the Poisson algebra of observables of the rational sp
 \end{equation}
 as well as
 \begin{equation}
-    \chi^\alpha(z) \coloneq \prod_{k=1}^N (z-\varphi_k^\alpha), \qquad \kappa^{\alpha\beta} \coloneq 2\delta^{\alpha\beta} - \delta^{\alpha+1,\beta} - \delta^{\alpha,\beta+1},
+    \chi^\alpha(z) \coloneq \prod_{k=1}^N (z-\varphi_k^\alpha).
 \end{equation}
-where $\kappa^{\alpha\beta}$ is the Cartan matrix of the affine Lie algebra $\widehat{\mathfrak{sl}}_\ell$. Let $m^{0\to\alpha} \coloneq \sum_{\beta=0}^{\alpha-1} m^{\beta\to\beta+1}$ for $\alpha = 0,\dots,\ell$, so that $m^{0\to0} = 0$ and $m^{0\to\ell} = \eta$.
+Let $m^{0\to\alpha} \coloneq \sum_{\beta=0}^{\alpha-1} m^{\beta\to\beta+1}$ for $\alpha = 0,\dots,\ell$, so that $m^{0\to0} = 0$ and $m^{0\to\ell} = \eta$.
 
 Throughout this chapter, let
 \begin{equation}
@@ -217,7 +217,7 @@ Our goal is to exhibit $\CB{rat}{}{ab}$ as the Poisson algebra of the rational s
     where we have used $(\underline r^\alpha + \bar r^\alpha) e_2 = 0$.
 \end{proof}
 
-\subsection{Superintegrability}
+\subsection{Superintegrability}\label{sec:ratSuperint}
 
 We have already seen that the Hamiltonians $H^+[n]$ Poisson-commute with the generators $E^\alpha,F^\alpha,H^\alpha$, which define a representation of the loop algebra $\dot{\mathfrak{sl}}_\ell$. It turns out that this representation extends to a representation of the loop algebra $\dot{\mathfrak{gl}}_\ell$ with generators $J[n]^{\alpha\beta} \in \CB{rat}{}{ab}$, which can be expressed in terms of the $L$-operators. To see this, let
 \begin{equation}
@@ -342,7 +342,7 @@ which yields the result.
 \end{prop}
 
 \begin{proof}
-    Let us consider the Poisson bracket $\{ a_1^\alpha,a_2^\beta \}$ as an example, where $1$ and $2$ label auxiliary spaces. Then
+    Let us consider the Poisson bracket $\{ a_1^\alpha,a_2^\beta \}$ as an example. Then
     \begin{equation}\label{eq:aaBracket}
         \begin{aligned}
             \{ &a_1^\alpha,a_2^\beta \} = \sum_{\mu=0}^{\alpha-1} \sum_{\nu=0}^{\beta-1} L_1^{0\to\mu} L_2^{0\to\nu} \{ L_1^{\mu\to\mu+1}, L_2^{\nu\to\nu+1} \} L_1^{\mu+1\to\alpha} L_2^{\nu+1\to\beta} e_1 e_2 \\
@@ -551,7 +551,7 @@ The $L$-operators satisfy the Poisson brackets~\eqref{eq:Lops} with the followin
             &- \delta^{\alpha+1,\beta} ( L_1^{\alpha\to\alpha+1} Z \tilde L_2^{\beta\to\beta+1} - \tfrac{1}{2} L_1^{\alpha\to\alpha+1} u_2^{\beta+1,-} ),
         \end{aligned}
     \end{equation*}
-    where $Q^\alpha \coloneq \operatorname{diag}(Q_1^\alpha,\dots,Q_N^\alpha)$ and the modified $L$-operators are given by $\tilde L^{\alpha\to\alpha+1} \coloneq (\mu^{\alpha\to\alpha+1})^{-1} Q^\alpha L^{\alpha\to\alpha+1} (Q^{\alpha+1})^{-1}$, see also section \ref{sec:hypEoms}. They satisfy $\tilde L^{\alpha\to\alpha+1} - L^{\alpha\to\alpha+1} = e u^{\alpha+1,-}$. Then, with all node labels read modulo $\ell$,
+    where the modified $L$-operators $\tilde L^{\alpha\to\alpha+1}$ are defined in section~\ref{sec:hypEoms} below. They satisfy $\tilde L^{\alpha\to\alpha+1} - L^{\alpha\to\alpha+1} = e u^{\alpha+1,-}$. Then, with all node labels read modulo $\ell$,
     \begin{equation*}
         \begin{aligned}
             \{ H^+[n],F^\alpha \}
@@ -568,7 +568,7 @@ In analogy with the rational case, this suggests that the central Hamiltonians $
 
 \subsection{Equations of motion}\label{sec:hypEoms}
 
-Let us study the equations of motion under the Hamiltonian $H^+[1]$. To this end, we let $Q^\alpha \coloneq \operatorname{diag}(Q_1^\alpha,\dots,Q_N^\alpha)$ and $\tilde L^{\alpha\to\alpha+1} \coloneq (\mu^{\alpha\to\alpha+1})^{-1} Q^\alpha L^{\alpha\to\alpha+1} (Q^{\alpha+1})^{-1}$, with products $\tilde L^{\alpha\to\beta}$ defined as for $L^{\alpha\to\beta}$. Then we define the spin covectors and spin vectors
+Let us study the equations of motion under the Hamiltonian $H^+[1]$. To this end, we introduce the modified $L$-operators $\tilde L^{\alpha\to\alpha+1} \coloneq (\mu^{\alpha\to\alpha+1})^{-1} Q^\alpha L^{\alpha\to\alpha+1} (Q^{\alpha+1})^{-1}$, with products $\tilde L^{\alpha\to\beta}$ defined as for $L^{\alpha\to\beta}$. Then we define the spin covectors and spin vectors
 \begin{equation}
     a^\alpha \coloneq L^{0\to\alpha} e, \qquad c^\alpha \coloneq u^{\alpha+1,-} \tilde L^{\alpha+1\to\ell}.
 \end{equation}
@@ -695,9 +695,9 @@ The time evolution under the Hamiltonian $H \coloneq (t^{-1}-1) H^+[1]$ reproduc
 
 \subsection{Supplementary Poisson brackets}
 
-In this section, we give supplementary Poisson brackets of certain variables introduced in \cite{arutyunov_hamiltonian_1998}:
+In this section, we give supplementary Poisson brackets of certain variables introduced in \cite{arutyunov_hamiltonian_1998}, namely the inner products $f_{ij}$ of \eqref{eq:spinInner} and
 \begin{equation}
-    S_i^{\alpha\beta} \coloneq c_i^\alpha a_i^\beta, \qquad f_{ij} \coloneq \sum_{\rho\in\Z_\ell} a_i^\rho c_j^\rho.
+    S_i^{\alpha\beta} \coloneq c_i^\alpha a_i^\beta.
 \end{equation}
 The variables $S_i^{\alpha\beta}$ are the analogs of the residues of the \emph{quantum current} of section~\ref{subsection:quantumCurrent} \cite{arutyunov_quantized_2026}, and we refer to them by the same name. The name is due to the form of their quantum commutation relations, which are similar to the commutation relations of the quantum current defined in \cite{reshetikhin_central_1990}. The variables $f_{ij}$ are the \emph{collective spin variables}. They Poisson-commute with $Q_i^0$ according to
 \begin{eqnarray}
@@ -830,7 +830,6 @@ The main tool for obtaining the classical hyperbolic spin Ruijsenaars--Schneider
             R_{12}^{\alpha\beta}(q) L_2^{\beta\to\beta+1} \bar R_{12}^{\beta+1,\alpha}(q)^{-1} L_1^{\alpha\to\alpha+1} = L_1^{\alpha\to\alpha+1} \bar R_{21}^{\beta,\alpha+1}(q)^{-1} L_2^{\beta\to\beta+1} \underline R_{12}^{\alpha+1,\beta+1}(q).
         \end{aligned}
     \end{equation}
-    where $1$ and $2$ label auxiliary spaces.
 \end{prop}
 
 \begin{proof}
@@ -850,7 +849,7 @@ The main tool for obtaining the classical hyperbolic spin Ruijsenaars--Schneider
     \begin{equation}
         \underline R_{12}^{\alpha\beta}(q) (P^\beta)_2^{-1} \underline R_{13}^{\alpha\gamma}(q) (P^\beta)_2 \underline R_{23}^{\beta\gamma}(q) = (P^\alpha)_1^{-1} \underline R_{23}^{\beta\gamma}(q) (P^\alpha)_1 \underline R_{13}^{\alpha\gamma}(q) (P^\gamma)_3^{-1} \underline R_{12}^{\alpha\beta}(q) (P^\gamma)_3,
     \end{equation}
-    where the role of the dynamical parameters is played by the variables $Q_i^\alpha$. Here $P^\alpha \coloneq \operatorname{diag}(P_1^\alpha,\dots,P_N^\alpha)$ denotes the diagonal matrix of $q$-shift operators, and $(P^\alpha)_k$ denotes $P^\alpha$ acting in the auxiliary space $k$. Finally, $\bar R^{\alpha\beta}(q)$ is the corresponding dynamical twist, \emph{i.e.}\
+    where the role of the dynamical parameters is played by the variables $Q_i^\alpha$. Here $P^\alpha$ is now the diagonal matrix of the $q$-shift operators $P_i^\alpha$, and $(P^\alpha)_k$ denotes $P^\alpha$ acting in the auxiliary space $k$. Finally, $\bar R^{\alpha\beta}(q)$ is the corresponding dynamical twist, \emph{i.e.}\
     \begin{equation}\label{eq:dynamicalTwistRel}
         \bar R^{\alpha\beta}(q) \underline R^{\alpha\beta}(q) = R^{\alpha\beta}(q) \bar R_{21}^{\alpha\beta}(q).
     \end{equation}
@@ -1045,7 +1044,7 @@ The main tool for obtaining the classical hyperbolic spin Ruijsenaars--Schneider
 \end{figure}
 
 \begin{remark}\label{rmk:hypReflection}
-    The commutation relations of the $L$-operators $L^{\alpha+1\leftarrow\alpha}$ follow from the reflection automorphism $\varsigma$ of remark~\ref{rem:reflection}. Let $Q^\alpha \coloneq \operatorname{diag}(Q_1^\alpha,\dots,Q_N^\alpha)$. As in the classical case, we have
+    The commutation relations of the $L$-operators $L^{\alpha+1\leftarrow\alpha}$ follow from the reflection automorphism $\varsigma$ of remark~\ref{rem:reflection}. As in the classical case, we have
     \begin{equation}
         L^{\alpha+1\leftarrow\alpha} = (\mu^{\alpha\to\alpha+1})^{-1} (Q^{\alpha+1})^{-1} \varsigma(L^{-\alpha-1\to-\alpha}) Q^\alpha, \qquad L^{\textup{Lax}-} = t^{-1} (Q^0)^{-1} \varsigma(L^{\textup{Lax}}) Q^0,
     \end{equation}
@@ -1054,10 +1053,10 @@ The main tool for obtaining the classical hyperbolic spin Ruijsenaars--Schneider
         \begin{aligned}
             (Q_1^\alpha Q_2^\alpha)^{-1} \varsigma(R_{12}^{-\alpha,-\alpha}(q)) \, Q_1^\alpha Q_2^\alpha &= R_{21}^{\alpha\alpha}(q^{-1})^{-1}, \\
             (Q_1^\alpha Q_2^\alpha)^{-1} \varsigma(\underline R_{12}^{-\alpha,-\alpha}(q)) \, Q_1^\alpha Q_2^\alpha &= \underline R_{21}^{\alpha\alpha}(q^{-1})^{-1}, \\
-            (Q_1^\alpha Q_2^\alpha)^{-1} \varsigma(\bar R_{12}^{-\alpha,-\alpha}(q)) \, Q_1^\alpha Q_2^\alpha &= \bar R_{12}^{\alpha\alpha}(q^{-1}) q^{\sum_i e_{ii} \otimes e_{ii}},
+            (Q_1^\alpha Q_2^\alpha)^{-1} \varsigma(\bar R_{12}^{-\alpha,-\alpha}(q)) \, Q_1^\alpha Q_2^\alpha &= \bar R_{12}^{\alpha\alpha}(q^{-1}) q^{\sum_i e_{ii} \otimes e_{ii}}.
         \end{aligned}
     \end{equation}
-    where $1$ and $2$ label auxiliary spaces. The additional factor in the last line cancels the powers of $q$ which arise from commuting $Q^\alpha$ with the shift operators in the $L$-operators. After exchanging the auxiliary spaces $1$ and $2$, the relations of the $L$-operators $L^{\alpha\leftarrow\alpha-1}$ are therefore obtained from \eqref{eq:oneSiteLAlg} by replacing the arrows $\alpha\to\alpha+1$ by $\alpha\leftarrow\alpha-1$, the nodes $\alpha+1$ by $\alpha-1$, and $q$ by $q^{-1}$. In particular, $L^{\textup{Lax}-}$ satisfies \eqref{eq:totalAlg} with $q$ replaced by $q^{-1}$.
+    The additional factor in the last line cancels the powers of $q$ which arise from commuting $Q^\alpha$ with the shift operators in the $L$-operators. After exchanging the auxiliary spaces $1$ and $2$, the relations of the $L$-operators $L^{\alpha\leftarrow\alpha-1}$ are therefore obtained from \eqref{eq:oneSiteLAlg} by replacing the arrows $\alpha\to\alpha+1$ by $\alpha\leftarrow\alpha-1$, the nodes $\alpha+1$ by $\alpha-1$, and $q$ by $q^{-1}$. In particular, $L^{\textup{Lax}-}$ satisfies \eqref{eq:totalAlg} with $q$ replaced by $q^{-1}$.
 \end{remark}
 
 \subsection{Commuting Hamiltonians}\label{sec:Hamiltonians}
@@ -1335,11 +1334,7 @@ We follow the formulas for the classical case elaborated in \cite{arutyunov_spin
     \begin{equation}
         a^\alpha \coloneq L^{0\to\alpha} e, \qquad c^\alpha \coloneq u^{\alpha+1,-} \tilde L^{\alpha+1\to\ell}
     \end{equation}
-    for $\alpha = 0,\dots,\ell-1$, where we use the modified $L$-operator
-    \begin{equation}
-        \tilde L^{\alpha\to\alpha+1} \coloneq (\mu^{\alpha\to\alpha+1})^{-1} Q^\alpha L^{\alpha\to\alpha+1} (Q^{\alpha+1})^{-1}
-    \end{equation}
-    and its products $\tilde L^{\alpha\to\beta}$. We further write $\tilde L^{\textup{Lax}} \coloneq \tilde L^{0\to\ell} = t^{-1} Q^0 L^{\textup{Lax}} (Q^0)^{-1}$.
+    for $\alpha = 0,\dots,\ell-1$, where the modified $L$-operators $\tilde L^{\alpha\to\beta}$ are defined as in section~\ref{sec:hypEoms}. We further write $\tilde L^{\textup{Lax}} \coloneq \tilde L^{0\to\ell} = t^{-1} Q^0 L^{\textup{Lax}} (Q^0)^{-1}$.
 \end{definition}
 
 \begin{lemma}
@@ -1470,10 +1465,9 @@ where $\Phi(z, 1) = E_1(z)$ as in appendix~\ref{app:ellipticFuncs}. The $R$-matr
     \begin{equation}\label{eq:ellLOpAlg}
         \begin{aligned}
             &R_{12}^{\alpha\beta}(z/\Delta^{\alpha\to\alpha+1}, w/\Delta^{\beta\to\beta+1};q) L_2^{\beta\to\beta+1}(w) \bar R_{12}^{\beta+1,\alpha}(z/\Delta^{\alpha\to\alpha+1};q)^{-1} L_1^{\alpha\to\alpha+1}(z) \\
-            &\qquad = L_1^{\alpha\to\alpha+1}(z) \bar R_{21}^{\beta,\alpha+1}(w/\Delta^{\beta\to\beta+1};q)^{-1} L_2^{\beta\to\beta+1}(w) \underline R_{12}^{\alpha+1,\beta+1}(z/w;q),
+            &\qquad = L_1^{\alpha\to\alpha+1}(z) \bar R_{21}^{\beta,\alpha+1}(w/\Delta^{\beta\to\beta+1};q)^{-1} L_2^{\beta\to\beta+1}(w) \underline R_{12}^{\alpha+1,\beta+1}(z/w;q).
         \end{aligned}
     \end{equation}
-    where $1$ and $2$ label auxiliary spaces.
 \end{prop}
 
 \begin{proof}
@@ -1665,7 +1659,7 @@ The equations of motion and the Lax equation are now a consequence of the Poisso
 \end{remark}
 
 \begin{remark}
-    The inhomogeneities $\Delta^\alpha$ generate, via the derivations $(\Delta^\alpha)^{-1} \{ \Delta^\alpha, - \}$, an action of the Cartan subalgebra of $\mathfrak{sl}_\ell$ rotating the spin indices. The invariants under this action are given by $Q_i$ together with $f_{ij}^\alpha$. The combination $f_{ij} \coloneq \sum_{\alpha \in \Z_\ell} f_{ij}^\alpha$ is invariant under the full action of $\mathfrak{sl}_\ell$ on the spin variables before imposing the constraints $a_i^0 = 1$.
+    The inhomogeneities $\Delta^\alpha$ generate, via the derivations $(\Delta^\alpha)^{-1} \{ \Delta^\alpha, - \}$, an action of the Cartan subalgebra of $\mathfrak{sl}_\ell$ rotating the spin indices. The invariants under this action are given by $Q_i$ together with $f_{ij}^\alpha$. The combination $f_{ij} = \sum_{\alpha \in \Z_\ell} f_{ij}^\alpha$ is invariant under the full action of $\mathfrak{sl}_\ell$ on the spin variables before imposing the constraints $a_i^0 = 1$.
 \end{remark}
 
 \begin{prop}
